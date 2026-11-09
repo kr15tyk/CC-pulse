@@ -19,6 +19,7 @@ import json
 import logging
 import os
 import smtplib
+import time
 import requests
 import urllib.request
 import urllib.error
@@ -657,6 +658,25 @@ def build_email_html(weekly_diff: dict) -> str:
 # Low-level email sender
 # ---------------------------------------------------------------------------
 
+# Gmail intermittently drops the connection during AUTH
+# (SMTPServerDisconnected: "Connection unexpectedly closed"), which failed the
+# Merge & Notify job on 2026-11-06 and 2026-11-09. Retry transient failures a
+# couple of times before giving up; auth rejections (535) and other permanent
+# errors still fail fast so a bad app password stays visible.
+_SMTP_TIMEOUT = 30
+_SMTP_MAX_ATTEMPTS = 3
+_SMTP_RETRY_DELAYS = (10, 30)
+
+
+def _is_transient_smtp_error(exc: Exception) -> bool:
+    if isinstance(exc, (smtplib.SMTPServerDisconnected, smtplib.SMTPConnectError,
+                        TimeoutError, ConnectionError)):
+        return True
+    if isinstance(exc, smtplib.SMTPResponseException):
+        return 400 <= exc.smtp_code < 500
+    return False
+
+
 def _send_email(subject: str, html: str) -> None:
     """Authenticate and send one HTML email."""
     password = os.environ.get("CC_EMAIL_PASSWORD", config.EMAIL_PASSWORD)
@@ -669,16 +689,28 @@ def _send_email(subject: str, html: str) -> None:
     msg["To"] = ", ".join(config.EMAIL_RECIPIENTS)
     msg.attach(MIMEText(html, "html"))
     log.info("[Email] Sending '%s' to %s...", subject, config.EMAIL_RECIPIENTS)
-    try:
-        with smtplib.SMTP(config.EMAIL_SMTP_HOST, config.EMAIL_SMTP_PORT) as smtp:
-            smtp.ehlo()
-            smtp.starttls()
-            smtp.login(config.EMAIL_USERNAME, password)
-            smtp.sendmail(config.EMAIL_USERNAME, config.EMAIL_RECIPIENTS, msg.as_string())
-        log.info("[Email] Sent successfully.")
-    except Exception as exc:
-        log.error("[Email] Failed: %s", exc)
-        raise
+    for attempt in range(1, _SMTP_MAX_ATTEMPTS + 1):
+        try:
+            with smtplib.SMTP(
+                config.EMAIL_SMTP_HOST, config.EMAIL_SMTP_PORT, timeout=_SMTP_TIMEOUT
+            ) as smtp:
+                smtp.ehlo()
+                smtp.starttls()
+                smtp.login(config.EMAIL_USERNAME, password)
+                smtp.sendmail(config.EMAIL_USERNAME, config.EMAIL_RECIPIENTS, msg.as_string())
+            log.info("[Email] Sent successfully.")
+            return
+        except Exception as exc:
+            if attempt < _SMTP_MAX_ATTEMPTS and _is_transient_smtp_error(exc):
+                delay = _SMTP_RETRY_DELAYS[attempt - 1]
+                log.warning(
+                    "[Email] Attempt %d/%d failed (%s: %s) — retrying in %ds...",
+                    attempt, _SMTP_MAX_ATTEMPTS, type(exc).__name__, exc, delay,
+                )
+                time.sleep(delay)
+                continue
+            log.error("[Email] Failed: %s", exc)
+            raise
 
 # ---------------------------------------------------------------------------
 # Public send functions
