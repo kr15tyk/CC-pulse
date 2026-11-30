@@ -1,0 +1,424 @@
+{
+  "period_start": "2026-11-29T14:52:50.411760+00:00",
+  "period_end": "2026-11-30T18:00:36.688555+00:00",
+  "niap": {
+    "pps": {
+      "added": [],
+      "removed": [],
+      "sunset_changes": [],
+      "status_changes": [],
+      "revised": [],
+      "content_changes": []
+    },
+    "tds": {
+      "added": [],
+      "removed": []
+    },
+    "cisco_ndcpp": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "pcl_all": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "in_evaluation": {
+      "added": [
+        {
+          "active_maintenances": [],
+          "am_sort": null,
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": null,
+          "from_cc_portal": false,
+          "product_id": 11748,
+          "product_name": "Ciena Reconfigurable Line System (RLS) version 4.0",
+          "protection_profiles": [
+            {
+              "pp_id": 459,
+              "pp_name": "Functional Package for SSH Version 1.0",
+              "pp_short_name": "PKG_SSH_V1.0"
+            },
+            {
+              "pp_id": 482,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 3.0e",
+              "pp_short_name": "CPP_ND_V3.0E"
+            }
+          ],
+          "status_sort": "In Progress",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Ciena Corporation",
+          "v_id": 11748,
+          "kicked_off_date": "2026-11-30T09:31:29.549000Z"
+        }
+      ],
+      "removed": [],
+      "current_count": 36
+    },
+    "news": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "events": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "policies": {
+      "added": [],
+      "revised": [],
+      "archived": [],
+      "reactivated": [],
+      "removed": []
+    }
+  },
+  "cc_portal": {
+    "news": {
+      "added": []
+    },
+    "pps": {
+      "added": []
+    },
+    "products": {
+      "added": []
+    }
+  },
+  "cctl_labs": {},
+  "csfc": {
+    "pages": {},
+    "selection_links": {},
+    "documents": {
+      "added": [],
+      "removed": [],
+      "updated": []
+    },
+    "feeds": {}
+  },
+  "cc_crypto": {
+    "pages": {}
+  },
+  "nato": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "eucc": {
+    "pages": {
+      "certificates": {
+        "added": [
+          {
+            "name": "cPP for HCD version 1.1e",
+            "text": "cPP for HCD version 1.1e | 25 November 2026 | collaborative Protection Profile for Hardcopy Devices (cPP HCD)",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3114-2026-pp-000016-i-00_en",
+            "cert_date": "2026-11-25T12:00:00Z",
+            "description": "collaborative Protection Profile for Hardcopy Devices (cPP HCD)"
+          },
+          {
+            "name": "TASKalfa MZ10500i and MZ9500ci with FAX system",
+            "text": "TASKalfa MZ10500i and MZ9500ci with FAX system | 12 November 2026 | Multi-Function Printer (MFP) manufactured by KYOCERA Document Solutions Inc.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3135-2026-000003-i-00_en",
+            "cert_date": "2026-11-12T12:00:00Z",
+            "description": "Multi-Function Printer (MFP) manufactured by KYOCERA Document Solutions Inc."
+          },
+          {
+            "name": "TASKalfa MZ10500i and MZ9500ci with Hard disk and FAX system",
+            "text": "TASKalfa MZ10500i and MZ9500ci with Hard disk and FAX system | 12 November 2026 | Multi-Function Printer (MFP) manufactured by KYOCERA Document Solutions Inc.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3135-2026-000004-i-00_en",
+            "cert_date": "2026-11-12T12:00:00Z",
+            "description": "Multi-Function Printer (MFP) manufactured by KYOCERA Document Solutions Inc."
+          },
+          {
+            "name": "TASKalfa MZ10500i and MZ9500ci with FAX system, HCD-PP",
+            "text": "TASKalfa MZ10500i and MZ9500ci with FAX system, HCD-PP | 12 November 2026 | Multi-Function Printer (MFP) manufactured by KYOCERA Document Solutions Inc.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3135-2026-000005-i-00_en",
+            "cert_date": "2026-11-12T12:00:00Z",
+            "description": "Multi-Function Printer (MFP) manufactured by KYOCERA Document Solutions Inc."
+          }
+        ],
+        "removed": [
+          {
+            "name": "CardOS V6.0 ID R1.2",
+            "text": "CardOS V6.0 ID R1.2 | 23 June 2026 | The Target of Evaluation (TOE) is named CardOS V6.0 ID R1.2 and developed by Eviden Germany GmbH. The TOE is a smart card operating system on an IC with at least one application of type passport (ePass) application and/or signature (eSign) application. The TOE is available in the three major configu",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3087-2026-000010-i-00_en",
+            "cert_date": "2026-06-23T12:00:00Z",
+            "description": "The Target of Evaluation (TOE) is named CardOS V6.0 ID R1.2 and developed by Eviden Germany GmbH. The TOE is a smart card operating system on an IC with at least one application of type passport (ePass) application and/or signature (eSign) application. The TOE is available in the three major configu"
+          },
+          {
+            "name": "Java Card MultiApp V4.2 platform in open configuration on IC IFX_CCI_000010h",
+            "text": "Java Card MultiApp V4.2 platform in open configuration on IC IFX_CCI_000010h | 22 June 2026 | The product evaluated is \u00abJava Card MultiApp V4.2 platform in open configuration on IC IFX_CCI_000010h, 4.2.0.1 \u00bb developed by THALES DIS FRANCE SAS.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000060-i-00_en",
+            "cert_date": "2026-06-22T12:00:00Z",
+            "description": "The product evaluated is \u00abJava Card MultiApp V4.2 platform in open configuration on IC IFX_CCI_000010h, 4.2.0.1 \u00bb developed by THALES DIS FRANCE SAS."
+          },
+          {
+            "name": "TactiGuard PG",
+            "text": "TactiGuard PG | 22 June 2026 | The TOE is a Software for Data Transfer and Content Filtering. It is used to separate a system into sub-systems with different classification level. A higher classified sub-system might need to exchange information with lower or non-classified subsystems and requires a security mechanism with high a",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3087-2026-000007-i-00_en",
+            "cert_date": "2026-06-22T12:00:00Z",
+            "description": "The TOE is a Software for Data Transfer and Content Filtering. It is used to separate a system into sub-systems with different classification level. A higher classified sub-system might need to exchange information with lower or non-classified subsystems and requires a security mechanism with high a"
+          },
+          {
+            "name": "STARCOS 3.7 COS HBA-SMC",
+            "text": "STARCOS 3.7 COS HBA-SMC | 17 June 2026 | The TOE is a smart card product according to the G2-COS specification from gematik and is implemented on the hardware platform Infineon Security Controller IFX_CCI_000005h from Infineon Technologies AG. The TOE is intended to be used as a card operating system platform for cards of the card generati",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3087-2026-000011-i-00_en",
+            "cert_date": "2026-06-17T12:00:00Z",
+            "description": "The TOE is a smart card product according to the G2-COS specification from gematik and is implemented on the hardware platform Infineon Security Controller IFX_CCI_000005h from Infineon Technologies AG. The TOE is intended to be used as a card operating system platform for cards of the card generati"
+          }
+        ]
+      }
+    },
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "nd_itc": {
+    "nit_rfis": {
+      "added": [],
+      "status_changes": [],
+      "revised": [],
+      "newly_archived": []
+    },
+    "awl": {
+      "added": [],
+      "removed": [],
+      "version_changes": [],
+      "list_updates": []
+    },
+    "baseline_reset": false,
+    "collection_failure": false
+  },
+  "ietf_cnsa": {
+    "added": [],
+    "removed": [],
+    "updated": [],
+    "rfc9846_adoption": []
+  },
+  "ieee_pqc": {
+    "added": [],
+    "removed": [],
+    "updated": []
+  },
+  "source_health": {
+    "niap": {
+      "label": "NIAP",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "PCL products",
+          "observed": 1775,
+          "minimum": 50
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 272,
+          "minimum": 10
+        },
+        {
+          "name": "PQC PP file-version records",
+          "observed": 11,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "PQC PP full-content hashes",
+          "observed": 7,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-11-30T18:00:36.688555+00:00",
+      "subcollections": {
+        "news": {
+          "label": "News announcements",
+          "status": "healthy",
+          "observed": 360,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "events": {
+          "label": "Events",
+          "status": "healthy",
+          "observed": 0,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "policies": {
+          "label": "Policy letters",
+          "status": "healthy",
+          "observed": 40,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        }
+      }
+    },
+    "cc_portal": {
+      "label": "CC Portal",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "portal records",
+          "observed": 180,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-11-30T18:00:36.688555+00:00"
+    },
+    "cctl_labs": {
+      "label": "CCTL Labs",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "lab feed items",
+          "observed": 19,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-11-30T18:00:36.688555+00:00"
+    },
+    "csfc": {
+      "label": "CSfC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "APL items",
+          "observed": 120,
+          "minimum": 5
+        },
+        {
+          "name": "announcements",
+          "observed": 8,
+          "minimum": 1
+        },
+        {
+          "name": "tracked capability packages",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "capability-package hashes",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-11-30T18:00:36.688555+00:00"
+    },
+    "cc_crypto": {
+      "label": "CC Crypto",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "publications",
+          "observed": 118,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-11-30T18:00:36.688555+00:00"
+    },
+    "nato": {
+      "label": "NATO NIAPCL",
+      "status": "healthy",
+      "mode": "manual",
+      "checks": [],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "detail": "manual baseline (40 Cisco product(s)); updated via the NATO capture GitHub issue workflow",
+      "checked_at": "2026-11-30T18:00:36.688555+00:00"
+    },
+    "eucc": {
+      "label": "EUCC / ENISA",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "certificates",
+          "observed": 50,
+          "minimum": 2
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-11-30T18:00:36.688555+00:00"
+    },
+    "nd_itc": {
+      "label": "ND-iTC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "NIT RFIs",
+          "observed": 32,
+          "minimum": 5
+        },
+        {
+          "name": "Allowed-With entries",
+          "observed": 28,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-11-30T18:00:36.688555+00:00"
+    },
+    "ietf_cnsa": {
+      "label": "IETF CNSA 2.0",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "CNSA profile/RFC records",
+          "observed": 5,
+          "minimum": 5
+        },
+        {
+          "name": "CNSA full-text hashes",
+          "observed": 5,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-11-30T18:00:36.688555+00:00"
+    },
+    "ieee_pqc": {
+      "label": "IEEE 802.11bt",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "P802.11bt project records",
+          "observed": 1,
+          "minimum": 1
+        },
+        {
+          "name": "P802.11bt timeline hashes",
+          "observed": 1,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-11-30T18:00:36.688555+00:00"
+    }
+  },
+  "alerts": []
+}
