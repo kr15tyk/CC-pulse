@@ -128,6 +128,9 @@ _CHANGE_DESCRIPTIONS: dict[tuple[str, str], str] = {
     ("updated",        "NIAP PP"): "An existing Protection Profile has been revised. Products in evaluation against it may be affected.",
     # Technical Decisions
     ("new",            "NIAP TD"): "A new NIAP Technical Decision (TD) has been issued. TDs clarify how a specific requirement in a Protection Profile should be interpreted by labs and vendors.",
+    # Government press releases / news filtered for CC relevance
+    ("advisory", "NSA Press Releases"): "NSA published a press release or statement that touches CC, CSfC, CNSA or post-quantum requirements.",
+    ("advisory", "CISA News"): "CISA published a news item or joint statement that touches CC, CSfC, CNSA or post-quantum requirements.",
     # CSfC
     ("updated", "CSfC Component Selections"): (
         "NSA has updated a Component Selection document. "
@@ -548,6 +551,9 @@ def build_email_html(weekly_diff: dict) -> str:
             txt      = _link(item_url, item.get("text", "")[:120])
             rows.append(_row(f"NSA:{label}-UPD", txt, "#FBBF24", "#12102E"))
     for feed_name, items in csfc.get("feeds", {}).items():
+        # Filtered feeds keep every item for stable diffing; only show the
+        # CC-relevant ones.
+        items = [i for i in items if i.get("cc_relevant", True)]
         for item in items[:3]:
             link  = item.get("link", "")
             title = item.get("title", "")
