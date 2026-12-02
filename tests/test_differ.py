@@ -1006,3 +1006,17 @@ class TestCnsaPqcMonitoringDiffs:
 
         assert result["updated"][0]["old_draft"] == "D1.0"
         assert "draft" in result["updated"][0]["changed_fields"]
+
+
+def test_flag_alerts_only_alerts_cc_relevant_feed_items():
+    diff = {"csfc": {"feeds": {"NSA Press Releases": [
+        {"title": "NSA Advises Immediate Transition to PQC", "link": "https://nsa/pqc",
+         "cc_relevant": True, "cc_keywords": ["CNSA 2.0", "post-quantum"]},
+        {"title": "NSA statement on network issues", "link": "https://nsa/net",
+         "cc_relevant": False, "cc_keywords": []},
+    ]}}}
+    alerts = [a for a in differ.flag_alerts(diff) if a["source"] == "NSA Press Releases"]
+    assert len(alerts) == 1
+    assert alerts[0]["title"] == "NSA Advises Immediate Transition to PQC"
+    assert alerts[0]["kind"] == "advisory"
+    assert alerts[0]["matched_keywords"] == ["CNSA 2.0", "post-quantum"]
