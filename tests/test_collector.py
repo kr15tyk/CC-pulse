@@ -632,3 +632,60 @@ class TestCnsaPqcCollectors:
         assert records[0]["draft"] == "D1.00"
         assert records[0]["dates"] == ["2025-09-10", "2029-12-31"]
         assert records[0]["timeline_sha256"]
+
+
+# ---------------------------------------------------------------------------
+# CC relevance filter for government press feeds
+# ---------------------------------------------------------------------------
+class _FakeBody:
+    def __init__(self, text):
+        self._text = text
+
+    def get_text(self, *args, **kwargs):
+        return self._text
+
+
+class _FakeSoup:
+    def __init__(self, body_text):
+        self._body_text = body_text
+
+    def select_one(self, selector):
+        return None if self._body_text is None else _FakeBody(self._body_text)
+
+
+def _relevance_cfg(monkeypatch):
+    monkeypatch.setattr(collector.config, "CC_RELEVANCE_KEYWORDS",
+                        ["CNSA", "CNSA 2.0", "post-quantum", "LMS", "CSfC"], raising=False)
+    monkeypatch.setattr(collector.config, "CC_RELEVANCE_MAX_ITEMS", 20, raising=False)
+
+
+def test_cc_relevance_matches_whole_words_only(monkeypatch):
+    _relevance_cfg(monkeypatch)
+    assert collector.cc_relevance_matches("Adopt CNSA 2.0 now") == ["CNSA", "CNSA 2.0"]
+    assert collector.cc_relevance_matches("Post-Quantum migration") == ["post-quantum"]
+    # "LMS" inside "films" must not match
+    assert collector.cc_relevance_matches("new films at the museum") == []
+
+
+def test_tag_cc_relevance_tags_items_from_body(monkeypatch):
+    _relevance_cfg(monkeypatch)
+    pages = {
+        "https://x/pqc": _FakeSoup("NSS vendors must move to CNSA 2.0 algorithms."),
+        "https://x/museum": _FakeSoup("A new exhibit opens at the museum."),
+    }
+    monkeypatch.setattr(collector, "get_html", lambda url, **kw: pages.get(url))
+    items = [
+        {"title": "PQC advisory", "link": "https://x/pqc", "id": "https://x/pqc"},
+        {"title": "Museum", "link": "https://x/museum", "id": "https://x/museum"},
+    ]
+    tagged = collector._tag_cc_relevance("NSA Press Releases", items, "[itemprop=articleBody]")
+    assert [i["cc_relevant"] for i in tagged] == [True, False]
+    assert tagged[0]["cc_keywords"] == ["CNSA", "CNSA 2.0"]
+
+
+def test_tag_cc_relevance_returns_empty_when_a_body_is_unreadable(monkeypatch):
+    _relevance_cfg(monkeypatch)
+    pages = {"https://x/a": _FakeSoup("CNSA"), "https://x/b": _FakeSoup(None)}
+    monkeypatch.setattr(collector, "get_html", lambda url, **kw: pages.get(url))
+    items = [{"title": "a", "link": "https://x/a"}, {"title": "b", "link": "https://x/b"}]
+    assert collector._tag_cc_relevance("CISA News", items, ".c-wysiwyg") == []
