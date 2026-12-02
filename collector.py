@@ -1851,10 +1851,14 @@ def collect_csfc() -> dict:
         log.debug("  [CSfC] Feed: %s...", name)
         if feed.get("rss"):
             items = get_rss(feed["rss"])
+        elif feed.get("scrape") == "nsa_press" and feed.get("url"):
+            items = _scrape_nsa_press_listing(feed["url"])
         elif feed.get("scrape") and feed.get("url"):
             items = scrapelab_items(feed["url"])
         else:
             items = []
+        if feed.get("relevance_filter"):
+            items = _tag_cc_relevance(name, items, feed.get("body_selector", ""))
         data["feeds"][name] = items
         log.debug("    -> %d items", len(items))
 
@@ -1862,6 +1866,63 @@ def collect_csfc() -> dict:
     sel_count = len(data["selection_links"])
     log.info("[CSfC] APL items:%d Component Selection links scraped:%d", apl_count, sel_count)
     return data
+
+
+def _scrape_nsa_press_listing(url: str) -> list:
+    """Return press releases and statements from NSA's listing page.
+
+    The page has no usable RSS (its RSS link is the general News Highlights
+    feed) and the links are not in headline tags, so scrapelab_items() finds
+    nothing. Article links all contain "Press-Release-View".
+    """
+    soup = get_html(url)
+    if not soup:
+        return []
+    items, seen = [], set()
+    for a in soup.select('a[href*="Press-Release-View"]'):
+        href = urljoin(url, a.get("href", ""))
+        title = a.get_text(" ", strip=True)
+        if not title or href in seen:
+            continue
+        seen.add(href)
+        items.append({"title": title, "link": href, "published": "", "id": href})
+    return items[:config.CC_RELEVANCE_MAX_ITEMS]
+
+
+def cc_relevance_matches(text: str) -> list:
+    """Return CC_RELEVANCE_KEYWORDS found in text as whole words."""
+    hits = []
+    for kw in config.CC_RELEVANCE_KEYWORDS:
+        if re.search(r"(?<![A-Za-z0-9])" + re.escape(kw) + r"(?![A-Za-z0-9])",
+                     text or "", re.IGNORECASE):
+            hits.append(kw)
+    return hits
+
+
+def _tag_cc_relevance(feed_name: str, items: list, body_selector: str) -> list:
+    """Fetch each item's article body and record whether it is CC-relevant.
+
+    Every item is kept (tagged cc_relevant True/False) so the feed size stays
+    stable for the collapse guard. If any article body can't be read, the
+    whole feed is returned empty: the collapse guard then keeps last-known-good
+    data and the item is retried next run, instead of being recorded as
+    not relevant and never looked at again.
+    """
+    items = items[:config.CC_RELEVANCE_MAX_ITEMS]
+    tagged = []
+    for item in items:
+        link = item.get("link", "")
+        soup = get_html(link) if link else None
+        body = soup.select_one(body_selector) if soup and body_selector else None
+        if body is None:
+            log.warning("[CSfC] %s: could not read article body for %s; "
+                        "skipping feed this run", feed_name, link or item.get("title", ""))
+            return []
+        hits = cc_relevance_matches(item.get("title", "") + " " + body.get_text(" ", strip=True))
+        tagged.append({**item, "cc_relevant": bool(hits), "cc_keywords": hits})
+    log.info("[CSfC] %s: %d items, %d CC-relevant",
+             feed_name, len(tagged), sum(1 for i in tagged if i["cc_relevant"]))
+    return tagged
 
 
 # ── CC Crypto Catalog & Working Group ─────────────────────────────────────────
