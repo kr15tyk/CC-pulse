@@ -340,6 +340,18 @@ def flag_alerts(diff: Snapshot) -> list[dict]:
                 additional_keywords=vendor_keywords,
             )
 
+    # Government press releases and news (NSA, CISA) -- the collector tags
+    # each item with cc_relevant from its article body; only those alert.
+    for feed_name, items in diff.get("csfc", {}).get("feeds", {}).items():
+        for item in items:
+            if not item.get("cc_relevant"):
+                continue
+            keywords = list(item.get("cc_keywords", []))
+            _add(alerts, feed_name, "advisory", item.get("title", ""),
+                 url=item.get("link", ""),
+                 detail="CC-relevant: " + ", ".join(keywords),
+                 keywords=keywords, tab="us")
+
     # CC Crypto Catalog page changes — fire unconditionally for publications (fix #27)
     # The publications page is curated CC crypto content; all new items are relevant.
     _cc_crypto_urls = {
