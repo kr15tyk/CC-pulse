@@ -1,0 +1,564 @@
+{
+  "period_start": "2026-11-30T18:00:36.688555+00:00",
+  "period_end": "2026-12-02T00:52:51.260944+00:00",
+  "niap": {
+    "pps": {
+      "added": [],
+      "removed": [],
+      "sunset_changes": [],
+      "status_changes": [],
+      "revised": [],
+      "content_changes": []
+    },
+    "tds": {
+      "added": [],
+      "removed": []
+    },
+    "cisco_ndcpp": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "pcl_all": {
+      "added": [],
+      "removed": [],
+      "newly_archived": [
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-01T00:00:00Z",
+          "assigned_lab_name": "Leidos Common Criteria Testing Laboratory",
+          "certification_date": "2025-12-01T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11597,
+          "product_name": "Cellcrypt Server v 5.0",
+          "protection_profiles": [
+            {
+              "pp_id": 454,
+              "pp_name": "PP-Module for Enterprise Session Controller (ESC) Version 1.0",
+              "pp_short_name": "MOD_ESC_V1.0"
+            },
+            {
+              "pp_id": 459,
+              "pp_name": "Functional Package for SSH Version 1.0",
+              "pp_short_name": "PKG_SSH_V1.0"
+            },
+            {
+              "pp_id": 482,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 3.0e",
+              "pp_short_name": "CPP_ND_V3.0E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device",
+            "Remote Access",
+            "SIP Server"
+          ],
+          "vendor_id_name": "Cellcrypt, Inc.",
+          "v_id": 11597,
+          "kicked_off_date": "2025-04-28T14:42:50.395000Z"
+        }
+      ]
+    },
+    "in_evaluation": {
+      "added": [],
+      "removed": [],
+      "current_count": 36
+    },
+    "news": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "events": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "policies": {
+      "added": [],
+      "revised": [
+        {
+          "policy_num": 30,
+          "update_num": null,
+          "addendum_num": null,
+          "superseded_num": null,
+          "policy_date": "2026-11-30T00:00:00Z",
+          "policy_title": "Use of SBOMs in NIAP Common Criteria Evaluations",
+          "author": null,
+          "archived": false,
+          "filename": "sbom_policy_letter30_Nov2026-v2.pdf",
+          "entrydate": null,
+          "moddate": null,
+          "addendums": [
+            {
+              "policy_num": 30,
+              "policy_title": "SBOMs Field Table Mapping",
+              "policy_date": "2026-11-30T00:00:00Z",
+              "addendum_num": 1,
+              "filename": "SBOM_Addendum1_Nov_2026 - v6.pdf",
+              "archived": false,
+              "url": "https://www.niap-ccevs.org/Policy/SBOM_Addendum1_Nov_2026 - v6.pdf",
+              "document_sha256": "a9b978de0473f1b591230ea15416444d90bb455dcb738342de0572bdd0c5234a"
+            }
+          ],
+          "url": "https://www.niap-ccevs.org/Policy/sbom_policy_letter30_Nov2026-v2.pdf",
+          "document_sha256": "cc98c130ab67ae85b63de2e5c3de514d8cd153c56305e5e2bae6bc267d79937f",
+          "_old_moddate": null,
+          "_change_kind": "revised"
+        }
+      ],
+      "archived": [],
+      "reactivated": [],
+      "removed": []
+    }
+  },
+  "cc_portal": {
+    "news": {
+      "added": []
+    },
+    "pps": {
+      "added": []
+    },
+    "products": {
+      "added": []
+    }
+  },
+  "cctl_labs": {},
+  "csfc": {
+    "pages": {
+      "apl": {
+        "added": [],
+        "removed": [
+          {
+            "name": "XMC NVME Encryptor",
+            "type": "\u200bNote: Products that only fulfill Authorization Acquisition (AA) OR the Encryption Engine (EE) are reflected as AA or EE in the notes column next to the appropriate product. HWFDE products falling into these split evaluations categories must be used with another AA or EE product from the HWFDE product list so that both the AA and EE are met. If a registration is using an AA or EE that is not on the product list, a Deviation Request for requirement DAR-PS-7 must be submitted.",
+            "vendor": "Curtiss-Wright Defense Solutions",
+            "link": "https://www.niap-ccevs.org/products/11505",
+            "href": "https://www.niap-ccevs.org/products/11505",
+            "raw_text": "\u200bNote: Products that only fulfill Authorization Acquisition (AA) OR the Encryption Engine (EE) are reflected as AA or EE in the notes column next to the appropriate product. HWFDE products falling into these split evaluations categories must be used with another AA or EE product from the HWFDE product list so that both the AA and EE are met. If a registration is using an AA or EE that is not on the product list, a Deviation Request for requirement DAR-PS-7 must be submitted. | Curtiss-Wright Defense Solutions | XMC NVME Encryptor | v1.0.0 | NIAP Validation Completed (at Gossamer) | 2024.11.05 | AA and EE",
+            "text": "\u200bNote: Products that only fulfill Authorization Acquisition (AA) OR the Encryption Engine (EE) are reflected as AA or EE in the notes column next to the appropriate product. HWFDE products falling into these split evaluations categories must be used with another AA or EE product from the HWFDE product list so that both the AA and EE are met. If a registration is using an AA or EE that is not on the product list, a Deviation Request for requirement DAR-PS-7 must be submitted. | Curtiss-Wright Defense Solutions | XMC NVME Encryptor | v1.0.0 | NIAP Validation Completed (at Gossamer) | 2024.11.05 | AA and EE",
+            "content_sha256": "362a46355b229ac56417dec04b5a13f593dd222d38618b364dc9a4430922210f"
+          },
+          {
+            "name": "NetApp Volume Encryption (NVE)",
+            "type": "Software Full Drive Encryption",
+            "vendor": "NetApp",
+            "link": "https://www.niap-ccevs.org/products/11475",
+            "href": "https://www.niap-ccevs.org/products/11475",
+            "raw_text": "Software Full Drive Encryption | NetApp | NetApp Volume Encryption (NVE) | ONTAP 9.14.1 | NIAP Validation Completed (at Leidos) | 2024.11.18 | AA and EE",
+            "text": "Software Full Drive Encryption | NetApp | NetApp Volume Encryption (NVE) | ONTAP 9.14.1 | NIAP Validation Completed (at Leidos) | 2024.11.18 | AA and EE",
+            "content_sha256": "381c79a69501df7da14c18a4794c432e9182ac51650a9d770c93e25ebc5362b5"
+          },
+          {
+            "name": "NetApp Storage Encryption (NSE)",
+            "type": "\u200bNote: Products that only fulfill Authorization Acquisition (AA) OR the Encryption Engine (EE) are reflected as AA or EE in the notes column next to the appropriate product. HWFDE products falling into these split evaluations categories must be used with another AA or EE product from the HWFDE product list so that both the AA and EE are met. If a registration is using an AA or EE that is not on the product list, a Deviation Request for requirement DAR-PS-7 must be submitted.",
+            "vendor": "NetApp, Inc",
+            "link": "https://www.niap-ccevs.org/products/11477",
+            "href": "https://www.niap-ccevs.org/products/11477",
+            "raw_text": "\u200bNote: Products that only fulfill Authorization Acquisition (AA) OR the Encryption Engine (EE) are reflected as AA or EE in the notes column next to the appropriate product. HWFDE products falling into these split evaluations categories must be used with another AA or EE product from the HWFDE product list so that both the AA and EE are met. If a registration is using an AA or EE that is not on the product list, a Deviation Request for requirement DAR-PS-7 must be submitted. | NetApp, Inc | NetApp Storage Encryption (NSE) | ONTAP 9.14.1 | NIAP Validation Completed (at Leidos) | 2024.11.18 | AA",
+            "text": "\u200bNote: Products that only fulfill Authorization Acquisition (AA) OR the Encryption Engine (EE) are reflected as AA or EE in the notes column next to the appropriate product. HWFDE products falling into these split evaluations categories must be used with another AA or EE product from the HWFDE product list so that both the AA and EE are met. If a registration is using an AA or EE that is not on the product list, a Deviation Request for requirement DAR-PS-7 must be submitted. | NetApp, Inc | NetApp Storage Encryption (NSE) | ONTAP 9.14.1 | NIAP Validation Completed (at Leidos) | 2024.11.18 | AA",
+            "content_sha256": "18725bec5a99c5fcfa1dc20acb1f3dd5fa66d0c60dfb1fb3dabb47231ece2f81"
+          },
+          {
+            "name": "Adaptive Security Appliance (ASA) on Firepower 2100 Series (FPR 2110, FPR 2120, FPR 2130, FPR 2140), as detailed in VID 11494",
+            "type": "IPsec VPN Gateway",
+            "vendor": "Cisco",
+            "link": "https://www.niap-ccevs.org/products/11494",
+            "href": "https://www.niap-ccevs.org/products/11494",
+            "raw_text": "IPsec VPN Gateway | Cisco | Adaptive Security Appliance (ASA) on Firepower 2100 Series (FPR 2110, FPR 2120, FPR 2130, FPR 2140), as detailed in VID 11494 | ASA 9.20 | NIAP Validation Completed (at Gossamer) | 2024.11.14 | ",
+            "text": "IPsec VPN Gateway | Cisco | Adaptive Security Appliance (ASA) on Firepower 2100 Series (FPR 2110, FPR 2120, FPR 2130, FPR 2140), as detailed in VID 11494 | ASA 9.20 | NIAP Validation Completed (at Gossamer) | 2024.11.14 | ",
+            "content_sha256": "be14e261c805ba580816332ca300026539104e1b0c67cb6e5364da7b3e6d1239"
+          },
+          {
+            "name": "Adaptive Security Appliances (ASA)\u00a0 on Firepower 1000 Series (FPR 1010, FPR 1010E, FPR 1120, FPR 1140, FPR 1150)",
+            "type": "Traffic Filtering Firewall",
+            "vendor": "Cisco",
+            "link": "https://www.niap-ccevs.org/products/11495",
+            "href": "https://www.niap-ccevs.org/products/11495",
+            "raw_text": "Traffic Filtering Firewall | Cisco | Adaptive Security Appliances (ASA)\u00a0 on Firepower 1000 Series (FPR 1010, FPR 1010E, FPR 1120, FPR 1140, FPR 1150) | ASA 9.20 | NIAP Validation Completed (at Gossamer) | 2024.11.14 | ",
+            "text": "Traffic Filtering Firewall | Cisco | Adaptive Security Appliances (ASA)\u00a0 on Firepower 1000 Series (FPR 1010, FPR 1010E, FPR 1120, FPR 1140, FPR 1150) | ASA 9.20 | NIAP Validation Completed (at Gossamer) | 2024.11.14 | ",
+            "content_sha256": "063737581194e4b652861add0d374313ecb8b01cfc7f4a1386755fa66ced5ec9"
+          },
+          {
+            "name": "Adaptive Security Appliance (ASA) on Firepower 2100 Series (FPR 2110, FPR 2120, FPR 2130, FPR 2140), as detailed in VID 11494",
+            "type": "Traffic Filtering Firewall",
+            "vendor": "Cisco",
+            "link": "https://www.niap-ccevs.org/Products/11494",
+            "href": "https://www.niap-ccevs.org/Products/11494",
+            "raw_text": "Traffic Filtering Firewall | Cisco | Adaptive Security Appliance (ASA) on Firepower 2100 Series (FPR 2110, FPR 2120, FPR 2130, FPR 2140), as detailed in VID 11494 | ASA 9.20 | NIAP Validation Completed (at Gossamer) | 2024.11.14 | ",
+            "text": "Traffic Filtering Firewall | Cisco | Adaptive Security Appliance (ASA) on Firepower 2100 Series (FPR 2110, FPR 2120, FPR 2130, FPR 2140), as detailed in VID 11494 | ASA 9.20 | NIAP Validation Completed (at Gossamer) | 2024.11.14 | ",
+            "content_sha256": "671dcbdff85473ccefb96897961004185e03ef9084d12b9ceff960a37bcdd19d"
+          },
+          {
+            "name": "Knox File Encryption v1.6.0 - Fall",
+            "type": "File Encryption",
+            "vendor": "Samsung Electronics Co., Ltd.",
+            "link": "https://www.niap-ccevs.org/products/11540",
+            "href": "https://www.niap-ccevs.org/products/11540",
+            "raw_text": "File Encryption | Samsung Electronics Co., Ltd. | Knox File Encryption v1.6.0 - Fall | v1.6.0 | NIAP Validation Completed (at Gossamer) | 2024.11.27 | ",
+            "text": "File Encryption | Samsung Electronics Co., Ltd. | Knox File Encryption v1.6.0 - Fall | v1.6.0 | NIAP Validation Completed (at Gossamer) | 2024.11.27 | ",
+            "content_sha256": "09a9ddd892482d5a6ebb3b8a1a3c8c261aab42f5b7511dd108a09ec816ea5e8d"
+          }
+        ],
+        "updated": [
+          {
+            "name": "Ad Noctem Connect, as detailed in VID 2026.1096",
+            "type": "IPsec VPN Client",
+            "vendor": "Northrop Grumman Corporation",
+            "link": "https://www.niap-ccevs.org/products/international-product/2026.1096",
+            "href": "https://www.niap-ccevs.org/products/international-product/2026.1096",
+            "raw_text": "IPsec VPN Client | Northrop Grumman Corporation | Ad Noctem Connect, as detailed in VID 2026.1096 | v2.3 | NIAP Validation Completed (at Teron Labs) | 2026.02.26 | ",
+            "text": "IPsec VPN Client | Northrop Grumman Corporation | Ad Noctem Connect, as detailed in VID 2026.1096 | v2.3 | NIAP Validation Completed (at Teron Labs) | 2026.02.26 | ",
+            "content_sha256": "3f389beadfc90e4ca971f906bf3a58dfc7c4c8b7ae6e92f191e8b0dfa13af31a",
+            "_old_text": "IPsec VPN Client | Northrup Grumman Corporation | Ad Noctem Connect, as detailed in VID 2026.1096 | v2.3 | NIAP Validation Completed (at Teron Labs) | 2026.02.26 | "
+          }
+        ]
+      }
+    },
+    "selection_links": {},
+    "documents": {
+      "added": [],
+      "removed": [],
+      "updated": []
+    },
+    "feeds": {
+      "CISA Alerts": [
+        {
+          "title": "Nextgen Healthcare Mirth Connect",
+          "link": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01",
+          "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsma-26-335-01.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to execute arbitrary scripts, obtain credentials, and impersonate a server, which would result in a man-in-the-middle attack.</strong></p>\n<p>The following versions of Nextgen Healthcare Mirth Connect are affected:</p>\n<ul>\n<li>BridgeLink &lt;26.3.1 (CVE-2026-128050, CVE-2026-128061, CVE-2026-128062)</li>\n</ul>\n<div class=\"csaf-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS</th>\n<th>Vendor</th>\n<th>Equipment</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>v3 9.8</td>\n<td>Innovar Healthcare</td>\n<td>BridgeLink</td>\n</tr>\n</tbody>\n</table>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>3 Vulnerabilities</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Use of Default Credentials, Insufficiently Protected Credentials, Weak Password Requirements</td>\n</tr>\n</tbody>\n</table>\n</div>\n<h3>Background</h3>\n<ul>\n<li><strong>Critical Infrastructure Sectors: </strong>Healthcare and Public Health</li>\n<li><strong>Countries/Areas Deployed: </strong>Worldwide</li>\n<li><strong>Company Headquarters Location: </strong>Nextgen Healthcare - United States BridgeLink - United States Open Integration Engine - Germany</li>\n</ul>\n<hr />\n<h2>Vulnerabilities</h2>\n<div class=\"icsa-etb-toggle-wrapper\"><a class=\"icsa-etb-toggle-all\" href=\"https://www.cisa.gov/\">Expand All +</a></div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-128050</div>\n<div class=\"c-expandable-textbox__body\">If a new instance of Mirth Connect, Open Integration Engine, or BridgeLink is installed but remains default admin password is not changed and its API port is left exposed on the network, and the Role Based Access Control extension (Mirth Connect only) is not installed or configured to limit API privileges. A potential attacker could login to that server with the default admin credentials and create channels that execute arbitrary scripts that will run on that local machine.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>3 Affected Products</h4>\n<hr />\n<h5>Nextgen Healthcare Mirth Connect &lt;4.7.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Mitigation</strong><br />Nextgen Healthcare has addressed the vulnerabilities in version 4.7.0. Channel scripts are now disabled by default server-wide, and an administrator must manually enable scripting by setting a configuration variable.</p>\n</div>\n<div>\n<p><strong>Mitigation</strong><br />Users can download the latest official Docker image from the NextGen Healthcare customer portal.</p>\n</div>\n<hr />\n<h5>Innovar Healthcare BridgeLink &lt;26.3.1</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />If users are unable to update to the fixed version, editing the mirth.properties configuration file will allow for updating password requirements.</p>\n</div>\n<div>\n<p><strong>Mitigation</strong><br />BridgeLink has addressed the issue in version 26.3.1 and later.</p>\n</div>\n<hr />\n<h5>Open Integration Engine Open Integration Engine &lt;=4.6.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />If users are unable to update to the fixed version, editing the mirth.properties configuration file will allow for updating password requirements.</p>\n</div>\n<div>\n<p><strong>Vendor fix</strong><br />Open Integration Engine recommends users update to version 4.6.1.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/1392.html\">CWE-1392 Use of Default Credentials</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>9.8</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>9.3</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-128050\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-128061</div>\n<div class=\"c-expandable-textbox__body\">When keystore credentials are not explicitly set by the system administrator, those credentials may be left as default values and are not automatically changed to secure random values. In the case of Mirth Connect, this applies only to the official Docker image.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>5 Affected Products</h4>\n<hr />\n<h5>Nextgen Healthcare Mirth Connect &lt;4.7.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<hr />\n<h5>Innovar Healthcare BridgeLink &lt;26.3.1</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />If users are unable to update to the fixed version, editing the mirth.properties configuration file will allow for updating password requirements.</p>\n</div>\n<div>\n<p><strong>Mitigation</strong><br />BridgeLink has addressed the issue in version 26.3.1 and later.</p>\n</div>\n<hr />\n<h5>Open Integration Engine Open Integration Engine &lt;=4.6.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<hr />\n<h5>Innovar Healthcare BridgeLink &lt;26.3.1</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />If users are unable to update to the fixed version, editing the mirth.properties configuration file will allow for updating password requirements.</p>\n</div>\n<div>\n<p><strong>Mitigation</strong><br />BridgeLink has addressed the issue in version 26.3.1 and later.</p>\n</div>\n<hr />\n<h5>Nextgen Healthcare Mirth Connect &lt;=4.7.1</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Mitigation</strong><br />Nextgen Healthcare has addressed the vulnerabilities in version 4.7.0. Channel scripts are now disabled by default server-wide, and an administrator must manually enable scripting by setting a configuration variable.</p>\n</div>\n<div>\n<p><strong>Mitigation</strong><br />Users can download the latest official Docker image from the NextGen Healthcare customer portal.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/522.html\">CWE-522 Insufficiently Protected Credentials</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>6.4</td>\n<td>MEDIUM</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H\">CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>7.1</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:L/AC:H/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\">CVSS:4.0/AV:L/AC:H/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-128061\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-128062</div>\n<div class=\"c-expandable-textbox__body\">The default installations of Mirth Connect, Open Integration Engine, and BridgeLink have no minimum length or minimum upper/lower/numeric/special character requirements set for passwords, unless you set those limits in the Install Wizard (Mirth Connect only) or in the mirth.properties configuration file</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>8 Affected Products</h4>\n<hr />\n<h5>Nextgen Healthcare Mirth Connect &lt;4.7.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<hr />\n<h5>Innovar Healthcare BridgeLink &lt;26.3.1</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />If users are unable to update to the fixed version, editing the mirth.properties configuration file will allow for updating password requirements.</p>\n</div>\n<div>\n<p><strong>Mitigation</strong><br />BridgeLink has addressed the issue in version 26.3.1 and later.</p>\n</div>\n<hr />\n<h5>Open Integration Engine Open Integration Engine &lt;=4.6.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />If users are unable to update to the fixed version, editing the mirth.properties configuration file will allow for updating password requirements.</p>\n</div>\n<div>\n<p><strong>Vendor fix</strong><br />Open Integration Engine recommends users update to version 4.6.1.</p>\n</div>\n<hr />\n<h5>Innovar Healthcare BridgeLink &lt;26.3.1</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />If users are unable to update to the fixed version, editing the mirth.properties configuration file will allow for updating password requirements.</p>\n</div>\n<div>\n<p><strong>Mitigation</strong><br />BridgeLink has addressed the issue in version 26.3.1 and later.</p>\n</div>\n<hr />\n<h5>Nextgen Healthcare Mirth Connect &lt;=4.7.1</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Mitigation</strong><br />Nextgen Healthcare has addressed the vulnerabilities in version 4.7.0. Channel scripts are now disabled by default server-wide, and an administrator must manually enable scripting by setting a configuration variable.</p>\n</div>\n<div>\n<p><strong>Mitigation</strong><br />Users can download the latest official Docker image from the NextGen Healthcare customer portal.</p>\n</div>\n<hr />\n<h5>Innovar Healthcare BridgeLink &lt;26.3.1</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />If users are unable to update to the fixed version, editing the mirth.properties configuration file will allow for updating password requirements.</p>\n</div>\n<div>\n<p><strong>Mitigation</strong><br />BridgeLink has addressed the issue in version 26.3.1 and later.</p>\n</div>\n<hr />\n<h5>Nextgen Healthcare Mirth Connect &lt;=4.7.1</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Mitigation</strong><br />Nextgen Healthcare has addressed the vulnerabilities in version 4.7.0. Channel scripts are now disabled by default server-wide, and an administrator must manually enable scripting by setting a configuration variable.</p>\n</div>\n<div>\n<p><strong>Mitigation</strong><br />Users can download the latest official Docker image from the NextGen Healthcare customer portal.</p>\n</div>\n<hr />\n<h5>Open Integration Engine Open Integration Engine &lt;=4.6.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />If users are unable to update to the fixed version, editing the mirth.properties configuration file will allow for updating password requirements.</p>\n</div>\n<div>\n<p><strong>Vendor fix</strong><br />Open Integration Engine recommends users update to version 4.6.1.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/521.html\">CWE-521 Weak Password Requirements</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>6.5</td>\n<td>MEDIUM</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N\">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>6.9</td>\n<td>MEDIUM</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-128062\">View CVE Details</a></p>\n</div>\n</div>\n<hr />\n<h2>Acknowledgments</h2>\n<ul>\n<li>Jeroen van der Ham-de Vos and Gus Verbeek reported these vulnerabilities to CISA</li>\n</ul>\n<hr />\n<h2>Recommended Practices</h2>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>CISA recommends users take defensive measures to minimize the risk of exploitation of these vulnerabilities.&nbsp;</p>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>Minimize network exposure for all control system devices and/or systems, ensuring they are <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/uscert/ics/alerts/ICS-ALERT-10-301-01\" rel=\"noreferrer noopener\" target=\"_blank\"><u>not accessible from the internet</u></a>.&nbsp;</li>\n</ul>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>Locate control system networks and remote devices behind firewalls and isolating them from business networks.&nbsp;</li>\n</ul>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>When remote access is required, use more secure methods, such as Virtual Private Networks (VPNs), recognizing VPNs may have vulnerabilities and should be updated to the most current version available. Also recognize VPN is only as secure as the connected devices.&nbsp;</li>\n</ul>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>CISA reminds organizations to perform proper impact analysis and risk assessment prior to deploying defensive measures.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>CISA also provides a section for <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/resources-tools/resources/ics-recommended-practices\" rel=\"noreferrer noopener\" target=\"_blank\"><u>control systems security recommended practices</u></a> on the ICS webpage on <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/topics/industrial-control-systems\" rel=\"noreferrer noopener\" target=\"_blank\"><u>cisa.gov/ics</u></a>. Several CISA products detailing cyber defense best practices are available for reading and download, including <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/sites/default/files/recommended_practices/NCCIC_ICS-CERT_Defense_in_Depth_2016_S508C.pdf\" rel=\"noreferrer noopener\" target=\"_blank\"><u>Improving Industrial Control Systems Cybersecurity with Defense-in-Depth Strategies</u></a>.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>CISA encourages organizations to implement recommended cybersecurity strategies for <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Best_Practices_for_Industrial_Control_Systems.pdf\" rel=\"noreferrer noopener\" target=\"_blank\"><u>proactive defense of ICS assets</u></a>.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>Additional mitigation guidance and recommended practices are publicly available on the ICS webpage at <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/topics/industrial-control-systems\" rel=\"noreferrer noopener\" target=\"_blank\"><u>cisa.gov/ics</u></a> in the technical information paper, <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/news-events/news/targeted-cyber-intrusion-detection-and-mitigation-strategies-update-b\" rel=\"noreferrer noopener\" target=\"_blank\"><u>ICS-TIP-12-146-01B--Targeted Cyber Intrusion Detection and Mitigation Strategies</u></a>.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>Organizations observing suspected malicious activity should follow established internal procedures and report findings to CISA for tracking and correlation against other incidents.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>CISA also recommends users take the following measures to protect themselves from social engineering attacks:&nbsp;</p>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>Do not click web links or open attachments in unsolicited email messages.&nbsp;</li>\n</ul>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>Refer to <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/secure-our-world/teach-employees-avoid-phishing\" rel=\"noreferrer noopener\" target=\"_blank\"><u>Recognizing and Avoiding Email Scams</u></a> for more information on avoiding email scams.&nbsp;</li>\n</ul>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>Refer to <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks\" rel=\"noreferrer noopener\" target=\"_blank\"><u>Avoiding Social Engineering and Phishing Attacks</u></a> for more information on social engineering attacks.&nbsp;</li>\n</ul>\n</div>\n<p>No known public exploitation specifically targeting these vulnerabilities has been reported to CISA at this time.</p>\n<hr />\n<h2>Revision History</h2>\n<ul>\n<li><strong>Initial Release Date: </strong>2026-12-01</li>\n</ul>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>Date</th>\n<th>Revision</th>\n<th>Summary</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2026-12-01</td>\n<td>1</td>\n<td>Initial Publication</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<h2>Legal Notice and Terms of Use</h2>",
+          "published": "Tue, 01 Dec 26 12:00:00 +0000",
+          "id": "/node/25869",
+          "_category": "NEWS"
+        },
+        {
+          "title": "OFFIS DCMTK (DICOM Toolkit)",
+          "link": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02",
+          "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsma-26-335-02.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to make unauthorized changes, which would impact the integrity and availability of the product.</strong></p>\n<p>The following versions of OFFIS DCMTK (DICOM Toolkit) are affected:</p>\n<ul>\n<li>Toolkit &gt;=3.5.4|&lt;=3.7.0 (CVE-2026-125130, CVE-2026-126500)</li>\n</ul>\n<div class=\"csaf-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS</th>\n<th>Vendor</th>\n<th>Equipment</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>v3 9.1</td>\n<td>OFFIS DCMTK</td>\n<td>Toolkit</td>\n</tr>\n</tbody>\n</table>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>2 Vulnerabilities</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Missing Authorization, Partial String Comparison</td>\n</tr>\n</tbody>\n</table>\n</div>\n<h3>Background</h3>\n<ul>\n<li><strong>Critical Infrastructure Sectors: </strong>Healthcare and Public Health</li>\n<li><strong>Countries/Areas Deployed: </strong>Worldwide</li>\n<li><strong>Company Headquarters Location: </strong>Germany</li>\n</ul>\n<hr />\n<h2>Vulnerabilities</h2>\n<div class=\"icsa-etb-toggle-wrapper\"><a class=\"icsa-etb-toggle-all\" href=\"https://www.cisa.gov/\">Expand All +</a></div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-125130</div>\n<div class=\"c-expandable-textbox__body\">An unauthenticated attacker could delete stored objects from a read-only storage area and insert different objects in their place.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>1 Affected Product</h4>\n<hr />\n<h5>OFFIS DCMTK Toolkit &gt;=3.5.4|&lt;=3.7.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Mitigation</strong><br />OFFIS DCMTK was notified of these vulnerabilities and has provided a fix.</p>\n</div>\n<div>\n<p><strong>Mitigation</strong><br />The fix is included in the latest commits.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/862.html\">CWE-862 Missing Authorization</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>9.1</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H\">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>8.8</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-125130\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-126500</div>\n<div class=\"c-expandable-textbox__body\">Quota eviction selects the oldest study, then deletes every index record where the Study Instance UID of the study to be deleted is a textual prefix of the Study Instance UID used in that index record.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>2 Affected Products</h4>\n<hr />\n<h5>OFFIS DCMTK Toolkit &gt;=3.5.4|&lt;=3.7.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Mitigation</strong><br />OFFIS DCMTK was notified of these vulnerabilities and has provided a fix.</p>\n</div>\n<div>\n<p><strong>Mitigation</strong><br />The fix is included in the latest commits.</p>\n</div>\n<hr />\n<h5>OFFIS DCMTK Toolkit &gt;=3.5.4|&lt;=3.7.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Mitigation</strong><br />OFFIS DCMTK was notified of these vulnerabilities and has provided a fix.</p>\n</div>\n<div>\n<p><strong>Mitigation</strong><br />The fix is included in the latest commits.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/187.html\">CWE-187 Partial String Comparison</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>5.9</td>\n<td>MEDIUM</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:L\">CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:L</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>6</td>\n<td>MEDIUM</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:H/AT:N/PR:L/UI:N/VC:N/VI:H/VA:L/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:H/AT:N/PR:L/UI:N/VC:N/VI:H/VA:L/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-126500\">View CVE Details</a></p>\n</div>\n</div>\n<hr />\n<h2>Acknowledgments</h2>\n<ul>\n<li>Abhinav Agarwal reported these vulnerabilities to CISA</li>\n</ul>\n<hr />\n<h2>Recommended Practices</h2>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>CISA recommends users take defensive measures to minimize the risk of exploitation of these vulnerabilities.&nbsp;</p>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>Minimize network exposure for all control system devices and/or systems, ensuring they are <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/uscert/ics/alerts/ICS-ALERT-10-301-01\" rel=\"noreferrer noopener\" target=\"_blank\"><u>not accessible from the internet</u></a>.&nbsp;</li>\n</ul>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>Locate control system networks and remote devices behind firewalls and isolating them from business networks.&nbsp;</li>\n</ul>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>When remote access is required, use more secure methods, such as Virtual Private Networks (VPNs), recognizing VPNs may have vulnerabilities and should be updated to the most current version available. Also recognize VPN is only as secure as the connected devices.&nbsp;</li>\n</ul>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>CISA reminds organizations to perform proper impact analysis and risk assessment prior to deploying defensive measures.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>CISA also provides a section for <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/resources-tools/resources/ics-recommended-practices\" rel=\"noreferrer noopener\" target=\"_blank\"><u>control systems security recommended practices</u></a> on the ICS webpage on <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/topics/industrial-control-systems\" rel=\"noreferrer noopener\" target=\"_blank\"><u>cisa.gov/ics</u></a>. Several CISA products detailing cyber defense best practices are available for reading and download, including <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/sites/default/files/recommended_practices/NCCIC_ICS-CERT_Defense_in_Depth_2016_S508C.pdf\" rel=\"noreferrer noopener\" target=\"_blank\"><u>Improving Industrial Control Systems Cybersecurity with Defense-in-Depth Strategies</u></a>.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>CISA encourages organizations to implement recommended cybersecurity strategies for <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Best_Practices_for_Industrial_Control_Systems.pdf\" rel=\"noreferrer noopener\" target=\"_blank\"><u>proactive defense of ICS assets</u></a>.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>Additional mitigation guidance and recommended practices are publicly available on the ICS webpage at <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/topics/industrial-control-systems\" rel=\"noreferrer noopener\" target=\"_blank\"><u>cisa.gov/ics</u></a> in the technical information paper, <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/news-events/news/targeted-cyber-intrusion-detection-and-mitigation-strategies-update-b\" rel=\"noreferrer noopener\" target=\"_blank\"><u>ICS-TIP-12-146-01B--Targeted Cyber Intrusion Detection and Mitigation Strategies</u></a>.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>Organizations observing suspected malicious activity should follow established internal procedures and report findings to CISA for tracking and correlation against other incidents.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>CISA also recommends users take the following measures to protect themselves from social engineering attacks:&nbsp;</p>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>Do not click web links or open attachments in unsolicited email messages.&nbsp;</li>\n</ul>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>Refer to <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/secure-our-world/teach-employees-avoid-phishing\" rel=\"noreferrer noopener\" target=\"_blank\"><u>Recognizing and Avoiding Email Scams</u></a> for more information on avoiding email scams.&nbsp;</li>\n</ul>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>Refer to <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks\" rel=\"noreferrer noopener\" target=\"_blank\"><u>Avoiding Social Engineering and Phishing Attacks</u></a> for more information on social engineering attacks.&nbsp;</li>\n</ul>\n</div>\n<p>No known public exploitation specifically targeting these vulnerabilities has been reported to CISA at this time.</p>\n<hr />\n<h2>Revision History</h2>\n<ul>\n<li><strong>Initial Release Date: </strong>2026-12-01</li>\n</ul>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>Date</th>\n<th>Revision</th>\n<th>Summary</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2026-12-01</td>\n<td>1</td>\n<td>Initial Publication</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<h2>Legal Notice and Terms of Use</h2>",
+          "published": "Tue, 01 Dec 26 12:00:00 +0000",
+          "id": "/node/25870",
+          "_category": "NEWS"
+        },
+        {
+          "title": "WAGO OS Linux",
+          "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01",
+          "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-335-01.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow a low-privileged remote attacker to inject shell commands into routing parameters or to modify root-owned PROFIBUS parameters, including device addressing and SSA settings.</strong></p>\n<p>The following versions of WAGO OS Linux are affected:</p>\n<ul>\n<li>custom wago_os_linux &lt;4.10.0 (70) installed on CC100 0751-9x01 (CVE-2026-80466, CVE-2026-88850)</li>\n<li>custom wago_os_linux &lt;4.10.0 (70) installed on Edge Controller 0752-8303-8000-0002 (CVE-2026-80466, CVE-2026-88850)</li>\n<li>custom wago_os_linux &lt;4.10.0 (70) installed on PFC100 G2 0750-811x-xxxx-xxxx (CVE-2026-80466, CVE-2026-88850)</li>\n<li>custom wago_os_linux &lt;4.10.0 (70) installed on PFC200 G2 0750-821x-xxx-xxx (CVE-2026-80466, CVE-2026-88850)</li>\n<li>custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-420x-8000-000x, 0762-430x-8000-000x, 0762-520x-8000-000x, 0762-530x-8000-000x, 0762-620x-8000-000x, 0762-630x-8000-000x (CVE-2026-80466, CVE-2026-88850, CVE-2026-80466, CVE-2026-88850, CVE-2026-80466, CVE-2026-88850, CVE-2026-80466, CVE-2026-88850, CVE-2026-80466, CVE-2026-88850, CVE-2026-80466, CVE-2026-88850)</li>\n<li>custom wago_os_linux &lt;4.10.0 (70) installed on WP400 0762-340x (CVE-2026-80466, CVE-2026-88850)</li>\n<li>wago_os_linux &lt;4.10.0 (FW32) installed on CC100 0751-9x01 (CVE-2026-80466, CVE-2026-88850)</li>\n<li>wago_os_linux &lt;4.10.0 (FW32) installed on Edge Controller 0752-8303-8000-0002 (CVE-2026-80466, CVE-2026-88850)</li>\n<li>wago_os_linux &lt;4.10.0 (FW32) installed on PFC100 G2 0750-811x-xxxx-xxxx (CVE-2026-80466, CVE-2026-88850)</li>\n<li>wago_os_linux &lt;4.10.0 (FW32) installed on PFC200 G2 0750-821x-xxx-xxx (CVE-2026-80466, CVE-2026-88850)</li>\n<li>wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-420x-8000-000x, 0762-430x-8000-000x, 0762-520x-8000-000x, 0762-530x-8000-000x, 0762-620x-8000-000x, 0762-630x-8000-000x (CVE-2026-80466, CVE-2026-88850, CVE-2026-80466, CVE-2026-88850, CVE-2026-80466, CVE-2026-88850, CVE-2026-80466, CVE-2026-88850, CVE-2026-80466, CVE-2026-88850, CVE-2026-80466, CVE-2026-88850)</li>\n<li>wago_os_linux &lt;4.10.0 (FW32) installed on WP400 0762-340x (CVE-2026-80466, CVE-2026-88850)</li>\n</ul>\n<div class=\"csaf-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS</th>\n<th>Vendor</th>\n<th>Equipment</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>v3 8.8</td>\n<td>WAGO</td>\n<td>custom wago_os_linux &lt;4.10.0 (70) installed on CC100</td>\n</tr>\n</tbody>\n</table>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>2 Vulnerabilities</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection'), Missing Authorization</td>\n</tr>\n</tbody>\n</table>\n</div>\n<h3>Background</h3>\n<ul>\n<li><strong>Critical Infrastructure Sectors: </strong>Chemical, Critical Manufacturing, Commercial Facilities, Energy, Transportation Systems, Water and Wastewater Systems</li>\n<li><strong>Countries/Areas Deployed: </strong>Worldwide</li>\n<li><strong>Company Headquarters Location: </strong>Germany</li>\n</ul>\n<hr />\n<h2>Vulnerabilities</h2>\n<div class=\"icsa-etb-toggle-wrapper\"><a class=\"icsa-etb-toggle-all\" href=\"https://www.cisa.gov/\">Expand All +</a></div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-80466</div>\n<div class=\"c-expandable-textbox__body\">A vulnerability in the Web-Based Management (WBM) routing configuration allows a low-privileged remote attacker to inject shell commands into routing parameters. Due to insufficient input validation, these values are stored in a configuration file and later processed by a privileged root helper script.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>22 Affected Products</h4>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-420x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-430x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-520x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-530x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-620x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-630x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on CC100 0751-9x01</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on Edge Controller 0752-8303-8000-0002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on PFC100 G2 0750-811x-xxxx-xxxx</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on PFC200 G2 0750-821x-xxx-xxx</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-420x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-430x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-520x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-530x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-620x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-630x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on WP400 0762-340x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on CC100 0751-9x01</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on Edge Controller 0752-8303-8000-0002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on PFC100 G2 0750-811x-xxxx-xxxx</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on PFC200 G2 0750-821x-xxx-xxx</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on WP400 0762-340x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/78.html\">CWE-78 Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>8.8</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H\">CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>8.7</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-80466\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-88850</div>\n<div class=\"c-expandable-textbox__body\">The Web-Based Management (WBM) authorization model does not properly enforce permissions for all PROFIBUS configuration operations. A low-privileged remote attacker can abuse an exposed configuration function to modify root-owned PROFIBUS parameters, including device addressing and SSA settings. This allows unauthorized changes to fieldbus-related configuration and violates the intended privilege boundaries within the management interface.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>44 Affected Products</h4>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-420x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-430x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-520x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-530x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-620x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-630x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on CC100 0751-9x01</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on Edge Controller 0752-8303-8000-0002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on PFC100 G2 0750-811x-xxxx-xxxx</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on PFC200 G2 0750-821x-xxx-xxx</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-420x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-430x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-520x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-530x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-620x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-630x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on WP400 0762-340x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on CC100 0751-9x01</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on Edge Controller 0752-8303-8000-0002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on PFC100 G2 0750-811x-xxxx-xxxx</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on PFC200 G2 0750-821x-xxx-xxx</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on WP400 0762-340x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on WP400 0762-340x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on CC100 0751-9x01</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on Edge Controller 0752-8303-8000-0002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on PFC100 G2 0750-811x-xxxx-xxxx</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on PFC200 G2 0750-821x-xxx-xxx</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-420x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-430x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-520x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-530x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-620x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on TP600 0762-630x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO custom wago_os_linux &lt;4.10.0 (70) installed on WP400 0762-340x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on CC100 0751-9x01</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on Edge Controller 0752-8303-8000-0002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on PFC100 G2 0750-811x-xxxx-xxxx</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on PFC200 G2 0750-821x-xxx-xxx</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-420x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-430x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-520x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-530x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-620x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h5>WAGO wago_os_linux &lt;4.10.0 (FW32) installed on TP600 0762-630x-8000-000x</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to firmware Version 4.10.0 (FW32) or higher. For the latest custom firmware please contact the WAGO support.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/862.html\">CWE-862 Missing Authorization</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>8.1</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H\">CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>7.2</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-88850\">View CVE Details</a></p>\n</div>\n</div>\n<hr />\n<h2>Acknowledgments</h2>\n<ul>\n<li>Ievgen Bondarenko reported these vulnerabilities to CISA.</li>\n<li>CERT@VDE coordinated with WAGO.</li>\n</ul>\n<hr />\n<h2>Recommended Practices</h2>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>CISA recommends users take defensive measures to minimize the risk of exploitation of these vulnerabilities.&nbsp;</p>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>Minimize network exposure for all control system devices and/or systems, ensuring they are <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/uscert/ics/alerts/ICS-ALERT-10-301-01\" rel=\"noreferrer noopener\" target=\"_blank\"><u>not accessible from the internet</u></a>.&nbsp;</li>\n</ul>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>Locate control system networks and remote devices behind firewalls and isolating them from business networks.&nbsp;</li>\n</ul>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>When remote access is required, use more secure methods, such as Virtual Private Networks (VPNs), recognizing VPNs may have vulnerabilities and should be updated to the most current version available. Also recognize VPN is only as secure as the connected devices.&nbsp;</li>\n</ul>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>CISA reminds organizations to perform proper impact analysis and risk assessment prior to deploying defensive measures.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>CISA also provides a section for <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/resources-tools/resources/ics-recommended-practices\" rel=\"noreferrer noopener\" target=\"_blank\"><u>control systems security recommended practices</u></a> on the ICS webpage on <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/topics/industrial-control-systems\" rel=\"noreferrer noopener\" target=\"_blank\"><u>cisa.gov/ics</u></a>. Several CISA products detailing cyber defense best practices are available for reading and download, including <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/sites/default/files/recommended_practices/NCCIC_ICS-CERT_Defense_in_Depth_2016_S508C.pdf\" rel=\"noreferrer noopener\" target=\"_blank\"><u>Improving Industrial Control Systems Cybersecurity with Defense-in-Depth Strategies</u></a>.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>CISA encourages organizations to implement recommended cybersecurity strategies for <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Best_Practices_for_Industrial_Control_Systems.pdf\" rel=\"noreferrer noopener\" target=\"_blank\"><u>proactive defense of ICS assets</u></a>.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>Additional mitigation guidance and recommended practices are publicly available on the ICS webpage at <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/topics/industrial-control-systems\" rel=\"noreferrer noopener\" target=\"_blank\"><u>cisa.gov/ics</u></a> in the technical information paper, <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/news-events/news/targeted-cyber-intrusion-detection-and-mitigation-strategies-update-b\" rel=\"noreferrer noopener\" target=\"_blank\"><u>ICS-TIP-12-146-01B--Targeted Cyber Intrusion Detection and Mitigation Strategies</u></a>.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>Organizations observing suspected malicious activity should follow established internal procedures and report findings to CISA for tracking and correlation against other incidents.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW257143407 BCX8\">\n<p>CISA also recommends users take the following measures to protect themselves from social engineering attacks:&nbsp;</p>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>Do not click web links or open attachments in unsolicited email messages.&nbsp;</li>\n</ul>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>Refer to <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/secure-our-world/teach-employees-avoid-phishing\" rel=\"noreferrer noopener\" target=\"_blank\"><u>Recognizing and Avoiding Email Scams</u></a> for more information on avoiding email scams.&nbsp;</li>\n</ul>\n</div>\n<div class=\"ListContainerWrapper SCXW257143407 BCX8\">\n<ul type=\"disc\">\n<li>Refer to <a class=\"Hyperlink SCXW257143407 BCX8\" href=\"https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks\" rel=\"noreferrer noopener\" target=\"_blank\"><u>Avoiding Social Engineering and Phishing Attacks</u></a> for more information on social engineering attacks.&nbsp;</li>\n</ul>\n</div>\n<p>No known public exploitation specifically targeting these vulnerabilities has been reported to CISA at this time.</p>\n<hr />\n<h2>Revision History</h2>\n<ul>\n<li><strong>Initial Release Date: </strong>2026-12-01</li>\n</ul>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>Date</th>\n<th>Revision</th>\n<th>Summary</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2026-12-01</td>\n<td>1</td>\n<td>Initial Publication</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<h2>Legal Notice and Terms of Use</h2>",
+          "published": "Tue, 01 Dec 26 12:00:00 +0000",
+          "id": "/node/25868",
+          "_category": "NEWS"
+        },
+        {
+          "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+          "link": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+          "summary": "<div class=\"OutlineElement Ltr SCXW1462417 BCX8\">\n<p>CISA has added two new vulnerabilities to its <a class=\"Hyperlink SCXW1462417 BCX8\" href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\" rel=\"noreferrer noopener\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p>\n<ul>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-61500\" target=\"_blank\">CVE-2026-61500</a> Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-125160\" target=\"_blank\">CVE-2026-125160</a> TYPO3 CMS Information Disclosure Vulnerability</li>\n</ul>\n<p>These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW1462417 BCX8\">\n<p><a class=\"Hyperlink SCXW1462417 BCX8\" href=\"https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk\" rel=\"noreferrer noopener\"><u>Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk</u></a> establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA\u2019s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW1462417 BCX8\">\n<p>While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of <a class=\"Hyperlink SCXW1462417 BCX8\" href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\" rel=\"noreferrer noopener\"><u>KEV Catalog vulnerabilities</u></a>. CISA will continue to add vulnerabilities to the catalog that meet the <a class=\"Hyperlink SCXW1462417 BCX8\" href=\"https://www.cisa.gov/known-exploited-vulnerabilities\" rel=\"noreferrer noopener\"><u>specified criteria</u></a>.</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW1462417 BCX8\">\n<p>Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA\u2019s <a class=\"Hyperlink SCXW1462417 BCX8\" href=\"https://cisasurvey.gov1.qualtrics.com/jfe/form/SV_1Zwu52kgK2OYf3w\" rel=\"noreferrer noopener\" target=\"_blank\"><u>KEV Nomination Form</u></a>. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.</p>\n</div>",
+          "published": "Mon, 30 Nov 26 12:00:00 +0000",
+          "id": "/node/25866",
+          "_category": "CISA"
+        },
+        {
+          "title": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "link": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+          "summary": "<h2><strong>Purpose</strong></h2>\n<p>CISA has observed cyber threat actors using agentic offensive frameworks (AOFs), such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, to increase the speed and scale of intrusions relative to traditional offensive cyber campaigns. AOFs are large language model (LLM)-driven offensive frameworks that use super intelligence (SI) agents to automate stages of offensive cyber activities.</p>\n<p>As of November 2026, CISA has observed and responded to numerous incidents involving AOFs in the United States across Federal Civilian Executive Branch (FCEB) agencies; state, local, tribal, and territorial (SLTT) governments; and critical infrastructure organizations.</p>\n<h2><strong>Actions to Take</strong></h2>\n<p>AOFs do not change the tactics, techniques, and procedures (TTPs) cyber threat actors use or the vulnerabilities they target. Instead, AOFs enable cyber threat actors to operate at a greater speed and scale, increasing both the number of organizations targeted and the variety of attack paths pursued. Organizations should continue to apply defense-in-depth principles, which are even more important as cyber threat actors expand their reach. CISA urges organizations to immediately take the following actions to help defend their networks:</p>\n<h3>Reduce Exposure</h3>\n<ul>\n<li><strong>Limit internet-facing assets</strong>.<strong> </strong>Implement compensating controls where it is not feasible to remove internet exposure. See CISA\u2019s<strong>&nbsp;</strong><a href=\"https://www.cisa.gov/resources-tools/resources/exposure-reduction\">Internet Exposure Reduction Guidance</a>.</li>\n<li><strong>Implement effective patch management</strong>. Apply security updates promptly and prioritize the highest-risk vulnerabilities. If patching is not immediately feasible, consider removing the asset or implementing compensating controls.&nbsp;<br />\n<ul type=\"circle\">\n<li>For a framework to prioritize remediation, see CISA\u2019s <a href=\"https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk\">Binding Operational Directive (BOD) 26-04</a> and <a href=\"https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk\">associated implementation guidance</a>.&nbsp;</li>\n</ul>\n</li>\n<li><strong>Adopt phishing-resistant multifactor authentication (MFA)</strong> and eliminate legacy authentication methods.</li>\n<li><strong>Use principles of least privilege</strong>. Verify that accounts, roles, and processes operate with the minimum permissions necessary.<br />\n<ul type=\"circle\">\n<li>Give public-facing appliances and service principals access only to the internal resources they need to perform their assigned functions.</li>\n</ul>\n</li>\n<li><strong>Segment networks</strong>. Implement physical or logical boundaries within networks to limit the impact of compromise.</li>\n</ul>\n<h3><strong>Enhance Detection Capabilities</strong></h3>\n<ul type=\"square\">\n<li><strong>Collect and offload logs</strong>. Centralize security and operational logs in a separate security information and event management (SIEM) platform that network defenders monitor and protect from tampering.</li>\n<li><strong>Improve detections for automated intrusions</strong>. Monitor for high-volume bursts of activity and disabled security tools consistent with AOF-enabled compromise.<br />\n<ul type=\"circle\">\n<li>Examine outgoing network traffic for activity that deviates from a system\u2019s normal operations as AOFs may connect to external services while exploiting vulnerabilities or exfiltrating data.</li>\n</ul>\n</li>\n</ul>\n<h3><strong>Develop and Practice Incident Response Plans</strong></h3>\n<ul type=\"square\">\n<li><strong>Create and rehearse incident response plans</strong>. Develop and regularly exercise incident response playbooks for AOF-enabled incidents, including public-facing exploitation, identity compromise, API authorization abuse, and exposure of secrets or credentials.</li>\n<li><strong>Identify system owners</strong>. Designate authorized users to perform preapproved and tested containment actions during an incident.</li>\n<li><strong>Practice forensic collection procedures</strong>. Ensure teams can rapidly preserve forensic evidence across major enterprise platforms. Validate processes for collecting support bundles, disk images, files, and memory captures.</li>\n</ul>\n<h2><strong>Resources</strong></h2>\n<p>CISA urges network defenders to review the following resources and apply necessary updates:</p>\n<ul type=\"square\">\n<li>FBI Flash: <a href=\"https://www.ic3.gov/CSA/2026/261113.pdf\" target=\"_blank\">Threat Overview of ARTEX Autonomous Penetration Testing Framework</a></li>\n<li>Canadian Centre for Cyber Security (Cyber Centre) Cybersecurity Advisory: <a href=\"https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks\" target=\"_blank\">Cyber threat actors increasingly use automated and ai-enabled tools in cyber attacks</a></li>\n<li>United Kingdom National Cyber Security Centre\u2019s (NCSC-UK) Alert: <a href=\"https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks\" target=\"_blank\">Familiar weaknesses, exploited faster: defending against agentic cyber attacks</a></li>\n<li>Google blog: <a href=\"https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks\" target=\"_blank\">ARTEX and Friends: Enter Agentic Offensive Frameworks</a></li>\n<li>Microsoft blog: <a href=\"https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/\" target=\"_blank\">ARTEX abuse expands as cybercriminals target financial sector</a></li>\n<li>CISA, FBI, and international partners guidance: <a href=\"https://www.cisa.gov/resources-tools/resources/communicating-under-pressure-best-practices-service-providers\">Communicating Under Pressure: Best Practices for Service Providers</a></li>\n</ul>\n<h2><strong>Disclaimer</strong></h2>\n<p>The information in this report is being provided \u201cas is\u201d for informational purposes only. CISA does not endorse any commercial entity, product, company, or service, including any entities, products, or services linked within this document. Any reference to specific commercial entities, products, processes, or services by service mark, trademark, manufacturer, or otherwise, does not constitute or imply endorsement, recommendation, or favoring by CISA.\u202f</p>\n<h2><strong>Acknowledgements&nbsp;</strong></h2>\n<p>The Canadian Centre for Cyber Security (Cyber Centre) contributed to this Alert.</p>",
+          "published": "Mon, 30 Nov 26 12:00:00 +0000",
+          "id": "/node/25839",
+          "_category": "NEWS"
+        }
+      ]
+    }
+  },
+  "cc_crypto": {
+    "pages": {}
+  },
+  "nato": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "eucc": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "nd_itc": {
+    "nit_rfis": {
+      "added": [],
+      "status_changes": [],
+      "revised": [],
+      "newly_archived": []
+    },
+    "awl": {
+      "added": [],
+      "removed": [],
+      "version_changes": [],
+      "list_updates": []
+    },
+    "baseline_reset": false,
+    "collection_failure": false
+  },
+  "ietf_cnsa": {
+    "added": [],
+    "removed": [],
+    "updated": [],
+    "rfc9846_adoption": []
+  },
+  "ieee_pqc": {
+    "added": [],
+    "removed": [],
+    "updated": []
+  },
+  "source_health": {
+    "niap": {
+      "label": "NIAP",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "PCL products",
+          "observed": 1775,
+          "minimum": 50
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 272,
+          "minimum": 10
+        },
+        {
+          "name": "PQC PP file-version records",
+          "observed": 11,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "PQC PP full-content hashes",
+          "observed": 7,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-02T00:52:51.260944+00:00",
+      "subcollections": {
+        "news": {
+          "label": "News announcements",
+          "status": "healthy",
+          "observed": 360,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "events": {
+          "label": "Events",
+          "status": "healthy",
+          "observed": 0,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "policies": {
+          "label": "Policy letters",
+          "status": "healthy",
+          "observed": 40,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        }
+      }
+    },
+    "cc_portal": {
+      "label": "CC Portal",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "portal records",
+          "observed": 180,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-02T00:52:51.260944+00:00"
+    },
+    "cctl_labs": {
+      "label": "CCTL Labs",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "lab feed items",
+          "observed": 19,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-02T00:52:51.260944+00:00"
+    },
+    "csfc": {
+      "label": "CSfC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "APL items",
+          "observed": 112,
+          "minimum": 5
+        },
+        {
+          "name": "announcements",
+          "observed": 8,
+          "minimum": 1
+        },
+        {
+          "name": "tracked capability packages",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "capability-package hashes",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-02T00:52:51.260944+00:00"
+    },
+    "cc_crypto": {
+      "label": "CC Crypto",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "publications",
+          "observed": 118,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-02T00:52:51.260944+00:00"
+    },
+    "nato": {
+      "label": "NATO NIAPCL",
+      "status": "healthy",
+      "mode": "manual",
+      "checks": [],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "detail": "manual baseline (40 Cisco product(s)); updated via the NATO capture GitHub issue workflow",
+      "checked_at": "2026-12-02T00:52:51.260944+00:00"
+    },
+    "eucc": {
+      "label": "EUCC / ENISA",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "certificates",
+          "observed": 50,
+          "minimum": 2
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-02T00:52:51.260944+00:00"
+    },
+    "nd_itc": {
+      "label": "ND-iTC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "NIT RFIs",
+          "observed": 32,
+          "minimum": 5
+        },
+        {
+          "name": "Allowed-With entries",
+          "observed": 28,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-02T00:52:51.260944+00:00"
+    },
+    "ietf_cnsa": {
+      "label": "IETF CNSA 2.0",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "CNSA profile/RFC records",
+          "observed": 5,
+          "minimum": 5
+        },
+        {
+          "name": "CNSA full-text hashes",
+          "observed": 5,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-02T00:52:51.260944+00:00"
+    },
+    "ieee_pqc": {
+      "label": "IEEE 802.11bt",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "P802.11bt project records",
+          "observed": 1,
+          "minimum": 1
+        },
+        {
+          "name": "P802.11bt timeline hashes",
+          "observed": 1,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-02T00:52:51.260944+00:00"
+    }
+  },
+  "alerts": [
+    {
+      "source": "CSfC Components List",
+      "kind": "removed",
+      "title": "IPsec VPN Gateway | Cisco | Adaptive Security Appliance (ASA) on Firepower 2100 Series (FPR 2110, FPR 2120, FPR 2130, FP\u2026",
+      "url": "https://www.nsa.gov/Resources/Commercial-Solutions-for-Classified-Program/Components-List/",
+      "detail": "Item removed from CSfC apl page",
+      "matched_keywords": [
+        "cisco"
+      ],
+      "tab": "us"
+    },
+    {
+      "source": "CSfC Components List",
+      "kind": "removed",
+      "title": "Traffic Filtering Firewall | Cisco | Adaptive Security Appliances (ASA)\u00a0 on Firepower 1000 Series (FPR 1010, FPR 1010E,\u2026",
+      "url": "https://www.nsa.gov/Resources/Commercial-Solutions-for-Classified-Program/Components-List/",
+      "detail": "Item removed from CSfC apl page",
+      "matched_keywords": [
+        "cisco"
+      ],
+      "tab": "us"
+    },
+    {
+      "source": "CSfC Components List",
+      "kind": "removed",
+      "title": "Traffic Filtering Firewall | Cisco | Adaptive Security Appliance (ASA) on Firepower 2100 Series (FPR 2110, FPR 2120, FPR\u2026",
+      "url": "https://www.nsa.gov/Resources/Commercial-Solutions-for-Classified-Program/Components-List/",
+      "detail": "Item removed from CSfC apl page",
+      "matched_keywords": [
+        "cisco"
+      ],
+      "tab": "us"
+    }
+  ]
+}
