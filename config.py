@@ -391,3 +391,16 @@ CC_CRYPTO_NEWS_KEYWORDS = [
     "fcs_", "algorithm", "key establishment", "key generation",
     "digital signature", "hash function", "random bit generator", "rbg",
 ]
+
+# Display labels for NIAP content sections. Don't derive these by stripping
+# a trailing "s": that turns "news" into "New" and "policies" into "Policie".
+NIAP_SECTION_LABELS = {
+    "news": "News",
+    "events": "Event",
+    "policies": "Policy",
+}
+
+
+def niap_section_label(section: str) -> str:
+    """Singular display label for a NIAP content section key."""
+    return NIAP_SECTION_LABELS.get(section, section.title())
