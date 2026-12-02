@@ -497,11 +497,11 @@ def build_email_html(weekly_diff: dict) -> str:
     ):
         for kind in kinds:
             for item in niap_content.get(section, {}).get(kind, []):
-                category = item.get("_category") or section.rstrip("s").upper()
+                category = item.get("_category") or config.niap_section_label(section).upper()
                 link = item.get("url", "") or item.get("link", "")
                 title = (
                     item.get("title") or item.get("policy_title")
-                    or item.get("name") or f"NIAP {section.rstrip('s')}"
+                    or item.get("name") or f"NIAP {config.niap_section_label(section)}"
                 )
                 txt = _link(link, title)
                 rows.append(_row(f"{kind.upper()} {category}", txt, "#60A5FA", "#12102E"))
@@ -1163,7 +1163,7 @@ def send_niap_news_webex(new_news: list[dict]) -> bool:
             item.get("title", "") or item.get("policy_title", "")
             or item.get("name", "") or "NIAP content"
         )
-        content_type = item.get("_content_type", "news").rstrip("s").upper()
+        content_type = config.niap_section_label(item.get("_content_type", "news")).upper()
         change_kind = item.get("_change_kind", "added").upper()
         fallback_url = (
             "https://www.niap-ccevs.org/policies"
