@@ -222,7 +222,17 @@ CSFC_PAGES = {
 CSFC_PRODUCT_LIST_URL = "https://www.nsa.gov/Resources/Commercial-Solutions-for-Classified-Program/Components-List/"  # CSfC APL: confirmed correct (Components List = approved CC-evaluated products for CSfC)
 
 CSFC_FEEDS = [
-    {"name": "NSA Cybersecurity Advisories", "rss": "https://www.nsa.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=1282&max=20", "scrape": False},
+    # This RSS feed is NSA's general "News Highlights" feed (museum, STEM,
+    # obituaries). It does NOT carry press releases or cybersecurity advisories.
+    {"name": "NSA News", "rss": "https://www.nsa.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=1282&max=20", "scrape": False},
+    # Press releases and joint statements, kept only when the article body is
+    # CC-relevant (see CC_RELEVANCE_KEYWORDS). NSA has no RSS for these.
+    {"name": "NSA Press Releases", "rss": None,
+     "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/",
+     "scrape": "nsa_press", "relevance_filter": True,
+     "body_selector": "[itemprop=articleBody]"},
+    {"name": "CISA News", "rss": "https://www.cisa.gov/news.xml", "scrape": False,
+     "relevance_filter": True, "body_selector": ".c-wysiwyg"},
     {"name": "CISA Alerts", "rss": "https://www.cisa.gov/cybersecurity-advisories/all.xml", "scrape": False},
     {"name": "DISA STIGs & APL News", "rss": None, "url": "https://public.cyber.mil/stigs/", "scrape": True},
 ]
@@ -404,3 +414,19 @@ NIAP_SECTION_LABELS = {
 def niap_section_label(section: str) -> str:
     """Singular display label for a NIAP content section key."""
     return NIAP_SECTION_LABELS.get(section, section.title())
+
+
+# Terms that make a government press release or news item CC-relevant. Matched
+# case-insensitively as whole words against the article body only (site
+# navigation on nsa.gov mentions CSfC on every page). Crypto policy counts even
+# when it never names CC, because it drives CNSA requirements in NDcPP and CSfC.
+CC_RELEVANCE_KEYWORDS = [
+    "Common Criteria", "NIAP", "CCEVS", "Protection Profile", "NDcPP", "cPP",
+    "CSfC", "Commercial Solutions for Classified",
+    "CNSA", "CNSA 2.0", "CNSSP 15",
+    "post-quantum", "quantum-resistant", "PQC",
+    "ML-KEM", "ML-DSA", "SLH-DSA", "LMS", "XMSS",
+    "FIPS 140", "FIPS 140-3", "FIPS 186", "FIPS 203", "FIPS 204", "FIPS 205",
+    "CMVP",
+]
+CC_RELEVANCE_MAX_ITEMS = 20
