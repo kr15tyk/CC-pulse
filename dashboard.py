@@ -7,10 +7,10 @@ Features:
   - Collapsible cards (empty sections auto-collapsed)
   - Color-coded section headers (green=new, amber=updated, red=removed/alert)
   - Clickable source links on all items
-  - CSfC CP entries show content-length change when dates unavailabl
+  - CSfC CP entries show content-length change when dates are unavailable
   - 7-day activity sparkline per section
-  - Responsive mobile layou
-  - CCTL Lab Intel: compact per-lab counts with expan
+  - Responsive mobile layout
+  - CCTL Lab Intel: compact per-lab counts that expand to show each lab's items
   - RSS feed (cc_pulse.rss) with items from all domains
   - Structured logging
 """
@@ -147,7 +147,7 @@ def _build_history(n: int = 90) -> list:
                 for item in niap.get(section, {}).get(change_kind, []):
                     title = (
                         item.get("title") or item.get("policy_title")
-                        or item.get("name") or f"NIAP {section.rstrip('s')}"
+                        or item.get("name") or f"NIAP {config.niap_section_label(section)}"
                     )
                     entries.append({
                         "date": date,
@@ -157,7 +157,7 @@ def _build_history(n: int = 90) -> list:
                             else "removed" if change_kind in ("removed", "deactivated", "archived")
                             else "updated"
                         ),
-                        "title": f"NIAP {section.rstrip('s').title()} {change_kind}: {title}",
+                        "title": f"NIAP {config.niap_section_label(section)} {change_kind}: {title}",
                         "detail": "",
                         "url": item.get("url") or item.get("link") or (
                             "https://www.niap-ccevs.org/policies"
@@ -1629,9 +1629,9 @@ def _build_rss(diff: dict, generated_at: str) -> str:
             for item in niap_content.get(section, {}).get(kind, []):
                 item_title = (
                     item.get("title") or item.get("policy_title")
-                    or item.get("name") or f"NIAP {section.rstrip('s')}"
+                    or item.get("name") or f"NIAP {config.niap_section_label(section)}"
                 )
-                title = f"NIAP {section.rstrip('s').title()} {kind}: {item_title}"
+                title = f"NIAP {config.niap_section_label(section)} {kind}: {item_title}"
                 link = item.get("link") or item.get("url") or (
                     "https://www.niap-ccevs.org/policies"
                     if section == "policies" else
