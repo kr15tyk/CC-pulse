@@ -2,6 +2,16 @@
 <rss version="2.0"><channel>
 <title>CC Pulse</title>
 <link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link>
-<description>Common Criteria monitoring - 2026-11-30 13:00 ET</description>
-
+<description>Common Criteria monitoring - 2026-12-01 19:52 ET</description>
+<item><title>NIAP Policie revised: Use of SBOMs in NIAP Common Criteria Evaluations</title><link>https://www.niap-ccevs.org/Policy/sbom_policy_letter30_Nov2026-v2.pdf</link><description>2026-11-30T00:00:00Z</description></item>
+<item><title>CSfC Component Removed: ​Note: Products that only fulfill Authorization Acquisition (AA) OR the Encrypti</title><link>https://www.niap-ccevs.org/products/11505</link><description>CSfC apl item removed.</description></item>
+<item><title>CSfC Component Removed: Software Full Drive Encryption | NetApp | NetApp Volume Encryption (NVE) | ONTAP</title><link>https://www.niap-ccevs.org/products/11475</link><description>CSfC apl item removed.</description></item>
+<item><title>CSfC Component Removed: ​Note: Products that only fulfill Authorization Acquisition (AA) OR the Encrypti</title><link>https://www.niap-ccevs.org/products/11477</link><description>CSfC apl item removed.</description></item>
+<item><title>CSfC Component Removed: IPsec VPN Gateway | Cisco | Adaptive Security Appliance (ASA) on Firepower 2100 </title><link>https://www.niap-ccevs.org/products/11494</link><description>CSfC apl item removed.</description></item>
+<item><title>CSfC Component Removed: Traffic Filtering Firewall | Cisco | Adaptive Security Appliances (ASA)  on Fire</title><link>https://www.niap-ccevs.org/products/11495</link><description>CSfC apl item removed.</description></item>
+<item><title>CSfC Component Removed: Traffic Filtering Firewall | Cisco | Adaptive Security Appliance (ASA) on Firepo</title><link>https://www.niap-ccevs.org/Products/11494</link><description>CSfC apl item removed.</description></item>
+<item><title>CSfC Component Removed: File Encryption | Samsung Electronics Co., Ltd. | Knox File Encryption v1.6.0 - </title><link>https://www.niap-ccevs.org/products/11540</link><description>CSfC apl item removed.</description></item>
+<item><title>ALERT: CSfC Components List – IPsec VPN Gateway | Cisco | Adaptive Security Appliance (ASA) on Firepower 2100 Series (FPR 2110, FPR 2120, FPR 2130, FP…</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: removed | Keywords: cisco</description></item>
+<item><title>ALERT: CSfC Components List – Traffic Filtering Firewall | Cisco | Adaptive Security Appliances (ASA)  on Firepower 1000 Series (FPR 1010, FPR 1010E,…</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: removed | Keywords: cisco</description></item>
+<item><title>ALERT: CSfC Components List – Traffic Filtering Firewall | Cisco | Adaptive Security Appliance (ASA) on Firepower 2100 Series (FPR 2110, FPR 2120, FPR…</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: removed | Keywords: cisco</description></item>
 </channel></rss>
