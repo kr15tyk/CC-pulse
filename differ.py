@@ -975,30 +975,50 @@ def _diff_named_documents(old_docs: dict, new_docs: dict) -> dict:
 
 
 # -- CSfC Components List diff helper (keyed by stable link, not text prefix) ------------
+def _csfc_apl_key_map(items: list) -> dict:
+    """Key CSfC Components List rows by NIAP link + component role.
+
+    One NIAP product is often listed under several roles (a firewall listed
+    as IPsec VPN Gateway, Traffic Filtering Firewall and IPS shares one NIAP
+    link). Keying on the link alone collapsed those rows into one, so a
+    product dropped from or added to a single role went unreported. The link
+    is case-folded because NSA's page mixes /products/ and /Products/ for the
+    same product. Repeat rows with the same link and role get a #n suffix.
+    """
+    keyed: dict = {}
+    occurrences: dict = {}
+    for item in items:
+        href = (item.get("href") or "").strip().casefold()
+        if href:
+            role = re.sub(r"\s+", " ", str(item.get("type") or "")).strip().casefold()[:60]
+            base = f"{href}|{role}"
+        else:
+            base = (item.get("text") or "")[:80]
+        occurrences[base] = occurrences.get(base, 0) + 1
+        key = base if occurrences[base] == 1 else f"{base}#{occurrences[base]}"
+        keyed[key] = item
+    return keyed
+
+
 def _diff_csfc_apl(old_items: list, new_items: list) -> dict:
-    """Diff CSfC Components List entries, keyed by their NIAP link.
+    """Diff CSfC Components List entries, keyed by NIAP link + component role.
 
     _diff_pages() keys purely on the first 120 chars of display text, so an
     edit to an existing listing's wording (a cert-date tweak, a description
     reformat) with the underlying product/VID unchanged shows up as a
     spurious removed+added pair. APL records carry a stable href to the
     underlying NIAP product page (collector._parse_csfc_apl_structured), so
-    key on that instead (falling back to the text prefix for any record
-    without one) and report same-key text changes as "updated".
+    key on that plus the row's component role (see _csfc_apl_key_map),
+    falling back to the text prefix for any record without a link, and report
+    same-key text changes as "updated".
     """
-    old_by_key = {
-        _record_key(item, url_field="href", text_field="text"): item
-        for item in old_items
-    }
-    new_by_key = {
-        _record_key(item, url_field="href", text_field="text"): item
-        for item in new_items
-    }
+    old_by_key = _csfc_apl_key_map(old_items)
+    new_by_key = _csfc_apl_key_map(new_items)
     old_keys = set(old_by_key)
     new_keys = set(new_by_key)
 
-    added = [new_by_key[k] for k in new_keys - old_keys]
-    removed = [old_by_key[k] for k in old_keys - new_keys]
+    added = [new_by_key[k] for k in sorted(new_keys - old_keys)]
+    removed = [old_by_key[k] for k in sorted(old_keys - new_keys)]
     updated = []
     for k in old_keys & new_keys:
         old_item = old_by_key[k]
@@ -1008,7 +1028,33 @@ def _diff_csfc_apl(old_items: list, new_items: list) -> dict:
             changed["_old_text"] = old_item.get("text") or ""
             updated.append(changed)
 
-    return {"added": added, "removed": removed, "updated": updated}
+    # A renamed role heading (NSA changed "Certification Authority" to
+    # "Certificate Authority" on 2026-11-11) changes the key of every row
+    # under it. Pair a removed and an added row with the same link and
+    # product name and report them as one "updated" row instead.
+    def _identity(item: dict) -> tuple:
+        return (
+            (item.get("href") or "").strip().casefold(),
+            re.sub(r"\s+", " ", str(item.get("name") or "")).strip().casefold(),
+        )
+
+    unmatched_added = list(added)
+    still_removed = []
+    for old_item in removed:
+        identity = _identity(old_item)
+        match = next(
+            (a for a in unmatched_added if identity[0] and _identity(a) == identity),
+            None,
+        )
+        if match is None:
+            still_removed.append(old_item)
+            continue
+        unmatched_added.remove(match)
+        changed = copy.deepcopy(match)
+        changed["_old_text"] = old_item.get("text") or ""
+        updated.append(changed)
+
+    return {"added": unmatched_added, "removed": still_removed, "updated": updated}
 
 # -- Generic feed diff helper ---------------------------------------------------
 def _diff_feeds(old_feeds: dict, new_feeds: dict, categorize: bool = False) -> dict:
