@@ -145,13 +145,34 @@ def test_baseline_reset_suppresses_eucc_cisco_alerts():
     assert not [a for a in alerts if a["source"] == "EUCC Certificates"]
 
 
-def test_nato_mass_rekey_sets_baseline_reset():
+def test_nato_link_migration_with_same_names_is_not_new():
     old = {"cisco_products": [_nato_product(f"https://nato.int/old/{i}", f"row {i}")
                               for i in range(8)], "pages": {}}
     new = {"cisco_products": [_nato_product(f"https://nato.int/new/{i}", f"row {i}")
                               for i in range(8)], "pages": {}}
     d = differ.diff_nato(old, new)
+    assert d["cisco_added"] == [] and d["cisco_removed"] == []
+
+
+def test_nato_mass_rekey_sets_baseline_reset():
+    old = {"cisco_products": [_nato_product(f"https://nato.int/old/{i}", f"old row {i}")
+                              for i in range(8)], "pages": {}}
+    new = {"cisco_products": [_nato_product(f"https://nato.int/new/{i}", f"new row {i}")
+                              for i in range(8)], "pages": {}}
+    d = differ.diff_nato(old, new)
     assert d["baseline_reset"] is True
+
+
+def test_nato_pasted_capture_matches_scraped_products_by_name():
+    """Products stored by the old scrape carry links; pasted captures don't."""
+    old = {"cisco_products": [_nato_product(f"https://nato.int/p/{i}", f"Cisco product {i}")
+                              for i in range(30)], "pages": {}}
+    pasted = [{"name": f"Cisco  product {i}", "link": None, "raw_text": f"Cisco product {i}"}
+              for i in range(30)] + [{"name": "Cisco Catalyst 9300X", "link": None,
+                                      "raw_text": "Cisco Catalyst 9300X"}]
+    d = differ.diff_nato(old, {"cisco_products": pasted, "pages": {}})
+    assert [p["name"] for p in d["cisco_added"]] == ["Cisco Catalyst 9300X"]
+    assert d["cisco_removed"] == []
 
 
 def test_small_addition_is_not_baseline_reset():
