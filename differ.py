@@ -1091,6 +1091,43 @@ def _diff_feeds(old_feeds: dict, new_feeds: dict, categorize: bool = False) -> d
         if added:
             result[feed_name] = added
     return result
+def _nato_key(record: dict) -> str:
+  """Identify a NATO NIAPCL product by its normalized name.
+
+  The automated scrape (until July 2026) stored a product link; manual
+  captures pasted from the search results have only the name. Keying on
+  the link first made the same product look different depending on which
+  path recorded it, so 30 stored listings would have re-announced as new
+  Cisco listings on the next manual capture. Names on NIAPCL include the
+  software version, so a new name is a new listing.
+  """
+  name = " ".join(str(record.get("name") or "").split()).casefold()
+  if name:
+    return name
+  return _record_key(record, url_field="link", text_field="raw_text")
+
+
+def _match_nato_products(old_items: list, new_items: list) -> tuple[list, list]:
+  """Return (added, removed): products match on link or on normalized name.
+
+  Link matching keeps a reworded row with an unchanged link from looking
+  new; name matching lets a pasted capture (no links) recognize products
+  the old scrape recorded with links.
+  """
+  def link(p: dict) -> str:
+    return str(p.get("link") or "").strip()
+
+  old_links = {link(p) for p in old_items if link(p)}
+  new_links = {link(p) for p in new_items if link(p)}
+  old_names = {_nato_key(p) for p in old_items}
+  new_names = {_nato_key(p) for p in new_items}
+  added = [p for p in new_items
+           if not (link(p) and link(p) in old_links) and _nato_key(p) not in old_names]
+  removed = [p for p in old_items
+             if not (link(p) and link(p) in new_links) and _nato_key(p) not in new_names]
+  return added, removed
+
+
 def _diff_nato_pages(old_pages: dict, new_pages: dict) -> dict:
   """Diff two NATO {page_key: [product_records]} dicts.
 
@@ -1103,12 +1140,7 @@ def _diff_nato_pages(old_pages: dict, new_pages: dict) -> dict:
   for page_key in set(old_pages) | set(new_pages):
     old_items = old_pages.get(page_key, [])
     new_items = new_pages.get(page_key, [])
-    old_keys = {_record_key(p, url_field="link", text_field="raw_text") for p in old_items}
-    new_keys = {_record_key(p, url_field="link", text_field="raw_text") for p in new_items}
-    added = [p for p in new_items
-             if _record_key(p, url_field="link", text_field="raw_text") not in old_keys]
-    removed = [p for p in old_items
-               if _record_key(p, url_field="link", text_field="raw_text") not in new_keys]
+    added, removed = _match_nato_products(old_items, new_items)
     if added or removed:
       result[page_key] = {"added": added, "removed": removed}
   return result
@@ -1121,23 +1153,20 @@ def diff_nato(old_nato: Snapshot, new_nato: Snapshot) -> Snapshot:
 
     pages = _diff_nato_pages(old_pages, new_pages)
 
-    # Diff Cisco products specifically (keyed on product URL, fix: raw_text
-    # keys churned on NIAPCL display-format changes)
-    old_cisco = {_record_key(p, url_field="link", text_field="raw_text"): p
-                 for p in old_nato.get("cisco_products", [])}
-    new_cisco = {_record_key(p, url_field="link", text_field="raw_text"): p
-                 for p in new_nato.get("cisco_products", [])}
-    cisco_added = [new_cisco[k] for k in set(new_cisco) - set(old_cisco)]
-    cisco_removed = [old_cisco[k] for k in set(old_cisco) - set(new_cisco)]
+    # Diff Cisco products specifically: link or normalized name (see
+    # _match_nato_products).
+    old_list = old_nato.get("cisco_products", [])
+    new_list = new_nato.get("cisco_products", [])
+    cisco_added, cisco_removed = _match_nato_products(old_list, new_list)
 
     baseline_reset = _is_baseline_reset(
-        len(old_cisco), len(cisco_added), len(new_cisco),
+        len(old_list), len(cisco_added), len(new_list),
     )
     if baseline_reset:
         log.warning(
             "[NATO Diff] %d of %d Cisco products re-detected as new — "
             "treating as baseline reset; notifications suppressed.",
-            len(cisco_added), len(new_cisco),
+            len(cisco_added), len(new_list),
         )
 
     page_changes = sum(len(v.get("added", [])) for v in pages.values())
