@@ -1077,3 +1077,18 @@ def test_csfc_apl_renamed_role_heading_is_an_update_not_remove_add():
 
     assert result["added"] == [] and result["removed"] == []
     assert [r["type"] for r in result["updated"]] == ["Certificate Authority"]
+
+
+def test_cc_portal_first_parse_is_a_baseline_not_a_flood():
+    legacy = [{"Product": "", "Vendor": ""}]  # header-only row from the old scrape
+    new = [{"id": "2025.1341", "title": "Cisco: ISR"}, {"id": "2026.1301", "title": "Cisco: 8000"}]
+
+    assert differ.diff_cc_products(legacy, new) == {"added": []}
+    assert differ.diff_cc_pps([], [{"id": "2019.0008"}]) == {"added": []}
+
+
+def test_cc_portal_reports_new_ids_only():
+    old = [{"id": "2025.1341"}, {"id": "2026.1301"}]
+    new = [{"id": "2026.1301"}, {"id": "2025.1341"}, {"id": "2026.1400", "title": "New"}]
+
+    assert differ.diff_cc_products(old, new) == {"added": [{"id": "2026.1400", "title": "New"}]}
