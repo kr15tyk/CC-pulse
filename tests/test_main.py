@@ -826,3 +826,113 @@ class TestCollectionCollapseGuard:
         sh = {"cc_crypto": self._health()}
         main._apply_collection_collapse_guard(new, prior, sh)
         assert sh["cc_crypto"]["consecutive_failures"] == 4
+
+
+# ===========================================================================
+# Per-feed health for CSfC news feeds
+# ===========================================================================
+
+def _with_feeds(snapshot: dict, feeds: dict, health: dict) -> dict:
+    snapshot["csfc"]["feeds"] = feeds
+    snapshot["csfc"]["_feed_health"] = health
+    return snapshot
+
+
+class TestCsfcFeedHealth:
+
+    def test_healthy_feeds_are_reported_per_feed(self):
+        snapshot = _with_feeds(
+            _healthy_snapshot(),
+            {"NSA News": [{"id": "a"}], "CISA News": [{"id": "b"}]},
+            {"NSA News": {"success": True}, "CISA News": {"success": True}},
+        )
+        main._apply_source_health(snapshot)
+
+        feeds = snapshot["source_health"]["csfc"]["feeds"]
+        assert {name: h["status"] for name, h in feeds.items()} == {
+            "NSA News": "healthy", "CISA News": "healthy",
+        }
+
+    def test_failed_feed_keeps_prior_items_without_degrading_domain(self):
+        prior = _with_feeds(
+            _healthy_snapshot(),
+            {"CISA News": [{"id": "b"}]},
+            {"CISA News": {"success": True}},
+        )
+        main._apply_source_health(prior)
+        current = _with_feeds(
+            _healthy_snapshot(),
+            {"CISA News": []},
+            {"CISA News": {"success": False, "detail": "an article body could not be read"}},
+        )
+
+        main._apply_source_health(current, prior)
+
+        health = current["source_health"]["csfc"]
+        assert health["status"] == "healthy"
+        assert health["feeds"]["CISA News"]["status"] == "stale"
+        assert health["feeds"]["CISA News"]["using_last_known_good"] is True
+        assert "article body" in health["feeds"]["CISA News"]["detail"]
+        assert current["csfc"]["feeds"]["CISA News"] == [{"id": "b"}]
+
+    def test_feed_that_never_returned_items_is_failed(self):
+        prior = _with_feeds(
+            _healthy_snapshot(),
+            {"DISA STIGs & APL News": []},
+            {"DISA STIGs & APL News": {"success": True}},
+        )
+        main._apply_source_health(prior)
+        current = _with_feeds(
+            _healthy_snapshot(),
+            {"DISA STIGs & APL News": []},
+            {"DISA STIGs & APL News": {"success": True}},
+        )
+
+        main._apply_source_health(current, prior)
+
+        feed = current["source_health"]["csfc"]["feeds"]["DISA STIGs & APL News"]
+        assert feed["status"] == "failed"
+        assert feed["using_last_known_good"] is False
+        assert feed["consecutive_failures"] == 2
+        assert current["source_health"]["csfc"]["status"] == "healthy"
+
+    def test_third_feed_failure_escalates(self):
+        _cfg.DRY_RUN = False
+        emailer = MagicMock()
+        diff = {
+            "source_health": {"csfc": {
+                "label": "CSfC", "status": "healthy", "consecutive_failures": 0,
+                "feeds": {"DISA STIGs & APL News": {
+                    "status": "failed", "consecutive_failures": 3,
+                }},
+            }},
+            "alerts": [], "niap": {}, "nato": {}, "eucc": {},
+        }
+
+        main._fire_alerts(diff, emailer)
+
+        escalations = emailer.send_source_health_email.call_args[0][0]
+        assert list(escalations) == ["csfc.feed.DISA STIGs & APL News"]
+        assert escalations["csfc.feed.DISA STIGs & APL News"]["label"] == (
+            "CSfC feed: DISA STIGs & APL News"
+        )
+
+    def test_feed_recovering_from_failure_is_baselined_without_alerts(self):
+        old = _with_feeds(
+            _healthy_snapshot(),
+            {"DISA STIGs & APL News": []},
+            {"DISA STIGs & APL News": {"success": True}},
+        )
+        main._apply_source_health(old)
+        new = _with_feeds(
+            _healthy_snapshot(),
+            {"DISA STIGs & APL News": [{"id": "x"}, {"id": "y"}]},
+            {"DISA STIGs & APL News": {"success": True}},
+        )
+        main._apply_source_health(new, old)
+
+        baseline = main._diff_baseline_with_recoveries(old, new)
+
+        assert baseline["csfc"]["feeds"]["DISA STIGs & APL News"] == [
+            {"id": "x"}, {"id": "y"},
+        ]
