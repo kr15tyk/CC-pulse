@@ -228,6 +228,91 @@ def _apply_niap_subcollection_health(
     return result
 
 
+def _apply_csfc_feed_health(
+    new_snapshot: dict,
+    prior_snapshot: dict,
+) -> dict[str, dict]:
+    """Report health per CSfC news feed and retain last-known-good items.
+
+    The feeds (NSA News, NSA Press Releases, CISA News, CISA Alerts, DISA) are
+    independent sources. A failing feed keeps its prior items so it can't
+    produce a spurious diff, but it does not change the CSfC domain's status:
+    one broken feed must not stop APL and selection-document diffs.
+    """
+    new_csfc = new_snapshot.setdefault("csfc", {})
+    metadata = new_csfc.get("_feed_health")
+    if not isinstance(metadata, dict):
+        return {}  # legacy snapshot without per-feed fetch outcomes
+
+    feeds = new_csfc.setdefault("feeds", {})
+    prior_csfc = prior_snapshot.get("csfc", {})
+    prior_feeds = prior_csfc.get("feeds", {})
+    prior_metadata = prior_csfc.get("_feed_health", {})
+    prior_feed_health = (
+        prior_snapshot.get("source_health", {}).get("csfc", {}).get("feeds", {})
+    )
+    minimum = _config_minimum("SANITY_MIN_CSFC_FEED_ITEMS", 1)
+    result: dict[str, dict] = {}
+
+    for name, meta in metadata.items():
+        meta = meta if isinstance(meta, dict) else {}
+        current_items = feeds.get(name, [])
+        prior_items = prior_feeds.get(name, [])
+        observed = len(current_items) if isinstance(current_items, list) else 0
+        prior_count = len(prior_items) if isinstance(prior_items, list) else 0
+        successful = meta.get("success") is True
+        enough = observed >= minimum
+        suspicious_drop = prior_count >= 10 and observed < prior_count // 2
+        if successful and enough and not suspicious_drop:
+            result[name] = {
+                "label": name,
+                "status": "healthy",
+                "observed": observed,
+                "consecutive_failures": 0,
+                "using_last_known_good": False,
+            }
+            continue
+
+        previous = prior_feed_health.get(name, {})
+        previous_failures = (
+            previous.get("consecutive_failures", 0)
+            if previous.get("status") in ("stale", "failed") else 0
+        )
+        prior_meta = prior_metadata.get(name, {}) if isinstance(prior_metadata, dict) else {}
+        prior_was_successful = prior_count >= minimum and (
+            previous.get("status") == "healthy"
+            or previous.get("using_last_known_good") is True
+            or (not previous and prior_meta.get("success", True) is not False)
+        )
+        if prior_was_successful:
+            feeds[name] = copy.deepcopy(prior_items)
+
+        reasons = []
+        if not successful:
+            reasons.append(meta.get("detail") or "fetch failed")
+        if not enough:
+            reasons.append(f"returned {observed} items; minimum expected {minimum}")
+        if suspicious_drop:
+            reasons.append(f"suspicious drop from {prior_count} to {observed}")
+        result[name] = {
+            "label": name,
+            "status": "stale" if prior_was_successful else "failed",
+            "observed": observed,
+            "consecutive_failures": previous_failures + 1,
+            "using_last_known_good": prior_was_successful,
+            "detail": "; ".join(reasons),
+        }
+        log.warning(
+            "[Health] CSfC feed %s is %s (failure #%d): %s",
+            name,
+            result[name]["status"],
+            result[name]["consecutive_failures"],
+            result[name]["detail"],
+        )
+
+    return result
+
+
 def _source_health_checks(snapshot: dict) -> dict[str, list[dict]]:
     """Return the minimum viable collection checks for every source domain.
 
@@ -473,6 +558,7 @@ def _apply_source_health(
     niap_subcollections = _apply_niap_subcollection_health(
         new_snapshot, prior_snapshot
     )
+    csfc_feed_health = _apply_csfc_feed_health(new_snapshot, prior_snapshot)
     current_checks = _source_health_checks(new_snapshot)
     prior_checks = _source_health_checks(prior_snapshot)
     prior_health = prior_snapshot.get("source_health", {})
@@ -595,6 +681,8 @@ def _apply_source_health(
             source_health[domain]["detail"],
         )
 
+    if csfc_feed_health and "csfc" in source_health:
+        source_health["csfc"]["feeds"] = csfc_feed_health
     _apply_collection_collapse_guard(new_snapshot, prior_snapshot, source_health)
     new_snapshot["source_health"] = source_health
     return new_snapshot
@@ -682,6 +770,31 @@ def _diff_baseline_with_recoveries(old_snapshot: dict, new_snapshot: dict) -> di
                 "[Health] NIAP %s produced its first healthy collection; "
                 "baselining without alerts.",
                 key,
+            )
+
+    # Baseline a CSfC feed's first healthy collection after a failure with no
+    # last-known-good data (e.g. a feed that was broken from the start), so its
+    # whole backlog isn't reported as new.
+    old_feed_health = (
+        old_snapshot.get("source_health", {}).get("csfc", {}).get("feeds", {})
+    )
+    new_feed_health = (
+        new_snapshot.get("source_health", {}).get("csfc", {}).get("feeds", {})
+    )
+    for name, health in new_feed_health.items():
+        old_health = old_feed_health.get(name, {})
+        if (
+            health.get("status") == "healthy"
+            and old_health.get("status") == "failed"
+            and not old_health.get("using_last_known_good")
+        ):
+            baseline.setdefault("csfc", {}).setdefault("feeds", {})[name] = copy.deepcopy(
+                new_snapshot.get("csfc", {}).get("feeds", {}).get(name, [])
+            )
+            log.info(
+                "[Health] CSfC feed %s produced its first healthy collection; "
+                "baselining without alerts.",
+                name,
             )
 
     return baseline if recovered or baseline != old_snapshot else old_snapshot
@@ -796,6 +909,13 @@ def _fire_alerts(diff: dict, emailer) -> None:
                     }
         elif reached_threshold(health):
             health_escalations[domain] = health
+        # Per-feed health is reported separately from the domain status.
+        for name, feed_health in health.get("feeds", {}).items():
+            if reached_threshold(feed_health):
+                health_escalations[f"{domain}.feed.{name}"] = {
+                    **feed_health,
+                    "label": f"{health.get('label', domain)} feed: {name}",
+                }
     if health_escalations:
         log.warning(
             "%d source-health issue(s) reached a notification threshold.",
