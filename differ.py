@@ -1277,6 +1277,19 @@ def diff_eucc(old_eucc: Snapshot, new_eucc: Snapshot) -> Snapshot:
             cert_page_added, len(new_cert_page),
         )
 
+    # Rollout of full pagination: older snapshots hold only page 1 (the
+    # newest 50 certificates), so the first full read would report ~90 old
+    # certificates, including Cisco's, as new. Treat it as a baseline.
+    if new_eucc.get("certificates_all_pages") and not old_eucc.get("certificates_all_pages"):
+        log.warning(
+            "[EUCC Diff] First full multi-page certificate read (%d certificates) — "
+            "baselining; no certificate changes reported.", len(new_cert_page),
+        )
+        pages.pop("certificates", None)
+        cisco_added, cisco_removed = [], []
+        baseline_reset = True
+        cert_page_added = 0
+
     req_changes = len(pages.get("requirements", {}).get("added", []))
     log.info("[EUCC Diff] req-changes:%d cert-additions:%d cisco-added:%d baseline-reset:%s",
              req_changes, cert_page_added, len(cisco_added), baseline_reset)
