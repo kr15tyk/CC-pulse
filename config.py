@@ -285,6 +285,9 @@ SANITY_MIN_CSFC_PQC_DOCUMENTS = len(CSFC_PQC_DOCUMENT_LABELS)
 # manual capture reminder. Never fetched by CC Pulse itself.
 NATO_NIAPCL_URL = "https://www.ia.nato.int/Search/NIAPC/AND/Category_/Manufacturer_10/Country_/SecurityGroup_"
 
+# A manual capture older than this is reported stale in source health.
+MANUAL_CAPTURE_MAX_AGE_DAYS = 14
+
 # Domains whose snapshot data is maintained by a human workflow rather
 # than automated collection. These are excluded from daily collection
 # and from fetch-based source-health checks: the prior snapshot's data
