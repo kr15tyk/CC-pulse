@@ -683,9 +683,9 @@ def test_tag_cc_relevance_tags_items_from_body(monkeypatch):
     assert tagged[0]["cc_keywords"] == ["CNSA", "CNSA 2.0"]
 
 
-def test_tag_cc_relevance_returns_empty_when_a_body_is_unreadable(monkeypatch):
+def test_tag_cc_relevance_returns_none_when_a_body_is_unreadable(monkeypatch):
     _relevance_cfg(monkeypatch)
     pages = {"https://x/a": _FakeSoup("CNSA"), "https://x/b": _FakeSoup(None)}
     monkeypatch.setattr(collector, "get_html", lambda url, **kw: pages.get(url))
     items = [{"title": "a", "link": "https://x/a"}, {"title": "b", "link": "https://x/b"}]
-    assert collector._tag_cc_relevance("CISA News", items, ".c-wysiwyg") == []
+    assert collector._tag_cc_relevance("CISA News", items, ".c-wysiwyg") is None
