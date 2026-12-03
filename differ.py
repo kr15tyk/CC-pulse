@@ -811,19 +811,33 @@ def diff_cc_news(old_items: Records, new_items: Records) -> dict[str, Any]:
     old_texts = {i["text"][:80] for i in old_items}
     return {"added": [i for i in new_items if i["text"][:80] not in old_texts]}
 
+def _diff_cc_portal_records(label: str, old_rows: Records, new_rows: Records) -> dict[str, Any]:
+    """Report CC Portal records whose certificate ID is new.
+
+    Rows come from the portal's embedded ppList/productList and carry a
+    stable certificate "id". Snapshots taken before that parser (an empty
+    list, or header-only rows from the old HTML-table scrape) have no IDs;
+    the first comparison against one is a baseline, not hundreds of
+    "new" records.
+    """
+    old_ids = {str(r.get("id")) for r in old_rows if isinstance(r, dict) and r.get("id")}
+    if not old_ids:
+        if any(isinstance(r, dict) and r.get("id") for r in new_rows):
+            log.info("[CC Portal] %s: no prior IDs; baselining %d records without alerts.",
+                     label, len(new_rows))
+        return {"added": []}
+    return {"added": [
+        r for r in new_rows
+        if isinstance(r, dict) and r.get("id") and str(r["id"]) not in old_ids
+    ]}
+
+
 def diff_cc_pps(old_pps: Records, new_pps: Records) -> dict[str, Any]:
-    def key(row: dict) -> str:
-        vals = list(row.values())
-        return vals[0] if vals else ""
-    old_keys = {key(r) for r in old_pps}
-    return {"added": [r for r in new_pps if key(r) not in old_keys]}
+    return _diff_cc_portal_records("PPs", old_pps, new_pps)
+
 
 def diff_cc_products(old_products: Records, new_products: Records) -> dict[str, Any]:
-    def key(row: dict) -> str:
-        vals = list(row.values())
-        return " ".join(vals[:2]) if len(vals) >= 2 else (vals[0] if vals else "")
-    old_keys = {key(r) for r in old_products}
-    return {"added": [r for r in new_products if key(r) not in old_keys]}
+    return _diff_cc_portal_records("products", old_products, new_products)
 
 # -- CCTL lab diffs ------------------------------------------------------------
 def diff_cctl_labs(
