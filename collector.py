@@ -1064,6 +1064,55 @@ def _parse_eucc_cards(content) -> list:
     return items
 
 
+def _eucc_has_page_link(soup, page: int) -> bool:
+    """True if the pager links to ?page=<page> (zero-based)."""
+    pager = soup.select_one("nav.ecl-pagination, .ecl-pagination") or soup
+    for a in pager.find_all("a", href=True):
+        match = re.search(r"[?&]page=(\d+)", a["href"])
+        if match and int(match.group(1)) == page:
+            return True
+    return False
+
+
+def _scrape_eucc_certificate_pages(url: str, first_soup) -> list:
+    """Read every page of ENISA's certificate list.
+
+    Returns [] if any page fails or comes back without certificates, so the
+    sanity floor and last-known-good logic handle it rather than a partial
+    list being diffed as removals.
+    """
+    max_pages = getattr(config, "EUCC_MAX_CERT_PAGES", 30)
+    if not isinstance(max_pages, int):
+        max_pages = 30
+    soup = first_soup
+    certs: list = []
+    seen: set = set()
+    page = 0
+    while True:
+        content = soup.find("main") or soup
+        cards = _parse_eucc_cards(content)
+        if not cards:
+            log.warning("[EUCC] Certificates page %d had no certificate cards", page)
+            return []
+        for card in cards:
+            key = card.get("href") or card.get("text", "")[:120]
+            if key not in seen:
+                seen.add(key)
+                certs.append(card)
+        if not _eucc_has_page_link(soup, page + 1):
+            break
+        page += 1
+        if page >= max_pages:
+            log.warning("[EUCC] Stopped at %d certificate pages (EUCC_MAX_CERT_PAGES)", page)
+            return []
+        soup = get_html(f"{url}?page={page}")
+        if not soup:
+            log.warning("[EUCC] Certificates page %d could not be fetched", page)
+            return []
+    log.info("[EUCC] Read %d certificate page(s), %d certificates", page + 1, len(certs))
+    return certs
+
+
 def _scrape_eucc_page(path: str, page_key: str = "") -> list:
     """Scrape a single ENISA EUCC page and return a list of text/link items.
 
@@ -1086,8 +1135,11 @@ def _scrape_eucc_page(path: str, page_key: str = "") -> list:
         or soup
     )
     # Certificates page: Drupal 11 ecl-card grid, cards-or-empty (no fallback).
+    # ENISA shows 50 certificates per page; read every page (see
+    # _scrape_eucc_certificate_pages) so older certificates aren't invisible
+    # and certificates sliding off page 1 aren't reported as removed.
     if page_key == "certificates":
-        return _parse_eucc_cards(content)
+        return _scrape_eucc_certificate_pages(url, soup)
     # Other pages: try cards, then table, then generic text scrape.
     cards = _parse_eucc_cards(content)
     if cards:
@@ -1153,6 +1205,9 @@ def collect_eucc() -> dict:
         log.info("  [EUCC] Scraping page: %s (%s)...", page_key, path)
         data["pages"][page_key] = _scrape_eucc_page(path, page_key)
         log.info("  -> %d items", len(data["pages"][page_key]))
+    # Marks snapshots whose certificate list covers every page, so the first
+    # comparison against an older page-1-only snapshot can be a baseline.
+    data["certificates_all_pages"] = bool(data["pages"].get("certificates"))
     # Extract Cisco-specific certificates
     certs = data["pages"].get("certificates", [])
     data["cisco_certs"] = [
