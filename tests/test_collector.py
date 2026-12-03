@@ -546,6 +546,45 @@ class TestEuccCardParser:
             items = collector._scrape_eucc_page("/certificates_en", "certificates")
         assert items == []
 
+    def _listing(self, cert_ids, links_to_pages):
+        cards = "".join(
+            self.CARD.format(dt="2026-01-01", label="1 January 2026", cid=c,
+                             cid_l=c.lower(), desc=f"Product {c}")
+            for c in cert_ids
+        )
+        pager = "".join(f'<a href="?page={p}">{p + 1}</a>' for p in links_to_pages)
+        return self._soup(
+            f'<main>{cards}</main><nav class="ecl-pagination">{pager}</nav>'
+        )
+
+    def test_certificates_reads_every_page(self, monkeypatch):
+        monkeypatch.setattr(collector.config, "EUCC_BASE",
+                            "https://certification.enisa.europa.eu", raising=False)
+        pages = {
+            "https://certification.enisa.europa.eu/certificates_en":
+                self._listing(["EUCC-A", "EUCC-B"], [1, 2]),
+            "https://certification.enisa.europa.eu/certificates_en?page=1":
+                self._listing(["EUCC-C", "EUCC-D"], [0, 2]),
+            "https://certification.enisa.europa.eu/certificates_en?page=2":
+                self._listing(["EUCC-D", "EUCC-E"], [0, 1]),  # D repeats: deduped
+        }
+        monkeypatch.setattr(collector, "get_html", lambda url, **kw: pages.get(url))
+
+        items = collector._scrape_eucc_page("/certificates_en", "certificates")
+
+        assert [i["name"] for i in items] == ["EUCC-A", "EUCC-B", "EUCC-C", "EUCC-D", "EUCC-E"]
+
+    def test_certificates_returns_empty_if_a_later_page_fails(self, monkeypatch):
+        monkeypatch.setattr(collector.config, "EUCC_BASE",
+                            "https://certification.enisa.europa.eu", raising=False)
+        pages = {
+            "https://certification.enisa.europa.eu/certificates_en":
+                self._listing(["EUCC-A"], [1]),
+        }
+        monkeypatch.setattr(collector, "get_html", lambda url, **kw: pages.get(url))
+
+        assert collector._scrape_eucc_page("/certificates_en", "certificates") == []
+
 
 class TestCnsaPqcCollectors:
 
