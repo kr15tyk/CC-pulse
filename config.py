@@ -120,6 +120,10 @@ CC_PORTAL_PAGES = {
     "publications": "/cc/index.cfm",
 }
 CC_PORTAL_RSS = "https://www.commoncriteriaportal.org/rss/pps.xml"
+# The portal lists ~290 PPs and ~1,760 certified products (Dec 2026); these
+# floors catch a parser or fetch failure without tracking normal churn.
+SANITY_MIN_CC_PORTAL_PPS = 100
+SANITY_MIN_CC_PORTAL_PRODUCTS = 500
 
 # -- CCTL Lab Feeds ---------------------------------------------------------
 CCTL_LABS = [
