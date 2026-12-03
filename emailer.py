@@ -1553,6 +1553,14 @@ def send_daily_status_email(diff: dict, run_date: str = "") -> None:
         source: health for source, health in diff.get("source_health", {}).items()
         if health.get("status") in ("stale", "failed")
     }
+    # Individual news feeds report health separately from their domain.
+    for source, health in diff.get("source_health", {}).items():
+        for name, feed_health in health.get("feeds", {}).items():
+            if feed_health.get("status") in ("stale", "failed"):
+                unhealthy_sources[f"{source}.feed.{name}"] = {
+                    **feed_health,
+                    "label": f"{health.get('label', source)} feed: {name}",
+                }
 
     if unhealthy_sources:
         status_icon = "⚠️"
