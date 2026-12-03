@@ -127,6 +127,32 @@ def get_rss(url):
     return result if result is not None else []
 
 
+def _fetch_rss_items(url: str) -> list | None:
+    """Fetch an RSS feed through the project HTTP session.
+
+    Unlike get_rss(), this uses SESSION (shared headers, a request timeout)
+    instead of letting feedparser fetch the URL itself, and returns None on
+    failure so callers can tell a failed fetch from an empty feed.
+    """
+    def _do(u, **kw):
+        r = SESSION.get(u, timeout=30)
+        r.raise_for_status()
+        feed = feedparser.parse(r.content)
+        if feed.get("bozo") and not feed.entries:
+            raise ValueError(f"feedparser bozo error: {feed.get('bozo_exception')}")
+        return [
+            {
+                "title":     e.get("title", ""),
+                "link":      e.get("link", ""),
+                "summary":   e.get("summary", ""),
+                "published": e.get("published", ""),
+                "id":        e.get("id", e.get("link", "")),
+            }
+            for e in feed.entries
+        ]
+    return _fetch_with_retry(_do, url)
+
+
 def _fetch_fixed_source(
     url: str,
     *,
@@ -1846,21 +1872,34 @@ def collect_csfc() -> dict:
 
 
     # 3. RSS / news feeds
+    # Each feed records whether its fetch succeeded so main.py can report
+    # per-feed health and keep last-known-good items for a feed that fails,
+    # without marking the whole CSfC domain unhealthy.
+    feed_health = {}
     for feed in config.CSFC_FEEDS:
         name = feed["name"]
         log.debug("  [CSfC] Feed: %s...", name)
+        detail = ""
         if feed.get("rss"):
-            items = get_rss(feed["rss"])
+            items = _fetch_rss_items(feed["rss"])
+            if items is None:
+                detail = "RSS fetch or parse failed"
         elif feed.get("scrape") == "nsa_press" and feed.get("url"):
             items = _scrape_nsa_press_listing(feed["url"])
+            if items is None:
+                detail = "listing page fetch failed"
         elif feed.get("scrape") and feed.get("url"):
             items = scrapelab_items(feed["url"])
         else:
             items = []
-        if feed.get("relevance_filter"):
+        if items is not None and feed.get("relevance_filter"):
             items = _tag_cc_relevance(name, items, feed.get("body_selector", ""))
-        data["feeds"][name] = items
-        log.debug("    -> %d items", len(items))
+            if items is None:
+                detail = "an article body could not be read"
+        feed_health[name] = {"success": items is not None, "detail": detail}
+        data["feeds"][name] = items or []
+        log.debug("    -> %d items", len(data["feeds"][name]))
+    data["_feed_health"] = feed_health
 
     apl_count = len(data["pages"].get("apl", []))
     sel_count = len(data["selection_links"])
@@ -1868,7 +1907,7 @@ def collect_csfc() -> dict:
     return data
 
 
-def _scrape_nsa_press_listing(url: str) -> list:
+def _scrape_nsa_press_listing(url: str) -> list | None:
     """Return press releases and statements from NSA's listing page.
 
     The page has no usable RSS (its RSS link is the general News Highlights
@@ -1877,7 +1916,7 @@ def _scrape_nsa_press_listing(url: str) -> list:
     """
     soup = get_html(url)
     if not soup:
-        return []
+        return None
     items, seen = [], set()
     for a in soup.select('a[href*="Press-Release-View"]'):
         href = urljoin(url, a.get("href", ""))
@@ -1899,14 +1938,14 @@ def cc_relevance_matches(text: str) -> list:
     return hits
 
 
-def _tag_cc_relevance(feed_name: str, items: list, body_selector: str) -> list:
+def _tag_cc_relevance(feed_name: str, items: list, body_selector: str) -> list | None:
     """Fetch each item's article body and record whether it is CC-relevant.
 
     Every item is kept (tagged cc_relevant True/False) so the feed size stays
-    stable for the collapse guard. If any article body can't be read, the
-    whole feed is returned empty: the collapse guard then keeps last-known-good
-    data and the item is retried next run, instead of being recorded as
-    not relevant and never looked at again.
+    stable. If any article body can't be read, return None: the feed is then
+    reported as failed, its last-known-good items are kept, and the item is
+    retried next run instead of being recorded as not relevant and never
+    looked at again.
     """
     items = items[:config.CC_RELEVANCE_MAX_ITEMS]
     tagged = []
@@ -1917,7 +1956,7 @@ def _tag_cc_relevance(feed_name: str, items: list, body_selector: str) -> list:
         if body is None:
             log.warning("[CSfC] %s: could not read article body for %s; "
                         "skipping feed this run", feed_name, link or item.get("title", ""))
-            return []
+            return None
         hits = cc_relevance_matches(item.get("title", "") + " " + body.get_text(" ", strip=True))
         tagged.append({**item, "cc_relevant": bool(hits), "cc_keywords": hits})
     log.info("[CSfC] %s: %d items, %d CC-relevant",
