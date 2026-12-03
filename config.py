@@ -323,7 +323,10 @@ EUCC_TIER1_KEYWORDS = [
 ]
 
 # Sanity minimum: EUCC certificates page should have some entries
-SANITY_MIN_EUCC_CERTS = 2
+# Every page of ENISA's list is read (~138 certificates across 3 pages in
+# Dec 2026); a count this low means pagination or parsing broke.
+SANITY_MIN_EUCC_CERTS = 100
+EUCC_MAX_CERT_PAGES = 30
 
 # =============================================================
 # ND-iTC (Network Device iTC) Monitoring — nd-itc.github.io
