@@ -64,49 +64,78 @@ def _clean(value: str) -> str:
         value = "\n".join(lines).strip()
     return value
 
-def _parse_product_text(text: str) -> list:
-    """Parse a pasted select-all-and-copy block of the Cisco NIAPCL listing.
+_FIELD_LABELS = (
+    "Manufacturer",
+    "Categories",
+    "Security Mechanism Groups",
+    "Classification",
+    "Country",
+)
 
-    Each product entry spans a variable number of lines: a name line
-    followed by one or more labeled field lines (e.g. "Manufacturer :",
-    "Categories:", "Security Mechanism Groups:", "Classification:",
-    "Country:"). A new product starts whenever a line does NOT match one
-    of those known field-label prefixes. This replaces the old fixed
-    two-line-per-product assumption, which broke once entries started
-    having a variable number of field lines (e.g. some products have no
-    Classification line), causing products to be split into multiple
-    bogus entries.
+
+def _field(line: str):
+    """Return (label, value) if line is a NIAPCL field line, else None."""
+    for label in _FIELD_LABELS:
+        if line.startswith(label):
+            rest = line[len(label):].lstrip()
+            if rest.startswith(":"):
+                return label, rest[1:].strip()
+    return None
+
+
+def _parse_product_text(text: str) -> list:
+    """Parse select-all-and-copy text from the Cisco NIAPCL search results.
+
+    A product is a name line immediately followed by its "Manufacturer :"
+    line; the field lines after that (Categories, Security Mechanism
+    Groups, Classification, Country) belong to it. Requiring the
+    Manufacturer line means page chrome copied along with the results
+    (headings, filters, pager, footer) is ignored instead of becoming bogus
+    products, which is what rejected the first two attempts in #55.
+    Text from several result pages can be pasted together.
     """
-    FIELD_PREFIXES = (
-        "Manufacturer",
-        "Categories:",
-        "Security Mechanism Groups:",
-        "Classification:",
-        "Country:",
-    )
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
     products = []
     current = None
-    for line in lines:
-        if line.startswith(FIELD_PREFIXES):
-            if current is None:
-                # Stray field line before any product name -- ignore.
-                continue
-            if line.startswith("Categories:"):
-                current["category"] = line.split(":", 1)[1].strip()
-        else:
+    for index, line in enumerate(lines):
+        parsed = _field(line)
+        if parsed:
+            label, value = parsed
             if current is not None:
-                products.append(current)
+                if label == "Manufacturer":
+                    current["manufacturer"] = value
+                elif label == "Categories":
+                    current["category"] = value
+            continue
+        following = _field(lines[index + 1]) if index + 1 < len(lines) else None
+        if following and following[0] == "Manufacturer":
             current = {
                 "name": line,
-                "manufacturer": "Cisco",
+                "manufacturer": "",
                 "category": "",
                 "link": None,
                 "raw_text": line,
             }
-    if current is not None:
-        products.append(current)
-    return products
+            products.append(current)
+        else:
+            current = None  # page chrome between products
+    # The same product can be pasted twice when pages overlap.
+    unique, seen = [], set()
+    for product in products:
+        key = " ".join(product["name"].split()).casefold()
+        if key not in seen:
+            seen.add(key)
+            unique.append(product)
+    return unique
+
+
+def _capture_date(value: str) -> str:
+    """Validate a YYYY-MM-DD capture date; default to today (UTC)."""
+    try:
+        return datetime.strptime(value.strip(), "%Y-%m-%d").strftime("%Y-%m-%d")
+    except ValueError:
+        return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
 
 def _load_latest_snapshot(snapshot_dir: str):
     files = sorted(glob.glob(os.path.join(snapshot_dir, "*.json")))
@@ -130,14 +159,34 @@ def main() -> None:
     issue_body = os.environ["ISSUE_BODY"]
     fields = _parse_issue_body(issue_body)
 
-    page1 = _clean(fields.get("Page 1 product text", ""))
-    page2 = _clean(fields.get("Page 2 product text (if applicable)", ""))
+    # Current form: one box for all pages. Older issues used one box per page.
+    pasted = "\n".join(filter(None, (
+        _clean(fields.get("Product text (all pages)", "")),
+        _clean(fields.get("Page 1 product text", "")),
+        _clean(fields.get("Page 2 product text (if applicable)", "")),
+    )))
     reported_total = _clean(fields.get("Total product count shown on site", ""))
+    captured_at = _capture_date(_clean(fields.get("Capture date", "")))
 
-    parsed = _parse_product_text(page1) + _parse_product_text(page2)
+    parsed = _parse_product_text(pasted)
 
     summary_lines = [f"Parsed **{len(parsed)}** product(s) from the pasted text."]
 
+    snapshot_dir = config.SNAPSHOT_DIR
+    snap_path, full_snapshot = _load_latest_snapshot(snapshot_dir)
+    old_nato = full_snapshot.get(DOMAIN_KEY, {"pages": {}, "cisco_products": []})
+    stored_count = len(old_nato.get("cisco_products", []))
+
+    # Refuse only captures that look truncated; a count that differs from
+    # the site's number is reported but doesn't block the update.
+    if not parsed or len(parsed) < stored_count // 2:
+        summary_lines.append(
+            f"That is fewer than half of the {stored_count} product(s) already stored, "
+            f"so the baseline was not updated. The paste may be missing a page; "
+            f"edit this issue with the full text to retry."
+        )
+        _write_outputs(applied=False, summary="\n\n".join(summary_lines))
+        return
     if reported_total:
         try:
             expected = int(reported_total)
@@ -145,21 +194,19 @@ def main() -> None:
             expected = None
         if expected is not None and expected != len(parsed):
             summary_lines.append(
-                f"Site reported {expected} total product(s), but parsing found "
-                f"{len(parsed)}. Skipping the automatic baseline update -- please "
-                f"review the pasted text for formatting issues and reopen/edit "
-                f"this issue, or ask for a manual fix."
+                f"Note: the site reported {expected} product(s); {len(parsed)} were "
+                f"parsed. The baseline was updated anyway; check whether a page "
+                f"was missed."
             )
-            _write_outputs(applied=False, summary="\n\n".join(summary_lines))
-            return
 
-    snapshot_dir = config.SNAPSHOT_DIR
-    snap_path, full_snapshot = _load_latest_snapshot(snapshot_dir)
-    old_nato = full_snapshot.get(DOMAIN_KEY, {"pages": {}, "cisco_products": []})
-
-    new_pages = dict(old_nato.get("pages", {}))
-    new_pages["cisco_products"] = parsed
-    new_nato = {"pages": new_pages, "cisco_products": parsed}
+    # One list, stored once: the per-page copy kept for the old automated
+    # scrape drifted from this list (30 vs 40 products) and would produce
+    # false "new" items on the dashboard.
+    new_nato = {
+        "pages": {"cisco_products": parsed},
+        "cisco_products": parsed,
+        "captured_at": captured_at,
+    }
 
     diff = differ.diff_nato(old_nato, new_nato)
     cisco_added = diff["cisco_added"]
@@ -190,6 +237,7 @@ def main() -> None:
 
     if not cisco_added and not cisco_removed:
         summary_lines.append("No changes from the current stored baseline.")
+    summary_lines.append(f"Capture date recorded: {captured_at}.")
 
     full_snapshot[DOMAIN_KEY] = new_nato
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
