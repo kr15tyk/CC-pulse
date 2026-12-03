@@ -689,3 +689,46 @@ def test_tag_cc_relevance_returns_none_when_a_body_is_unreadable(monkeypatch):
     monkeypatch.setattr(collector, "get_html", lambda url, **kw: pages.get(url))
     items = [{"title": "a", "link": "https://x/a"}, {"title": "b", "link": "https://x/b"}]
     assert collector._tag_cc_relevance("CISA News", items, ".c-wysiwyg") is None
+
+
+# ---------------------------------------------------------------------------
+# CC Portal embedded-JSON parsing
+# ---------------------------------------------------------------------------
+_CC_PORTAL_HTML = """<script>
+let test = [1, 2];
+let ppList = [{"PPID":391,"ID":"2019.0008","Scheme":"KR","cPP":0,
+  "Name":"PP for \\"Network\\" Device [v1]","Version":"V1.0",
+  "Issue_Date":"2019-07-11","Archived":"","PDF_PP":"KECS PP.pdf"},
+  {"ID":"","Name":"no id"}];
+let maintList = [];
+let productList = [{"id":"2025.1341","name":"Cisco 1000 Series ISR ]",
+  "vendor_name":"Cisco Systems, Inc.","scheme":"US","category_name":"Network",
+  "eal_name":"","pps":"2023.0003,2023.0012","certified":"2025-10-14",
+  "archived":"","pdf_cert":"st_vid11512-vr.pdf"}];
+</script>"""
+
+
+def test_parsecc_pps_reads_embedded_pplist(monkeypatch):
+    monkeypatch.setattr(collector.config, "CC_PORTAL_BASE",
+                        "https://www.commoncriteriaportal.org", raising=False)
+    rows = collector.parsecc_pps(_CC_PORTAL_HTML)
+
+    assert len(rows) == 1  # the record without an ID is skipped
+    assert rows[0]["id"] == "2019.0008"
+    assert rows[0]["title"] == 'PP for "Network" Device [v1] V1.0'
+    assert rows[0]["pdf"].endswith("/ppfiles/KECS%20PP.pdf")
+
+
+def test_parsecc_products_reads_embedded_productlist(monkeypatch):
+    monkeypatch.setattr(collector.config, "CC_PORTAL_BASE",
+                        "https://www.commoncriteriaportal.org", raising=False)
+    rows = collector.parsecc_products(_CC_PORTAL_HTML)
+
+    assert [(r["id"], r["vendor"], r["pps"]) for r in rows] == [
+        ("2025.1341", "Cisco Systems, Inc.", ["2023.0003", "2023.0012"]),
+    ]
+
+
+def test_cc_portal_parsers_handle_missing_pages():
+    assert collector.parsecc_pps(None) == []
+    assert collector.parsecc_products("<html>no data</html>") == []
