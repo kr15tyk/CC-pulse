@@ -347,10 +347,19 @@ def _source_health_checks(snapshot: dict) -> dict[str, list[dict]]:
             ), "minimum": _config_minimum("SANITY_MIN_NIAP_PQC_PP_HASHES", 1),
              "required_for_diff_baseline": False},
         ],
+        # Separate checks: news alone used to keep this domain "healthy" while
+        # the PP and product parsers returned nothing for months.
         "cc_portal": [
-            {"name": "portal records", "observed": sum(
-                len(cc_portal.get(key, [])) for key in ("news", "pps", "products")
-            ), "minimum": 1},
+            {"name": "news items", "observed": len(cc_portal.get("news", [])),
+             "minimum": 1},
+            {"name": "Protection Profiles", "observed": sum(
+                1 for row in cc_portal.get("pps", [])
+                if isinstance(row, dict) and row.get("id")
+            ), "minimum": _config_minimum("SANITY_MIN_CC_PORTAL_PPS", 100)},
+            {"name": "certified products", "observed": sum(
+                1 for row in cc_portal.get("products", [])
+                if isinstance(row, dict) and row.get("id")
+            ), "minimum": _config_minimum("SANITY_MIN_CC_PORTAL_PRODUCTS", 500)},
         ],
         "cctl_labs": [
             {"name": "lab feed items", "observed": sum(
