@@ -1118,7 +1118,7 @@ DASHBOARD_TEMPLATE = """
     {% for pp in diff.cc_portal.pps.added %}
     <div class="item-row" data-source="cc-portal" data-kind="new">
       <a class="item-link" href="{{ (pp.link or 'https://www.commoncriteriaportal.org/pps/') | safe_url }}" target="_blank">{{ pp.title or pp.text or pp }}</a>
-      <span class="item-meta"></span>
+      <span class="item-meta">{{ pp.scheme or '' }}{% if pp.issued %} · {{ pp.issued }}{% endif %}</span>
     </div>
     {% endfor %}
     {% endif %}
@@ -1126,8 +1126,8 @@ DASHBOARD_TEMPLATE = """
     <div class="sub-hdr sub-new">New Certified Products ({{ diff.cc_portal.products.added | length }})</div>
     {% for prod in diff.cc_portal.products.added %}
     <div class="item-row" data-source="cc-portal" data-kind="new">
-      <span class="item-link">{{ prod }}</span>
-      <span class="item-meta"></span>
+      <a class="item-link" href="{{ (prod.link or 'https://www.commoncriteriaportal.org/products/') | safe_url }}" target="_blank">{{ prod.title or prod.name or prod }}</a>
+      <span class="item-meta">{{ prod.scheme or '' }}{% if prod.certified %} · {{ prod.certified }}{% endif %}</span>
     </div>
     {% endfor %}
     {% endif %}
