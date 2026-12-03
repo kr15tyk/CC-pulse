@@ -160,7 +160,11 @@ def _healthy_snapshot():
                 for i in range(10)
             ],
         },
-        "cc_portal": {"news": [{"id": 1}], "pps": [], "products": []},
+        "cc_portal": {
+            "news": [{"id": 1}],
+            "pps": [{"id": f"2019.{i:04d}"} for i in range(100)],
+            "products": [{"id": f"2025.{i:04d}"} for i in range(500)],
+        },
         "cctl_labs": {"Test Lab": [{"title": "post"}]},
         "csfc": {"pages": {
             "apl": [{"text": str(i)} for i in range(5)],
@@ -936,3 +940,18 @@ class TestCsfcFeedHealth:
         assert baseline["csfc"]["feeds"]["DISA STIGs & APL News"] == [
             {"id": "x"}, {"id": "y"},
         ]
+
+
+class TestCcPortalHealth:
+
+    def test_news_alone_no_longer_counts_as_healthy(self):
+        snapshot = _healthy_snapshot()
+        snapshot["cc_portal"]["pps"] = []
+        snapshot["cc_portal"]["products"] = [{"Product": "", "Vendor": ""}]
+
+        main._apply_source_health(snapshot)
+
+        health = snapshot["source_health"]["cc_portal"]
+        assert health["status"] == "failed"
+        assert "Protection Profiles 0/100" in health["detail"]
+        assert "certified products 0/500" in health["detail"]
