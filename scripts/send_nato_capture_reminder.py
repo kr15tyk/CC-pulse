@@ -35,16 +35,15 @@ HTML_BODY = f"""
     <ol>
       <li>Open the NATO NIAPCL Cisco-filtered product search:<br>
           <a href="{NATO_SEARCH_URL}">{NATO_SEARCH_URL}</a></li>
-      <li>On page 1, select all the listed products and copy the visible text.</li>
-      <li>If there is a page 2, repeat the same select-all-and-copy for it.</li>
-      <li>Note the total product count shown on the page 
-          (the "N product(s) registered for this manufacturer" text).</li>
-      <li>Open the intake issue form and paste in the capture date, total count, 
-          and the copied text for each page:<br>
+      <li>On each results page, select all (Ctrl/Cmd+A) and copy. Page headings
+          and the pager can come along; they are ignored.</li>
+      <li>Open the intake issue form, enter today's date, and paste everything
+          into the one product box:<br>
           <a href="{ISSUE_TEMPLATE_URL}">{ISSUE_TEMPLATE_URL}</a></li>
-      <li>Submit the issue -- diffing, baseline update, and any new-Cisco-listing 
-          celebration alert happen automatically from there.</li>
+      <li>Submit the issue. Diffing, the baseline update and any new-Cisco-listing
+          celebration happen automatically, and the result is posted on the issue.</li>
     </ol>
+    <p>CC Pulse reports NATO as stale once the last capture is more than 14 days old.</p>
     <p>Reminder: please do not use "View Page Source" for page 2+ -- it does not 
     reflect pagination. Select the visible rendered text instead.</p>
   </body>
