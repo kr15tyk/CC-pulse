@@ -1092,3 +1092,34 @@ def test_cc_portal_reports_new_ids_only():
     new = [{"id": "2026.1301"}, {"id": "2025.1341"}, {"id": "2026.1400", "title": "New"}]
 
     assert differ.diff_cc_products(old, new) == {"added": [{"id": "2026.1400", "title": "New"}]}
+
+
+def test_eucc_first_full_pagination_read_is_a_baseline():
+    old = {"pages": {"certificates": [{"text": f"page1-{i}", "href": f"/c/{i}"} for i in range(50)]},
+           "cisco_certs": []}
+    new_certs = old["pages"]["certificates"] + [
+        {"text": f"older-{i}", "href": f"/o/{i}"} for i in range(85)
+    ] + [{"name": "Cisco ASR 9000", "text": "Cisco ASR 9000 | 28 April 2026", "href": "/c/asr"}]
+    new = {"pages": {"certificates": new_certs},
+           "cisco_certs": [new_certs[-1]], "certificates_all_pages": True}
+
+    result = differ.diff_eucc(old, new)
+
+    assert "certificates" not in result["pages"]
+    assert result["cisco_added"] == []
+    assert result["baseline_reset"] is True
+
+
+def test_eucc_after_rollout_reports_real_additions():
+    base = [{"text": f"c-{i}", "href": f"/c/{i}"} for i in range(138)]
+    old = {"pages": {"certificates": base}, "cisco_certs": [], "certificates_all_pages": True}
+    added = {"text": "Cisco Catalyst 9000 | 2 December 2026", "href": "/c/cat9k",
+             "name": "Cisco Catalyst 9000"}
+    new = {"pages": {"certificates": [added] + base}, "cisco_certs": [added],
+           "certificates_all_pages": True}
+
+    result = differ.diff_eucc(old, new)
+
+    assert result["pages"]["certificates"]["added"] == [added]
+    assert result["pages"]["certificates"]["removed"] == []
+    assert [c["href"] for c in result["cisco_added"]] == ["/c/cat9k"]
