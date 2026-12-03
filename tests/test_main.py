@@ -177,6 +177,7 @@ def _healthy_snapshot():
         "nato": {
             "pages": {"cisco_products": [{"name": "Cisco Router"}]},
             "cisco_products": [{"name": "Cisco Router"}],
+            "captured_at": "2026-07-01",
         },
         "eucc": {"pages": {"certificates": [{"name": str(i)} for i in range(2)]}},
         "nd_itc": {
@@ -229,16 +230,41 @@ class TestSourceHealth:
         assert health["using_last_known_good"] is False
 
     def test_manual_domain_is_healthy_without_collection(self):
-        """NATO is manual-only: empty collected data must not degrade it."""
+        """NATO is manual-only: no collection must not degrade a fresh capture."""
+        prior = _healthy_snapshot()
+        main._apply_source_health(prior)
         current = _healthy_snapshot()
         current["nato"] = {}
 
-        main._apply_source_health(current)
+        main._apply_source_health(current, prior)
 
         health = current["source_health"]["nato"]
         assert health["status"] == "healthy"
         assert health["mode"] == "manual"
         assert health["consecutive_failures"] == 0
+
+    def test_manual_domain_goes_stale_when_capture_is_old(self):
+        prior = _healthy_snapshot()
+        prior["nato"]["captured_at"] = "2026-06-01"
+        current = _healthy_snapshot()
+        current["nato"] = {}
+
+        main._apply_source_health(current, prior)
+
+        health = current["source_health"]["nato"]
+        assert health["status"] == "stale"
+        assert health["consecutive_failures"] == 1
+        assert "2026-06-01 (31 day(s) ago)" in health["detail"]
+
+    def test_manual_domain_without_capture_date_is_stale(self):
+        current = _healthy_snapshot()
+        current["nato"].pop("captured_at")
+
+        main._apply_source_health(current)
+
+        health = current["source_health"]["nato"]
+        assert health["status"] == "stale"
+        assert "no manual capture date recorded" in health["detail"]
 
     def test_manual_domain_carries_prior_baseline_forward(self):
         """The stored NATO baseline (updated via issue intake) survives the
@@ -247,6 +273,7 @@ class TestSourceHealth:
         prior["nato"] = {
             "pages": {"cisco_products": [{"name": "Cisco Catalyst"}]},
             "cisco_products": [{"name": "Cisco Catalyst"}],
+            "captured_at": "2026-07-01",
         }
         main._apply_source_health(prior)
         current = _healthy_snapshot()
