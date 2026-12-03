@@ -739,35 +739,107 @@ def parsecc_news(soup):
             items.append({"text": text, "link": href})
     return items
 
-def parsecc_pps(soup):
+def _extract_js_array(html: str, name: str) -> list | None:
+    """Return the JSON array assigned to a JS variable in a page, or None.
+
+    The CC Portal PP and product pages render their tables client-side from
+    `let ppList = [...]` / `let productList = [...]`, so the server HTML has
+    no rows to scrape. This walks the array literal (respecting strings) and
+    parses it as JSON.
+    """
+    if not html:
+        return None
+    match = re.search(r"\b(?:var|let|const)\s+" + re.escape(name) + r"\s*=\s*\[", html)
+    if not match:
+        return None
+    start = match.end() - 1
+    depth, in_string, quote, escaped = 0, False, "", False
+    for index in range(start, len(html)):
+        char = html[index]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                in_string = False
+            continue
+        if char in ('"', "'"):
+            in_string, quote = True, char
+        elif char == "[":
+            depth += 1
+        elif char == "]":
+            depth -= 1
+            if depth == 0:
+                try:
+                    value = json.loads(html[start:index + 1])
+                except ValueError as exc:
+                    log.warning("[CC Portal] %s is not valid JSON: %s", name, exc)
+                    return None
+                return value if isinstance(value, list) else None
+    return None
+
+
+def _get_page_text(url: str, timeout: int = 90) -> str | None:
+    """Fetch a page's raw HTML (the products page is ~8 MB)."""
+    def _do(u, **kw):
+        r = SESSION.get(u, timeout=timeout)
+        r.raise_for_status()
+        return r.text
+    return _fetch_with_retry(_do, url)
+
+
+def parsecc_pps(html: str) -> list:
+    """Protection Profiles from the CC Portal's embedded ppList."""
+    records = _extract_js_array(html, "ppList") or []
+    base = config.CC_PORTAL_BASE
     rows = []
-    if not soup:
-        return rows
-    table = soup.find("table")
-    if not table:
-        return rows
-    headers = [th.get_text(strip=True) for th in table.find_all("th")]
-    for tr in table.find_all("tr")[1:]:
-        cells = [td.get_text(strip=True) for td in tr.find_all("td")]
-        if cells:
-            row = dict(zip(headers, cells))
-            link = tr.find("a")
-            row["_link"] = link["href"] if link and link.get("href") else ""
-            rows.append(row)
+    for r in records:
+        if not isinstance(r, dict) or not str(r.get("ID") or "").strip():
+            continue
+        pp_id = str(r["ID"]).strip()
+        name = str(r.get("Name") or "").strip()
+        version = str(r.get("Version") or "").strip()
+        pdf = str(r.get("PDF_PP") or "").strip()
+        rows.append({
+            "id": pp_id,
+            "title": f"{name} {version}".strip(),
+            "name": name,
+            "version": version,
+            "scheme": str(r.get("Scheme") or "").strip(),
+            "cpp": bool(r.get("cPP")),
+            "issued": str(r.get("Issue_Date") or "").strip(),
+            "archive_date": str(r.get("Archived") or "").strip(),
+            "link": f"{base}/pps/index.cfm?expand#{pp_id}",
+            "pdf": f"{base}/nfs/ccpfiles/files/ppfiles/{quote(pdf)}" if pdf else "",
+        })
     return rows
 
-def parsecc_products(soup):
+
+def parsecc_products(html: str) -> list:
+    """Certified products from the CC Portal's embedded productList."""
+    records = _extract_js_array(html, "productList") or []
+    base = config.CC_PORTAL_BASE
     rows = []
-    if not soup:
-        return rows
-    table = soup.find("table")
-    if not table:
-        return rows
-    headers = [th.get_text(strip=True) for th in table.find_all("th")]
-    for tr in table.find_all("tr")[1:]:
-        cells = [td.get_text(strip=True) for td in tr.find_all("td")]
-        if cells:
-            rows.append(dict(zip(headers, cells)))
+    for r in records:
+        if not isinstance(r, dict) or not str(r.get("id") or "").strip():
+            continue
+        name = str(r.get("name") or "").strip()
+        vendor = str(r.get("vendor_name") or "").strip()
+        report = str(r.get("pdf_cert") or "").strip()
+        rows.append({
+            "id": str(r["id"]).strip(),
+            "title": f"{vendor}: {name}" if vendor else name,
+            "name": name,
+            "vendor": vendor,
+            "scheme": str(r.get("scheme") or "").strip(),
+            "category": str(r.get("category_name") or "").strip(),
+            "eal": str(r.get("eal_name") or "").strip(),
+            "pps": [p for p in str(r.get("pps") or "").split(",") if p],
+            "certified": str(r.get("certified") or "").strip(),
+            "archive_date": str(r.get("archived") or "").strip(),
+            "link": f"{base}/nfs/ccpfiles/files/epfiles/{quote(report)}" if report else "",
+        })
     return rows
 
 def parsecc_communities(soup):
@@ -791,9 +863,9 @@ def collect_cc_portal():
     log.info("  News...")
     data["news"] = parsecc_news(get_html(base + pages["news"]))
     log.info("  Protection Profiles...")
-    data["pps"] = parsecc_pps(get_html(base + pages["pps"]))
+    data["pps"] = parsecc_pps(_get_page_text(base + pages["pps"]))
     log.info("  Certified Products...")
-    data["products"] = parsecc_products(get_html(base + pages["products"]))
+    data["products"] = parsecc_products(_get_page_text(base + pages["products"]))
     log.info("  Technical Communities...")
     data["communities"] = parsecc_communities(get_html(base + pages["communities"]))
     log.info("  Publications...")
