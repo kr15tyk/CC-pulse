@@ -1020,3 +1020,60 @@ def test_flag_alerts_only_alerts_cc_relevant_feed_items():
     assert alerts[0]["title"] == "NSA Advises Immediate Transition to PQC"
     assert alerts[0]["kind"] == "advisory"
     assert alerts[0]["matched_keywords"] == ["CNSA 2.0", "post-quantum"]
+
+
+def _apl_row(href, role, name="Cisco Firepower 2100"):
+    text = f"{role} | Cisco | {name}"
+    return {"href": href, "type": role, "name": name, "text": text}
+
+
+def test_csfc_apl_detects_removal_from_one_role_of_a_multi_role_product():
+    link = "https://www.niap-ccevs.org/products/11497"
+    old = [_apl_row(link, r) for r in ("IPS", "IPsec VPN Gateway", "Traffic Filtering Firewall")]
+    new = [_apl_row(link, r) for r in ("IPsec VPN Gateway", "Traffic Filtering Firewall")]
+
+    result = differ._diff_csfc_apl(old, new)
+
+    assert [r["type"] for r in result["removed"]] == ["IPS"]
+    assert result["added"] == [] and result["updated"] == []
+
+
+def test_csfc_apl_detects_addition_to_a_new_role():
+    link = "https://www.niap-ccevs.org/products/11497"
+    old = [_apl_row(link, "IPsec VPN Gateway")]
+    new = [_apl_row(link, "IPsec VPN Gateway"), _apl_row(link, "IPS")]
+
+    result = differ._diff_csfc_apl(old, new)
+
+    assert [r["type"] for r in result["added"]] == ["IPS"]
+    assert result["removed"] == []
+
+
+def test_csfc_apl_link_case_change_is_not_a_removal():
+    old = [_apl_row("https://www.niap-ccevs.org/Products/11494", "IPsec VPN Gateway")]
+    new = [_apl_row("https://www.niap-ccevs.org/products/11494", "IPsec VPN Gateway")]
+
+    result = differ._diff_csfc_apl(old, new)
+
+    assert result == {"added": [], "removed": [], "updated": []}
+
+
+def test_csfc_apl_keeps_repeat_rows_with_same_link_and_role():
+    link = "https://www.niap-ccevs.org/products/11458"
+    old = [_apl_row(link, "IPS", "Model A"), _apl_row(link, "IPS", "Model B")]
+    new = [_apl_row(link, "IPS", "Model A")]
+
+    result = differ._diff_csfc_apl(old, new)
+
+    assert [r["name"] for r in result["removed"]] == ["Model B"]
+
+
+def test_csfc_apl_renamed_role_heading_is_an_update_not_remove_add():
+    link = "https://www.niap-ccevs.org/products/11468"
+    old = [_apl_row(link, "Certification Authority", "Certificate System")]
+    new = [_apl_row(link, "Certificate Authority", "Certificate System")]
+
+    result = differ._diff_csfc_apl(old, new)
+
+    assert result["added"] == [] and result["removed"] == []
+    assert [r["type"] for r in result["updated"]] == ["Certificate Authority"]
