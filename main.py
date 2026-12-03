@@ -586,16 +586,42 @@ def _apply_source_health(
                 new_snapshot[domain] = copy.deepcopy(prior_data)
             baseline = new_snapshot.get(domain) or {}
             baseline_count = len(baseline.get("cisco_products", []))
+            # A manual source is only as current as its last capture. Report
+            # it stale once the capture is older than the allowed age (or has
+            # no recorded date), so the status and escalation emails show a
+            # lapsed capture instead of a permanent "healthy".
+            max_age = _config_minimum("MANUAL_CAPTURE_MAX_AGE_DAYS", 14)
+            captured_at = str(baseline.get("captured_at") or "")
+            try:
+                age_days = (
+                    datetime.fromisoformat(checked_at[:10])
+                    - datetime.fromisoformat(captured_at[:10])
+                ).days
+            except ValueError:
+                age_days = None
+            fresh = age_days is not None and age_days <= max_age
+            previous = prior_health.get(domain, {})
+            previous_failures = (
+                previous.get("consecutive_failures", 0)
+                if previous.get("status") in ("stale", "failed") else 0
+            )
+            capture_note = (
+                f"last manual capture {captured_at} ({age_days} day(s) ago)"
+                if age_days is not None else "no manual capture date recorded"
+            )
             source_health[domain] = {
                 "label": DOMAIN_LABELS[domain],
-                "status": "healthy",
+                "status": "healthy" if fresh else "stale",
                 "mode": "manual",
                 "checks": [],
-                "consecutive_failures": 0,
-                "using_last_known_good": False,
+                "captured_at": captured_at,
+                "consecutive_failures": 0 if fresh else previous_failures + 1,
+                "using_last_known_good": not fresh,
                 "detail": (
-                    f"manual baseline ({baseline_count} Cisco product(s)); "
-                    "updated via the NATO capture GitHub issue workflow"
+                    f"manual baseline ({baseline_count} Cisco product(s)); {capture_note}"
+                    + ("" if fresh else
+                       f"; older than {max_age} days, submit a new capture via the "
+                       "NATO Cisco Baseline Update issue form")
                 ),
                 "checked_at": checked_at,
             }
