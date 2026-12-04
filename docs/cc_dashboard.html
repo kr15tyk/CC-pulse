@@ -179,7 +179,7 @@
   <span class="nav-title">CC Pulse Dashboard</span>
   <span class="nav-spacer"></span>
   <div class="ham-wrap">
-    <span class="nav-meta">Last run: 2026-12-03 01:03 ET</span>
+    <span class="nav-meta">Last run: 2026-12-04 09:11 ET</span>
     <button class="ham-btn" id="ham-btn" onclick="toggleHamMenu()" aria-expanded="false" aria-haspopup="true" title="Open menu">&#9776;</button>
     <div class="ham-menu" id="ham-menu" role="menu">
       <a class="ham-item" href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" role="menuitem"><span class="ham-icon">&#127968;</span>Home</a>
@@ -267,7 +267,7 @@
       <div class="stat-lbl">NIAP Changes</div>
     </a></div>
     <div class="stat"><a href="#sec-csfc" onclick="navigateTo('sec-csfc');return false;">
-      <div class="stat-num ">0</div>
+      <div class="stat-num active-num">2</div>
       <div class="stat-lbl">CSfC Selection Updates</div>
     </a></div>
     <div class="stat"><a href="#sec-cc-portal" onclick="navigateTo('sec-cc-portal');return false;">
@@ -279,7 +279,7 @@
       <div class="stat-lbl">NATO NIAPCL</div>
     </a></div>
     <div class="stat"><a href="#sec-cctl" onclick="navigateTo('sec-cctl');return false;">
-      <div class="stat-num active-num">1</div>
+      <div class="stat-num ">0</div>
       <div class="stat-lbl">CCTL Updates</div>
     </a></div>
     <div class="stat"><a href="#sec-eucc-req" onclick="navigateTo('sec-eucc-req');return false;">
@@ -291,7 +291,7 @@
       <div class="stat-lbl">CNSA / PQC Standards</div>
     </a></div>
     <div class="stat"><a href="#sec-alerts" onclick="navigateTo('sec-alerts');return false;">
-      <div class="stat-num alert-num">7</div>
+      <div class="stat-num alert-num">2</div>
       <div class="stat-lbl">Alerts</div>
     </a></div>
   </div>
@@ -321,69 +321,24 @@
 <div class="card card-alert" id="sec-alerts">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>Alerts</span>
-    <span class="card-count">7 alerts</span>
+    <span class="card-count">2 alerts</span>
     <span class="toggle-icon">&#9660;</span>
   </div>
   <div class="card-body">
     <div class="alert-monitoring">FIPS 186-4, FIPS 186-5, NDcPP, CPP_ND, TLS 1.3, SSH, PP-Module_VPN, PP-Module_WLAN, CNSA 2.0, ML-KEM, ML-DSA, SLH-DSA, post-quantum, RFC 9846, 802.11bt, labgram, valgram, emergency, CSfC, Commercial Solutions for Classified, CSfC APL, CSfC component selections, NSA CSfC, NATO NIAPC, NIAPCL, EUCC, ENISA, CCDB-018, Crypto Catalog, cryptography working group, Specification of Functional Requirements for Cryptography, FCS_CKM, FCS_COP, FCS_RBG</div>
     
-        <div class="item-row alert-item" data-alert-key="CCTL Labs-atsec_Issues_its_First_High_Assurance_EUCC_Certificate" data-tab="intl">
+        <div class="item-row alert-item" data-alert-key="CSfC Components List-IPsec_VPN_Gateway_|_Cisco_|_ESXi_7.0_and_Cisco_USC-C_and_E_series_(ASAv5,_ASAv10,_ASAv30,_ASAv50,_ASAv100_running_on_VMw…" data-tab="us">
           
-          <a class="item-link" href="https://www.atsec.com/atsec-issues-its-first-high-assurance-eucc-certificate/" target="_blank">CCTL Labs: atsec Issues its First High Assurance EUCC Certificate</a>
+          <a class="item-link" href="https://www.niap-ccevs.org/products/11507" target="_blank">CSfC Components List: IPsec VPN Gateway | Cisco | ESXi 7.0 and Cisco USC-C and E series (ASAv5, ASAv10, ASAv30, ASAv50, ASAv100 running on VMw…</a>
           
-          <span class="item-meta">alert &middot; EUCC</span>
-          
+          <span class="item-meta">updated &middot; CSfC, cisco</span>
+          <div class="item-sub">Listing updated on CSfC apl page</div>
           <button class="dismiss-btn" onclick="dismissAlert(this)" title="Mark as seen">&#10003; Seen</button>
         </div>
         
-        <div class="item-row alert-item" data-alert-key="CISA News-Joint_Statement_on_Recent_Advances_in_Cryptographic_and_Cybersecurity_Capabilities" data-tab="us">
+        <div class="item-row alert-item" data-alert-key="IETF CNSA-Commercial_National_Security_Algorithm_(CNSA)_Suite_2.0_Profile_for_SSH" data-tab="us">
           
-          <a class="item-link" href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank">CISA News: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities</a>
-          
-          <span class="item-meta">advisory &middot; post-quantum</span>
-          <div class="item-sub">CC-relevant: post-quantum</div>
-          <button class="dismiss-btn" onclick="dismissAlert(this)" title="Mark as seen">&#10003; Seen</button>
-        </div>
-        
-        <div class="item-row alert-item" data-alert-key="NSA Press Releases-NSA_Advises_Immediate_Transition_to_Post-Quantum_Cryptography_to_Protect_National_Security_Systems" data-tab="us">
-          
-          <a class="item-link" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank">NSA Press Releases: NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems</a>
-          
-          <span class="item-meta">advisory &middot; CNSA, CNSA 2.0, post-quantum, quantum-resistant, PQC</span>
-          <div class="item-sub">CC-relevant: CNSA, CNSA 2.0, post-quantum, quantum-resistant, PQC</div>
-          <button class="dismiss-btn" onclick="dismissAlert(this)" title="Mark as seen">&#10003; Seen</button>
-        </div>
-        
-        <div class="item-row alert-item" data-alert-key="NSA Press Releases-Joint_Statement_from_ONCD,_NSA,_and_CISA_on_Recent_Advances_in_Cryptographic_and__Cybersecurity_Capabilities" data-tab="us">
-          
-          <a class="item-link" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/" target="_blank">NSA Press Releases: Joint Statement from ONCD, NSA, and CISA on Recent Advances in Cryptographic and  Cybersecurity Capabilities</a>
-          
-          <span class="item-meta">advisory &middot; post-quantum</span>
-          <div class="item-sub">CC-relevant: post-quantum</div>
-          <button class="dismiss-btn" onclick="dismissAlert(this)" title="Mark as seen">&#10003; Seen</button>
-        </div>
-        
-        <div class="item-row alert-item" data-alert-key="NSA Press Releases-NSA_Joins_ASD’s_ACSC_and_CISA_to_Provide_Practical_Questions_to_Evaluate_Third-Party_Readiness_for_Post-Quantum_Cryptography" data-tab="us">
-          
-          <a class="item-link" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4641375/nsa-joins-asds-acsc-and-cisa-to-provide-practical-questions-to-evaluate-third-p/" target="_blank">NSA Press Releases: NSA Joins ASD’s ACSC and CISA to Provide Practical Questions to Evaluate Third-Party Readiness for Post-Quantum Cryptography</a>
-          
-          <span class="item-meta">advisory &middot; post-quantum, PQC</span>
-          <div class="item-sub">CC-relevant: post-quantum, PQC</div>
-          <button class="dismiss-btn" onclick="dismissAlert(this)" title="Mark as seen">&#10003; Seen</button>
-        </div>
-        
-        <div class="item-row alert-item" data-alert-key="NSA Press Releases-NSA_Announces_Post-Quantum_Cryptography_Measures_to_Safeguard_National_Security_Systems_Against_Quantum_Computing_Threats" data-tab="us">
-          
-          <a class="item-link" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4615285/nsa-announces-post-quantum-cryptography-measures-to-safeguard-national-security/" target="_blank">NSA Press Releases: NSA Announces Post-Quantum Cryptography Measures to Safeguard National Security Systems Against Quantum Computing Threats</a>
-          
-          <span class="item-meta">advisory &middot; post-quantum, quantum-resistant</span>
-          <div class="item-sub">CC-relevant: post-quantum, quantum-resistant</div>
-          <button class="dismiss-btn" onclick="dismissAlert(this)" title="Mark as seen">&#10003; Seen</button>
-        </div>
-        
-        <div class="item-row alert-item" data-alert-key="IETF CNSA-Commercial_National_Security_Algorithm_(CNSA)_Suite_2.0_Profile_for_Certificates_and_Certificate_Revocation_Lists" data-tab="us">
-          
-          <a class="item-link" href="https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/" target="_blank">IETF CNSA: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for Certificates and Certificate Revocation Lists</a>
+          <a class="item-link" href="https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/" target="_blank">IETF CNSA: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH</a>
           
           <span class="item-meta">updated &middot; CNSA, PQC</span>
           <div class="item-sub">IETF CNSA profile metadata or full text changed: revision, expires, content_sha256</div>
@@ -406,45 +361,39 @@
 <div class="section-group">
   <div class="section-label">NIAP</div>
   <!-- Cisco NDcPP -->
-<div class="card card-new" id="sec-cisco" data-has-changes="1">
+<div class="card " id="sec-cisco" data-has-changes="0">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>Cisco NDcPP Certifications</span>
-    <span class="card-count">1 change</span>
-    <span class="toggle-icon">&#9660;</span>
+    <span class="card-count">0 changes</span>
+    <span class="toggle-icon">&#9658;</span>
   </div>
-  <div class="card-body ">
-    
-    <div class="sub-hdr sub-new">New Certifications (1)</div>
-    
-    <div class="item-row" data-source="cisco" data-kind="new">
-      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco Catalyst Industrial Ethernet 9300 Rugged Series Switches Running IOS-XE 17.18</span>
-      <span class="item-meta">2026-12-02</span>
-    </div>
-    
-    <div class="item-sub">PKG_SSH_V1.0, MOD_MACSEC_V1.0, CPP_ND_V3.0E</div>
+  <div class="card-body collapsed">
     
     
     
-    
-    
-    
+    <p class="no-change">No changes detected. <span class="last-active">(last: 2026-12-04)</span></p>
   </div>
 </div>
 
   <!-- NIAP In-Evaluation -->
-<div class="card card-new" id="sec-niap-inevaluation" data-has-changes="1">
+<div class="card card-new" id="sec-niap-inevaluation" data-has-changes="2">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>NIAP In-Evaluation Products</span>
-    <span class="card-count">1 change</span>
+    <span class="card-count">2 changes</span>
     </span>
   </div>
   <div class="card-body ">
     
     
-    <div class="sub-hdr sub-removed">Left Evaluation (1)</div>
+    <div class="sub-hdr sub-removed">Left Evaluation (2)</div>
     
     <div class="item-row" data-source="niap-inevaluation" data-kind="removed">
-      <span class="item-link">Cisco Systems, Inc. -- Cisco Catalyst Industrial Ethernet 9300 Rugged Series Switches Running IOS-XE 17.18</span>
+      <span class="item-link">Apple Inc. -- Apple iPadOS 26: iPad</span>
+      <span class="item-meta">Completed or Withdrawn</span>
+    </div>
+    
+    <div class="item-row" data-source="niap-inevaluation" data-kind="removed">
+      <span class="item-link">Apple Inc. -- Apple iOS 26: iPhone</span>
       <span class="item-meta">Completed or Withdrawn</span>
     </div>
     
@@ -523,26 +472,23 @@
   </div>
   <div class="card-body ">
     
-    <div class="sub-hdr sub-new">New Certifications (1)</div>
+    <div class="sub-hdr sub-new">New Certifications (2)</div>
     
     <div class="item-row" data-source="niap-pcl" data-kind="new">
-      <span class="item-link">Cisco Systems, Inc. -- Cisco Catalyst Industrial Ethernet 9300 Rugged Series Switches Running IOS-XE 17.18</span>
-      <span class="item-meta">2026-12-02</span>
+      <span class="item-link">Apple Inc. -- Apple iOS 26: iPhone</span>
+      <span class="item-meta">2026-12-03</span>
     </div>
     
-    <div class="item-sub">PKG_SSH_V1.0, MOD_MACSEC_V1.0, CPP_ND_V3.0E</div>
+    <div class="item-sub">MOD_BT_V1.0, PKG_TLS_V1.1, MOD_MDM_AGENT_V1.0, MOD_WLANC_v1.0, PP_MDF_V3.3, MOD_CPP_BIO_V1.1, MOD_VPNC_V2.5</div>
     
     
-    
-    
-    <div class="sub-hdr sub-updated">Newly Archived (1)</div>
-    
-    <div class="item-row" data-source="niap-pcl" data-kind="archived">
-      <span class="item-link">Cloud Software Group -- NetScaler Version 13.1 Build 37.201</span>
-      <span class="item-meta">Archived</span>
+    <div class="item-row" data-source="niap-pcl" data-kind="new">
+      <span class="item-link">Apple Inc. -- Apple iPadOS 26: iPad</span>
+      <span class="item-meta">2026-12-03</span>
     </div>
     
-    <div class="item-sub">CPP_ND_V2.2E</div>
+    <div class="item-sub">MOD_BT_V1.0, PKG_TLS_V1.1, MOD_MDM_AGENT_V1.0, MOD_WLANC_v1.0, PP_MDF_V3.3, MOD_CPP_BIO_V1.1, MOD_VPNC_V2.5</div>
+    
     
     
     
@@ -590,14 +536,30 @@
 <div class="section-group">
   <div class="section-label">CSfC</div>
   <!-- CSfC Components, Announcements, and Selection Documents -->
-<div class="card " id="sec-csfc" data-has-changes="0">
+<div class="card card-updated" id="sec-csfc" data-has-changes="2">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>CSfC Components &amp; Announcements</span>
-    <span class="card-count">0 updates</span>
-    <span class="toggle-icon">&#9658;</span>
+    <span class="card-count">2 updates</span>
+    <span class="toggle-icon">&#9660;</span>
   </div>
-  <div class="card-body collapsed">
+  <div class="card-body ">
     
+    
+      
+        
+        
+        
+        <div class="item-row" data-source="csfc" data-kind="updated">
+          <a class="item-link" href="https://www.niap-ccevs.org/products/11507" target="_blank">IPsec VPN Gateway | Cisco | ESXi 7.0 and Cisco USC-C and E series (ASAv5, ASAv10, ASAv30, ASAv50, ASAv100 running on VMware ESXi 7.0 on Unified Computing System (UCS) UCSC-C220-M5, UCSC-C240-M5, UCSC-C480-M5, UCSC-C220-M6, UCSC-C225-M6, UCSC-C240-M6, UCSC-C220-M7, UCSC-C240-M7, and UCS-E1100D-M6), as detailed in VID 11507 | ASAv 9.20 | NIAP Validation Completed (at Gossamer) | 2025.01.06 | CSfC solution owners should deploy this component on ESXi 8.0 (VID 11533) and submit a deviation request for the applicable NIAP-evaluated configuration Product Selection Capability Package requirement.</a>
+          <span class="item-meta">component updated</span>
+        </div>
+        
+        <div class="item-row" data-source="csfc" data-kind="updated">
+          <a class="item-link" href="https://www.niap-ccevs.org/products/11553" target="_blank">End User Device / Mobile Platform | Honeywell | Mobility Edge Mobile Computer CT47, as detailed in VID 11553 | Android 13 | NIAP Validation Completed (at Gossamer) | 2025.04.07 | </a>
+          <span class="item-meta">component updated</span>
+        </div>
+        
+      
     
     
       
@@ -606,7 +568,7 @@
     
       
     
-    <p class="no-change">No changes detected. <span class="last-active">(last: 2026-12-02)</span></p>
+    
   </div>
 </div>
 </div>
@@ -627,7 +589,7 @@
       
         
         <div class="item-row" data-source="ietf-cnsa" data-kind="updated">
-          <a class="item-link" href="https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/" target="_blank">Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for Certificates and Certificate Revocation Lists</a>
+          <a class="item-link" href="https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/" target="_blank">Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH</a>
           <span class="item-meta">07 &rarr; 08</span>
         </div>
         
@@ -709,34 +671,16 @@
 <div class="section-group">
   <div class="section-label">CCTL</div>
   <!-- CCTL Updates -->
-<div class="card card-new" id="sec-cctl" data-has-changes="1">
+<div class="card " id="sec-cctl" data-has-changes="0">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>CCTL Updates</span>
-    <span class="card-count">1 new item</span>
+    <span class="card-count">0 new items</span>
     </span>
     <span class="toggle-icon collapsed">▼</span>
   </div>
-  <div class="card-body ">
+  <div class="card-body collapsed">
     
-    
-    <div class="lab-row">
-      <div class="lab-hdr" onclick="toggleLab(this)">
-        <span class="lab-name">atsec</span>
-        <span class="lab-cnt">1 item</span>
-        <span class="lab-toggle">▼</span>
-      </div>
-      <div class="lab-body collapsed">
-        
-        <div class="item-row" data-source="cctl" data-kind="new">
-          <a class="item-link" href="https://www.atsec.com/atsec-issues-its-first-high-assurance-eucc-certificate/" target="_blank">atsec Issues its First High Assurance EUCC Certificate</a>
-          <span class="item-meta"></span>
-        </div>
-        
-      </div>
-    </div>
-    
-    
-    
+    <p class="no-change">No new items. <span class="last-active">Last: 2026-12-03</span></p>
   </div>
 </div>
 </div>      
@@ -779,7 +723,7 @@
 <div class="card card-new" id="sec-history" data-has-changes="1">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>Change History</span>
-    <span class="card-count">46 events</span>
+    <span class="card-count">50 events</span>
     <span class="toggle-icon">▼</span>
   </div>
   <div class="card-body">
@@ -797,6 +741,61 @@
       div>
     <div class="timeline" id="history-timeline">
     
+      
+      <div class="tl-entry" data-cat="pcl_cert">
+        <div class="tl-date">2026-12-04</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge new">new</span>
+            <a href="https://www.niap-ccevs.org/products/11697" target="_blank">Apple Inc. — Apple iOS 26: iPhone</a>
+          </div>
+          <div class="tl-detail">Certified 2026-12-03 · atsec information security corporation · MOD_BT_V1.0, PKG_TLS_V1.1, MOD_MDM_AGENT_V1.0, MOD_WLANC_v1.0, PP_MDF_V3.3, MOD_CPP_BIO_V1.1, MOD_VPNC_V2.5</div>
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="pcl_cert">
+        <div class="tl-date">2026-12-04</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge new">new</span>
+            <a href="https://www.niap-ccevs.org/products/11698" target="_blank">Apple Inc. — Apple iPadOS 26: iPad</a>
+          </div>
+          <div class="tl-detail">Certified 2026-12-03 · atsec information security corporation · MOD_BT_V1.0, PKG_TLS_V1.1, MOD_MDM_AGENT_V1.0, MOD_WLANC_v1.0, PP_MDF_V3.3, MOD_CPP_BIO_V1.1, MOD_VPNC_V2.5</div>
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="csfc_change">
+        <div class="tl-date">2026-12-04</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge updated">updated</span>
+            <a href="https://www.niap-ccevs.org/products/11507" target="_blank">CSfC Component updated: IPsec VPN Gateway | Cisco | ESXi 7.0 and Cisco USC-C and E series (ASAv5, ASAv10</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="csfc_change">
+        <div class="tl-date">2026-12-04</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge updated">updated</span>
+            <a href="https://www.niap-ccevs.org/products/11553" target="_blank">CSfC Component updated: End User Device / Mobile Platform | Honeywell | Mobility Edge Mobile Computer CT</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="pp_new">
+        <div class="tl-date">2026-12-04</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge updated">updated</span>
+            <a href="https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/" target="_blank">IETF CNSA updated: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH</a>
+          </div>
+          <div class="tl-detail">revision, expires, content_sha256</div>
+        </div>
+      </div>
       
       <div class="tl-entry" data-cat="cisco_cert">
         <div class="tl-date">2026-12-03</div>
@@ -1293,17 +1292,6 @@
         </div>
       </div>
       
-      <div class="tl-entry" data-cat="niap_news">
-        <div class="tl-date">2026-11-03</div>
-        <div class="tl-body">
-          <div class="tl-title">
-            <span class="tl-badge new">new</span>
-            <a href="https://www.niap-ccevs.org/labgrams/127" target="_blank">NIAP News added: NIAP Policy #17 - CONTINUOUS MONITORING</a>
-          </div>
-          
-        </div>
-      </div>
-      
     
     </div>
   </div>
@@ -1314,7 +1302,7 @@
 </div><!-- /main-content -->
 <footer>
   <span>CC Pulse &middot; Auto-refreshes daily (01:00 EST) &middot; NIAP, CSfC, CC Portal, NATO NIAPCL, EUCC / ENISA</span>
-  <span>Last run: 2026-12-03 01:03 ET</span>
+  <span>Last run: 2026-12-04 09:11 ET</span>
 </footer>
 
 <script>

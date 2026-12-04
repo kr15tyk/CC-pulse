@@ -2,14 +2,8 @@
 <rss version="2.0"><channel>
 <title>CC Pulse</title>
 <link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link>
-<description>Common Criteria monitoring - 2026-12-03 01:03 ET</description>
-<item><title>[atsec] atsec Issues its First High Assurance EUCC Certificate</title><link>https://www.atsec.com/atsec-issues-its-first-high-assurance-eucc-certificate/</link><description></description></item>
-<item><title>IETF CNSA Updated: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for Certificates and Certificate Revocation Lists</title><link>https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/</link><description>revision, expires, content_sha256</description></item>
-<item><title>ALERT: CCTL Labs – atsec Issues its First High Assurance EUCC Certificate</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: alert | Keywords: EUCC</description></item>
-<item><title>ALERT: CISA News – Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: advisory | Keywords: post-quantum</description></item>
-<item><title>ALERT: NSA Press Releases – NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: advisory | Keywords: CNSA, CNSA 2.0, post-quantum, quantum-resistant, PQC</description></item>
-<item><title>ALERT: NSA Press Releases – Joint Statement from ONCD, NSA, and CISA on Recent Advances in Cryptographic and  Cybersecurity Capabilities</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: advisory | Keywords: post-quantum</description></item>
-<item><title>ALERT: NSA Press Releases – NSA Joins ASD’s ACSC and CISA to Provide Practical Questions to Evaluate Third-Party Readiness for Post-Quantum Cryptography</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: advisory | Keywords: post-quantum, PQC</description></item>
-<item><title>ALERT: NSA Press Releases – NSA Announces Post-Quantum Cryptography Measures to Safeguard National Security Systems Against Quantum Computing Threats</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: advisory | Keywords: post-quantum, quantum-resistant</description></item>
-<item><title>ALERT: IETF CNSA – Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for Certificates and Certificate Revocation Lists</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: updated | Keywords: CNSA, PQC</description></item>
+<description>Common Criteria monitoring - 2026-12-04 09:11 ET</description>
+<item><title>IETF CNSA Updated: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH</title><link>https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/</link><description>revision, expires, content_sha256</description></item>
+<item><title>ALERT: CSfC Components List – IPsec VPN Gateway | Cisco | ESXi 7.0 and Cisco USC-C and E series (ASAv5, ASAv10, ASAv30, ASAv50, ASAv100 running on VMw…</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: updated | Keywords: CSfC, cisco</description></item>
+<item><title>ALERT: IETF CNSA – Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: updated | Keywords: CNSA, PQC</description></item>
 </channel></rss>
