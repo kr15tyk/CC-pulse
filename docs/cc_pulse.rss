@@ -2,8 +2,13 @@
 <rss version="2.0"><channel>
 <title>CC Pulse</title>
 <link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link>
-<description>Common Criteria monitoring - 2026-12-04 09:11 ET</description>
-<item><title>IETF CNSA Updated: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH</title><link>https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/</link><description>revision, expires, content_sha256</description></item>
-<item><title>ALERT: CSfC Components List – IPsec VPN Gateway | Cisco | ESXi 7.0 and Cisco USC-C and E series (ASAv5, ASAv10, ASAv30, ASAv50, ASAv100 running on VMw…</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: updated | Keywords: CSfC, cisco</description></item>
-<item><title>ALERT: IETF CNSA – Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: updated | Keywords: CNSA, PQC</description></item>
+<description>Common Criteria monitoring - 2026-12-05 10:00 ET</description>
+<item><title>CSfC Component Added: Traffic Filtering Firewall | HPE Aruba Networking | Aruba Gateways and Mobility </title><link>https://www.niap-ccevs.org/Products/11646</link><description>CSfC apl item added.</description></item>
+<item><title>CSfC Component Added: WLAN Access System | HPE Aruba Networking | Aruba Gateways and Mobility Controll</title><link>https://www.niap-ccevs.org/Products/11646</link><description>CSfC apl item added.</description></item>
+<item><title>CSfC Component Removed: IPS | SonicWall | TZ, NSa, NSsp, and NSv Appliances, as detailed in VID 11473 | </title><link>https://www.niap-ccevs.org/Products/11473</link><description>CSfC apl item removed.</description></item>
+<item><title>CSfC Component Removed: IPsec VPN Gateway | SonicWall | TZ, NSa, NSsp, and NSv Appliances, as detailed i</title><link>https://www.niap-ccevs.org/Products/11473</link><description>CSfC apl item removed.</description></item>
+<item><title>CSfC Component Removed: Traffic Filtering Firewall | SonicWall | TZ, NSa, NSsp, and NSv Appliances, as d</title><link>https://www.niap-ccevs.org/Products/11473</link><description>CSfC apl item removed.</description></item>
+<item><title>CSfC Component Removed: IPS | SonicWall | SonicWall OS/X v7.0.1 with VPN and IPS on NSsp 15700 as detail</title><link>https://www.niap-ccevs.org/products/11528</link><description>CSfC apl item removed.</description></item>
+<item><title>CSfC Component Removed: IPsec VPN Gateway | SonicWall | NSsp 15700, as detailed in VID 11528 | OS/X v7.0</title><link>https://www.niap-ccevs.org/products/11528</link><description>CSfC apl item removed.</description></item>
+<item><title>CSfC Component Removed: Traffic Filtering Firewall | SonicWall | SonicWall OS/X v7.0.1 with VPN and IPS </title><link>https://www.niap-ccevs.org/products/11528</link><description>CSfC apl item removed.</description></item>
 </channel></rss>
