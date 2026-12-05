@@ -1,0 +1,477 @@
+{
+  "period_start": "2026-12-04T14:11:13.610375+00:00",
+  "period_end": "2026-12-05T15:00:38.234263+00:00",
+  "niap": {
+    "pps": {
+      "added": [],
+      "removed": [],
+      "sunset_changes": [],
+      "status_changes": [],
+      "revised": [],
+      "content_changes": []
+    },
+    "tds": {
+      "added": [],
+      "removed": []
+    },
+    "cisco_ndcpp": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "pcl_all": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "in_evaluation": {
+      "added": [],
+      "removed": [],
+      "current_count": 33
+    },
+    "news": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "events": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "policies": {
+      "added": [],
+      "revised": [],
+      "archived": [],
+      "reactivated": [],
+      "removed": []
+    }
+  },
+  "cc_portal": {
+    "news": {
+      "added": []
+    },
+    "pps": {
+      "added": []
+    },
+    "products": {
+      "added": []
+    }
+  },
+  "cctl_labs": {},
+  "csfc": {
+    "pages": {
+      "apl": {
+        "added": [
+          {
+            "name": "Aruba\u00a0Gateways and Mobility Controllers",
+            "type": "Traffic Filtering Firewall",
+            "vendor": "HPE Aruba Networking",
+            "link": "https://www.niap-ccevs.org/Products/11646",
+            "href": "https://www.niap-ccevs.org/Products/11646",
+            "raw_text": "Traffic Filtering Firewall | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | ",
+            "text": "Traffic Filtering Firewall | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | ",
+            "content_sha256": "4f3eaa25da5c7f102a8713fedd273a7fb1ae90e19940d6736db90aa50ab4bd5a"
+          },
+          {
+            "name": "Aruba\u00a0Gateways and Mobility Controllers",
+            "type": "WLAN Access System",
+            "vendor": "HPE Aruba Networking",
+            "link": "https://www.niap-ccevs.org/Products/11646",
+            "href": "https://www.niap-ccevs.org/Products/11646",
+            "raw_text": "WLAN Access System | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | ",
+            "text": "WLAN Access System | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | ",
+            "content_sha256": "aea96ccbf5b72e06d0177f88f68b149c611ee84608476d522fe5242474f44e4b"
+          }
+        ],
+        "removed": [
+          {
+            "name": "TZ, NSa, NSsp, and NSv Appliances, as detailed in VID 11473",
+            "type": "IPS",
+            "vendor": "SonicWall",
+            "link": "https://www.niap-ccevs.org/Products/11473",
+            "href": "https://www.niap-ccevs.org/Products/11473",
+            "raw_text": "IPS | SonicWall | TZ, NSa, NSsp, and NSv Appliances, as detailed in VID 11473 | Sonic OS/X v7.0.1 | NIAP Validation Completed (at Acumen) | 2025.01.08 | ",
+            "text": "IPS | SonicWall | TZ, NSa, NSsp, and NSv Appliances, as detailed in VID 11473 | Sonic OS/X v7.0.1 | NIAP Validation Completed (at Acumen) | 2025.01.08 | ",
+            "content_sha256": "feb871ea94be7d38c929ec1d65dc425aabc40580cdef7e16e57a746fbf51e6ef"
+          },
+          {
+            "name": "TZ, NSa, NSsp, and NSv Appliances, as detailed in VID 11473",
+            "type": "IPsec VPN Gateway",
+            "vendor": "SonicWall",
+            "link": "https://www.niap-ccevs.org/Products/11473",
+            "href": "https://www.niap-ccevs.org/Products/11473",
+            "raw_text": "IPsec VPN Gateway | SonicWall | TZ, NSa, NSsp, and NSv Appliances, as detailed in VID 11473 | Sonic OS/X v7.0.1 | NIAP Validation Completed (at Acumen) | 2025.01.08 | ",
+            "text": "IPsec VPN Gateway | SonicWall | TZ, NSa, NSsp, and NSv Appliances, as detailed in VID 11473 | Sonic OS/X v7.0.1 | NIAP Validation Completed (at Acumen) | 2025.01.08 | ",
+            "content_sha256": "8a97d97380f17faae10d0db3c29df76ebc81a8178b7d77203f4e262ab9036b6b"
+          },
+          {
+            "name": "TZ, NSa, NSsp, and NSv Appliances, as detailed in VID 11473",
+            "type": "Traffic Filtering Firewall",
+            "vendor": "SonicWall",
+            "link": "https://www.niap-ccevs.org/Products/11473",
+            "href": "https://www.niap-ccevs.org/Products/11473",
+            "raw_text": "Traffic Filtering Firewall | SonicWall | TZ, NSa, NSsp, and NSv Appliances, as detailed in VID 11473 | Sonic OS/X v7.0.1 | NIAP Validation Completed (at Acumen) | 2025.01.08 | ",
+            "text": "Traffic Filtering Firewall | SonicWall | TZ, NSa, NSsp, and NSv Appliances, as detailed in VID 11473 | Sonic OS/X v7.0.1 | NIAP Validation Completed (at Acumen) | 2025.01.08 | ",
+            "content_sha256": "daddcb362cfa18de591bcadc388398b68cbd3e1ca00c4627e4c53d7f3fdaf4ff"
+          },
+          {
+            "name": "SonicWall OS/X v7.0.1 with VPN and IPS on NSsp 15700 as detailed in VID\u00a011528",
+            "type": "IPS",
+            "vendor": "SonicWall",
+            "link": "https://www.niap-ccevs.org/products/11528",
+            "href": "https://www.niap-ccevs.org/products/11528",
+            "raw_text": "IPS | SonicWall | SonicWall OS/X v7.0.1 with VPN and IPS on NSsp 15700 as detailed in VID\u00a011528 | Sonic\u00a0OS/X v7.0.1 | NIAP Validation Completed (at Acumen) | 2025.04.25 | ",
+            "text": "IPS | SonicWall | SonicWall OS/X v7.0.1 with VPN and IPS on NSsp 15700 as detailed in VID\u00a011528 | Sonic\u00a0OS/X v7.0.1 | NIAP Validation Completed (at Acumen) | 2025.04.25 | ",
+            "content_sha256": "497e73a394824f2237ff380105fb761cd58e503069ffbc5c1599291d025b60d3"
+          },
+          {
+            "name": "NSsp\u00a015700, as detailed in VID 11528",
+            "type": "IPsec VPN Gateway",
+            "vendor": "SonicWall",
+            "link": "https://www.niap-ccevs.org/products/11528",
+            "href": "https://www.niap-ccevs.org/products/11528",
+            "raw_text": "IPsec VPN Gateway | SonicWall | NSsp\u00a015700, as detailed in VID 11528 | OS/X v7.0.1 | NIAP Validation Completed (at Acumen Security) | 2025.04.25 | ",
+            "text": "IPsec VPN Gateway | SonicWall | NSsp\u00a015700, as detailed in VID 11528 | OS/X v7.0.1 | NIAP Validation Completed (at Acumen Security) | 2025.04.25 | ",
+            "content_sha256": "404536b9e28439bda21a0923c4e66bc3c3f421568f83b0913da4a6e8a0f4691a"
+          },
+          {
+            "name": "SonicWall OS/X v7.0.1 with VPN and IPS on NSsp 15700, as detailed in VID\u00a011528",
+            "type": "Traffic Filtering Firewall",
+            "vendor": "SonicWall",
+            "link": "https://www.niap-ccevs.org/products/11528",
+            "href": "https://www.niap-ccevs.org/products/11528",
+            "raw_text": "Traffic Filtering Firewall | SonicWall | SonicWall OS/X v7.0.1 with VPN and IPS on NSsp 15700, as detailed in VID\u00a011528 | Sonic\u00a0OS/X v7.0.1 | NIAP Validation Completed (at Acumen) | 2025.04.25 | ",
+            "text": "Traffic Filtering Firewall | SonicWall | SonicWall OS/X v7.0.1 with VPN and IPS on NSsp 15700, as detailed in VID\u00a011528 | Sonic\u00a0OS/X v7.0.1 | NIAP Validation Completed (at Acumen) | 2025.04.25 | ",
+            "content_sha256": "411a465405f7835d9c98cef5ee3da2d5df00abb5aac0d69e6013ea322bdf609b"
+          }
+        ],
+        "updated": []
+      }
+    },
+    "selection_links": {},
+    "documents": {
+      "added": [],
+      "removed": [],
+      "updated": []
+    },
+    "feeds": {
+      "CISA Alerts": [
+        {
+          "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+          "link": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "summary": "<div class=\"OutlineElement Ltr SCXW1462417 BCX8\">\n<p>CISA has added three new vulnerabilities to its <a class=\"Hyperlink SCXW1462417 BCX8\" href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\" rel=\"noreferrer noopener\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p>\n<div class=\"ListContainerWrapper SCXW129498037 BCX8\">\n<ul>\n<li>\n<div class=\"ListContainerWrapper SCXW233858518 BCX8\">\n<p lang=\"EN-US\"><a class=\"Hyperlink SCXW233858518 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-80325\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-80325</u></a> Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability</p>\n</div>\n</li>\n<li>\n<div class=\"ListContainerWrapper SCXW233858518 BCX8\">\n<p lang=\"EN-US\"><a class=\"Hyperlink SCXW233858518 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-80326\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-80326</u></a> Ping Identity PingIDM Improper Preservation of Permissions Vulnerability</p>\n</div>\n</li>\n<li>\n<div class=\"ListContainerWrapper SCXW233858518 BCX8\">\n<p lang=\"EN-US\"><a class=\"Hyperlink SCXW233858518 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-139934\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-139934</u></a> Microsoft Azure API Management Incorrect Authorization Vulnerability</p>\n</div>\n</li>\n</ul>\n<p>These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.</p>\n</div>\n</div>\n<div class=\"OutlineElement Ltr SCXW1462417 BCX8\">\n<p><a class=\"Hyperlink SCXW1462417 BCX8\" href=\"https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk\" rel=\"noreferrer noopener\"><u>Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk</u></a> establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA\u2019s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW1462417 BCX8\">\n<p>While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of <a class=\"Hyperlink SCXW1462417 BCX8\" href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\" rel=\"noreferrer noopener\"><u>KEV Catalog vulnerabilities</u></a>. CISA will continue to add vulnerabilities to the catalog that meet the <a class=\"Hyperlink SCXW1462417 BCX8\" href=\"https://www.cisa.gov/known-exploited-vulnerabilities\" rel=\"noreferrer noopener\"><u>specified criteria</u></a>.</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW1462417 BCX8\">\n<p>Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA\u2019s <a class=\"Hyperlink SCXW1462417 BCX8\" href=\"https://cisasurvey.gov1.qualtrics.com/jfe/form/SV_1Zwu52kgK2OYf3w\" rel=\"noreferrer noopener\" target=\"_blank\"><u>KEV Nomination Form</u></a>. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.</p>\n</div>",
+          "published": "Fri, 04 Dec 26 12:00:00 +0000",
+          "id": "/node/25885",
+          "_category": "CISA"
+        }
+      ]
+    }
+  },
+  "cc_crypto": {
+    "pages": {}
+  },
+  "nato": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "eucc": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "nd_itc": {
+    "nit_rfis": {
+      "added": [],
+      "status_changes": [],
+      "revised": [],
+      "newly_archived": []
+    },
+    "awl": {
+      "added": [],
+      "removed": [],
+      "version_changes": [],
+      "list_updates": []
+    },
+    "baseline_reset": false,
+    "collection_failure": false
+  },
+  "ietf_cnsa": {
+    "added": [],
+    "removed": [],
+    "updated": [],
+    "rfc9846_adoption": []
+  },
+  "ieee_pqc": {
+    "added": [],
+    "removed": [],
+    "updated": []
+  },
+  "source_health": {
+    "niap": {
+      "label": "NIAP",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "PCL products",
+          "observed": 1775,
+          "minimum": 50
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 272,
+          "minimum": 10
+        },
+        {
+          "name": "PQC PP file-version records",
+          "observed": 11,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "PQC PP full-content hashes",
+          "observed": 7,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-05T15:00:38.234263+00:00",
+      "subcollections": {
+        "news": {
+          "label": "News announcements",
+          "status": "healthy",
+          "observed": 360,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "events": {
+          "label": "Events",
+          "status": "healthy",
+          "observed": 0,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "policies": {
+          "label": "Policy letters",
+          "status": "healthy",
+          "observed": 40,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        }
+      }
+    },
+    "cc_portal": {
+      "label": "CC Portal",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "news items",
+          "observed": 179,
+          "minimum": 1
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 290,
+          "minimum": 100
+        },
+        {
+          "name": "certified products",
+          "observed": 1759,
+          "minimum": 500
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-05T15:00:38.234263+00:00"
+    },
+    "cctl_labs": {
+      "label": "CCTL Labs",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "lab feed items",
+          "observed": 19,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-05T15:00:38.234263+00:00"
+    },
+    "csfc": {
+      "label": "CSfC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "APL items",
+          "observed": 108,
+          "minimum": 5
+        },
+        {
+          "name": "announcements",
+          "observed": 8,
+          "minimum": 1
+        },
+        {
+          "name": "tracked capability packages",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "capability-package hashes",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-05T15:00:38.234263+00:00",
+      "feeds": {
+        "NSA News": {
+          "label": "NSA News",
+          "status": "healthy",
+          "observed": 20,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "NSA Press Releases": {
+          "label": "NSA Press Releases",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA News": {
+          "label": "CISA News",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA Alerts": {
+          "label": "CISA Alerts",
+          "status": "healthy",
+          "observed": 30,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "DISA STIGs & APL News": {
+          "label": "DISA STIGs & APL News",
+          "status": "failed",
+          "observed": 0,
+          "consecutive_failures": 2,
+          "using_last_known_good": false,
+          "detail": "returned 0 items; minimum expected 1"
+        }
+      }
+    },
+    "cc_crypto": {
+      "label": "CC Crypto",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "publications",
+          "observed": 118,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-05T15:00:38.234263+00:00"
+    },
+    "nato": {
+      "label": "NATO NIAPCL",
+      "status": "stale",
+      "mode": "manual",
+      "checks": [],
+      "captured_at": "",
+      "consecutive_failures": 2,
+      "using_last_known_good": true,
+      "detail": "manual baseline (40 Cisco product(s)); no manual capture date recorded; older than 14 days, submit a new capture via the NATO Cisco Baseline Update issue form",
+      "checked_at": "2026-12-05T15:00:38.234263+00:00"
+    },
+    "eucc": {
+      "label": "EUCC / ENISA",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "certificates",
+          "observed": 138,
+          "minimum": 100
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-05T15:00:38.234263+00:00"
+    },
+    "nd_itc": {
+      "label": "ND-iTC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "NIT RFIs",
+          "observed": 32,
+          "minimum": 5
+        },
+        {
+          "name": "Allowed-With entries",
+          "observed": 28,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-05T15:00:38.234263+00:00"
+    },
+    "ietf_cnsa": {
+      "label": "IETF CNSA 2.0",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "CNSA profile/RFC records",
+          "observed": 5,
+          "minimum": 5
+        },
+        {
+          "name": "CNSA full-text hashes",
+          "observed": 5,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-05T15:00:38.234263+00:00"
+    },
+    "ieee_pqc": {
+      "label": "IEEE 802.11bt",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "P802.11bt project records",
+          "observed": 1,
+          "minimum": 1
+        },
+        {
+          "name": "P802.11bt timeline hashes",
+          "observed": 1,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-05T15:00:38.234263+00:00"
+    }
+  },
+  "alerts": []
+}
