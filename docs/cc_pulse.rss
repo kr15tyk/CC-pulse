@@ -2,13 +2,6 @@
 <rss version="2.0"><channel>
 <title>CC Pulse</title>
 <link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link>
-<description>Common Criteria monitoring - 2026-12-05 10:00 ET</description>
-<item><title>CSfC Component Added: Traffic Filtering Firewall | HPE Aruba Networking | Aruba Gateways and Mobility </title><link>https://www.niap-ccevs.org/Products/11646</link><description>CSfC apl item added.</description></item>
-<item><title>CSfC Component Added: WLAN Access System | HPE Aruba Networking | Aruba Gateways and Mobility Controll</title><link>https://www.niap-ccevs.org/Products/11646</link><description>CSfC apl item added.</description></item>
-<item><title>CSfC Component Removed: IPS | SonicWall | TZ, NSa, NSsp, and NSv Appliances, as detailed in VID 11473 | </title><link>https://www.niap-ccevs.org/Products/11473</link><description>CSfC apl item removed.</description></item>
-<item><title>CSfC Component Removed: IPsec VPN Gateway | SonicWall | TZ, NSa, NSsp, and NSv Appliances, as detailed i</title><link>https://www.niap-ccevs.org/Products/11473</link><description>CSfC apl item removed.</description></item>
-<item><title>CSfC Component Removed: Traffic Filtering Firewall | SonicWall | TZ, NSa, NSsp, and NSv Appliances, as d</title><link>https://www.niap-ccevs.org/Products/11473</link><description>CSfC apl item removed.</description></item>
-<item><title>CSfC Component Removed: IPS | SonicWall | SonicWall OS/X v7.0.1 with VPN and IPS on NSsp 15700 as detail</title><link>https://www.niap-ccevs.org/products/11528</link><description>CSfC apl item removed.</description></item>
-<item><title>CSfC Component Removed: IPsec VPN Gateway | SonicWall | NSsp 15700, as detailed in VID 11528 | OS/X v7.0</title><link>https://www.niap-ccevs.org/products/11528</link><description>CSfC apl item removed.</description></item>
-<item><title>CSfC Component Removed: Traffic Filtering Firewall | SonicWall | SonicWall OS/X v7.0.1 with VPN and IPS </title><link>https://www.niap-ccevs.org/products/11528</link><description>CSfC apl item removed.</description></item>
+<description>Common Criteria monitoring - 2026-12-06 10:09 ET</description>
+
 </channel></rss>
