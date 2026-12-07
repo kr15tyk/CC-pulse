@@ -179,7 +179,7 @@
   <span class="nav-title">CC Pulse Dashboard</span>
   <span class="nav-spacer"></span>
   <div class="ham-wrap">
-    <span class="nav-meta">Last run: 2026-12-06 10:09 ET</span>
+    <span class="nav-meta">Last run: 2026-12-07 13:06 ET</span>
     <button class="ham-btn" id="ham-btn" onclick="toggleHamMenu()" aria-expanded="false" aria-haspopup="true" title="Open menu">&#9776;</button>
     <div class="ham-menu" id="ham-menu" role="menu">
       <a class="ham-item" href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" role="menuitem"><span class="ham-icon">&#127968;</span>Home</a>
@@ -279,19 +279,19 @@
       <div class="stat-lbl">NATO NIAPCL</div>
     </a></div>
     <div class="stat"><a href="#sec-cctl" onclick="navigateTo('sec-cctl');return false;">
-      <div class="stat-num ">0</div>
+      <div class="stat-num active-num">1</div>
       <div class="stat-lbl">CCTL Updates</div>
     </a></div>
     <div class="stat"><a href="#sec-eucc-req" onclick="navigateTo('sec-eucc-req');return false;">
-      <div class="stat-num ">0</div>
+      <div class="stat-num active-num">6</div>
       <div class="stat-lbl">EUCC Changes</div>
     </a></div>
     <div class="stat"><a href="#sec-ietf-cnsa" onclick="navigateTo('sec-ietf-cnsa');return false;">
-      <div class="stat-num ">0</div>
+      <div class="stat-num active-num">3</div>
       <div class="stat-lbl">CNSA / PQC Standards</div>
     </a></div>
     <div class="stat"><a href="#sec-alerts" onclick="navigateTo('sec-alerts');return false;">
-      <div class="stat-num ">0</div>
+      <div class="stat-num alert-num">3</div>
       <div class="stat-lbl">Alerts</div>
     </a></div>
   </div>
@@ -316,6 +316,46 @@
       
       
 <!-- Alerts -->
+
+<div class="section-group">
+<div class="card card-alert" id="sec-alerts">
+  <div class="card-hdr" onclick="toggleCard(this)">
+    <span>Alerts</span>
+    <span class="card-count">3 alerts</span>
+    <span class="toggle-icon">&#9660;</span>
+  </div>
+  <div class="card-body">
+    <div class="alert-monitoring">FIPS 186-4, FIPS 186-5, NDcPP, CPP_ND, TLS 1.3, SSH, PP-Module_VPN, PP-Module_WLAN, CNSA 2.0, ML-KEM, ML-DSA, SLH-DSA, post-quantum, RFC 9846, 802.11bt, labgram, valgram, emergency, CSfC, Commercial Solutions for Classified, CSfC APL, CSfC component selections, NSA CSfC, NATO NIAPC, NIAPCL, EUCC, ENISA, CCDB-018, Crypto Catalog, cryptography working group, Specification of Functional Requirements for Cryptography, FCS_CKM, FCS_COP, FCS_RBG</div>
+    
+        <div class="item-row alert-item" data-alert-key="IETF CNSA-Commercial_National_Security_Algorithm_(CNSA)_Suite_2.0_Profile_for_Certificates_and_Certificate_Revocation_Lists" data-tab="us">
+          
+          <a class="item-link" href="https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/" target="_blank">IETF CNSA: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for Certificates and Certificate Revocation Lists</a>
+          
+          <span class="item-meta">updated &middot; CNSA, PQC</span>
+          <div class="item-sub">IETF CNSA profile metadata or full text changed: states</div>
+          <button class="dismiss-btn" onclick="dismissAlert(this)" title="Mark as seen">&#10003; Seen</button>
+        </div>
+        
+        <div class="item-row alert-item" data-alert-key="IETF CNSA-Commercial_National_Security_Algorithm_(CNSA)_Suite_2.0_Profile_for_TLS_1.3" data-tab="us">
+          
+          <a class="item-link" href="https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/" target="_blank">IETF CNSA: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3</a>
+          
+          <span class="item-meta">updated &middot; CNSA, PQC</span>
+          <div class="item-sub">IETF CNSA profile metadata or full text changed: revision, expires, states, content_sha256, references_rfc8446, references_rfc9846</div>
+          <button class="dismiss-btn" onclick="dismissAlert(this)" title="Mark as seen">&#10003; Seen</button>
+        </div>
+        
+        <div class="item-row alert-item" data-alert-key="IETF CNSA TLS-RFC_9846_adopted_by_the_CNSA_2.0_TLS_profile" data-tab="us">
+          
+          <a class="item-link" href="https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/" target="_blank">IETF CNSA TLS: RFC 9846 adopted by the CNSA 2.0 TLS profile</a>
+          
+          <span class="item-meta">rfc_transition &middot; CNSA, RFC 9846, TLS</span>
+          <div class="item-sub">TLS CNSA profile replaced RFC 8446 with RFC 9846</div>
+          <button class="dismiss-btn" onclick="dismissAlert(this)" title="Mark as seen">&#10003; Seen</button>
+        </div>
+        
+  </div>
+</div>
 
 <div class="tab-nav" id="region-tabs">
         <button class="tab-btn active" data-tab="us" onclick="switchTab(this)">&#127482;&#127480; US (NIAP / CSfC)</button>
@@ -498,22 +538,37 @@
 
 <div class="section-group">
   <div class="section-label">CNSA 2.0 &amp; Post-Quantum Standards</div>
-  <div class="card " id="sec-ietf-cnsa" data-has-changes="0">
+  <div class="card card-updated" id="sec-ietf-cnsa" data-has-changes="3">
     <div class="card-hdr" onclick="toggleCard(this)">
       <span>IETF CNSA 2.0 Profiles</span>
-      <span class="card-count">0 updates</span>
-      <span class="toggle-icon">&#9658;</span>
+      <span class="card-count">3 updates</span>
+      <span class="toggle-icon">&#9660;</span>
     </div>
-    <div class="card-body collapsed">
+    <div class="card-body ">
       
         
       
         
       
         
+        <div class="item-row" data-source="ietf-cnsa" data-kind="updated">
+          <a class="item-link" href="https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/" target="_blank">Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for Certificates and Certificate Revocation Lists</a>
+          <span class="item-meta">Sent to the RFC Editor</span>
+        </div>
+        
+        <div class="item-row" data-source="ietf-cnsa" data-kind="updated">
+          <a class="item-link" href="https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/" target="_blank">Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3</a>
+          <span class="item-meta">06 &rarr; 07</span>
+        </div>
+        
       
       
-      <p class="no-change">No changes detected.</p>
+      <div class="item-row" data-source="ietf-cnsa" data-kind="updated">
+        <a class="item-link" href="https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/" target="_blank">RFC 9846 adopted by the CNSA 2.0 TLS profile</a>
+        <span class="item-meta">RFC 8446 replaced</span>
+      </div>
+      
+      
     </div>
   </div>
 
@@ -589,16 +644,34 @@
 <div class="section-group">
   <div class="section-label">CCTL</div>
   <!-- CCTL Updates -->
-<div class="card " id="sec-cctl" data-has-changes="0">
+<div class="card card-new" id="sec-cctl" data-has-changes="1">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>CCTL Updates</span>
-    <span class="card-count">0 new items</span>
+    <span class="card-count">1 new item</span>
     </span>
     <span class="toggle-icon collapsed">▼</span>
   </div>
-  <div class="card-body collapsed">
+  <div class="card-body ">
     
-    <p class="no-change">No new items. <span class="last-active">Last: 2026-12-03</span></p>
+    
+    <div class="lab-row">
+      <div class="lab-hdr" onclick="toggleLab(this)">
+        <span class="lab-name">atsec</span>
+        <span class="lab-cnt">1 item</span>
+        <span class="lab-toggle">▼</span>
+      </div>
+      <div class="lab-body collapsed">
+        
+        <div class="item-row" data-source="cctl" data-kind="new">
+          <a class="item-link" href="https://www.atsec.com/from-certification-to-cyber-resilience/" target="_blank">From Certification to Cyber Resilience: How atsec Can Help</a>
+          <span class="item-meta"></span>
+        </div>
+        
+      </div>
+    </div>
+    
+    
+    
   </div>
 </div>
 </div>      
@@ -620,16 +693,48 @@
           </div>
         </div>
         <!-- EUCC Certificates -->
-        <div class="card " id="sec-eucc-certs" data-has-changes="0">
+        <div class="card card-new" id="sec-eucc-certs" data-has-changes="6">
           <div class="card-hdr" onclick="toggleCard(this)">
             <span>EUCC Certified Products</span>
-            <span class="card-count">0 new items</span>
-            <span class="toggle-icon">&#9658;</span>
+            <span class="card-count">6 new items</span>
+            <span class="toggle-icon">&#9660;</span>
           </div>
-          <div class="card-body collapsed">
+          <div class="card-body ">
             
             
-            <p class="no-change">No new EUCC certified products.</p>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500179-01-i-00_en" target="_blank">ID-A v1.1 on ID-One Cosmo XE, version 419261.417641/CXE R1</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500109-01_en" target="_blank">ID-One Cosmo XE, version 8A46C1</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500132-01_en" target="_blank">JSIGN4 on ST31P450 C03, version V1.0.4</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500108-01_en" target="_blank">ST54M with Random Number Generator Library version B01</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500107-01_en" target="_blank">ST54M version A01</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500178-01_en" target="_blank">ID-A v1.1 on ID-One Cosmo X, v1.1.1</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            
+            
           </div>
         </div>
       </div>
@@ -641,7 +746,7 @@
 <div class="card card-new" id="sec-history" data-has-changes="1">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>Change History</span>
-    <span class="card-count">53 events</span>
+    <span class="card-count">55 events</span>
     <span class="toggle-icon">▼</span>
   </div>
   <div class="card-body">
@@ -659,6 +764,28 @@
       div>
     <div class="timeline" id="history-timeline">
     
+      
+      <div class="tl-entry" data-cat="pp_new">
+        <div class="tl-date">2026-12-07</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge updated">updated</span>
+            <a href="https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/" target="_blank">IETF CNSA updated: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for Certificates and Certificate Revocation Lists</a>
+          </div>
+          <div class="tl-detail">states</div>
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="pp_new">
+        <div class="tl-date">2026-12-07</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge updated">updated</span>
+            <a href="https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/" target="_blank">IETF CNSA updated: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3</a>
+          </div>
+          <div class="tl-detail">revision, expires, states, content_sha256, references_rfc8446, references_rfc9846</div>
+        </div>
+      </div>
       
       <div class="tl-entry" data-cat="csfc_change">
         <div class="tl-date">2026-12-05</div>
@@ -1253,7 +1380,7 @@
 </div><!-- /main-content -->
 <footer>
   <span>CC Pulse &middot; Auto-refreshes daily (01:00 EST) &middot; NIAP, CSfC, CC Portal, NATO NIAPCL, EUCC / ENISA</span>
-  <span>Last run: 2026-12-06 10:09 ET</span>
+  <span>Last run: 2026-12-07 13:06 ET</span>
 </footer>
 
 <script>
