@@ -1,0 +1,667 @@
+{
+  "period_start": "2026-12-06T15:09:42.844042+00:00",
+  "period_end": "2026-12-07T18:06:27.479111+00:00",
+  "niap": {
+    "pps": {
+      "added": [],
+      "removed": [],
+      "sunset_changes": [],
+      "status_changes": [],
+      "revised": [],
+      "content_changes": []
+    },
+    "tds": {
+      "added": [],
+      "removed": []
+    },
+    "cisco_ndcpp": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "pcl_all": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "in_evaluation": {
+      "added": [],
+      "removed": [],
+      "current_count": 33
+    },
+    "news": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "events": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "policies": {
+      "added": [],
+      "revised": [],
+      "archived": [],
+      "reactivated": [],
+      "removed": []
+    }
+  },
+  "cc_portal": {
+    "news": {
+      "added": []
+    },
+    "pps": {
+      "added": []
+    },
+    "products": {
+      "added": []
+    }
+  },
+  "cctl_labs": {
+    "atsec": [
+      {
+        "title": "From Certification to Cyber Resilience: How atsec Can Help",
+        "link": "https://www.atsec.com/from-certification-to-cyber-resilience/",
+        "published": "",
+        "id": "https://www.atsec.com/from-certification-to-cyber-resilience/"
+      }
+    ]
+  },
+  "csfc": {
+    "pages": {},
+    "selection_links": {},
+    "documents": {
+      "added": [],
+      "removed": [],
+      "updated": []
+    },
+    "feeds": {}
+  },
+  "cc_crypto": {
+    "pages": {}
+  },
+  "nato": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "eucc": {
+    "pages": {
+      "certificates": {
+        "added": [
+          {
+            "name": "ID-A v1.1 on ID-One Cosmo XE, version 419261.417641/CXE R1",
+            "text": "ID-A v1.1 on ID-One Cosmo XE, version 419261.417641/CXE R1 | 2 November 2026 | The ID-A v1.1 Java Card eServices application on the ID-One Cosmo XE Global Platform Java Card operating system and Infineon SLC37 security controller.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500179-01-i-00_en",
+            "cert_date": "2026-11-02T12:00:00Z",
+            "description": "The ID-A v1.1 Java Card eServices application on the ID-One Cosmo XE Global Platform Java Card operating system and Infineon SLC37 security controller."
+          },
+          {
+            "name": "ID-One Cosmo XE, version 8A46C1",
+            "text": "ID-One Cosmo XE, version 8A46C1 | 7 September 2026 | A dual-interface Java Card platform based, compatible with multi-application ID-One Cosmo product family.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500109-01_en",
+            "cert_date": "2026-09-07T12:00:00Z",
+            "description": "A dual-interface Java Card platform based, compatible with multi-application ID-One Cosmo product family."
+          },
+          {
+            "name": "JSIGN4 on ST31P450 C03, version V1.0.4",
+            "text": "JSIGN4 on ST31P450 C03, version V1.0.4 | 31 August 2026 | A smartcard SW application implementing a Secure Signature-Creation Device with key generation (QSCD.,designed as a Java card applet integrated on STM Java Card platform",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500132-01_en",
+            "cert_date": "2026-08-31T12:00:00Z",
+            "description": "A smartcard SW application implementing a Secure Signature-Creation Device with key generation (QSCD.,designed as a Java card applet integrated on STM Java Card platform"
+          },
+          {
+            "name": "ST54M with Random Number Generator Library version B01",
+            "text": "ST54M with Random Number Generator Library version B01 | 26 August 2026 | The ST54M B01 is a serial access microcontroller designed for secure mobile applications.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500108-01_en",
+            "cert_date": "2026-08-26T12:00:00Z",
+            "description": "The ST54M B01 is a serial access microcontroller designed for secure mobile applications."
+          },
+          {
+            "name": "ST54M version A01",
+            "text": "ST54M version A01 | 26 August 2026 | The ST54M A01 is a serial access microcontroller designed for secure mobile applications.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500107-01_en",
+            "cert_date": "2026-08-26T12:00:00Z",
+            "description": "The ST54M A01 is a serial access microcontroller designed for secure mobile applications."
+          },
+          {
+            "name": "ID-A v1.1 on ID-One Cosmo X, v1.1.1",
+            "text": "ID-A v1.1 on ID-One Cosmo X, v1.1.1 | 26 July 2026 | The ID-A v1.1 Java Card eServices application on the ID-One Cosmo X Global Platform Java Card operating system and Infineon SLC37 security controller.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500178-01_en",
+            "cert_date": "2026-07-26T12:00:00Z",
+            "description": "The ID-A v1.1 Java Card eServices application on the ID-One Cosmo X Global Platform Java Card operating system and Infineon SLC37 security controller."
+          }
+        ],
+        "removed": []
+      }
+    },
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "nd_itc": {
+    "nit_rfis": {
+      "added": [],
+      "status_changes": [],
+      "revised": [],
+      "newly_archived": []
+    },
+    "awl": {
+      "added": [],
+      "removed": [],
+      "version_changes": [],
+      "list_updates": []
+    },
+    "baseline_reset": false,
+    "collection_failure": false
+  },
+  "ietf_cnsa": {
+    "added": [],
+    "removed": [],
+    "updated": [
+      {
+        "name": "draft-jenkins-cnsa2-pkix-profile",
+        "title": "Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for Certificates and Certificate Revocation Lists",
+        "revision": "08",
+        "expires": "2027-06-05T14:55:03Z",
+        "updated_at": "2026-12-07T14:24:29Z",
+        "rfc_number": null,
+        "document_url": "https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/",
+        "text_url": "https://www.ietf.org/archive/id/draft-jenkins-cnsa2-pkix-profile-08.txt",
+        "content_sha256": "dd4a5b2aa057e928cf27f61ca1c7eeb275562a914933e090cd45ec4ad1a17610",
+        "content_size": 23840,
+        "content_etag": "\"6b1030e7-5d20\"",
+        "content_last_modified": "Wed, 02 Dec 2026 14:53:27 GMT",
+        "states": [
+          {
+            "type": "draft",
+            "slug": "active",
+            "name": "Active"
+          },
+          {
+            "type": "draft-iana-action",
+            "slug": "noic",
+            "name": "No IANA Actions"
+          },
+          {
+            "type": "draft-iana-review",
+            "slug": "changed",
+            "name": "Version Changed - Review Needed"
+          },
+          {
+            "type": "draft-iesg",
+            "slug": "idexists",
+            "name": "I-D Exists"
+          },
+          {
+            "type": "draft-rfceditor",
+            "slug": "in_progress",
+            "name": "In Progress"
+          },
+          {
+            "type": "draft-stream-ise",
+            "slug": "rfc-edit",
+            "name": "Sent to the RFC Editor"
+          }
+        ],
+        "workflow_state": "Sent to the RFC Editor",
+        "references_rfc8446": false,
+        "references_rfc9846": false,
+        "cnsa_markers": [
+          "CNSA 2.0",
+          "LMS",
+          "ML-DSA",
+          "ML-KEM",
+          "XMSS",
+          "post-quantum"
+        ],
+        "relations": [],
+        "changed_fields": [
+          "states"
+        ],
+        "old_revision": "08",
+        "old_workflow_state": "Sent to the RFC Editor",
+        "old_expires": "2027-06-05T14:55:03Z",
+        "old_content_sha256": "dd4a5b2aa057e928cf27f61ca1c7eeb275562a914933e090cd45ec4ad1a17610"
+      },
+      {
+        "name": "draft-becker-cnsa2-tls-profile",
+        "title": "Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3",
+        "revision": "07",
+        "expires": "2027-06-09T15:36:52Z",
+        "updated_at": "2026-12-07T15:40:29Z",
+        "rfc_number": null,
+        "document_url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/",
+        "text_url": "https://www.ietf.org/archive/id/draft-becker-cnsa2-tls-profile-07.txt",
+        "content_sha256": "7c4b6de477894bf1d3a985b5d138fcebcf5ab22575dda831d27f532b1ba787f1",
+        "content_size": 28250,
+        "content_etag": "\"6b1580ec-6e5a\"",
+        "content_last_modified": "Sun, 06 Dec 2026 15:36:12 GMT",
+        "states": [
+          {
+            "type": "draft",
+            "slug": "active",
+            "name": "Active"
+          },
+          {
+            "type": "draft-iana-action",
+            "slug": "noic",
+            "name": "No IANA Actions"
+          },
+          {
+            "type": "draft-iana-review",
+            "slug": "changed",
+            "name": "Version Changed - Review Needed"
+          },
+          {
+            "type": "draft-iesg",
+            "slug": "idexists",
+            "name": "I-D Exists"
+          },
+          {
+            "type": "draft-rfceditor",
+            "slug": "in_progress",
+            "name": "In Progress"
+          },
+          {
+            "type": "draft-stream-ise",
+            "slug": "rfc-edit",
+            "name": "Sent to the RFC Editor"
+          }
+        ],
+        "workflow_state": "Sent to the RFC Editor",
+        "references_rfc8446": false,
+        "references_rfc9846": true,
+        "cnsa_markers": [
+          "CNSA 2.0",
+          "LMS",
+          "ML-DSA",
+          "ML-KEM",
+          "XMSS"
+        ],
+        "relations": [],
+        "changed_fields": [
+          "revision",
+          "expires",
+          "states",
+          "content_sha256",
+          "references_rfc8446",
+          "references_rfc9846"
+        ],
+        "old_revision": "06",
+        "old_workflow_state": "Sent to the RFC Editor",
+        "old_expires": "2027-05-03T13:21:43Z",
+        "old_content_sha256": "59f40d9233efab223f4972dc9340a67c38f3ea1092b7a5a5ba48fbd1b573ea2d"
+      }
+    ],
+    "rfc9846_adoption": [
+      {
+        "name": "draft-becker-cnsa2-tls-profile",
+        "title": "Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3",
+        "revision": "07",
+        "expires": "2027-06-09T15:36:52Z",
+        "updated_at": "2026-12-07T15:40:29Z",
+        "rfc_number": null,
+        "document_url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/",
+        "text_url": "https://www.ietf.org/archive/id/draft-becker-cnsa2-tls-profile-07.txt",
+        "content_sha256": "7c4b6de477894bf1d3a985b5d138fcebcf5ab22575dda831d27f532b1ba787f1",
+        "content_size": 28250,
+        "content_etag": "\"6b1580ec-6e5a\"",
+        "content_last_modified": "Sun, 06 Dec 2026 15:36:12 GMT",
+        "states": [
+          {
+            "type": "draft",
+            "slug": "active",
+            "name": "Active"
+          },
+          {
+            "type": "draft-iana-action",
+            "slug": "noic",
+            "name": "No IANA Actions"
+          },
+          {
+            "type": "draft-iana-review",
+            "slug": "changed",
+            "name": "Version Changed - Review Needed"
+          },
+          {
+            "type": "draft-iesg",
+            "slug": "idexists",
+            "name": "I-D Exists"
+          },
+          {
+            "type": "draft-rfceditor",
+            "slug": "in_progress",
+            "name": "In Progress"
+          },
+          {
+            "type": "draft-stream-ise",
+            "slug": "rfc-edit",
+            "name": "Sent to the RFC Editor"
+          }
+        ],
+        "workflow_state": "Sent to the RFC Editor",
+        "references_rfc8446": false,
+        "references_rfc9846": true,
+        "cnsa_markers": [
+          "CNSA 2.0",
+          "LMS",
+          "ML-DSA",
+          "ML-KEM",
+          "XMSS"
+        ],
+        "relations": [],
+        "replaced_rfc8446": true
+      }
+    ]
+  },
+  "ieee_pqc": {
+    "added": [],
+    "removed": [],
+    "updated": []
+  },
+  "source_health": {
+    "niap": {
+      "label": "NIAP",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "PCL products",
+          "observed": 1775,
+          "minimum": 50
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 272,
+          "minimum": 10
+        },
+        {
+          "name": "PQC PP file-version records",
+          "observed": 11,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "PQC PP full-content hashes",
+          "observed": 7,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-07T18:06:27.479111+00:00",
+      "subcollections": {
+        "news": {
+          "label": "News announcements",
+          "status": "healthy",
+          "observed": 360,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "events": {
+          "label": "Events",
+          "status": "healthy",
+          "observed": 0,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "policies": {
+          "label": "Policy letters",
+          "status": "healthy",
+          "observed": 40,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        }
+      }
+    },
+    "cc_portal": {
+      "label": "CC Portal",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "news items",
+          "observed": 179,
+          "minimum": 1
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 290,
+          "minimum": 100
+        },
+        {
+          "name": "certified products",
+          "observed": 1759,
+          "minimum": 500
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-07T18:06:27.479111+00:00"
+    },
+    "cctl_labs": {
+      "label": "CCTL Labs",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "lab feed items",
+          "observed": 19,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-07T18:06:27.479111+00:00"
+    },
+    "csfc": {
+      "label": "CSfC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "APL items",
+          "observed": 108,
+          "minimum": 5
+        },
+        {
+          "name": "announcements",
+          "observed": 8,
+          "minimum": 1
+        },
+        {
+          "name": "tracked capability packages",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "capability-package hashes",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-07T18:06:27.479111+00:00",
+      "feeds": {
+        "NSA News": {
+          "label": "NSA News",
+          "status": "healthy",
+          "observed": 20,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "NSA Press Releases": {
+          "label": "NSA Press Releases",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA News": {
+          "label": "CISA News",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA Alerts": {
+          "label": "CISA Alerts",
+          "status": "healthy",
+          "observed": 30,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "DISA STIGs & APL News": {
+          "label": "DISA STIGs & APL News",
+          "status": "failed",
+          "observed": 0,
+          "consecutive_failures": 4,
+          "using_last_known_good": false,
+          "detail": "returned 0 items; minimum expected 1"
+        }
+      }
+    },
+    "cc_crypto": {
+      "label": "CC Crypto",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "publications",
+          "observed": 118,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-07T18:06:27.479111+00:00"
+    },
+    "nato": {
+      "label": "NATO NIAPCL",
+      "status": "stale",
+      "mode": "manual",
+      "checks": [],
+      "captured_at": "",
+      "consecutive_failures": 4,
+      "using_last_known_good": true,
+      "detail": "manual baseline (40 Cisco product(s)); no manual capture date recorded; older than 14 days, submit a new capture via the NATO Cisco Baseline Update issue form",
+      "checked_at": "2026-12-07T18:06:27.479111+00:00"
+    },
+    "eucc": {
+      "label": "EUCC / ENISA",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "certificates",
+          "observed": 144,
+          "minimum": 100
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-07T18:06:27.479111+00:00"
+    },
+    "nd_itc": {
+      "label": "ND-iTC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "NIT RFIs",
+          "observed": 32,
+          "minimum": 5
+        },
+        {
+          "name": "Allowed-With entries",
+          "observed": 28,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-07T18:06:27.479111+00:00"
+    },
+    "ietf_cnsa": {
+      "label": "IETF CNSA 2.0",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "CNSA profile/RFC records",
+          "observed": 5,
+          "minimum": 5
+        },
+        {
+          "name": "CNSA full-text hashes",
+          "observed": 5,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-07T18:06:27.479111+00:00"
+    },
+    "ieee_pqc": {
+      "label": "IEEE 802.11bt",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "P802.11bt project records",
+          "observed": 1,
+          "minimum": 1
+        },
+        {
+          "name": "P802.11bt timeline hashes",
+          "observed": 1,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-07T18:06:27.479111+00:00"
+    }
+  },
+  "alerts": [
+    {
+      "source": "IETF CNSA",
+      "kind": "updated",
+      "title": "Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for Certificates and Certificate Revocation Lists",
+      "url": "https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/",
+      "detail": "IETF CNSA profile metadata or full text changed: states",
+      "matched_keywords": [
+        "CNSA",
+        "PQC"
+      ],
+      "tab": "us"
+    },
+    {
+      "source": "IETF CNSA",
+      "kind": "updated",
+      "title": "Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/",
+      "detail": "IETF CNSA profile metadata or full text changed: revision, expires, states, content_sha256, references_rfc8446, references_rfc9846",
+      "matched_keywords": [
+        "CNSA",
+        "PQC"
+      ],
+      "tab": "us"
+    },
+    {
+      "source": "IETF CNSA TLS",
+      "kind": "rfc_transition",
+      "title": "RFC 9846 adopted by the CNSA 2.0 TLS profile",
+      "url": "https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/",
+      "detail": "TLS CNSA profile replaced RFC 8446 with RFC 9846",
+      "matched_keywords": [
+        "CNSA",
+        "RFC 9846",
+        "TLS"
+      ],
+      "tab": "us"
+    }
+  ]
+}
