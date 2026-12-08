@@ -2,12 +2,8 @@
 <rss version="2.0"><channel>
 <title>CC Pulse</title>
 <link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link>
-<description>Common Criteria monitoring - 2026-12-07 13:06 ET</description>
-<item><title>[atsec] From Certification to Cyber Resilience: How atsec Can Help</title><link>https://www.atsec.com/from-certification-to-cyber-resilience/</link><description></description></item>
-<item><title>IETF CNSA Updated: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for Certificates and Certificate Revocation Lists</title><link>https://datatracker.ietf.org/doc/draft-jenkins-cnsa2-pkix-profile/</link><description>states</description></item>
-<item><title>IETF CNSA Updated: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3</title><link>https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/</link><description>revision, expires, states, content_sha256, references_rfc8446, references_rfc9846</description></item>
-<item><title>RFC 9846 adopted by the CNSA 2.0 TLS profile</title><link>https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/</link><description>TLS profile reference transition detected.</description></item>
-<item><title>ALERT: IETF CNSA – Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for Certificates and Certificate Revocation Lists</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: updated | Keywords: CNSA, PQC</description></item>
-<item><title>ALERT: IETF CNSA – Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: updated | Keywords: CNSA, PQC</description></item>
-<item><title>ALERT: IETF CNSA TLS – RFC 9846 adopted by the CNSA 2.0 TLS profile</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: rfc_transition | Keywords: CNSA, RFC 9846, TLS</description></item>
+<description>Common Criteria monitoring - 2026-12-08 12:31 ET</description>
+<item><title>NIAP News added: *PLEASE READ* NIAP Commitment to Improving Portal Reliability: Elimination of Aged Technical Debt</title><link>https://www.niap-ccevs.org/announcements</link><description>2026-12-08T11:59:37.692000Z</description></item>
+<item><title>IETF CNSA Updated: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for IPsec</title><link>https://datatracker.ietf.org/doc/draft-guthrie-cnsa2-ipsec-profile/</link><description>revision, expires, content_sha256</description></item>
+<item><title>ALERT: IETF CNSA – Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for IPsec</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: updated | Keywords: CNSA, PQC</description></item>
 </channel></rss>
