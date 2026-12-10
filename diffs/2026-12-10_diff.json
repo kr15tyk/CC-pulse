@@ -1,0 +1,1063 @@
+{
+  "period_start": "2026-12-09T19:49:14.427414+00:00",
+  "period_end": "2026-12-10T21:46:27.272670+00:00",
+  "niap": {
+    "pps": {
+      "added": [],
+      "removed": [],
+      "sunset_changes": [],
+      "status_changes": [],
+      "revised": [],
+      "content_changes": []
+    },
+    "tds": {
+      "added": [],
+      "removed": []
+    },
+    "cisco_ndcpp": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "pcl_all": {
+      "added": [
+        {
+          "active_maintenances": [],
+          "am_sort": "2031-12-04T00:00:00Z",
+          "assigned_lab_name": "Acumen Security",
+          "certification_date": "2026-12-04T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11708,
+          "product_name": "Vertiv CYBEX\u2122 SC845DPH, SC885DPH, SC945DPH, SC845DPHC, SC945DPHC, SCM145DPH, SCM185DPH, SC985DPH, SCMV245DPH, SCMV285DPH Firmware Version 44444-E7E7 Peripheral Sharing Devices",
+          "protection_profiles": [
+            {
+              "pp_id": 412,
+              "pp_name": "Protection Profile for Peripheral Sharing Device Version 4.0",
+              "pp_short_name": "PP_PSD_V4.0"
+            },
+            {
+              "pp_id": 433,
+              "pp_name": "PP-Module for Analog Audio Output Devices Version 1.0",
+              "pp_short_name": "MOD_AO_V1.0"
+            },
+            {
+              "pp_id": 434,
+              "pp_name": "PP-Module for User Authentication Devices Version 1.0",
+              "pp_short_name": "MOD_UA_V1.0"
+            },
+            {
+              "pp_id": 435,
+              "pp_name": "PP-Module for Keyboard/Mouse Devices Version 1.0",
+              "pp_short_name": "MOD_KM_V1.0"
+            },
+            {
+              "pp_id": 436,
+              "pp_name": "PP-Module for Video/Display Devices Version 1.0",
+              "pp_short_name": "MOD_VI_V1.0"
+            }
+          ],
+          "status_sort": "Certified",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Peripheral Switch"
+          ],
+          "vendor_id_name": "Vertiv IT Systems",
+          "v_id": 11708,
+          "kicked_off_date": "2026-06-09T11:05:46.686000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2031-11-20T00:00:00Z",
+          "assigned_lab_name": "Acumen Security",
+          "certification_date": "2026-11-20T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11707,
+          "product_name": "Vertiv CYBEX\u2122 SC820DPH, SC840DPH, SC920DPH, SC940DPH, SC840DPHC, SC940DPHC Firmware Version 44404-E7E7 Peripheral Sharing Devices",
+          "protection_profiles": [
+            {
+              "pp_id": 412,
+              "pp_name": "Protection Profile for Peripheral Sharing Device Version 4.0",
+              "pp_short_name": "PP_PSD_V4.0"
+            },
+            {
+              "pp_id": 433,
+              "pp_name": "PP-Module for Analog Audio Output Devices Version 1.0",
+              "pp_short_name": "MOD_AO_V1.0"
+            },
+            {
+              "pp_id": 435,
+              "pp_name": "PP-Module for Keyboard/Mouse Devices Version 1.0",
+              "pp_short_name": "MOD_KM_V1.0"
+            },
+            {
+              "pp_id": 436,
+              "pp_name": "PP-Module for Video/Display Devices Version 1.0",
+              "pp_short_name": "MOD_VI_V1.0"
+            }
+          ],
+          "status_sort": "Certified",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Peripheral Switch"
+          ],
+          "vendor_id_name": "Vertiv IT Systems",
+          "v_id": 11707,
+          "kicked_off_date": "2026-06-09T10:57:35.839000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2028-12-02T00:00:00Z",
+          "assigned_lab_name": "Lightship Security USA, Inc.",
+          "certification_date": "2026-12-02T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11651,
+          "product_name": "Red Hat Enterprise Linux 10.0",
+          "protection_profiles": [
+            {
+              "pp_id": 439,
+              "pp_name": "Functional Package for TLS Version 1.1",
+              "pp_short_name": "PKG_TLS_V1.1"
+            },
+            {
+              "pp_id": 459,
+              "pp_name": "Functional Package for SSH Version 1.0",
+              "pp_short_name": "PKG_SSH_V1.0"
+            },
+            {
+              "pp_id": 469,
+              "pp_name": "Protection Profile for General Purpose Operating Systems Version 4.3",
+              "pp_short_name": "PP_OS_V4.3"
+            }
+          ],
+          "status_sort": "Certified",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Operating System"
+          ],
+          "vendor_id_name": "Red Hat, Inc.",
+          "v_id": 11651,
+          "kicked_off_date": "2026-06-16T13:57:08.118000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2028-11-23T00:00:00Z",
+          "assigned_lab_name": "Lightship Security USA, Inc.",
+          "certification_date": "2026-11-23T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11701,
+          "product_name": "Red Hat Enterprise Linux 9.6",
+          "protection_profiles": [
+            {
+              "pp_id": 439,
+              "pp_name": "Functional Package for TLS Version 1.1",
+              "pp_short_name": "PKG_TLS_V1.1"
+            },
+            {
+              "pp_id": 459,
+              "pp_name": "Functional Package for SSH Version 1.0",
+              "pp_short_name": "PKG_SSH_V1.0"
+            },
+            {
+              "pp_id": 469,
+              "pp_name": "Protection Profile for General Purpose Operating Systems Version 4.3",
+              "pp_short_name": "PP_OS_V4.3"
+            }
+          ],
+          "status_sort": "Certified",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Operating System"
+          ],
+          "vendor_id_name": "Red Hat, Inc.",
+          "v_id": 11701,
+          "kicked_off_date": "2026-06-16T00:00:00Z"
+        }
+      ],
+      "removed": [],
+      "newly_archived": [
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-10T00:00:00Z",
+          "assigned_lab_name": "Leidos Common Criteria Testing Laboratory",
+          "certification_date": "2021-12-10T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11240,
+          "product_name": "Black Box Secure KVM Switch/Isolator (CAC Models)",
+          "protection_profiles": [
+            {
+              "pp_id": 412,
+              "pp_name": "Protection Profile for Peripheral Sharing Device Version 4.0",
+              "pp_short_name": "PP_PSD_V4.0"
+            },
+            {
+              "pp_id": 433,
+              "pp_name": "PP-Module for Analog Audio Output Devices Version 1.0",
+              "pp_short_name": "MOD_AO_V1.0"
+            },
+            {
+              "pp_id": 434,
+              "pp_name": "PP-Module for User Authentication Devices Version 1.0",
+              "pp_short_name": "MOD_UA_V1.0"
+            },
+            {
+              "pp_id": 435,
+              "pp_name": "PP-Module for Keyboard/Mouse Devices Version 1.0",
+              "pp_short_name": "MOD_KM_V1.0"
+            },
+            {
+              "pp_id": 436,
+              "pp_name": "PP-Module for Video/Display Devices Version 1.0",
+              "pp_short_name": "MOD_VI_V1.0"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": "2026-12-10T00:00:00Z",
+          "tech_types": [
+            "Peripheral Switch"
+          ],
+          "vendor_id_name": "Black Box, Inc.",
+          "v_id": 11240,
+          "kicked_off_date": "2021-09-15T00:00:00Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-10T00:00:00Z",
+          "assigned_lab_name": "Leidos Common Criteria Testing Laboratory",
+          "certification_date": "2021-12-10T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11242,
+          "product_name": "Black Box Secure KM Switch (CAC Models)",
+          "protection_profiles": [
+            {
+              "pp_id": 412,
+              "pp_name": "Protection Profile for Peripheral Sharing Device Version 4.0",
+              "pp_short_name": "PP_PSD_V4.0"
+            },
+            {
+              "pp_id": 433,
+              "pp_name": "PP-Module for Analog Audio Output Devices Version 1.0",
+              "pp_short_name": "MOD_AO_V1.0"
+            },
+            {
+              "pp_id": 434,
+              "pp_name": "PP-Module for User Authentication Devices Version 1.0",
+              "pp_short_name": "MOD_UA_V1.0"
+            },
+            {
+              "pp_id": 435,
+              "pp_name": "PP-Module for Keyboard/Mouse Devices Version 1.0",
+              "pp_short_name": "MOD_KM_V1.0"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": "2026-12-10T00:00:00Z",
+          "tech_types": [
+            "Peripheral Switch"
+          ],
+          "vendor_id_name": "Black Box, Inc.",
+          "v_id": 11242,
+          "kicked_off_date": "2021-09-15T00:00:00Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-10T00:00:00Z",
+          "assigned_lab_name": "Leidos Common Criteria Testing Laboratory",
+          "certification_date": "2021-12-10T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11241,
+          "product_name": "Black Box Secure KVM Switch (Non-CAC Models)",
+          "protection_profiles": [
+            {
+              "pp_id": 412,
+              "pp_name": "Protection Profile for Peripheral Sharing Device Version 4.0",
+              "pp_short_name": "PP_PSD_V4.0"
+            },
+            {
+              "pp_id": 433,
+              "pp_name": "PP-Module for Analog Audio Output Devices Version 1.0",
+              "pp_short_name": "MOD_AO_V1.0"
+            },
+            {
+              "pp_id": 435,
+              "pp_name": "PP-Module for Keyboard/Mouse Devices Version 1.0",
+              "pp_short_name": "MOD_KM_V1.0"
+            },
+            {
+              "pp_id": 436,
+              "pp_name": "PP-Module for Video/Display Devices Version 1.0",
+              "pp_short_name": "MOD_VI_V1.0"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": "2026-12-10T00:00:00Z",
+          "tech_types": [
+            "Peripheral Switch"
+          ],
+          "vendor_id_name": "Black Box, Inc.",
+          "v_id": 11241,
+          "kicked_off_date": "2021-09-15T00:00:00Z"
+        }
+      ]
+    },
+    "in_evaluation": {
+      "added": [],
+      "removed": [
+        {
+          "active_maintenances": [],
+          "am_sort": null,
+          "assigned_lab_name": "Lightship Security USA, Inc.",
+          "certification_date": null,
+          "from_cc_portal": false,
+          "product_id": 11651,
+          "product_name": "Red Hat Enterprise Linux 10.0",
+          "protection_profiles": [
+            {
+              "pp_id": 439,
+              "pp_name": "Functional Package for TLS Version 1.1",
+              "pp_short_name": "PKG_TLS_V1.1"
+            },
+            {
+              "pp_id": 459,
+              "pp_name": "Functional Package for SSH Version 1.0",
+              "pp_short_name": "PKG_SSH_V1.0"
+            },
+            {
+              "pp_id": 469,
+              "pp_name": "Protection Profile for General Purpose Operating Systems Version 4.3",
+              "pp_short_name": "PP_OS_V4.3"
+            }
+          ],
+          "status_sort": "In Progress",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Operating System"
+          ],
+          "vendor_id_name": "Red Hat, Inc.",
+          "v_id": 11651,
+          "kicked_off_date": "2026-06-16T13:57:08.118000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": null,
+          "assigned_lab_name": "Acumen Security",
+          "certification_date": null,
+          "from_cc_portal": false,
+          "product_id": 11707,
+          "product_name": "Vertiv CYBEX\u2122 SC820DPH, SC840DPH, SC920DPH, SC940DPH, SC840DPHC, SC940DPHC Firmware Version 44404-E7E7 Peripheral Sharing Devices",
+          "protection_profiles": [
+            {
+              "pp_id": 412,
+              "pp_name": "Protection Profile for Peripheral Sharing Device Version 4.0",
+              "pp_short_name": "PP_PSD_V4.0"
+            },
+            {
+              "pp_id": 433,
+              "pp_name": "PP-Module for Analog Audio Output Devices Version 1.0",
+              "pp_short_name": "MOD_AO_V1.0"
+            },
+            {
+              "pp_id": 435,
+              "pp_name": "PP-Module for Keyboard/Mouse Devices Version 1.0",
+              "pp_short_name": "MOD_KM_V1.0"
+            },
+            {
+              "pp_id": 436,
+              "pp_name": "PP-Module for Video/Display Devices Version 1.0",
+              "pp_short_name": "MOD_VI_V1.0"
+            }
+          ],
+          "status_sort": "In Progress",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Peripheral Switch"
+          ],
+          "vendor_id_name": "Vertiv IT Systems",
+          "v_id": 11707,
+          "kicked_off_date": "2026-06-09T10:57:35.839000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": null,
+          "assigned_lab_name": "Acumen Security",
+          "certification_date": null,
+          "from_cc_portal": false,
+          "product_id": 11708,
+          "product_name": "Vertiv CYBEX\u2122 SC845DPH, SC885DPH, SC945DPH, SC845DPHC, SC945DPHC, SCM145DPH, SCM185DPH, SC985DPH, SCMV245DPH, SCMV285DPH Firmware Version 44444-E7E7 Peripheral Sharing Devices",
+          "protection_profiles": [
+            {
+              "pp_id": 412,
+              "pp_name": "Protection Profile for Peripheral Sharing Device Version 4.0",
+              "pp_short_name": "PP_PSD_V4.0"
+            },
+            {
+              "pp_id": 433,
+              "pp_name": "PP-Module for Analog Audio Output Devices Version 1.0",
+              "pp_short_name": "MOD_AO_V1.0"
+            },
+            {
+              "pp_id": 434,
+              "pp_name": "PP-Module for User Authentication Devices Version 1.0",
+              "pp_short_name": "MOD_UA_V1.0"
+            },
+            {
+              "pp_id": 435,
+              "pp_name": "PP-Module for Keyboard/Mouse Devices Version 1.0",
+              "pp_short_name": "MOD_KM_V1.0"
+            },
+            {
+              "pp_id": 436,
+              "pp_name": "PP-Module for Video/Display Devices Version 1.0",
+              "pp_short_name": "MOD_VI_V1.0"
+            }
+          ],
+          "status_sort": "In Progress",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Peripheral Switch"
+          ],
+          "vendor_id_name": "Vertiv IT Systems",
+          "v_id": 11708,
+          "kicked_off_date": "2026-06-09T11:05:46.686000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": null,
+          "assigned_lab_name": "Lightship Security USA, Inc.",
+          "certification_date": null,
+          "from_cc_portal": false,
+          "product_id": 11701,
+          "product_name": "Red Hat Enterprise Linux 9.6",
+          "protection_profiles": [
+            {
+              "pp_id": 439,
+              "pp_name": "Functional Package for TLS Version 1.1",
+              "pp_short_name": "PKG_TLS_V1.1"
+            },
+            {
+              "pp_id": 459,
+              "pp_name": "Functional Package for SSH Version 1.0",
+              "pp_short_name": "PKG_SSH_V1.0"
+            },
+            {
+              "pp_id": 469,
+              "pp_name": "Protection Profile for General Purpose Operating Systems Version 4.3",
+              "pp_short_name": "PP_OS_V4.3"
+            }
+          ],
+          "status_sort": "In Progress",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Operating System"
+          ],
+          "vendor_id_name": "Red Hat, Inc.",
+          "v_id": 11701,
+          "kicked_off_date": "2026-06-16T00:00:00Z"
+        }
+      ],
+      "current_count": 29
+    },
+    "news": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "events": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "policies": {
+      "added": [],
+      "revised": [],
+      "archived": [],
+      "reactivated": [],
+      "removed": []
+    }
+  },
+  "cc_portal": {
+    "news": {
+      "added": []
+    },
+    "pps": {
+      "added": []
+    },
+    "products": {
+      "added": [
+        {
+          "id": "2026.1379",
+          "title": "THALES DIS FRANCE SA: MultiApp V5.0 Platform Configuration 1: 5.0.1 version 3a & Configuration 2: 5.0.1 version 3b (EUCC-3090-2026-77 )",
+          "name": "MultiApp V5.0 Platform Configuration 1: 5.0.1 version 3a & Configuration 2: 5.0.1 version 3b (EUCC-3090-2026-77 )",
+          "vendor": "THALES DIS FRANCE SA",
+          "scheme": "FR",
+          "category": "ICs, Smart Cards and Smart Card-Related Devices and Systems",
+          "eal": "EAL5+",
+          "pps": [
+            "2024.0015"
+          ],
+          "certified": "2026-12-08",
+          "archive_date": "2031-12-08",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3090-2026-77-rapport.pdf"
+        },
+        {
+          "id": "2026.1384",
+          "title": "Red Hat, Inc.: Red Hat Enterprise Linux 10.0",
+          "name": "Red Hat Enterprise Linux 10.0",
+          "vendor": "Red Hat, Inc.",
+          "scheme": "US",
+          "category": "Operating Systems",
+          "eal": "None",
+          "pps": [
+            "2022.0019",
+            "2019.0016",
+            "2023.0001"
+          ],
+          "certified": "2026-12-02",
+          "archive_date": "2028-12-02",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/st_vid11651-vr.pdf"
+        },
+        {
+          "id": "2026.1383",
+          "title": "Red Hat, Inc.: Red Hat Enterprise Linux 9.6",
+          "name": "Red Hat Enterprise Linux 9.6",
+          "vendor": "Red Hat, Inc.",
+          "scheme": "US",
+          "category": "Operating Systems",
+          "eal": "None",
+          "pps": [
+            "2022.0019",
+            "2023.0001",
+            "2019.0016"
+          ],
+          "certified": "2026-11-23",
+          "archive_date": "2028-11-23",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/st_vid11701-vr.pdf"
+        },
+        {
+          "id": "2026.1378",
+          "title": "Samsung Electronics Co., Ltd.: S3NSN6H S3NSN6H_20261116 ( EUCC-3090-2026-107)",
+          "name": "S3NSN6H S3NSN6H_20261116 ( EUCC-3090-2026-107)",
+          "vendor": "Samsung Electronics Co., Ltd.",
+          "scheme": "FR",
+          "category": "ICs, Smart Cards and Smart Card-Related Devices and Systems",
+          "eal": "EAL5+",
+          "pps": [
+            "2014.0004",
+            "2026.0003"
+          ],
+          "certified": "2026-12-08",
+          "archive_date": "2031-12-08",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3090-2026-107-rapport.pdf"
+        },
+        {
+          "id": "2026.1377",
+          "title": "Vertiv IT Systems: Vertiv CYBEX\u2122 SC820DPH, SC840DPH, SC920DPH, SC940DPH, SC840DPHC, SC940DPHC Firmware Version 44404-E7E7 Peripheral Sharing Devices",
+          "name": "Vertiv CYBEX\u2122 SC820DPH, SC840DPH, SC920DPH, SC940DPH, SC840DPHC, SC940DPHC Firmware Version 44404-E7E7 Peripheral Sharing Devices",
+          "vendor": "Vertiv IT Systems",
+          "scheme": "US",
+          "category": "Other Devices and Systems",
+          "eal": "None",
+          "pps": [
+            "2019.0022",
+            "2019.0026",
+            "2019.0024",
+            "2019.0023"
+          ],
+          "certified": "2026-11-20",
+          "archive_date": "2031-11-20",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/st_vid11707-vr.pdf"
+        },
+        {
+          "id": "2026.1376",
+          "title": "Vertiv IT Systems: Vertiv CYBEX\u2122 SC845DPH, SC885DPH, SC945DPH, SC845DPHC, SC945DPHC, SCM145DPH, SCM185DPH, SC985DPH, SCMV245DPH, SCMV285DPH Firmware Version 44444-E7E7 Peripheral Sharing Devices",
+          "name": "Vertiv CYBEX\u2122 SC845DPH, SC885DPH, SC945DPH, SC845DPHC, SC945DPHC, SCM145DPH, SCM185DPH, SC985DPH, SCMV245DPH, SCMV285DPH Firmware Version 44444-E7E7 Peripheral Sharing Devices",
+          "vendor": "Vertiv IT Systems",
+          "scheme": "US",
+          "category": "Other Devices and Systems",
+          "eal": "None",
+          "pps": [
+            "2019.0022",
+            "2019.0026",
+            "2019.0025",
+            "2019.0024",
+            "2019.0023"
+          ],
+          "certified": "2026-12-04",
+          "archive_date": "2031-12-04",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/st_vid11708-vr.pdf"
+        },
+        {
+          "id": "2026.1382",
+          "title": "THALES DIS FRANCE SA: eTravel Essential 1.3-2.0 BAC and AA activated Version 1.1 (EUCC-3090-2026-100)",
+          "name": "eTravel Essential 1.3-2.0 BAC and AA activated Version 1.1 (EUCC-3090-2026-100)",
+          "vendor": "THALES DIS FRANCE SA",
+          "scheme": "FR",
+          "category": "ICs, Smart Cards and Smart Card-Related Devices and Systems",
+          "eal": "EAL4+",
+          "pps": [
+            "2009.0025"
+          ],
+          "certified": "2026-12-08",
+          "archive_date": "2031-12-08",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3090-2026-100-rapport.pdf"
+        },
+        {
+          "id": "2026.1381",
+          "title": "THALES DIS FRANCE SA: eTravel Essential 1.3-2.0 \u2013 BAC, EAC and AA activated Version 1.1 ( EUCC-3090-2026-101 )",
+          "name": "eTravel Essential 1.3-2.0 \u2013 BAC, EAC and AA activated Version 1.1 ( EUCC-3090-2026-101 )",
+          "vendor": "THALES DIS FRANCE SA",
+          "scheme": "FR",
+          "category": "ICs, Smart Cards and Smart Card-Related Devices and Systems",
+          "eal": "EAL5+",
+          "pps": [
+            "2009.0025"
+          ],
+          "certified": "2026-12-08",
+          "archive_date": "2031-12-08",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3090-2026-101-rapport.pdf"
+        }
+      ]
+    }
+  },
+  "cctl_labs": {},
+  "csfc": {
+    "pages": {},
+    "selection_links": {},
+    "documents": {
+      "added": [],
+      "removed": [],
+      "updated": []
+    },
+    "feeds": {
+      "CISA Alerts": [
+        {
+          "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+          "link": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+          "summary": "<div class=\"OutlineElement Ltr SCXW266414493 BCX8\">\n<p>CISA has added four new vulnerabilities to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p>\n<ul>\n<li><a class=\"Hyperlink SCXW260445617 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-0342\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-0342</u></a> Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability&nbsp;</li>\n<li><a class=\"Hyperlink SCXW260445617 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-105519\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-105519</u></a> Microsoft Windows Improper Resolution of Path Equivalence Vulnerability&nbsp;</li>\n<li><a class=\"Hyperlink SCXW260445617 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-136858\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-136858</u></a> JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability&nbsp;</li>\n<li><a class=\"Hyperlink SCXW260445617 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-147577\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-147577</u></a> Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability&nbsp;</li>\n</ul>\n<p>These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.&nbsp;</p>\n<p><a href=\"https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk\"><u>Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk</u></a> establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA\u2019s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW266414493 BCX8\">\n<p>While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>KEV Catalog vulnerabilities</u></a>. CISA will continue to add vulnerabilities to the catalog that meet the <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities\" target=\"_blank\"><u>specified criteria</u></a>.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW266414493 BCX8\">\n<p>Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA\u2019s <a href=\"https://cisasurvey.gov1.qualtrics.com/jfe/form/SV_1Zwu52kgK2OYf3w\" target=\"_blank\"><u>KEV Nomination Form</u></a>. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.&nbsp;</p>\n</div>",
+          "published": "Thu, 10 Dec 26 12:00:00 +0000",
+          "id": "/node/25920",
+          "_category": "CISA"
+        },
+        {
+          "title": "Systerel S2OPC",
+          "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-06",
+          "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-06.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of this vulnerability may allow an attacker to forge a discovery entry.</strong></p>\n<p>The following versions of Systerel S2OPC are affected:</p>\n<ul>\n<li>S2OPC &gt;=1.0.0|&lt;1.7.4 (CVE-2026-142466)</li>\n</ul>\n<div class=\"csaf-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS</th>\n<th>Vendor</th>\n<th>Equipment</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>v3 6.5</td>\n<td>Systerel</td>\n<td>S2OPC</td>\n</tr>\n</tbody>\n</table>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>1 Vulnerability</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Missing Authentication for Critical Function</td>\n</tr>\n</tbody>\n</table>\n</div>\n<h3>Background</h3>\n<ul>\n<li><strong>Critical Infrastructure Sectors: </strong>Critical Manufacturing, Energy, Transportation Systems</li>\n<li><strong>Countries/Areas Deployed: </strong>Europe, North America</li>\n<li><strong>Company Headquarters Location: </strong>France</li>\n</ul>\n<hr />\n<h2>Vulnerabilities</h2>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-142466</div>\n<div class=\"c-expandable-textbox__body\">When S2OPC runs as a Discovery Server, RegisterServer2 is accepted on SecurityPolicy None channels, and the ServerUri is not checked against the caller's certificate.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>1 Affected Product</h4>\n<hr />\n<h5>Systerel S2OPC &gt;=1.0.0|&lt;1.7.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Systerel recommends users update to S2OPC 1.7.4 (https://gitlab.com/systerel/S2OPC/-/work_items/1847). Only Discovery Server deployments are affected which is not the default application type. As a workaround until updating to the newest version, do not use the Discovery Server application type.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/306.html\">CWE-306 Missing Authentication for Critical Function</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>6.5</td>\n<td>MEDIUM</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L\">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>6.9</td>\n<td>MEDIUM</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-142466\">View CVE Details</a></p>\n</div>\n</div>\n<hr />\n<h2>Acknowledgments</h2>\n<ul>\n<li>Jason Huibin Wang of iTrust Centre for Research in Cyber Security, Singapore University of Technology and Design (SUTD) reported this vulnerability to Systerel and CISA.</li>\n</ul>\n<hr />\n<h2>Recommended Practices</h2>\n<p>CISA recommends users take defensive measures to minimize the risk of exploitation of these vulnerabilities.</p>\n<ul type=\"disc\">\n<li>Minimize network exposure for all control system devices and/or systems, ensuring they are <a href=\"https://www.cisa.gov/uscert/ics/alerts/ICS-ALERT-10-301-01\">not accessible from the internet</a>.</li>\n<li>Locate control system networks and remote devices behind firewalls and isolating them from business networks.</li>\n<li>When remote access is required, use more secure methods, such as Virtual Private Networks (VPNs), recognizing VPNs may have vulnerabilities and should be updated to the most current version available. Also recognize VPN is only as secure as the connected devices.</li>\n</ul>\n<p>CISA reminds organizations to perform proper impact analysis and risk assessment prior to deploying defensive measures.</p>\n<p>CISA also provides a section for <a href=\"https://www.cisa.gov/resources-tools/resources/ics-recommended-practices\">control systems security recommended practices</a> on the ICS webpage on <a href=\"https://www.cisa.gov/topics/industrial-control-systems\">cisa.gov/ics</a>. Several CISA products detailing cyber defense best practices are available for reading and download, including <a href=\"https://www.cisa.gov/sites/default/files/recommended_practices/NCCIC_ICS-CERT_Defense_in_Depth_2016_S508C.pdf\">Improving Industrial Control Systems Cybersecurity with Defense-in-Depth Strategies</a>.</p>\n<p>CISA encourages organizations to implement recommended cybersecurity strategies for <a href=\"https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Best_Practices_for_Industrial_Control_Systems.pdf\">proactive defense of ICS assets</a>.</p>\n<p>Additional mitigation guidance and recommended practices are publicly available on the ICS webpage at <a href=\"https://www.cisa.gov/topics/industrial-control-systems\">cisa.gov/ics</a> in the technical information paper, <a href=\"https://www.cisa.gov/news-events/news/targeted-cyber-intrusion-detection-and-mitigation-strategies-update-b\">ICS-TIP-12-146-01B--Targeted Cyber Intrusion Detection and Mitigation Strategies</a>.</p>\n<p>Organizations observing suspected malicious activity should follow established internal procedures and report findings to CISA for tracking and correlation against other incidents.</p>\n<p>CISA also recommends users take the following measures to protect themselves from social engineering attacks:</p>\n<ul type=\"disc\">\n<li>Do not click web links or open attachments in unsolicited email messages.</li>\n<li>Refer to <a href=\"https://www.cisa.gov/secure-our-world/teach-employees-avoid-phishing\">Recognizing and Avoiding Email Scams</a> for more information on avoiding email scams.</li>\n<li>Refer to <a href=\"https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks\">Avoiding Social Engineering and Phishing Attacks</a> for more information on social engineering attacks.</li>\n</ul>\n<p>No known public exploitation specifically targeting these vulnerabilities has been reported to CISA at this time.</p>\n<hr />\n<h2>Revision History</h2>\n<ul>\n<li><strong>Initial Release Date: </strong>2026-12-10</li>\n</ul>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>Date</th>\n<th>Revision</th>\n<th>Summary</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2026-12-10</td>\n<td>1</td>\n<td>Initial Publication</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<h2>Legal Notice and Terms of Use</h2>",
+          "published": "Thu, 10 Dec 26 12:00:00 +0000",
+          "id": "/node/25913",
+          "_category": "NEWS"
+        },
+        {
+          "title": "Sunhillo Sureline",
+          "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-05",
+          "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-05.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could result in unauthenticated access, execution of arbitrary commands, and data exfiltration on the target device.</strong></p>\n<p>The following versions of Sunhillo Sureline are affected:</p>\n<ul>\n<li>Sureline &lt;9.1.5 (CVE-2026-105819, CVE-2026-112350, CVE-2026-112351, CVE-2026-112352, CVE-2026-119676, CVE-2026-91031)</li>\n</ul>\n<div class=\"csaf-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS</th>\n<th>Vendor</th>\n<th>Equipment</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>v3 9.8</td>\n<td>Sunhillo</td>\n<td>Sureline</td>\n</tr>\n</tbody>\n</table>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>5 Vulnerabilities</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Use of Hard-coded Credentials, Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal'), Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection'), Reliance on Cookies without Validation and Integrity Checking, Improper Neutralization of Special Elements used in a Command ('Command Injection')</td>\n</tr>\n</tbody>\n</table>\n</div>\n<h3>Background</h3>\n<ul>\n<li><strong>Critical Infrastructure Sectors: </strong>Transportation Systems</li>\n<li><strong>Countries/Areas Deployed: </strong>Worldwide</li>\n<li><strong>Company Headquarters Location: </strong>United States</li>\n</ul>\n<hr />\n<h2>Vulnerabilities</h2>\n<div class=\"icsa-etb-toggle-wrapper\"><a class=\"icsa-etb-toggle-all\" href=\"https://www.cisa.gov/\">Expand All +</a></div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-105819</div>\n<div class=\"c-expandable-textbox__body\">Sunhillo Sureline devices ship with a hard-coded secret used to compute the expected response to a challenge in the text-based technical support menu. Because the secret is a single static value identical across all firmware builds and devices, any user who can reach the menu, regardless of permission level, can compute the required response string and break out to an interactive shell running as root. This menu can be accessed through SSH, telnet, or serial console.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>1 Affected Product</h4>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/798.html\">CWE-798 Use of Hard-coded Credentials</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>8.3</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L\">CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>8.6</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-105819\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-112350</div>\n<div class=\"c-expandable-textbox__body\">Sunhillo SureLine before 9.1.5 contains a path traversal vulnerability in the radarUpdater.cgi endpoint that allows unauthenticated remote attackers to read arbitrary files with root privileges due to missing authentication checks and insufficient sanitization of the filename parameter. Attackers can use directory traversal sequences to access sensitive files such as /etc/shadow, the web user database, the root SSH private key, and the device's TLS private key, leading to full system compromise.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>2 Affected Products</h4>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/22.html\">CWE-22 Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>7.5</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N\">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>8.7</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-112350\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-112351</div>\n<div class=\"c-expandable-textbox__body\">Sunhillo SureLine before 9.1.5 contains an OS command injection vulnerability in the networkDiag.cgi endpoint that allows an authenticated remote attacker with any web account to execute arbitrary commands as root by injecting shell metacharacters into the ipAddr or dnsAddr parameters. Attackers can bypass the incomplete character denylist from the prior CVE-2021-36380 fix using URL-encoded newline (%0a) or ampersand (%26) sequences that act as command separators after decoding in the ping, nslookup, or traceroute diagnostic modes, leading to full system compromise.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>3 Affected Products</h4>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/78.html\">CWE-78 Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>8.8</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H\">CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>8.7</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-112351\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-112352</div>\n<div class=\"c-expandable-textbox__body\">Sunhillo SureLine before 9.1.5 contains an authentication bypass vulnerability that allows an unauthenticated remote attacker to impersonate any user with an active web session by forging a session cookie containing only a cleartext username with no random identifier or integrity protection. Attackers can guess default account names such as Admin or sftp_user and submit a forged username cookie to satisfy the login check in checkLogin (libwebcmn.so) and networkDiag.cgi, chaining into root command execution.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>4 Affected Products</h4>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/565.html\">CWE-565 Reliance on Cookies without Validation and Integrity Checking</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>9.1</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N\">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>9.1</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-112352\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-119676</div>\n<div class=\"c-expandable-textbox__body\">An attacker can execute arbitrary commands as root by placing a malicious configuration file on the target device. The file can be placed either by uploading a malicious XML file through the web management application, or by tricking an operator into importing a malicious configuration file. The attacker achieves arbitrary command execution as root the next time the primary process daemon starts after the configuration file is loaded.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>5 Affected Products</h4>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/77.html\">CWE-77 Improper Neutralization of Special Elements used in a Command ('Command Injection')</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>8</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H\">CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>8.6</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-119676\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-91031</div>\n<div class=\"c-expandable-textbox__body\">The affected product is vulnerable to command injection as root through a vulnerable Common Gateway Interface script. This vulnerability can be exploited by an unauthenticated user and allows a malicious user to execute arbitrary commands on the target device.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>6 Affected Products</h4>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h5>Sunhillo Sureline &lt;9.1.5</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Sunhillo states that all vulnerabilities are patched in version 9.1.5. Sunhillo recommends that users upgrade to version 9.1.5 to address all vulnerabilities. For further information, please contact Sunhillo at the support center available here: https://www.sunhillo.com/support/.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/77.html\">CWE-77 Improper Neutralization of Special Elements used in a Command ('Command Injection')</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>9.8</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>9.3</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-91031\">View CVE Details</a></p>\n</div>\n</div>\n<hr />\n<h2>Acknowledgments</h2>\n<ul>\n<li>Ian Brenner of FAA AIS reported CVE-2026-119676 and CVE-2026-91031 to CISA</li>\n<li>Shannon Francis and Brian O'Hare of FAA AIS reported CVE-2026-105819 to CISA</li>\n</ul>\n<hr />\n<h2>Recommended Practices</h2>\n<p>CISA recommends users take defensive measures to minimize the risk of exploitation of these vulnerabilities.</p>\n<ul type=\"disc\">\n<li>Minimize network exposure for all control system devices and/or systems, ensuring they are <a href=\"https://www.cisa.gov/uscert/ics/alerts/ICS-ALERT-10-301-01\">not accessible from the internet</a>.</li>\n<li>Locate control system networks and remote devices behind firewalls and isolating them from business networks.</li>\n<li>When remote access is required, use more secure methods, such as Virtual Private Networks (VPNs), recognizing VPNs may have vulnerabilities and should be updated to the most current version available. Also recognize VPN is only as secure as the connected devices.</li>\n</ul>\n<p>CISA reminds organizations to perform proper impact analysis and risk assessment prior to deploying defensive measures.</p>\n<p>CISA also provides a section for <a href=\"https://www.cisa.gov/resources-tools/resources/ics-recommended-practices\">control systems security recommended practices</a> on the ICS webpage on <a href=\"https://www.cisa.gov/topics/industrial-control-systems\">cisa.gov/ics</a>. Several CISA products detailing cyber defense best practices are available for reading and download, including <a href=\"https://www.cisa.gov/sites/default/files/recommended_practices/NCCIC_ICS-CERT_Defense_in_Depth_2016_S508C.pdf\">Improving Industrial Control Systems Cybersecurity with Defense-in-Depth Strategies</a>.</p>\n<p>CISA encourages organizations to implement recommended cybersecurity strategies for <a href=\"https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Best_Practices_for_Industrial_Control_Systems.pdf\">proactive defense of ICS assets</a>.</p>\n<p>Additional mitigation guidance and recommended practices are publicly available on the ICS webpage at <a href=\"https://www.cisa.gov/topics/industrial-control-systems\">cisa.gov/ics</a> in the technical information paper, <a href=\"https://www.cisa.gov/news-events/news/targeted-cyber-intrusion-detection-and-mitigation-strategies-update-b\">ICS-TIP-12-146-01B--Targeted Cyber Intrusion Detection and Mitigation Strategies</a>.</p>\n<p>Organizations observing suspected malicious activity should follow established internal procedures and report findings to CISA for tracking and correlation against other incidents.</p>\n<p>CISA also recommends users take the following measures to protect themselves from social engineering attacks:</p>\n<ul type=\"disc\">\n<li>Do not click web links or open attachments in unsolicited email messages.</li>\n<li>Refer to <a href=\"https://www.cisa.gov/secure-our-world/teach-employees-avoid-phishing\">Recognizing and Avoiding Email Scams</a> for more information on avoiding email scams.</li>\n<li>Refer to <a href=\"https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks\">Avoiding Social Engineering and Phishing Attacks</a> for more information on social engineering attacks.</li>\n</ul>\n<p>No known public exploitation specifically targeting these vulnerabilities has been reported to CISA at this time.</p>\n<hr />\n<h2>Revision History</h2>\n<ul>\n<li><strong>Initial Release Date: </strong>2026-12-10</li>\n</ul>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>Date</th>\n<th>Revision</th>\n<th>Summary</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2026-12-10</td>\n<td>1</td>\n<td>Initial Publication</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<h2>Legal Notice and Terms of Use</h2>",
+          "published": "Thu, 10 Dec 26 12:00:00 +0000",
+          "id": "/node/25912",
+          "_category": "NEWS"
+        },
+        {
+          "title": "Cirrus Link Solutions, LLC. MQTT Engine module for Inductive Automation Ignition",
+          "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-01",
+          "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-01.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to cause a denial-of-service condition.</strong></p>\n<p>The following versions of Cirrus Link Solutions, LLC. MQTT Engine module for Inductive Automation Ignition are affected:</p>\n<ul>\n<li>AWS Injector (Kinesis / DynamoDB) &gt;=4.0.17|&lt;=4.0.36, &gt;=5.0.0|&lt;=5.0.4 (CVE-2026-129747, CVE-2026-134908, CVE-2026-129747, CVE-2026-134908)</li>\n<li>Azure Injector (IoT Hub / IoT Central / IoT Edge Hub / Event Hub) &gt;=4.0.17|&lt;=4.0.36, &gt;=5.0.0|&lt;=5.0.4 (CVE-2026-129747, CVE-2026-134908, CVE-2026-129747, CVE-2026-134908)</li>\n<li>Google Cloud Injector &gt;=4.0.17|&lt;=4.0.36, &gt;=5.0.0|&lt;=5.0.4 (CVE-2026-129747, CVE-2026-134908, CVE-2026-129747, CVE-2026-134908)</li>\n<li>MQTT Engine &gt;=4.0.23|&lt;=4.0.36, &gt;=5.0.0|&lt;=5.0.4 (CVE-2026-129747, CVE-2026-134908, CVE-2026-129747, CVE-2026-134908)</li>\n<li>MQTT Transmission &gt;=4.0.0|&lt;=4.0.36, &gt;=5.0.0|&lt;=5.0.4, &gt;=3.4.6|&lt;=3.4.12 (CVE-2026-129747, CVE-2026-134908, CVE-2026-129747, CVE-2026-134908, CVE-2026-129747, CVE-2026-134908)</li>\n</ul>\n<div class=\"csaf-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS</th>\n<th>Vendor</th>\n<th>Equipment</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>v3 9.8</td>\n<td>Cirrus Link Solutions, LLC</td>\n<td>AWS Injector (Kinesis / DynamoDB)</td>\n</tr>\n</tbody>\n</table>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>2 Vulnerabilities</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Empty Password in Configuration File, Use of Hard-coded Password</td>\n</tr>\n</tbody>\n</table>\n</div>\n<h3>Background</h3>\n<ul>\n<li><strong>Critical Infrastructure Sectors: </strong>Energy</li>\n<li><strong>Countries/Areas Deployed: </strong>Worldwide</li>\n<li><strong>Company Headquarters Location: </strong>United States</li>\n</ul>\n<hr />\n<h2>Vulnerabilities</h2>\n<div class=\"icsa-etb-toggle-wrapper\"><a class=\"icsa-etb-toggle-all\" href=\"https://www.cisa.gov/\">Expand All +</a></div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-129747</div>\n<div class=\"c-expandable-textbox__body\">The database account is an administrator account with an empty password. An attacker who can reach the port can connect without credentials and run arbitrary SQL. Because the account has administrator rights, the attacker can also run arbitrary Java code inside the Ignition Gateway process, with that process's privileges.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>11 Affected Products</h4>\n<hr />\n<h5>Cirrus Link Solutions, LLC AWS Injector (Kinesis / DynamoDB) &gt;=4.0.17|&lt;=4.0.36</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 4.0.37 (Ignition 8.1), available from Inductive Automation's third-party module downloads: 4.0.37 for Ignition 8.1.x: https://inductiveautomation.com/downloads/third-party-modules/8.1.55 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC AWS Injector (Kinesis / DynamoDB) &gt;=5.0.0|&lt;=5.0.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 5.0.5 (Ignition 8.3), available from Inductive Automation's third-party module downloads: 5.0.5 for Ignition 8.3.x: https://inductiveautomation.com/downloads/third-party-modules/8.3.10 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC Azure Injector (IoT Hub / IoT Central / IoT Edge Hub / Event Hub) &gt;=4.0.17|&lt;=4.0.36</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 4.0.37 (Ignition 8.1), available from Inductive Automation's third-party module downloads: 4.0.37 for Ignition 8.1.x: https://inductiveautomation.com/downloads/third-party-modules/8.1.55 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC Azure Injector (IoT Hub / IoT Central / IoT Edge Hub / Event Hub) &gt;=5.0.0|&lt;=5.0.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 5.0.5 (Ignition 8.3), available from Inductive Automation's third-party module downloads: 5.0.5 for Ignition 8.3.x: https://inductiveautomation.com/downloads/third-party-modules/8.3.10 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC Google Cloud Injector &gt;=4.0.17|&lt;=4.0.36</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 4.0.37 (Ignition 8.1), available from Inductive Automation's third-party module downloads: 4.0.37 for Ignition 8.1.x: https://inductiveautomation.com/downloads/third-party-modules/8.1.55 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC Google Cloud Injector &gt;=5.0.0|&lt;=5.0.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 5.0.5 (Ignition 8.3), available from Inductive Automation's third-party module downloads: 5.0.5 for Ignition 8.3.x: https://inductiveautomation.com/downloads/third-party-modules/8.3.10 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC MQTT Engine &gt;=4.0.23|&lt;=4.0.36</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 4.0.37 (Ignition 8.1), available from Inductive Automation's third-party module downloads: 4.0.37 for Ignition 8.1.x: https://inductiveautomation.com/downloads/third-party-modules/8.1.55 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC MQTT Engine &gt;=5.0.0|&lt;=5.0.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 5.0.5 (Ignition 8.3), available from Inductive Automation's third-party module downloads: 5.0.5 for Ignition 8.3.x: https://inductiveautomation.com/downloads/third-party-modules/8.3.10 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC MQTT Transmission &gt;=4.0.0|&lt;=4.0.36</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 4.0.37 (Ignition 8.1), available from Inductive Automation's third-party module downloads: 4.0.37 for Ignition 8.1.x: https://inductiveautomation.com/downloads/third-party-modules/8.1.55 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC MQTT Transmission &gt;=5.0.0|&lt;=5.0.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 5.0.5 (Ignition 8.3), available from Inductive Automation's third-party module downloads: 5.0.5 for Ignition 8.3.x: https://inductiveautomation.com/downloads/third-party-modules/8.3.10 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC MQTT Transmission &gt;=3.4.6|&lt;=3.4.12</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Mitigation</strong><br />Versions 3.4.6\u20133.4.12 are affected and end of life. Cirrus Link recommends users upgrade to a supported version (4.0.37 or 5.0.5) or apply the workarounds from CLS-SA-2026-002. No other 3.4.x module starts an embedded database server. See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/258.html\">CWE-258 Empty Password in Configuration File</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>9.8</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>9.3</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-129747\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-134908</div>\n<div class=\"c-expandable-textbox__body\">The database server has a management password built into the software, the same on every install. An attacker who can reach the port can use it to shut the server down. Alarm persistence or store-and-forward then stops silently, with no gateway log entry, and does not recover until the gateway restarts.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>22 Affected Products</h4>\n<hr />\n<h5>Cirrus Link Solutions, LLC AWS Injector (Kinesis / DynamoDB) &gt;=4.0.17|&lt;=4.0.36</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 4.0.37 (Ignition 8.1), available from Inductive Automation's third-party module downloads: 4.0.37 for Ignition 8.1.x: https://inductiveautomation.com/downloads/third-party-modules/8.1.55 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC AWS Injector (Kinesis / DynamoDB) &gt;=5.0.0|&lt;=5.0.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 5.0.5 (Ignition 8.3), available from Inductive Automation's third-party module downloads: 5.0.5 for Ignition 8.3.x: https://inductiveautomation.com/downloads/third-party-modules/8.3.10 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC Azure Injector (IoT Hub / IoT Central / IoT Edge Hub / Event Hub) &gt;=4.0.17|&lt;=4.0.36</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 4.0.37 (Ignition 8.1), available from Inductive Automation's third-party module downloads: 4.0.37 for Ignition 8.1.x: https://inductiveautomation.com/downloads/third-party-modules/8.1.55 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC Azure Injector (IoT Hub / IoT Central / IoT Edge Hub / Event Hub) &gt;=5.0.0|&lt;=5.0.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 5.0.5 (Ignition 8.3), available from Inductive Automation's third-party module downloads: 5.0.5 for Ignition 8.3.x: https://inductiveautomation.com/downloads/third-party-modules/8.3.10 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC Google Cloud Injector &gt;=4.0.17|&lt;=4.0.36</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 4.0.37 (Ignition 8.1), available from Inductive Automation's third-party module downloads: 4.0.37 for Ignition 8.1.x: https://inductiveautomation.com/downloads/third-party-modules/8.1.55 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC Google Cloud Injector &gt;=5.0.0|&lt;=5.0.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 5.0.5 (Ignition 8.3), available from Inductive Automation's third-party module downloads: 5.0.5 for Ignition 8.3.x: https://inductiveautomation.com/downloads/third-party-modules/8.3.10 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC MQTT Engine &gt;=4.0.23|&lt;=4.0.36</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 4.0.37 (Ignition 8.1), available from Inductive Automation's third-party module downloads: 4.0.37 for Ignition 8.1.x: https://inductiveautomation.com/downloads/third-party-modules/8.1.55 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC MQTT Engine &gt;=5.0.0|&lt;=5.0.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 5.0.5 (Ignition 8.3), available from Inductive Automation's third-party module downloads: 5.0.5 for Ignition 8.3.x: https://inductiveautomation.com/downloads/third-party-modules/8.3.10 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC MQTT Transmission &gt;=4.0.0|&lt;=4.0.36</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 4.0.37 (Ignition 8.1), available from Inductive Automation's third-party module downloads: 4.0.37 for Ignition 8.1.x: https://inductiveautomation.com/downloads/third-party-modules/8.1.55 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC MQTT Transmission &gt;=5.0.0|&lt;=5.0.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 5.0.5 (Ignition 8.3), available from Inductive Automation's third-party module downloads: 5.0.5 for Ignition 8.3.x: https://inductiveautomation.com/downloads/third-party-modules/8.3.10 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC MQTT Transmission &gt;=3.4.6|&lt;=3.4.12</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Mitigation</strong><br />Versions 3.4.6\u20133.4.12 are affected and end of life. Cirrus Link recommends users upgrade to a supported version (4.0.37 or 5.0.5) or apply the workarounds from CLS-SA-2026-002. No other 3.4.x module starts an embedded database server. See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC Azure Injector (IoT Hub / IoT Central / IoT Edge Hub / Event Hub) &gt;=4.0.17|&lt;=4.0.36</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 4.0.37 (Ignition 8.1), available from Inductive Automation's third-party module downloads: 4.0.37 for Ignition 8.1.x: https://inductiveautomation.com/downloads/third-party-modules/8.1.55 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC Azure Injector (IoT Hub / IoT Central / IoT Edge Hub / Event Hub) &gt;=5.0.0|&lt;=5.0.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 5.0.5 (Ignition 8.3), available from Inductive Automation's third-party module downloads: 5.0.5 for Ignition 8.3.x: https://inductiveautomation.com/downloads/third-party-modules/8.3.10 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC Google Cloud Injector &gt;=4.0.17|&lt;=4.0.36</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 4.0.37 (Ignition 8.1), available from Inductive Automation's third-party module downloads: 4.0.37 for Ignition 8.1.x: https://inductiveautomation.com/downloads/third-party-modules/8.1.55 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC Google Cloud Injector &gt;=5.0.0|&lt;=5.0.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 5.0.5 (Ignition 8.3), available from Inductive Automation's third-party module downloads: 5.0.5 for Ignition 8.3.x: https://inductiveautomation.com/downloads/third-party-modules/8.3.10 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC MQTT Engine &gt;=4.0.23|&lt;=4.0.36</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 4.0.37 (Ignition 8.1), available from Inductive Automation's third-party module downloads: 4.0.37 for Ignition 8.1.x: https://inductiveautomation.com/downloads/third-party-modules/8.1.55 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC MQTT Engine &gt;=5.0.0|&lt;=5.0.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 5.0.5 (Ignition 8.3), available from Inductive Automation's third-party module downloads: 5.0.5 for Ignition 8.3.x: https://inductiveautomation.com/downloads/third-party-modules/8.3.10 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC MQTT Transmission &gt;=4.0.0|&lt;=4.0.36</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 4.0.37 (Ignition 8.1), available from Inductive Automation's third-party module downloads: 4.0.37 for Ignition 8.1.x: https://inductiveautomation.com/downloads/third-party-modules/8.1.55 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC MQTT Transmission &gt;=5.0.0|&lt;=5.0.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 5.0.5 (Ignition 8.3), available from Inductive Automation's third-party module downloads: 5.0.5 for Ignition 8.3.x: https://inductiveautomation.com/downloads/third-party-modules/8.3.10 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC MQTT Transmission &gt;=3.4.6|&lt;=3.4.12</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Mitigation</strong><br />Versions 3.4.6\u20133.4.12 are affected and end of life. Cirrus Link recommends users upgrade to a supported version (4.0.37 or 5.0.5) or apply the workarounds from CLS-SA-2026-002. No other 3.4.x module starts an embedded database server. See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC AWS Injector (Kinesis / DynamoDB) &gt;=4.0.17|&lt;=4.0.36</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 4.0.37 (Ignition 8.1), available from Inductive Automation's third-party module downloads: 4.0.37 for Ignition 8.1.x: https://inductiveautomation.com/downloads/third-party-modules/8.1.55 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h5>Cirrus Link Solutions, LLC AWS Injector (Kinesis / DynamoDB) &gt;=5.0.0|&lt;=5.0.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Cirrus Link recommends users upgrade to 5.0.5 (Ignition 8.3), available from Inductive Automation's third-party module downloads: 5.0.5 for Ignition 8.3.x: https://inductiveautomation.com/downloads/third-party-modules/8.3.10 See Cirrus Link Solutions advisory CLS-SA-2026-003 at the following location: https://docs.cirrus-link.com/security</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/259.html\">CWE-259 Use of Hard-coded Password</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>9.8</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>9.3</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-134908\">View CVE Details</a></p>\n</div>\n</div>\n<hr />\n<h2>Acknowledgments</h2>\n<ul>\n<li>Ethan Thomason of CedarTech reported this issue to Inductive Automation, Cirrus Link, and CISA.</li>\n</ul>\n<hr />\n<h2>Recommended Practices</h2>\n<p>CISA recommends users take defensive measures to minimize the risk of exploitation of these vulnerabilities.</p>\n<ul type=\"disc\">\n<li>Minimize network exposure for all control system devices and/or systems, ensuring they are <a href=\"https://www.cisa.gov/uscert/ics/alerts/ICS-ALERT-10-301-01\">not accessible from the internet</a>.</li>\n<li>Locate control system networks and remote devices behind firewalls and isolating them from business networks.</li>\n<li>When remote access is required, use more secure methods, such as Virtual Private Networks (VPNs), recognizing VPNs may have vulnerabilities and should be updated to the most current version available. Also recognize VPN is only as secure as the connected devices.</li>\n</ul>\n<p>CISA reminds organizations to perform proper impact analysis and risk assessment prior to deploying defensive measures.</p>\n<p>CISA also provides a section for <a href=\"https://www.cisa.gov/resources-tools/resources/ics-recommended-practices\">control systems security recommended practices</a> on the ICS webpage on <a href=\"https://www.cisa.gov/topics/industrial-control-systems\">cisa.gov/ics</a>. Several CISA products detailing cyber defense best practices are available for reading and download, including <a href=\"https://www.cisa.gov/sites/default/files/recommended_practices/NCCIC_ICS-CERT_Defense_in_Depth_2016_S508C.pdf\">Improving Industrial Control Systems Cybersecurity with Defense-in-Depth Strategies</a>.</p>\n<p>CISA encourages organizations to implement recommended cybersecurity strategies for <a href=\"https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Best_Practices_for_Industrial_Control_Systems.pdf\">proactive defense of ICS assets</a>.</p>\n<p>Additional mitigation guidance and recommended practices are publicly available on the ICS webpage at <a href=\"https://www.cisa.gov/topics/industrial-control-systems\">cisa.gov/ics</a> in the technical information paper, <a href=\"https://www.cisa.gov/news-events/news/targeted-cyber-intrusion-detection-and-mitigation-strategies-update-b\">ICS-TIP-12-146-01B--Targeted Cyber Intrusion Detection and Mitigation Strategies</a>.</p>\n<p>Organizations observing suspected malicious activity should follow established internal procedures and report findings to CISA for tracking and correlation against other incidents.</p>\n<p>CISA also recommends users take the following measures to protect themselves from social engineering attacks:</p>\n<ul type=\"disc\">\n<li>Do not click web links or open attachments in unsolicited email messages.</li>\n<li>Refer to <a href=\"https://www.cisa.gov/secure-our-world/teach-employees-avoid-phishing\">Recognizing and Avoiding Email Scams</a> for more information on avoiding email scams.</li>\n<li>Refer to <a href=\"https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks\">Avoiding Social Engineering and Phishing Attacks</a> for more information on social engineering attacks.</li>\n</ul>\n<p>No known public exploitation specifically targeting these vulnerabilities has been reported to CISA at this time.</p>\n<hr />\n<h2>Revision History</h2>\n<ul>\n<li><strong>Initial Release Date: </strong>2026-12-10</li>\n</ul>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>Date</th>\n<th>Revision</th>\n<th>Summary</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2026-12-10</td>\n<td>1</td>\n<td>Initial Publication</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<h2>Legal Notice and Terms of Use</h2>",
+          "published": "Thu, 10 Dec 26 12:00:00 +0000",
+          "id": "/node/25908",
+          "_category": "NEWS"
+        },
+        {
+          "title": "Dynon SkyView HDX EFIS",
+          "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-03",
+          "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-03.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to execute unauthorized commands, which would impact the confidentiality, integrity, and availability of the product.</strong></p>\n<p>The following versions of Dynon SkyView HDX EFIS are affected:</p>\n<ul>\n<li>SkyView HDX SV-HDX1100 &lt;=16.7.2.12073 (CVE-2026-126927, CVE-2026-126928, CVE-2026-126929, CVE-2026-126930)</li>\n<li>SkyView HDX SV-HDX800 &lt;=16.7.2.12073 (CVE-2026-126927, CVE-2026-126928, CVE-2026-126929, CVE-2026-126930)</li>\n</ul>\n<div class=\"csaf-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS</th>\n<th>Vendor</th>\n<th>Equipment</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>v3 9.3</td>\n<td>Dynon</td>\n<td>SkyView HDX SV-HDX1100</td>\n</tr>\n</tbody>\n</table>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>2 Vulnerabilities</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Missing Authentication for Critical Function, Exposed Dangerous Method or Function</td>\n</tr>\n</tbody>\n</table>\n</div>\n<h3>Background</h3>\n<ul>\n<li><strong>Critical Infrastructure Sectors: </strong>Transportation Systems</li>\n<li><strong>Countries/Areas Deployed: </strong>Worldwide</li>\n<li><strong>Company Headquarters Location: </strong>United States</li>\n</ul>\n<hr />\n<h2>Vulnerabilities</h2>\n<div class=\"icsa-etb-toggle-wrapper\"><a class=\"icsa-etb-toggle-all\" href=\"https://www.cisa.gov/\">Expand All +</a></div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-126927</div>\n<div class=\"c-expandable-textbox__body\">Dynon SkyView includes a privileged local command service that executes commands without authenticating the caller, which could allow a local attacker to run arbitrary commands as root on the device.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>2 Affected Products</h4>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX1100 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX800 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/306.html\">CWE-306 Missing Authentication for Critical Function</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>7.8</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H\">CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>7.3</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\">CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-126927\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-126928</div>\n<div class=\"c-expandable-textbox__body\">Dynon SkyView exposes a network console that executes input through a scripting interpreter without authentication and disables the device\u2019s safety watchdogs on the same path, which could allow an unauthenticated attacker on the network to run arbitrary commands as root. Reachability of this console is governed by a build-type value rather than a dedicated security control. Disabling the safety watchdogs on a device that drives primary flight instrumentation could present a physical safety risk.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>4 Affected Products</h4>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX1100 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX800 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX1100 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX800 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/306.html\">CWE-306 Missing Authentication for Critical Function</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>7.5</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H\">CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>7.7</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\">CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-126928\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-126929</div>\n<div class=\"c-expandable-textbox__body\">Dynon SkyView runs a network file service that is enabled by default and performs no authentication, which could allow an unauthenticated attacker on the network to read and write files, execute arbitrary code as root, restart the unit, and manipulate flight data shown on the primary flight display, which could present a physical safety risk.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>6 Affected Products</h4>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX1100 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX800 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX1100 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX800 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX1100 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX800 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/306.html\">CWE-306 Missing Authentication for Critical Function</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>8.8</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\">CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>8.7</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\">CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-126929\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-126930</div>\n<div class=\"c-expandable-textbox__body\">Dynon SkyView applies no software interlock on the autopilot servo command path, which could allow an attacker who has gained code or script execution on the display to issue pitch, roll, and yaw servo commands the pilot did not initiate, which may present a physical safety risk.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>8 Affected Products</h4>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX1100 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX800 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX1100 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX800 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX1100 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX800 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX1100 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h5>Dynon SkyView HDX SV-HDX800 &lt;=16.7.2.12073</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>None available</strong><br />Dynon did not respond to CISA's request for coordination. Users are encouraged to reach out to Dynon for support. (support@dynon.com)</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/749.html\">CWE-749 Exposed Dangerous Method or Function</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>9.3</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:H\">CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>8.4</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:H/SA:H\">CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:H/SA:H</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-126930\">View CVE Details</a></p>\n</div>\n</div>\n<hr />\n<h2>Acknowledgments</h2>\n<ul>\n<li>Dolev Aviv of CYVIATION reported these vulnerabilities to CISA.</li>\n</ul>\n<hr />\n<h2>Recommended Practices</h2>\n<p>CISA recommends users take defensive measures to minimize the risk of exploitation of these vulnerabilities.</p>\n<ul type=\"disc\">\n<li>Minimize network exposure for all control system devices and/or systems, ensuring they are <a href=\"https://www.cisa.gov/uscert/ics/alerts/ICS-ALERT-10-301-01\">not accessible from the internet</a>.</li>\n<li>Locate control system networks and remote devices behind firewalls and isolating them from business networks.</li>\n<li>When remote access is required, use more secure methods, such as Virtual Private Networks (VPNs), recognizing VPNs may have vulnerabilities and should be updated to the most current version available. Also recognize VPN is only as secure as the connected devices.</li>\n</ul>\n<p>CISA reminds organizations to perform proper impact analysis and risk assessment prior to deploying defensive measures.</p>\n<p>CISA also provides a section for <a href=\"https://www.cisa.gov/resources-tools/resources/ics-recommended-practices\">control systems security recommended practices</a> on the ICS webpage on <a href=\"https://www.cisa.gov/topics/industrial-control-systems\">cisa.gov/ics</a>. Several CISA products detailing cyber defense best practices are available for reading and download, including <a href=\"https://www.cisa.gov/sites/default/files/recommended_practices/NCCIC_ICS-CERT_Defense_in_Depth_2016_S508C.pdf\">Improving Industrial Control Systems Cybersecurity with Defense-in-Depth Strategies</a>.</p>\n<p>CISA encourages organizations to implement recommended cybersecurity strategies for <a href=\"https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Best_Practices_for_Industrial_Control_Systems.pdf\">proactive defense of ICS assets</a>.</p>\n<p>Additional mitigation guidance and recommended practices are publicly available on the ICS webpage at <a href=\"https://www.cisa.gov/topics/industrial-control-systems\">cisa.gov/ics</a> in the technical information paper, <a href=\"https://www.cisa.gov/news-events/news/targeted-cyber-intrusion-detection-and-mitigation-strategies-update-b\">ICS-TIP-12-146-01B--Targeted Cyber Intrusion Detection and Mitigation Strategies</a>.</p>\n<p>Organizations observing suspected malicious activity should follow established internal procedures and report findings to CISA for tracking and correlation against other incidents.</p>\n<p>CISA also recommends users take the following measures to protect themselves from social engineering attacks:</p>\n<ul type=\"disc\">\n<li>Do not click web links or open attachments in unsolicited email messages.</li>\n<li>Refer to <a href=\"https://www.cisa.gov/secure-our-world/teach-employees-avoid-phishing\">Recognizing and Avoiding Email Scams</a> for more information on avoiding email scams.</li>\n<li>Refer to <a href=\"https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks\">Avoiding Social Engineering and Phishing Attacks</a> for more information on social engineering attacks.</li>\n</ul>\n<p>No known public exploitation specifically targeting these vulnerabilities has been reported to CISA at this time.</p>\n<hr />\n<h2>Revision History</h2>\n<ul>\n<li><strong>Initial Release Date: </strong>2026-12-10</li>\n</ul>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>Date</th>\n<th>Revision</th>\n<th>Summary</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2026-12-10</td>\n<td>1</td>\n<td>Initial Publication</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<h2>Legal Notice and Terms of Use</h2>",
+          "published": "Thu, 10 Dec 26 12:00:00 +0000",
+          "id": "/node/25910",
+          "_category": "NEWS"
+        },
+        {
+          "title": "Sungrow Logger1000A",
+          "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-04",
+          "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-04.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow for an attacker to execute arbitrary code, gain unauthorized access to privileged accounts, or access hard-coded credentials.</strong></p>\n<p>The following versions of Sungrow Logger1000A are affected:</p>\n<ul>\n<li>Logger1000A</li>\n</ul>\n<div class=\"csaf-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS</th>\n<th>Vendor</th>\n<th>Equipment</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>v3 9.9</td>\n<td>Sungrow</td>\n<td>Logger1000A</td>\n</tr>\n</tbody>\n</table>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>4 Vulnerabilities</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Use of Hard-coded Credentials, Hidden Functionality, Improper Verification of Cryptographic Signature, Use of Hard-coded Cryptographic Key</td>\n</tr>\n</tbody>\n</table>\n</div>\n<h3>Background</h3>\n<ul>\n<li><strong>Critical Infrastructure Sectors: </strong>Energy</li>\n<li><strong>Countries/Areas Deployed: </strong>Worldwide</li>\n<li><strong>Company Headquarters Location: </strong>China</li>\n</ul>\n<hr />\n<h2>Vulnerabilities</h2>\n<div class=\"icsa-etb-toggle-wrapper\"><a class=\"icsa-etb-toggle-all\" href=\"https://www.cisa.gov/\">Expand All +</a></div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-125935</div>\n<div class=\"c-expandable-textbox__body\">In Sungrow Logger1000A, an attacker with access to affected management interfaces may be able to authenticate using publicly known credentials and gain unauthorized access to the device.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>1 Affected Product</h4>\n<hr />\n<h5>Sungrow Logger1000A &lt;LOGGER-SV300.001.00.P065B002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to LOGGER-SV300.001.00.P065B002 or later.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/798.html\">CWE-798 Use of Hard-coded Credentials</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>7.6</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H\">CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>8.4</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:L/SA:L\">CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:L/SA:L</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-125935\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-125936</div>\n<div class=\"c-expandable-textbox__body\">In Sungrow Logger1000A, a privileged service account uses a predictable password-generation mechanism. If the account is enabled, an attacker may be able to derive valid credentials and obtain unauthorized access to the device with elevated privileges.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>2 Affected Products</h4>\n<hr />\n<h5>Sungrow Logger1000A &lt;LOGGER-SV300.001.00.P065B002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to LOGGER-SV300.001.00.P065B002 or later.</p>\n</div>\n<hr />\n<h5>Sungrow Logger1000A &lt;LOGGER-SV300.001.00.P065B002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to LOGGER-SV300.001.00.P065B002 or later.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/912.html\">CWE-912 Hidden Functionality</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>9.9</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:L\">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:L</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>9.5</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:L/SA:L\">CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:L/SA:L</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-125936\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-125937</div>\n<div class=\"c-expandable-textbox__body\">In Sungrow Logger1000A, an authenticated attacker may be able to upload and install a malicious firmware package, resulting in arbitrary code execution with elevated privileges.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>3 Affected Products</h4>\n<hr />\n<h5>Sungrow Logger1000A &lt;LOGGER-SV300.001.00.P065B002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to LOGGER-SV300.001.00.P065B002 or later.</p>\n</div>\n<hr />\n<h5>Sungrow Logger1000A &lt;LOGGER-SV300.001.00.P065B002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to LOGGER-SV300.001.00.P065B002 or later.</p>\n</div>\n<hr />\n<h5>Sungrow Logger1000A &lt;LOGGER-SV300.001.00.P065B002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to LOGGER-SV300.001.00.P065B002 or later.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/347.html\">CWE-347 Improper Verification of Cryptographic Signature</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>8.2</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:L/A:L\">CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:L/A:L</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>9.3</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:A/VC:H/VI:H/VA:H/SC:H/SI:L/SA:L\">CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:A/VC:H/VI:H/VA:H/SC:H/SI:L/SA:L</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-125937\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-125938</div>\n<div class=\"c-expandable-textbox__body\">In Sungrow Logger1000A, the password recovery mechanism relies on hardcoded cryptographic material and predictable inputs. An attacker with knowledge of device-specific information may be able to generate valid password reset credentials and gain unauthorized access to privileged accounts.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>4 Affected Products</h4>\n<hr />\n<h5>Sungrow Logger1000A &lt;LOGGER-SV300.001.00.P065B002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to LOGGER-SV300.001.00.P065B002 or later.</p>\n</div>\n<hr />\n<h5>Sungrow Logger1000A &lt;LOGGER-SV300.001.00.P065B002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to LOGGER-SV300.001.00.P065B002 or later.</p>\n</div>\n<hr />\n<h5>Sungrow Logger1000A &lt;LOGGER-SV300.001.00.P065B002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to LOGGER-SV300.001.00.P065B002 or later.</p>\n</div>\n<hr />\n<h5>Sungrow Logger1000A &lt;LOGGER-SV300.001.00.P065B002</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Update to LOGGER-SV300.001.00.P065B002 or later.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/321.html\">CWE-321 Use of Hard-coded Cryptographic Key</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>9.9</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:L\">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:L</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>9.9</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:L/SA:L\">CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:L/SA:L</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-125938\">View CVE Details</a></p>\n</div>\n</div>\n<hr />\n<h2>Acknowledgments</h2>\n<ul>\n<li>Anonymous reported these vulnerabilities to CISA.</li>\n</ul>\n<hr />\n<h2>Recommended Practices</h2>\n<p>CISA recommends users take defensive measures to minimize the risk of exploitation of these vulnerabilities.</p>\n<ul type=\"disc\">\n<li>Minimize network exposure for all control system devices and/or systems, ensuring they are <a href=\"https://www.cisa.gov/uscert/ics/alerts/ICS-ALERT-10-301-01\">not accessible from the internet</a>.</li>\n<li>Locate control system networks and remote devices behind firewalls and isolating them from business networks.</li>\n<li>When remote access is required, use more secure methods, such as Virtual Private Networks (VPNs), recognizing VPNs may have vulnerabilities and should be updated to the most current version available. Also recognize VPN is only as secure as the connected devices.</li>\n</ul>\n<p>CISA reminds organizations to perform proper impact analysis and risk assessment prior to deploying defensive measures.</p>\n<p>CISA also provides a section for <a href=\"https://www.cisa.gov/resources-tools/resources/ics-recommended-practices\">control systems security recommended practices</a> on the ICS webpage on <a href=\"https://www.cisa.gov/topics/industrial-control-systems\">cisa.gov/ics</a>. Several CISA products detailing cyber defense best practices are available for reading and download, including <a href=\"https://www.cisa.gov/sites/default/files/recommended_practices/NCCIC_ICS-CERT_Defense_in_Depth_2016_S508C.pdf\">Improving Industrial Control Systems Cybersecurity with Defense-in-Depth Strategies</a>.</p>\n<p>CISA encourages organizations to implement recommended cybersecurity strategies for <a href=\"https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Best_Practices_for_Industrial_Control_Systems.pdf\">proactive defense of ICS assets</a>.</p>\n<p>Additional mitigation guidance and recommended practices are publicly available on the ICS webpage at <a href=\"https://www.cisa.gov/topics/industrial-control-systems\">cisa.gov/ics</a> in the technical information paper, <a href=\"https://www.cisa.gov/news-events/news/targeted-cyber-intrusion-detection-and-mitigation-strategies-update-b\">ICS-TIP-12-146-01B--Targeted Cyber Intrusion Detection and Mitigation Strategies</a>.</p>\n<p>Organizations observing suspected malicious activity should follow established internal procedures and report findings to CISA for tracking and correlation against other incidents.</p>\n<p>CISA also recommends users take the following measures to protect themselves from social engineering attacks:</p>\n<ul type=\"disc\">\n<li>Do not click web links or open attachments in unsolicited email messages.</li>\n<li>Refer to <a href=\"https://www.cisa.gov/secure-our-world/teach-employees-avoid-phishing\">Recognizing and Avoiding Email Scams</a> for more information on avoiding email scams.</li>\n<li>Refer to <a href=\"https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks\">Avoiding Social Engineering and Phishing Attacks</a> for more information on social engineering attacks.</li>\n</ul>\n<p>No known public exploitation specifically targeting these vulnerabilities has been reported to CISA at this time.</p>\n<hr />\n<h2>Revision History</h2>\n<ul>\n<li><strong>Initial Release Date: </strong>2026-12-10</li>\n</ul>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>Date</th>\n<th>Revision</th>\n<th>Summary</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2026-12-10</td>\n<td>1</td>\n<td>Initial Publication</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<h2>Legal Notice and Terms of Use</h2>",
+          "published": "Thu, 10 Dec 26 12:00:00 +0000",
+          "id": "/node/25911",
+          "_category": "NEWS"
+        },
+        {
+          "title": "CyberPower Systems PowerPanel Business Edition (PPBE)",
+          "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-02",
+          "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-02.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to upload and execute arbitrary code.</strong></p>\n<p>The following versions of CyberPower Systems PowerPanel Business Edition (PPBE) are affected:</p>\n<ul>\n<li>PowerPanel Business 4.12.4 (CVE-2026-120992, CVE-2026-123004)</li>\n</ul>\n<div class=\"csaf-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS</th>\n<th>Vendor</th>\n<th>Equipment</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>v3 9.1</td>\n<td>CyberPower</td>\n<td>PowerPanel Business</td>\n</tr>\n</tbody>\n</table>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>2 Vulnerabilities</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Unrestricted Upload of File with Dangerous Type, Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')</td>\n</tr>\n</tbody>\n</table>\n</div>\n<h3>Background</h3>\n<ul>\n<li><strong>Critical Infrastructure Sectors: </strong>Energy, Water and Wastewater Systems, Healthcare and Public Health, Emergency Services, Transportation Systems</li>\n<li><strong>Countries/Areas Deployed: </strong>Worldwide</li>\n<li><strong>Company Headquarters Location: </strong>United States</li>\n</ul>\n<hr />\n<h2>Vulnerabilities</h2>\n<div class=\"icsa-etb-toggle-wrapper\"><a class=\"icsa-etb-toggle-all\" href=\"https://www.cisa.gov/\">Expand All +</a></div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-120992</div>\n<div class=\"c-expandable-textbox__body\">An unrestricted file upload vulnerability exists that could allow an authenticated user to upload arbitrary files to the affected system. The vulnerability results from the application's reliance on filename extension validation to enforce file-type restrictions. Uploaded files are evaluated solely against an allowlist of permitted extensions, while the underlying file content and format are not verified.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>1 Affected Product</h4>\n<hr />\n<h5>CyberPower PowerPanel Business 4.12.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />CyberPower has released v4.13 of PowerPanel Business to address these vulnerabilities. See the CyberPower product security advisory here: https://www.cyberpower.com/content/support/product-security-advisory</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/434.html\">CWE-434 Unrestricted Upload of File with Dangerous Type</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>6.8</td>\n<td>MEDIUM</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:N/I:H/A:N\">CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:N/I:H/A:N</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>8.2</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:N/VI:H/VA:N/SC:N/SI:H/SA:N\">CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:N/VI:H/VA:N/SC:N/SI:H/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-120992\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-123004</div>\n<div class=\"c-expandable-textbox__body\">A path traversal vulnerability exists in the profile import functionality that could allow an authenticated administrator to achieve arbitrary code execution with elevated privileges on Windows systems. The vulnerability stems from insufficient validation of executable file paths contained within imported profile data. An attacker with administrative access can craft a malicious profile that specifies an executable path outside of the application's intended command directory.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>2 Affected Products</h4>\n<hr />\n<h5>CyberPower PowerPanel Business 4.12.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />CyberPower has released v4.13 of PowerPanel Business to address these vulnerabilities. See the CyberPower product security advisory here: https://www.cyberpower.com/content/support/product-security-advisory</p>\n</div>\n<hr />\n<h5>CyberPower PowerPanel Business 4.12.4</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />CyberPower has released v4.13 of PowerPanel Business to address these vulnerabilities. See the CyberPower product security advisory here: https://www.cyberpower.com/content/support/product-security-advisory</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/22.html\">CWE-22 Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>9.1</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H\">CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>9.4</td>\n<td>CRITICAL</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H\">CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-123004\">View CVE Details</a></p>\n</div>\n</div>\n<hr />\n<h2>Acknowledgments</h2>\n<ul>\n<li>Nathe reported these vulnerabilities to CyberPower Systems and CISA.</li>\n</ul>\n<hr />\n<h2>Recommended Practices</h2>\n<p>CISA recommends users take defensive measures to minimize the risk of exploitation of these vulnerabilities.</p>\n<ul type=\"disc\">\n<li>Minimize network exposure for all control system devices and/or systems, ensuring they are <a href=\"https://www.cisa.gov/uscert/ics/alerts/ICS-ALERT-10-301-01\">not accessible from the internet</a>.</li>\n<li>Locate control system networks and remote devices behind firewalls and isolating them from business networks.</li>\n<li>When remote access is required, use more secure methods, such as Virtual Private Networks (VPNs), recognizing VPNs may have vulnerabilities and should be updated to the most current version available. Also recognize VPN is only as secure as the connected devices.</li>\n</ul>\n<p>CISA reminds organizations to perform proper impact analysis and risk assessment prior to deploying defensive measures.</p>\n<p>CISA also provides a section for <a href=\"https://www.cisa.gov/resources-tools/resources/ics-recommended-practices\">control systems security recommended practices</a> on the ICS webpage on <a href=\"https://www.cisa.gov/topics/industrial-control-systems\">cisa.gov/ics</a>. Several CISA products detailing cyber defense best practices are available for reading and download, including <a href=\"https://www.cisa.gov/sites/default/files/recommended_practices/NCCIC_ICS-CERT_Defense_in_Depth_2016_S508C.pdf\">Improving Industrial Control Systems Cybersecurity with Defense-in-Depth Strategies</a>.</p>\n<p>CISA encourages organizations to implement recommended cybersecurity strategies for <a href=\"https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Best_Practices_for_Industrial_Control_Systems.pdf\">proactive defense of ICS assets</a>.</p>\n<p>Additional mitigation guidance and recommended practices are publicly available on the ICS webpage at <a href=\"https://www.cisa.gov/topics/industrial-control-systems\">cisa.gov/ics</a> in the technical information paper, <a href=\"https://www.cisa.gov/news-events/news/targeted-cyber-intrusion-detection-and-mitigation-strategies-update-b\">ICS-TIP-12-146-01B--Targeted Cyber Intrusion Detection and Mitigation Strategies</a>.</p>\n<p>Organizations observing suspected malicious activity should follow established internal procedures and report findings to CISA for tracking and correlation against other incidents.</p>\n<p>CISA also recommends users take the following measures to protect themselves from social engineering attacks:</p>\n<ul type=\"disc\">\n<li>Do not click web links or open attachments in unsolicited email messages.</li>\n<li>Refer to <a href=\"https://www.cisa.gov/secure-our-world/teach-employees-avoid-phishing\">Recognizing and Avoiding Email Scams</a> for more information on avoiding email scams.</li>\n<li>Refer to <a href=\"https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks\">Avoiding Social Engineering and Phishing Attacks</a> for more information on social engineering attacks.</li>\n</ul>\n<p>No known public exploitation specifically targeting these vulnerabilities has been reported to CISA at this time.</p>\n<hr />\n<h2>Revision History</h2>\n<ul>\n<li><strong>Initial Release Date: </strong>2026-12-10</li>\n</ul>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>Date</th>\n<th>Revision</th>\n<th>Summary</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2026-12-10</td>\n<td>1</td>\n<td>Initial Publication</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<h2>Legal Notice and Terms of Use</h2>",
+          "published": "Thu, 10 Dec 26 12:00:00 +0000",
+          "id": "/node/25909",
+          "_category": "NEWS"
+        },
+        {
+          "title": "Mindray TE5, TE7, TE7 Max Ultrasound Machines",
+          "link": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-344-01",
+          "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsma-26-344-01.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to utilize an insecure update mechanism, obtain sensitive information, and use hard-coded credentials.</strong></p>\n<p>The following versions of Mindray TE5, TE7, TE7 Max Ultrasound Machines are affected:</p>\n<ul>\n<li>TE7 Max &lt;=5.9.0, &gt;=5.0.0|&lt;=5.9.0 (CVE-2026-130827, CVE-2026-130825, CVE-2026-130826)</li>\n<li>TE5 &lt;=5.9.0, &gt;=5.0.0|&lt;=5.9.0 (CVE-2026-130827, CVE-2026-130825, CVE-2026-130826)</li>\n<li>TE7 &lt;=5.9.0, &gt;=5.0.0|&lt;=5.9.0 (CVE-2026-130827, CVE-2026-130825, CVE-2026-130826)</li>\n</ul>\n<div class=\"csaf-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS</th>\n<th>Vendor</th>\n<th>Equipment</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>v3 7.5</td>\n<td>Mindray</td>\n<td>TE7 Max</td>\n</tr>\n</tbody>\n</table>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>3 Vulnerabilities</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Download of Code Without Integrity Check, Cleartext Transmission of Sensitive Information, Use of Hard-coded Credentials</td>\n</tr>\n</tbody>\n</table>\n</div>\n<h3>Background</h3>\n<ul>\n<li><strong>Critical Infrastructure Sectors: </strong>Healthcare and Public Health</li>\n<li><strong>Countries/Areas Deployed: </strong>Worldwide</li>\n<li><strong>Company Headquarters Location: </strong>China</li>\n</ul>\n<hr />\n<h2>Vulnerabilities</h2>\n<div class=\"icsa-etb-toggle-wrapper\"><a class=\"icsa-etb-toggle-all\" href=\"https://www.cisa.gov/\">Expand All +</a></div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-130825</div>\n<div class=\"c-expandable-textbox__body\">The Mindray TE5, TE7, and TE7 Max includes a legacy insecure update mechanism. During startup, the TE5, TE7, TE7 Max automatically checks for and downloads available updates for certain software components. This communication occurs over an unencrypted channel, with no cryptographic validation to ensure the binary originates from Mindray. If an attacker is able to control the network path, the attacker may supply malicious binary that could execute on the affected device.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>3 Affected Products</h4>\n<hr />\n<h5>Mindray TE5 &gt;=5.0.0|&lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Mindray recommends users update TE5, TE7, and TE7 Max ultrasound machines to v5.10.0. The Mindray TE5, TE7, and TE7 Max does not typically require internet access, if not required TE5, TE7, and TE7 Max should be deployed on a network segment which does not allow routing to the internet. If internet access is required, limit outbound traffic to the specific addresses of the third-party QPath application, utilize the TE5, TE7, and TE7 Max's internal VPN connection, and block all other internet traffic.</p>\n</div>\n<hr />\n<h5>Mindray TE7 Max &gt;=5.0.0|&lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Mindray recommends users update TE5, TE7, and TE7 Max ultrasound machines to v5.10.0. The Mindray TE5, TE7, and TE7 Max does not typically require internet access, if not required TE5, TE7, and TE7 Max should be deployed on a network segment which does not allow routing to the internet. If internet access is required, limit outbound traffic to the specific addresses of the third-party QPath application, utilize the TE5, TE7, and TE7 Max's internal VPN connection, and block all other internet traffic.</p>\n</div>\n<hr />\n<h5>Mindray TE7 &gt;=5.0.0|&lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Mindray recommends users update TE5, TE7, and TE7 Max ultrasound machines to v5.10.0. The Mindray TE5, TE7, and TE7 Max does not typically require internet access, if not required TE5, TE7, and TE7 Max should be deployed on a network segment which does not allow routing to the internet. If internet access is required, limit outbound traffic to the specific addresses of the third-party QPath application, utilize the TE5, TE7, and TE7 Max's internal VPN connection, and block all other internet traffic.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/494.html\">CWE-494 Download of Code Without Integrity Check</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>7.5</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H\">CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>7.7</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-130825\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-130826</div>\n<div class=\"c-expandable-textbox__body\">The Mindray TE5, TE7, and TE7 Max transmits operational device data over unencrypted communications channel. An actor who gains control of the network path may be able intercept the communications and gain access to operational data regarding the TE5, TE7, and TE7 Max device, status and configuration, no patient data is communicated or exposed using this communication path.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>6 Affected Products</h4>\n<hr />\n<h5>Mindray TE5 &gt;=5.0.0|&lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Mindray recommends users update TE5, TE7, and TE7 Max ultrasound machines to v5.10.0. The Mindray TE5, TE7, and TE7 Max does not typically require internet access, if not required TE5, TE7, and TE7 Max should be deployed on a network segment which does not allow routing to the internet. If internet access is required, limit outbound traffic to the specific addresses of the third-party QPath application, utilize the TE5, TE7, and TE7 Max's internal VPN connection, and block all other internet traffic.</p>\n</div>\n<hr />\n<h5>Mindray TE7 Max &gt;=5.0.0|&lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Mindray recommends users update TE5, TE7, and TE7 Max ultrasound machines to v5.10.0. The Mindray TE5, TE7, and TE7 Max does not typically require internet access, if not required TE5, TE7, and TE7 Max should be deployed on a network segment which does not allow routing to the internet. If internet access is required, limit outbound traffic to the specific addresses of the third-party QPath application, utilize the TE5, TE7, and TE7 Max's internal VPN connection, and block all other internet traffic.</p>\n</div>\n<hr />\n<h5>Mindray TE7 &gt;=5.0.0|&lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Mindray recommends users update TE5, TE7, and TE7 Max ultrasound machines to v5.10.0. The Mindray TE5, TE7, and TE7 Max does not typically require internet access, if not required TE5, TE7, and TE7 Max should be deployed on a network segment which does not allow routing to the internet. If internet access is required, limit outbound traffic to the specific addresses of the third-party QPath application, utilize the TE5, TE7, and TE7 Max's internal VPN connection, and block all other internet traffic.</p>\n</div>\n<hr />\n<h5>Mindray TE5 &gt;=5.0.0|&lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Mindray recommends users update TE5, TE7, and TE7 Max ultrasound machines to v5.10.0. The Mindray TE5, TE7, and TE7 Max does not typically require internet access, if not required TE5, TE7, and TE7 Max should be deployed on a network segment which does not allow routing to the internet. If internet access is required, limit outbound traffic to the specific addresses of the third-party QPath application, utilize the TE5, TE7, and TE7 Max's internal VPN connection, and block all other internet traffic.</p>\n</div>\n<hr />\n<h5>Mindray TE7 Max &gt;=5.0.0|&lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Mindray recommends users update TE5, TE7, and TE7 Max ultrasound machines to v5.10.0. The Mindray TE5, TE7, and TE7 Max does not typically require internet access, if not required TE5, TE7, and TE7 Max should be deployed on a network segment which does not allow routing to the internet. If internet access is required, limit outbound traffic to the specific addresses of the third-party QPath application, utilize the TE5, TE7, and TE7 Max's internal VPN connection, and block all other internet traffic.</p>\n</div>\n<hr />\n<h5>Mindray TE7 &gt;=5.0.0|&lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Mindray recommends users update TE5, TE7, and TE7 Max ultrasound machines to v5.10.0. The Mindray TE5, TE7, and TE7 Max does not typically require internet access, if not required TE5, TE7, and TE7 Max should be deployed on a network segment which does not allow routing to the internet. If internet access is required, limit outbound traffic to the specific addresses of the third-party QPath application, utilize the TE5, TE7, and TE7 Max's internal VPN connection, and block all other internet traffic.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/319.html\">CWE-319 Cleartext Transmission of Sensitive Information</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>3.7</td>\n<td>LOW</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N\">CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>6.3</td>\n<td>MEDIUM</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N\">CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-130826\">View CVE Details</a></p>\n</div>\n</div>\n<div class=\"c-expandable-textbox icsa-etb\">\n<div class=\"c-expandable-textbox__title\">CVE-2026-130827</div>\n<div class=\"c-expandable-textbox__body\">The Mindray TE5, TE7, and TE7 Max application has several management accounts which utilize hardcoded credentials as well as preconfigured server addresses for servers no longer deployed. An actor who gains physical control of the device can access the management accounts which can allow device reconfiguration.</div>\n<div class=\"c-expandable-textbox-morebutton-wrapper\"><a class=\"c-expandable-textbox-morebutton\" href=\"https://www.cisa.gov/\">Read More</a></div>\n<div class=\"c-expandable-textbox__body2\">\n<h4>9 Affected Products</h4>\n<hr />\n<h5>Mindray TE5 &gt;=5.0.0|&lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<hr />\n<h5>Mindray TE7 Max &gt;=5.0.0|&lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<hr />\n<h5>Mindray TE7 &gt;=5.0.0|&lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<hr />\n<h5>Mindray TE5 &gt;=5.0.0|&lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<hr />\n<h5>Mindray TE7 Max &gt;=5.0.0|&lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<hr />\n<h5>Mindray TE7 &gt;=5.0.0|&lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<hr />\n<h5>Mindray TE5 &lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Mindray recommends users update TE5, TE7, and TE7 Max ultrasound machines to v5.10.0. The Mindray TE5, TE7, and TE7 Max does not typically require internet access, if not required TE5, TE7, and TE7 Max should be deployed on a network segment which does not allow routing to the internet. If internet access is required, limit outbound traffic to the specific addresses of the third-party QPath application, utilize the TE5, TE7, and TE7 Max's internal VPN connection, and block all other internet traffic.</p>\n</div>\n<hr />\n<h5>Mindray TE7 Max &lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Mindray recommends users update TE5, TE7, and TE7 Max ultrasound machines to v5.10.0. The Mindray TE5, TE7, and TE7 Max does not typically require internet access, if not required TE5, TE7, and TE7 Max should be deployed on a network segment which does not allow routing to the internet. If internet access is required, limit outbound traffic to the specific addresses of the third-party QPath application, utilize the TE5, TE7, and TE7 Max's internal VPN connection, and block all other internet traffic.</p>\n</div>\n<hr />\n<h5>Mindray TE7 &lt;=5.9.0</h5>\n<div>\n<p>Product Status: known_affected</p>\n</div>\n<h6>Remediations</h6>\n<div>\n<p><strong>Vendor fix</strong><br />Mindray recommends users update TE5, TE7, and TE7 Max ultrasound machines to v5.10.0. The Mindray TE5, TE7, and TE7 Max does not typically require internet access, if not required TE5, TE7, and TE7 Max should be deployed on a network segment which does not allow routing to the internet. If internet access is required, limit outbound traffic to the specific addresses of the third-party QPath application, utilize the TE5, TE7, and TE7 Max's internal VPN connection, and block all other internet traffic.</p>\n</div>\n<hr />\n<h6>Additional Metrics</h6>\n<p><strong>Relevant CWE:</strong> <a href=\"https://cwe.mitre.org/data/definitions/798.html\">CWE-798 Use of Hard-coded Credentials</a></p>\n<div class=\"csaf-table csaf-metrics-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS Version</th>\n<th>Base Score</th>\n<th>Base Severity</th>\n<th>Vector String</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3.1</td>\n<td>7.3</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:L\">CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:L</a></td>\n</tr>\n<tr>\n<td>4.0</td>\n<td>7</td>\n<td>HIGH</td>\n<td><a href=\"https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N\">CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N</a></td>\n</tr>\n</tbody>\n</table>\n</div>\n<hr />\n<p><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-130827\">View CVE Details</a></p>\n</div>\n</div>\n<hr />\n<h2>Acknowledgments</h2>\n<ul>\n<li>An anonymous researcher reported these vulnerabilities to CISA</li>\n</ul>\n<hr />\n<h2>Recommended Practices</h2>\n<p>CISA recommends users take defensive measures to minimize the risk of exploitation of these vulnerabilities.</p>\n<ul type=\"disc\">\n<li>Minimize network exposure for all control system devices and/or systems, ensuring they are <a href=\"https://www.cisa.gov/uscert/ics/alerts/ICS-ALERT-10-301-01\">not accessible from the internet</a>.</li>\n<li>Locate control system networks and remote devices behind firewalls and isolating them from business networks.</li>\n<li>When remote access is required, use more secure methods, such as Virtual Private Networks (VPNs), recognizing VPNs may have vulnerabilities and should be updated to the most current version available. Also recognize VPN is only as secure as the connected devices.</li>\n</ul>\n<p>CISA reminds organizations to perform proper impact analysis and risk assessment prior to deploying defensive measures.</p>\n<p>CISA also provides a section for <a href=\"https://www.cisa.gov/resources-tools/resources/ics-recommended-practices\">control systems security recommended practices</a> on the ICS webpage on <a href=\"https://www.cisa.gov/topics/industrial-control-systems\">cisa.gov/ics</a>. Several CISA products detailing cyber defense best practices are available for reading and download, including <a href=\"https://www.cisa.gov/sites/default/files/recommended_practices/NCCIC_ICS-CERT_Defense_in_Depth_2016_S508C.pdf\">Improving Industrial Control Systems Cybersecurity with Defense-in-Depth Strategies</a>.</p>\n<p>CISA encourages organizations to implement recommended cybersecurity strategies for <a href=\"https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Best_Practices_for_Industrial_Control_Systems.pdf\">proactive defense of ICS assets</a>.</p>\n<p>Additional mitigation guidance and recommended practices are publicly available on the ICS webpage at <a href=\"https://www.cisa.gov/topics/industrial-control-systems\">cisa.gov/ics</a> in the technical information paper, <a href=\"https://www.cisa.gov/news-events/news/targeted-cyber-intrusion-detection-and-mitigation-strategies-update-b\">ICS-TIP-12-146-01B--Targeted Cyber Intrusion Detection and Mitigation Strategies</a>.</p>\n<p>Organizations observing suspected malicious activity should follow established internal procedures and report findings to CISA for tracking and correlation against other incidents.</p>\n<p>CISA also recommends users take the following measures to protect themselves from social engineering attacks:</p>\n<ul type=\"disc\">\n<li>Do not click web links or open attachments in unsolicited email messages.</li>\n<li>Refer to <a href=\"https://www.cisa.gov/secure-our-world/teach-employees-avoid-phishing\">Recognizing and Avoiding Email Scams</a> for more information on avoiding email scams.</li>\n<li>Refer to <a href=\"https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks\">Avoiding Social Engineering and Phishing Attacks</a> for more information on social engineering attacks.</li>\n</ul>\n<p>No known public exploitation specifically targeting these vulnerabilities has been reported to CISA at this time.</p>\n<hr />\n<h2>Revision History</h2>\n<ul>\n<li><strong>Initial Release Date: </strong>2026-12-10</li>\n</ul>\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>Date</th>\n<th>Revision</th>\n<th>Summary</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2026-12-10</td>\n<td>1</td>\n<td>Initial Publication</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<h2>Legal Notice and Terms of Use</h2>",
+          "published": "Thu, 10 Dec 26 12:00:00 +0000",
+          "id": "/node/25907",
+          "_category": "NEWS"
+        },
+        {
+          "title": "Critical Vulnerability Impacting ASP.NET and .NET Framework Requires Immediate Patching",
+          "link": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching",
+          "summary": "<h2><strong>Purpose</strong></h2>\n<p>CISA strongly urges organizations to patch a critical vulnerability affecting ASP.NET on Microsoft .NET Framework hosted on Internet Information Services (IIS). <a href=\"https://www.cve.org/CVERecord?id=CVE-2026-142748\" target=\"_blank\">CVE-2026-142748</a>, known as \u201cNemesIIS,\u201d is a code-injection vulnerability that can allow unauthenticated remote code execution by sending a specially crafted HTTP request to an affected IIS/ASP.NET server, including default applications. Successful exploitation of this vulnerability could result in cyber threat actors stealing data and causing disruptions to online services. This vulnerability is present in the following .NET Framework versions, depending on the underlying Windows release: .NET Framework 3.5, 4.6.2, 4.7, 4.7.1, 4.7.2, 4.8, and 4.8.1. Consult Microsoft\u2019s guidance, <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748#securityUpdates\" target=\"_blank\">.NET Framework Remote Code Execution Vulnerability</a>, for additional information on identifying affected versions and security updates.&nbsp;</p>\n<p>CISA added CVE-2026-142748 to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\">Known Exploited Vulnerabilities (KEV) Catalog</a> on Dec. 9, 2026.&nbsp;</p>\n<h2><strong>Actions to Take</strong></h2>\n<p>CISA urges organizations to immediately take the following actions to help defend their networks:\u202f&nbsp;</p>\n<ul type=\"square\">\n<li>Apply Dec. 8, 2026 .NET Framework security updates and restart affected systems, prioritizing internet-facing IIS servers (including hosts with default IIS/ASP.NET configurations). After restarting, verify the security updates are properly installed and the .NET Framework version is correct.&nbsp;<br />\n<ul type=\"circle\">\n<li>If unable to patch immediately, consider restricting access to internet-facing IIS servers where possible by configuring web application firewall (WAF) rules to block known exploitation attempts. Consult Microsoft\u2019s&nbsp;<a href=\"https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359\" target=\"_blank\">Addressing CVE-2026-142748: upgrade guidance and Azure WAF mitigations</a> for additional guidance.&nbsp;</li>\n<li><strong>Note:</strong> WAF rules are a temporary compensating control and do not replace patching.&nbsp;</li>\n</ul>\n</li>\n<li>Identify third-party applications using vulnerable ASP.NET and apply vendor updates when available.<br />\n<ul type=\"circle\">\n<li>The vulnerability affects the underlying ASP.NET runtime compilation pipeline, meaning it impacts any dependent third-party applications or web frameworks.&nbsp;</li>\n</ul>\n</li>\n<li>After applying patches on internet-facing or potentially exposed IIS servers, rotate ASP.NET machine keys and then restart IIS (or the host) to apply the change.&nbsp;</li>\n<li>Monitor for signs of exploitation. Review WAF, reverse-proxy, and IIS logs (including HTTPERR logs) for anomalous HTTP requests containing encoded quotation marks, Unicode punctuation variants, or line separators in URL paths.</li>\n</ul>\n<h2><strong>Resources</strong></h2>\n<p>CISA recommends organizations review the following resources and apply necessary updates:&nbsp;</p>\n<ul type=\"square\">\n<li>Canadian Centre for Cyber Security (Cyber Centre): <a href=\"https://www.cyber.gc.ca/en/alerts-advisories/al26-030-critical-vulnerability-impacting-microsoft-net-framework-aspnet-cve-2026-142748\" target=\"_blank\">Critical vulnerability impacting Microsoft .NET Framework and ASP.NET&nbsp;</a></li>\n<li>New Zealand National Cyber Security Centre (NCSC-NZ): <a href=\"https://www.ncsc.govt.nz/alerts/cve-2026-142748-affecting-net-framework-asp-net/\" target=\"_blank\">CVE-2026-142748 affecting .NET Framework ASP.NET</a></li>\n<li>United Kingdom National Cyber Security Centre (NCSC-UK): <a href=\"https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet\" target=\"_blank\">Active exploitation of vulnerability affecting Microsoft .NET Framework ASP.NET</a></li>\n<li>Searchlight Labs: <a href=\"https://www.slcyber.io/research/nemesiis-writeup\" target=\"_blank\">NemesIIS: The Path to RCE in Microsoft IIS</a></li>\n<li>Huntress: <a href=\"https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet\" target=\"_blank\">Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET</a>&nbsp;</li>\n<li>Aikido: <a href=\"https://www.aikido.dev/blog/nemesiis\" target=\"_blank\">NemesIIS: Critical IIS and ASP.NET RCE, affected versions and how to fix it</a></li>\n<li>VulnCheck: <a href=\"https://www.vulncheck.com/blog/cve-2026-142748-nemesiis\" target=\"_blank\">CVE-2026-142748: Microsoft .NET Framework RCE Analysis</a></li>\n<li>Tenable: <a href=\"https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework\" target=\"_blank\">CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework</a></li>\n<li>Wiz:&nbsp;<a href=\"https://www.wiz.io/blog/cve-2026-142748-asp-net-framework-remote-code-execution-vulnerability\" target=\"_blank\">NemesIIS - Critical ASP.NET Remote Code Execution Vulnerability (CVE-2026-142748): Everything you need to know</a></li>\n<li>Rapid7: <a href=\"https://www.rapid7.com/blog/post/etr-nemesiis-cve-2026-142748-critical-unauthenticated-remote-code-execution-in-microsoft-net-framework/\" target=\"_blank\">NemesIIS (CVE-2026-142748): Critical Unauthenticated Remote Code Execution In Microsoft .NET Framework</a></li>\n</ul>\n<h2><strong>Disclaimer</strong></h2>\n<p>The information in this report is being provided \u201cas is\u201d for informational purposes only. CISA does not endorse any commercial entity, product, company, or service, including any entities, products, or services linked within this document. Any reference to specific commercial entities, products, processes, or services by service mark, trademark, manufacturer, or otherwise, does not constitute or imply endorsement, recommendation, or favoring by CISA.&nbsp;</p>",
+          "published": "Thu, 10 Dec 26 12:00:00 +0000",
+          "id": "/node/25918",
+          "_category": "CISA"
+        },
+        {
+          "title": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
+          "link": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+          "summary": "<p>CISA has added six new vulnerabilities to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\">Known Exploited Vulnerabilities (KEV) Catalog</a>, based on evidence of active exploitation.</p>\n<ul>\n<li><a class=\"Hyperlink SCXW205573503 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-23871\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-23871</u></a> Meta Platforms WhatsApp Improper Input Validation Vulnerability</li>\n<li><a class=\"Hyperlink SCXW205573503 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-52910\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-52910</u></a> Linux Kernel BPF Reuseport Race Condition Vulnerability&nbsp;</li>\n<li><a class=\"Hyperlink SCXW205573503 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-131530\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-131530</u></a>&nbsp;Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability&nbsp;</li>\n<li><a class=\"Hyperlink SCXW205573503 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-142748\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-142748</u></a> Microsoft .NET Framework Code Injection Vulnerability&nbsp;</li>\n<li><a class=\"Hyperlink SCXW205573503 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-144435\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-144435</u></a> F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability&nbsp;</li>\n<li><a class=\"Hyperlink SCXW205573503 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-145717\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-145717</u></a> F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability&nbsp;</li>\n</ul>\n<p>These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.</p>\n<p><a href=\"https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk\">Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk</a> establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA\u2019s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.</p>\n<p>While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\">KEV Catalog vulnerabilities</a>. CISA will continue to add vulnerabilities to the catalog that meet the <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog/reducing-significant-risk-known-exploited-vulnerabilities\">specified criteria</a>.</p>\n<p>Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA\u2019s <a class=\"ext\" href=\"https://cisasurvey.gov1.qualtrics.com/jfe/form/SV_1Zwu52kgK2OYf3w\" target=\"_blank\">KEV Nomination Form</a>. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.&nbsp;</p>",
+          "published": "Wed, 09 Dec 26 12:00:00 +0000",
+          "id": "/node/25906",
+          "_category": "CISA"
+        }
+      ]
+    }
+  },
+  "cc_crypto": {
+    "pages": {}
+  },
+  "nato": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "eucc": {
+    "pages": {
+      "certificates": {
+        "added": [
+          {
+            "name": "HUAWEI iMaster MAE V100R024C10,",
+            "text": "HUAWEI iMaster MAE V100R024C10, | 1 December 2026 | The HUAWEI iMaster MAE V100R024C10 is a centralized operation and maintenance (OM) for mobile network element management solution. The TOE includes MAE software.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500138-01-i-00_en",
+            "cert_date": "2026-12-01T12:00:00Z",
+            "description": "The HUAWEI iMaster MAE V100R024C10 is a centralized operation and maintenance (OM) for mobile network element management solution. The TOE includes MAE software."
+          },
+          {
+            "name": "STARCOS 3.7 ID ePA C3, STARCOS 3.7 ID eAT C3, STARCOS 3.7 ID ePass C3",
+            "text": "STARCOS 3.7 ID ePA C3, STARCOS 3.7 ID eAT C3, STARCOS 3.7 ID ePass C3 | 20 November 2026 | The Target of Evaluation (TOE) is the product STARCOS 3.7 ID ePA C3, STARCOS 3.7 ID eAT C3, STARCOS 3.7 ID ePass C3 provided by Giesecke+Devrient ePayments GmbH, based on the hardware platform Infineon Security Controller IFX_CCI_00007Ch from Infineon Technologies AG.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3087-2026-000020-i-00_en",
+            "cert_date": "2026-11-20T12:00:00Z",
+            "description": "The Target of Evaluation (TOE) is the product STARCOS 3.7 ID ePA C3, STARCOS 3.7 ID eAT C3, STARCOS 3.7 ID ePass C3 provided by Giesecke+Devrient ePayments GmbH, based on the hardware platform Infineon Security Controller IFX_CCI_00007Ch from Infineon Technologies AG."
+          }
+        ],
+        "removed": []
+      }
+    },
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "nd_itc": {
+    "nit_rfis": {
+      "added": [],
+      "status_changes": [],
+      "revised": [],
+      "newly_archived": []
+    },
+    "awl": {
+      "added": [],
+      "removed": [],
+      "version_changes": [],
+      "list_updates": []
+    },
+    "baseline_reset": false,
+    "collection_failure": false
+  },
+  "ietf_cnsa": {
+    "added": [],
+    "removed": [],
+    "updated": [],
+    "rfc9846_adoption": []
+  },
+  "ieee_pqc": {
+    "added": [],
+    "removed": [],
+    "updated": []
+  },
+  "source_health": {
+    "niap": {
+      "label": "NIAP",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "PCL products",
+          "observed": 1777,
+          "minimum": 50
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 272,
+          "minimum": 10
+        },
+        {
+          "name": "PQC PP file-version records",
+          "observed": 11,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "PQC PP full-content hashes",
+          "observed": 7,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-10T21:46:27.272670+00:00",
+      "subcollections": {
+        "news": {
+          "label": "News announcements",
+          "status": "healthy",
+          "observed": 360,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "events": {
+          "label": "Events",
+          "status": "healthy",
+          "observed": 0,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "policies": {
+          "label": "Policy letters",
+          "status": "healthy",
+          "observed": 40,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        }
+      }
+    },
+    "cc_portal": {
+      "label": "CC Portal",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "news items",
+          "observed": 179,
+          "minimum": 1
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 290,
+          "minimum": 100
+        },
+        {
+          "name": "certified products",
+          "observed": 1760,
+          "minimum": 500
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-10T21:46:27.272670+00:00"
+    },
+    "cctl_labs": {
+      "label": "CCTL Labs",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "lab feed items",
+          "observed": 19,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-10T21:46:27.272670+00:00"
+    },
+    "csfc": {
+      "label": "CSfC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "APL items",
+          "observed": 108,
+          "minimum": 5
+        },
+        {
+          "name": "announcements",
+          "observed": 8,
+          "minimum": 1
+        },
+        {
+          "name": "tracked capability packages",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "capability-package hashes",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-10T21:46:27.272670+00:00",
+      "feeds": {
+        "NSA News": {
+          "label": "NSA News",
+          "status": "healthy",
+          "observed": 20,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "NSA Press Releases": {
+          "label": "NSA Press Releases",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA News": {
+          "label": "CISA News",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA Alerts": {
+          "label": "CISA Alerts",
+          "status": "healthy",
+          "observed": 30,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "DISA STIGs & APL News": {
+          "label": "DISA STIGs & APL News",
+          "status": "failed",
+          "observed": 0,
+          "consecutive_failures": 7,
+          "using_last_known_good": false,
+          "detail": "returned 0 items; minimum expected 1"
+        }
+      }
+    },
+    "cc_crypto": {
+      "label": "CC Crypto",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "publications",
+          "observed": 118,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-10T21:46:27.272670+00:00"
+    },
+    "nato": {
+      "label": "NATO NIAPCL",
+      "status": "stale",
+      "mode": "manual",
+      "checks": [],
+      "captured_at": "",
+      "consecutive_failures": 7,
+      "using_last_known_good": true,
+      "detail": "manual baseline (40 Cisco product(s)); no manual capture date recorded; older than 14 days, submit a new capture via the NATO Cisco Baseline Update issue form",
+      "checked_at": "2026-12-10T21:46:27.272670+00:00"
+    },
+    "eucc": {
+      "label": "EUCC / ENISA",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "certificates",
+          "observed": 155,
+          "minimum": 100
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-10T21:46:27.272670+00:00"
+    },
+    "nd_itc": {
+      "label": "ND-iTC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "NIT RFIs",
+          "observed": 32,
+          "minimum": 5
+        },
+        {
+          "name": "Allowed-With entries",
+          "observed": 28,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-10T21:46:27.272670+00:00"
+    },
+    "ietf_cnsa": {
+      "label": "IETF CNSA 2.0",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "CNSA profile/RFC records",
+          "observed": 5,
+          "minimum": 5
+        },
+        {
+          "name": "CNSA full-text hashes",
+          "observed": 5,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-10T21:46:27.272670+00:00"
+    },
+    "ieee_pqc": {
+      "label": "IEEE 802.11bt",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "P802.11bt project records",
+          "observed": 1,
+          "minimum": 1
+        },
+        {
+          "name": "P802.11bt timeline hashes",
+          "observed": 1,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-10T21:46:27.272670+00:00"
+    }
+  },
+  "alerts": []
+}
