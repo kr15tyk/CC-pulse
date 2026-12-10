@@ -2,13 +2,6 @@
 <rss version="2.0"><channel>
 <title>CC Pulse</title>
 <link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link>
-<description>Common Criteria monitoring - 2026-12-09 14:49 ET</description>
-<item><title>New TD: TD1071</title><link>https://www.niap-ccevs.org/</link><description></description></item>
-<item><title>New TD: TD1075</title><link>https://www.niap-ccevs.org/</link><description></description></item>
-<item><title>New TD: TD1070</title><link>https://www.niap-ccevs.org/</link><description></description></item>
-<item><title>NIAP News removed: *PLEASE READ* NIAP Commitment to Improving Portal Reliability: Elimination of Aged Technical Debt</title><link>https://www.niap-ccevs.org/announcements</link><description>2026-12-08T11:59:37.692000Z</description></item>
-<item><title>[atsec] atsec Qualified to Perform Assessments against the New PCI Secure SLC v2.0</title><link>https://www.atsec.com/atsec-qualified-to-perform-pci-sslc-v2-assessments/</link><description></description></item>
-<item><title>ALERT: NIAP TD – Updates to FCS_CKM.1/WPA and FCS_CKM.2/GTK Tests for MOD_WLAN_AS</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: new | Keywords: FCS_CKM</description></item>
-<item><title>ALERT: NIAP TD – Updates to FCS_CKM.1/WPA and FCS_CKM.2/WLAN Tests for MOD_WLANC</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: new | Keywords: FCS_CKM</description></item>
-<item><title>ALERT: EUCC Certificates – TESS v6.1 Platform | 25 September 2026 | TESS v6.1 on ST54L is a combo eSE/eUICC product for the consumer electronics mo…</title><link>https://kr15tyk.github.io/CC-pulse/cc_dashboard.html</link><description>Kind: new_cert | Keywords: EUCC</description></item>
+<description>Common Criteria monitoring - 2026-12-10 16:46 ET</description>
+
 </channel></rss>

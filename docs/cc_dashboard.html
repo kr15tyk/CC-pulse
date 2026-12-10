@@ -179,7 +179,7 @@
   <span class="nav-title">CC Pulse Dashboard</span>
   <span class="nav-spacer"></span>
   <div class="ham-wrap">
-    <span class="nav-meta">Last run: 2026-12-09 14:49 ET</span>
+    <span class="nav-meta">Last run: 2026-12-10 16:46 ET</span>
     <button class="ham-btn" id="ham-btn" onclick="toggleHamMenu()" aria-expanded="false" aria-haspopup="true" title="Open menu">&#9776;</button>
     <div class="ham-menu" id="ham-menu" role="menu">
       <a class="ham-item" href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" role="menuitem"><span class="ham-icon">&#127968;</span>Home</a>
@@ -263,7 +263,7 @@
 <div class="sticky-top">
   <div class="trend-bar">
     <div class="stat"><a href="#sec-niap-pp" onclick="navigateTo('sec-niap-pp');return false;">
-      <div class="stat-num active-num">7</div>
+      <div class="stat-num active-num">11</div>
       <div class="stat-lbl">NIAP Changes</div>
     </a></div>
     <div class="stat"><a href="#sec-csfc" onclick="navigateTo('sec-csfc');return false;">
@@ -271,7 +271,7 @@
       <div class="stat-lbl">CSfC Selection Updates</div>
     </a></div>
     <div class="stat"><a href="#sec-cc-portal" onclick="navigateTo('sec-cc-portal');return false;">
-      <div class="stat-num active-num">3</div>
+      <div class="stat-num active-num">8</div>
       <div class="stat-lbl">CC Portal</div>
     </a></div>
     <div class="stat"><a href="#sec-nato" onclick="navigateTo('sec-nato');return false;">
@@ -279,11 +279,11 @@
       <div class="stat-lbl">NATO NIAPCL</div>
     </a></div>
     <div class="stat"><a href="#sec-cctl" onclick="navigateTo('sec-cctl');return false;">
-      <div class="stat-num active-num">1</div>
+      <div class="stat-num ">0</div>
       <div class="stat-lbl">CCTL Updates</div>
     </a></div>
     <div class="stat"><a href="#sec-eucc-req" onclick="navigateTo('sec-eucc-req');return false;">
-      <div class="stat-num active-num">10</div>
+      <div class="stat-num active-num">2</div>
       <div class="stat-lbl">EUCC Changes</div>
     </a></div>
     <div class="stat"><a href="#sec-ietf-cnsa" onclick="navigateTo('sec-ietf-cnsa');return false;">
@@ -291,7 +291,7 @@
       <div class="stat-lbl">CNSA / PQC Standards</div>
     </a></div>
     <div class="stat"><a href="#sec-alerts" onclick="navigateTo('sec-alerts');return false;">
-      <div class="stat-num alert-num">3</div>
+      <div class="stat-num ">0</div>
       <div class="stat-lbl">Alerts</div>
     </a></div>
   </div>
@@ -317,46 +317,6 @@
       
 <!-- Alerts -->
 
-<div class="section-group">
-<div class="card card-alert" id="sec-alerts">
-  <div class="card-hdr" onclick="toggleCard(this)">
-    <span>Alerts</span>
-    <span class="card-count">3 alerts</span>
-    <span class="toggle-icon">&#9660;</span>
-  </div>
-  <div class="card-body">
-    <div class="alert-monitoring">FIPS 186-4, FIPS 186-5, NDcPP, CPP_ND, TLS 1.3, SSH, PP-Module_VPN, PP-Module_WLAN, CNSA 2.0, ML-KEM, ML-DSA, SLH-DSA, post-quantum, RFC 9846, 802.11bt, labgram, valgram, emergency, CSfC, Commercial Solutions for Classified, CSfC APL, CSfC component selections, NSA CSfC, NATO NIAPC, NIAPCL, EUCC, ENISA, CCDB-018, Crypto Catalog, cryptography working group, Specification of Functional Requirements for Cryptography, FCS_CKM, FCS_COP, FCS_RBG</div>
-    
-        <div class="item-row alert-item" data-alert-key="NIAP TD-Updates_to_FCS_CKM.1/WPA_and_FCS_CKM.2/GTK_Tests_for_MOD_WLAN_AS" data-tab="us">
-          
-          <a class="item-link" href="https://www.niap-ccevs.org/technical-decisions/TD1071" target="_blank">NIAP TD: Updates to FCS_CKM.1/WPA and FCS_CKM.2/GTK Tests for MOD_WLAN_AS</a>
-          
-          <span class="item-meta">new &middot; FCS_CKM</span>
-          <div class="item-sub">TD1071</div>
-          <button class="dismiss-btn" onclick="dismissAlert(this)" title="Mark as seen">&#10003; Seen</button>
-        </div>
-        
-        <div class="item-row alert-item" data-alert-key="NIAP TD-Updates_to_FCS_CKM.1/WPA_and_FCS_CKM.2/WLAN_Tests_for_MOD_WLANC" data-tab="us">
-          
-          <a class="item-link" href="https://www.niap-ccevs.org/technical-decisions/TD1075" target="_blank">NIAP TD: Updates to FCS_CKM.1/WPA and FCS_CKM.2/WLAN Tests for MOD_WLANC</a>
-          
-          <span class="item-meta">new &middot; FCS_CKM</span>
-          <div class="item-sub">TD1075</div>
-          <button class="dismiss-btn" onclick="dismissAlert(this)" title="Mark as seen">&#10003; Seen</button>
-        </div>
-        
-        <div class="item-row alert-item" data-alert-key="EUCC Certificates-TESS_v6.1_Platform_|_25_September_2026_|_TESS_v6.1_on_ST54L_is_a_combo_eSE/eUICC_product_for_the_consumer_electronics_mo…" data-tab="eu">
-          
-          <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500171-01_en" target="_blank">EUCC Certificates: TESS v6.1 Platform | 25 September 2026 | TESS v6.1 on ST54L is a combo eSE/eUICC product for the consumer electronics mo…</a>
-          
-          <span class="item-meta">new_cert &middot; EUCC</span>
-          <div class="item-sub">New EUCC certified product</div>
-          <button class="dismiss-btn" onclick="dismissAlert(this)" title="Mark as seen">&#10003; Seen</button>
-        </div>
-        
-  </div>
-</div>
-
 <div class="tab-nav" id="region-tabs">
         <button class="tab-btn active" data-tab="us" onclick="switchTab(this)">&#127482;&#127480; US (NIAP / CSfC)</button>
         <button class="tab-btn" data-tab="intl" onclick="switchTab(this)">&#127760; International</button>
@@ -380,35 +340,56 @@
     
     
     
-    <p class="no-change">No changes detected. <span class="last-active">(last: 2026-12-09)</span></p>
+    <p class="no-change">No changes detected. <span class="last-active">(last: 2026-12-10)</span></p>
   </div>
 </div>
 
   <!-- NIAP In-Evaluation -->
-<div class="card " id="sec-niap-inevaluation" data-has-changes="0">
+<div class="card card-new" id="sec-niap-inevaluation" data-has-changes="4">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>NIAP In-Evaluation Products</span>
-    <span class="card-count">33 active</span>
+    <span class="card-count">4 changes</span>
     </span>
   </div>
-  <div class="card-body collapsed">
+  <div class="card-body ">
     
     
+    <div class="sub-hdr sub-removed">Left Evaluation (4)</div>
     
-    <p class="no-change">No evaluation changes detected. 33 products currently in evaluation.</p>
+    <div class="item-row" data-source="niap-inevaluation" data-kind="removed">
+      <span class="item-link">Red Hat, Inc. -- Red Hat Enterprise Linux 10.0</span>
+      <span class="item-meta">Completed or Withdrawn</span>
+    </div>
+    
+    <div class="item-row" data-source="niap-inevaluation" data-kind="removed">
+      <span class="item-link">Vertiv IT Systems -- Vertiv CYBEX™ SC820DPH, SC840DPH, SC920DPH, SC940DPH, SC840DPHC, SC940DPHC Firmware Version 44404-E7E7 Peripheral Sharing Devices</span>
+      <span class="item-meta">Completed or Withdrawn</span>
+    </div>
+    
+    <div class="item-row" data-source="niap-inevaluation" data-kind="removed">
+      <span class="item-link">Vertiv IT Systems -- Vertiv CYBEX™ SC845DPH, SC885DPH, SC945DPH, SC845DPHC, SC945DPHC, SCM145DPH, SCM185DPH, SC985DPH, SCMV245DPH, SCMV285DPH Firmware Version 44444-E7E7 Peripheral Sharing Devices</span>
+      <span class="item-meta">Completed or Withdrawn</span>
+    </div>
+    
+    <div class="item-row" data-source="niap-inevaluation" data-kind="removed">
+      <span class="item-link">Red Hat, Inc. -- Red Hat Enterprise Linux 9.6</span>
+      <span class="item-meta">Completed or Withdrawn</span>
+    </div>
+    
+    
     
   </div>
 </div>
 
   <!-- NIAP announcements and events -->
-<div class="card card-new" id="sec-niap-news" data-has-changes="1">
+<div class="card " id="sec-niap-news" data-has-changes="0">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>NIAP News &amp; Announcements</span>
-    <span class="card-count">1 change</span>
+    <span class="card-count">0 changes</span>
     </span>
-    <span class="toggle-icon">&#9660;</span>
+    <span class="toggle-icon">&#9658;</span>
   </div>
-  <div class="card-body ">
+  <div class="card-body collapsed">
     
       
         
@@ -419,14 +400,6 @@
       
         
       
-        
-        <div class="sub-hdr sub-removed">News — Removed (1)</div>
-        
-        <div class="item-row" data-source="niap-news" data-kind="removed">
-          <a class="item-link" href="https://www.niap-ccevs.org/announcements" target="_blank">*PLEASE READ* NIAP Commitment to Improving Portal Reliability: Elimination of Aged Technical Debt</a>
-          <span class="item-meta">2026-12-08</span>
-        </div>
-        
         
       
     
@@ -442,7 +415,7 @@
         
       
     
-    
+    <p class="no-change">No announcement or event changes.</p>
   </div>
 </div>
 
@@ -470,42 +443,74 @@
 </div>
 
   <!-- NIAP PCL — All Certifications -->
-<div class="card card-new" id="sec-niap-pcl" data-has-changes="3">
+<div class="card card-new" id="sec-niap-pcl" data-has-changes="7">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>NIAP PCL — All Certifications</span>
-    <span class="card-count">3 changes</span>
+    <span class="card-count">7 changes</span>
     </span>
   </div>
   <div class="card-body ">
     
-    <div class="sub-hdr sub-new">New Certifications (2)</div>
+    <div class="sub-hdr sub-new">New Certifications (4)</div>
     
     <div class="item-row" data-source="niap-pcl" data-kind="new">
-      <span class="item-link">MaxVision Rugged Portable Computers LLC -- MaxVision Secure 3x3 KVM Switch MaxKVM-S Firmware Version 40344-4M4M</span>
-      <span class="item-meta">2026-10-06</span>
+      <span class="item-link">Vertiv IT Systems -- Vertiv CYBEX™ SC845DPH, SC885DPH, SC945DPH, SC845DPHC, SC945DPHC, SCM145DPH, SCM185DPH, SC985DPH, SCMV245DPH, SCMV285DPH Firmware Version 44444-E7E7 Peripheral Sharing Devices</span>
+      <span class="item-meta">2026-12-04</span>
     </div>
     
-    <div class="item-sub">PP_PSD_V4.0, MOD_UA_V1.0, MOD_KM_V1.0, MOD_VI_V1.0</div>
+    <div class="item-sub">PP_PSD_V4.0, MOD_AO_V1.0, MOD_UA_V1.0, MOD_KM_V1.0, MOD_VI_V1.0</div>
     
     
     <div class="item-row" data-source="niap-pcl" data-kind="new">
-      <span class="item-link">Broadcom -- Symantec Privileged Access Manager 4.3.0</span>
-      <span class="item-meta">2026-10-09</span>
+      <span class="item-link">Vertiv IT Systems -- Vertiv CYBEX™ SC820DPH, SC840DPH, SC920DPH, SC940DPH, SC840DPHC, SC940DPHC Firmware Version 44404-E7E7 Peripheral Sharing Devices</span>
+      <span class="item-meta">2026-11-20</span>
     </div>
     
-    <div class="item-sub">PP_ESM_PM_V2.1</div>
+    <div class="item-sub">PP_PSD_V4.0, MOD_AO_V1.0, MOD_KM_V1.0, MOD_VI_V1.0</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="new">
+      <span class="item-link">Red Hat, Inc. -- Red Hat Enterprise Linux 10.0</span>
+      <span class="item-meta">2026-12-02</span>
+    </div>
+    
+    <div class="item-sub">PKG_TLS_V1.1, PKG_SSH_V1.0, PP_OS_V4.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="new">
+      <span class="item-link">Red Hat, Inc. -- Red Hat Enterprise Linux 9.6</span>
+      <span class="item-meta">2026-11-23</span>
+    </div>
+    
+    <div class="item-sub">PKG_TLS_V1.1, PKG_SSH_V1.0, PP_OS_V4.3</div>
     
     
     
     
-    <div class="sub-hdr sub-updated">Newly Archived (1)</div>
+    <div class="sub-hdr sub-updated">Newly Archived (3)</div>
     
     <div class="item-row" data-source="niap-pcl" data-kind="archived">
-      <span class="item-link">Trend Micro -- Trend Micro TippingPoint Threat Protection System (TPS) v6.3</span>
+      <span class="item-link">Black Box, Inc. -- Black Box Secure KVM Switch/Isolator (CAC Models)</span>
       <span class="item-meta">Archived</span>
     </div>
     
-    <div class="item-sub">CPP_ND_V2.2E</div>
+    <div class="item-sub">PP_PSD_V4.0, MOD_AO_V1.0, MOD_UA_V1.0, MOD_KM_V1.0, MOD_VI_V1.0</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Black Box, Inc. -- Black Box Secure KM Switch (CAC Models)</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">PP_PSD_V4.0, MOD_AO_V1.0, MOD_UA_V1.0, MOD_KM_V1.0</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Black Box, Inc. -- Black Box Secure KVM Switch (Non-CAC Models)</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">PP_PSD_V4.0, MOD_AO_V1.0, MOD_KM_V1.0, MOD_VI_V1.0</div>
     
     
     
@@ -534,44 +539,17 @@
 </div>
 
   <!-- NIAP TDs -->
-<div class="card card-new" id="sec-niap-td" data-has-changes="3">
+<div class="card " id="sec-niap-td" data-has-changes="0">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>NIAP Technical Decisions</span>
-    <span class="card-count">3 changes</span>
+    <span class="card-count">0 changes</span>
     </span>
-    <span class="toggle-icon">&#9660;</span>
+    <span class="toggle-icon">&#9658;</span>
   </div>
-  <div class="card-body ">
-    
-    <div class="sub-hdr sub-new">New TDs (3)</div>
-    
-    <div class="item-row" data-source="niap-td" data-kind="new">
-      <a class="item-link" href="https://www.niap-ccevs.org/technical-decisions/TD1071" target="_blank">TD1071 &mdash; Updates to FCS_CKM.1/WPA and FCS_CKM.2/GTK Tests for MOD_WLAN_AS</a>
-      <span class="item-meta">2026-12-09</span>
-    </div>
-    
-    <div class="item-sub">Applies to: MOD_WLAN_AS_v1.0</div>
+  <div class="card-body collapsed">
     
     
-    <div class="item-row" data-source="niap-td" data-kind="new">
-      <a class="item-link" href="https://www.niap-ccevs.org/technical-decisions/TD1075" target="_blank">TD1075 &mdash; Updates to FCS_CKM.1/WPA and FCS_CKM.2/WLAN Tests for MOD_WLANC</a>
-      <span class="item-meta">2026-12-09</span>
-    </div>
-    
-    <div class="item-sub">Applies to: MOD_WLANC_v1.0</div>
-    
-    
-    <div class="item-row" data-source="niap-td" data-kind="new">
-      <a class="item-link" href="https://www.niap-ccevs.org/technical-decisions/TD1070" target="_blank">TD1070 &mdash; Clarifications to O.AUTHORIZED_USAGE for Remote Controllers</a>
-      <span class="item-meta">2026-12-09</span>
-    </div>
-    
-    <div class="item-sub">Applies to: PP_PSD_V4.0</div>
-    
-    
-    
-    
-    
+    <p class="no-change">No changes detected. <span class="last-active">(last: 2026-12-09)</span></p>
   </div>
 </div>
 </div>
@@ -664,10 +642,10 @@
 <div class="section-group">
   <div class="section-label">CC Portal</div>
   <!-- CC Portal (international) -->
-<div class="card card-new" id="sec-cc-portal" data-has-changes="3">
+<div class="card card-new" id="sec-cc-portal" data-has-changes="8">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>CC Portal (International)</span>
-    <span class="card-count">3 new items</span>
+    <span class="card-count">8 new items</span>
     </span>
     <span class="toggle-icon">&#9660;</span>
   </div>
@@ -675,21 +653,46 @@
     
     
     
-    <div class="sub-hdr sub-new">New Certified Products (3)</div>
+    <div class="sub-hdr sub-new">New Certified Products (8)</div>
     
     <div class="item-row" data-source="cc-portal" data-kind="new">
-      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/st_vid11698-vr.pdf" target="_blank">Apple Inc.: Apple iPadOS 26: iPad</a>
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3090-2026-77-rapport.pdf" target="_blank">THALES DIS FRANCE SA: MultiApp V5.0 Platform Configuration 1: 5.0.1 version 3a &amp; Configuration 2: 5.0.1 version 3b (EUCC-3090-2026-77 )</a>
+      <span class="item-meta">FR · 2026-12-08</span>
+    </div>
+    
+    <div class="item-row" data-source="cc-portal" data-kind="new">
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/st_vid11651-vr.pdf" target="_blank">Red Hat, Inc.: Red Hat Enterprise Linux 10.0</a>
+      <span class="item-meta">US · 2026-12-02</span>
+    </div>
+    
+    <div class="item-row" data-source="cc-portal" data-kind="new">
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/st_vid11701-vr.pdf" target="_blank">Red Hat, Inc.: Red Hat Enterprise Linux 9.6</a>
+      <span class="item-meta">US · 2026-11-23</span>
+    </div>
+    
+    <div class="item-row" data-source="cc-portal" data-kind="new">
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3090-2026-107-rapport.pdf" target="_blank">Samsung Electronics Co., Ltd.: S3NSN6H S3NSN6H_20261116 ( EUCC-3090-2026-107)</a>
+      <span class="item-meta">FR · 2026-12-08</span>
+    </div>
+    
+    <div class="item-row" data-source="cc-portal" data-kind="new">
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/st_vid11707-vr.pdf" target="_blank">Vertiv IT Systems: Vertiv CYBEX™ SC820DPH, SC840DPH, SC920DPH, SC940DPH, SC840DPHC, SC940DPHC Firmware Version 44404-E7E7 Peripheral Sharing Devices</a>
       <span class="item-meta">US · 2026-11-20</span>
     </div>
     
     <div class="item-row" data-source="cc-portal" data-kind="new">
-      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/st_vid11669-vr.pdf" target="_blank">Cigent Technology, Inc.: Cigent Technology, Inc. Secure SSD U.2 and E3.S Self Encrypting Drives</a>
-      <span class="item-meta">US · 2026-06-17</span>
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/st_vid11708-vr.pdf" target="_blank">Vertiv IT Systems: Vertiv CYBEX™ SC845DPH, SC885DPH, SC945DPH, SC845DPHC, SC945DPHC, SCM145DPH, SCM185DPH, SC985DPH, SCMV245DPH, SCMV285DPH Firmware Version 44444-E7E7 Peripheral Sharing Devices</a>
+      <span class="item-meta">US · 2026-12-04</span>
     </div>
     
     <div class="item-row" data-source="cc-portal" data-kind="new">
-      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/st_vid11734-vr.pdf" target="_blank">Cisco Systems, Inc.: Cisco Catalyst Industrial Ethernet 9300 Rugged Series Switches Running IOS-XE 17.18</a>
-      <span class="item-meta">US · 2026-11-30</span>
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3090-2026-100-rapport.pdf" target="_blank">THALES DIS FRANCE SA: eTravel Essential 1.3-2.0 BAC and AA activated Version 1.1 (EUCC-3090-2026-100)</a>
+      <span class="item-meta">FR · 2026-12-08</span>
+    </div>
+    
+    <div class="item-row" data-source="cc-portal" data-kind="new">
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3090-2026-101-rapport.pdf" target="_blank">THALES DIS FRANCE SA: eTravel Essential 1.3-2.0 – BAC, EAC and AA activated Version 1.1 ( EUCC-3090-2026-101 )</a>
+      <span class="item-meta">FR · 2026-12-08</span>
     </div>
     
     
@@ -712,34 +715,16 @@
 <div class="section-group">
   <div class="section-label">CCTL</div>
   <!-- CCTL Updates -->
-<div class="card card-new" id="sec-cctl" data-has-changes="1">
+<div class="card " id="sec-cctl" data-has-changes="0">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>CCTL Updates</span>
-    <span class="card-count">1 new item</span>
+    <span class="card-count">0 new items</span>
     </span>
     <span class="toggle-icon collapsed">▼</span>
   </div>
-  <div class="card-body ">
+  <div class="card-body collapsed">
     
-    
-    <div class="lab-row">
-      <div class="lab-hdr" onclick="toggleLab(this)">
-        <span class="lab-name">atsec</span>
-        <span class="lab-cnt">1 item</span>
-        <span class="lab-toggle">▼</span>
-      </div>
-      <div class="lab-body collapsed">
-        
-        <div class="item-row" data-source="cctl" data-kind="new">
-          <a class="item-link" href="https://www.atsec.com/atsec-qualified-to-perform-pci-sslc-v2-assessments/" target="_blank">atsec Qualified to Perform Assessments against the New PCI Secure SLC v2.0</a>
-          <span class="item-meta"></span>
-        </div>
-        
-      </div>
-    </div>
-    
-    
-    
+    <p class="no-change">No new items. <span class="last-active">Last: 2026-12-09</span></p>
   </div>
 </div>
 </div>      
@@ -761,10 +746,10 @@
           </div>
         </div>
         <!-- EUCC Certificates -->
-        <div class="card card-new" id="sec-eucc-certs" data-has-changes="10">
+        <div class="card card-new" id="sec-eucc-certs" data-has-changes="2">
           <div class="card-hdr" onclick="toggleCard(this)">
             <span>EUCC Certified Products</span>
-            <span class="card-count">10 new items</span>
+            <span class="card-count">2 new items</span>
             <span class="toggle-icon">&#9660;</span>
           </div>
           <div class="card-body ">
@@ -772,52 +757,12 @@
             
             
             <div class="item-row" data-source="eucc" data-kind="new">
-              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3089-2026-000005-i-00_en" target="_blank">Arbit Trust Gateway Void Guard</a>
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500138-01-i-00_en" target="_blank">HUAWEI iMaster MAE V100R024C10,</a>
               <span class="item-meta"></span>
             </div>
             
             <div class="item-row" data-source="eucc" data-kind="new">
-              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500164-01-i-00_en" target="_blank">ByteDance Server Management System</a>
-              <span class="item-meta"></span>
-            </div>
-            
-            <div class="item-row" data-source="eucc" data-kind="new">
-              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500172-01-i-00_en" target="_blank">NXP JCOP 10.x on NSN4XX2M0 B1 Secure Element</a>
-              <span class="item-meta"></span>
-            </div>
-            
-            <div class="item-row" data-source="eucc" data-kind="new">
-              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500171-01_en" target="_blank">TESS v6.1 Platform</a>
-              <span class="item-meta"></span>
-            </div>
-            
-            <div class="item-row" data-source="eucc" data-kind="new">
-              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2600001-01_en" target="_blank">NXP SE310 Series - Secure Element, version SE310_SE A0.1.000 J2</a>
-              <span class="item-meta"></span>
-            </div>
-            
-            <div class="item-row" data-source="eucc" data-kind="new">
-              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2600002-01_en" target="_blank">NXP SN300 B2 Series - Secure Element</a>
-              <span class="item-meta"></span>
-            </div>
-            
-            <div class="item-row" data-source="eucc" data-kind="new">
-              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500080-01_en" target="_blank">TMCICAO v1.0 on TMCOS 4.0 0.5 in ICAO BAC configuration</a>
-              <span class="item-meta"></span>
-            </div>
-            
-            <div class="item-row" data-source="eucc" data-kind="new">
-              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500081-01_en" target="_blank">TMCICAO v1.0 on TMCOS 4.0 0.5 in EAC with PACE configuration</a>
-              <span class="item-meta"></span>
-            </div>
-            
-            <div class="item-row" data-source="eucc" data-kind="new">
-              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500106-01_en" target="_blank">CIU98N70 Secure Element V1.0</a>
-              <span class="item-meta"></span>
-            </div>
-            
-            <div class="item-row" data-source="eucc" data-kind="new">
-              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3110-2026-2500173-01-m-01_en" target="_blank">NXP NSN4XX2M0 Series - Secure Element</a>
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3087-2026-000020-i-00_en" target="_blank">STARCOS 3.7 ID ePA C3, STARCOS 3.7 ID eAT C3, STARCOS 3.7 ID ePass C3</a>
               <span class="item-meta"></span>
             </div>
             
@@ -834,7 +779,7 @@
 <div class="card card-new" id="sec-history" data-has-changes="1">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>Change History</span>
-    <span class="card-count">60 events</span>
+    <span class="card-count">63 events</span>
     <span class="toggle-icon">▼</span>
   </div>
   <div class="card-body">
@@ -852,6 +797,50 @@
       div>
     <div class="timeline" id="history-timeline">
     
+      
+      <div class="tl-entry" data-cat="pcl_cert">
+        <div class="tl-date">2026-12-10</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge new">new</span>
+            <a href="https://www.niap-ccevs.org/products/11708" target="_blank">Vertiv IT Systems — Vertiv CYBEX™ SC845DPH, SC885DPH, SC945DPH, SC845DPHC, SC945DPHC, SCM145DPH, SCM185DPH, SC985DPH, SCMV245DPH, SCMV285DPH Firmware Version 44444-E7E7 Peripheral Sharing Devices</a>
+          </div>
+          <div class="tl-detail">Certified 2026-12-04 · Acumen Security · PP_PSD_V4.0, MOD_AO_V1.0, MOD_UA_V1.0, MOD_KM_V1.0, MOD_VI_V1.0</div>
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="pcl_cert">
+        <div class="tl-date">2026-12-10</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge new">new</span>
+            <a href="https://www.niap-ccevs.org/products/11707" target="_blank">Vertiv IT Systems — Vertiv CYBEX™ SC820DPH, SC840DPH, SC920DPH, SC940DPH, SC840DPHC, SC940DPHC Firmware Version 44404-E7E7 Peripheral Sharing Devices</a>
+          </div>
+          <div class="tl-detail">Certified 2026-11-20 · Acumen Security · PP_PSD_V4.0, MOD_AO_V1.0, MOD_KM_V1.0, MOD_VI_V1.0</div>
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="pcl_cert">
+        <div class="tl-date">2026-12-10</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge new">new</span>
+            <a href="https://www.niap-ccevs.org/products/11651" target="_blank">Red Hat, Inc. — Red Hat Enterprise Linux 10.0</a>
+          </div>
+          <div class="tl-detail">Certified 2026-12-02 · Lightship Security USA, Inc. · PKG_TLS_V1.1, PKG_SSH_V1.0, PP_OS_V4.3</div>
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="pcl_cert">
+        <div class="tl-date">2026-12-10</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge new">new</span>
+            <a href="https://www.niap-ccevs.org/products/11701" target="_blank">Red Hat, Inc. — Red Hat Enterprise Linux 9.6</a>
+          </div>
+          <div class="tl-detail">Certified 2026-11-23 · Lightship Security USA, Inc. · PKG_TLS_V1.1, PKG_SSH_V1.0, PP_OS_V4.3</div>
+        </div>
+      </div>
       
       <div class="tl-entry" data-cat="td_new">
         <div class="tl-date">2026-12-09</div>
@@ -1502,17 +1491,6 @@
         </div>
       </div>
       
-      <div class="tl-entry" data-cat="pcl_cert">
-        <div class="tl-date">2026-11-09</div>
-        <div class="tl-body">
-          <div class="tl-title">
-            <span class="tl-badge new">new</span>
-            <a href="https://www.niap-ccevs.org/products/2026.1319" target="_blank">High Security Labs Ltd. — High Sec Labs RS20N-4 and RS40N-4 Secure Multi-Domain Smart Card Reader Firmware Version 40040-0E7</a>
-          </div>
-          <div class="tl-detail">Certified 2026-09-28 · EWA - Canada · PP_PSD_V4.0, MOD_UA_V1.0</div>
-        </div>
-      </div>
-      
     
     </div>
   </div>
@@ -1523,7 +1501,7 @@
 </div><!-- /main-content -->
 <footer>
   <span>CC Pulse &middot; Auto-refreshes daily (01:00 EST) &middot; NIAP, CSfC, CC Portal, NATO NIAPCL, EUCC / ENISA</span>
-  <span>Last run: 2026-12-09 14:49 ET</span>
+  <span>Last run: 2026-12-10 16:46 ET</span>
 </footer>
 
 <script>
