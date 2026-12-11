@@ -1,0 +1,462 @@
+{
+  "period_start": "2026-12-10T21:46:27.272670+00:00",
+  "period_end": "2026-12-11T22:44:46.133585+00:00",
+  "niap": {
+    "pps": {
+      "added": [],
+      "removed": [],
+      "sunset_changes": [],
+      "status_changes": [],
+      "revised": [],
+      "content_changes": []
+    },
+    "tds": {
+      "added": [],
+      "removed": []
+    },
+    "cisco_ndcpp": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "pcl_all": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "in_evaluation": {
+      "added": [],
+      "removed": [],
+      "current_count": 29
+    },
+    "news": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "events": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "policies": {
+      "added": [],
+      "revised": [],
+      "archived": [],
+      "reactivated": [],
+      "removed": []
+    }
+  },
+  "cc_portal": {
+    "news": {
+      "added": []
+    },
+    "pps": {
+      "added": []
+    },
+    "products": {
+      "added": [
+        {
+          "id": "2026.1373",
+          "title": "Apple Inc.: Apple iOS 26: iPhone",
+          "name": "Apple iOS 26: iPhone",
+          "vendor": "Apple Inc.",
+          "scheme": "US",
+          "category": "Mobility",
+          "eal": "None",
+          "pps": [
+            "2022.0016",
+            "2019.0016",
+            "2022.0015",
+            "2024.0011",
+            "2019.0021",
+            "2022.0017",
+            "2021.0016"
+          ],
+          "certified": "2026-11-20",
+          "archive_date": "2028-11-20",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/st_vid11697-vr.pdf"
+        }
+      ]
+    }
+  },
+  "cctl_labs": {},
+  "csfc": {
+    "pages": {
+      "apl": {
+        "added": [],
+        "removed": [
+          {
+            "name": "EX4100 Series Switches and MX304 Router, as detailed in VID 2024.1081",
+            "type": "MACSEC Ethernet Encryption Devices",
+            "vendor": "Juniper",
+            "link": "https://www.niap-ccevs.org/products/international-product/2024.1081",
+            "href": "https://www.niap-ccevs.org/products/international-product/2024.1081",
+            "raw_text": "MACSEC Ethernet Encryption Devices | Juniper | EX4100 Series Switches and MX304 Router, as detailed in VID 2024.1081 | JunOS v22.4R2 | NIAP Validation Completed (at Teron Labs) | 2024.04.02 | Certification extended \u2013 Maintenance Update completed on 2026.04.02",
+            "text": "MACSEC Ethernet Encryption Devices | Juniper | EX4100 Series Switches and MX304 Router, as detailed in VID 2024.1081 | JunOS v22.4R2 | NIAP Validation Completed (at Teron Labs) | 2024.04.02 | Certification extended \u2013 Maintenance Update completed on 2026.04.02",
+            "content_sha256": "bebe2e676a1a53148e7fe1dd37eececb4820eb9528912d2a0b3ab482c0c4f123"
+          }
+        ],
+        "updated": [
+          {
+            "name": "Ivanti Endpoint Manager Mobile (EPMM), as detailed in VID 11566",
+            "type": "MDM",
+            "vendor": "Ivanti",
+            "link": "https://www.niap-ccevs.org/Products/11566",
+            "href": "https://www.niap-ccevs.org/Products/11566",
+            "raw_text": "MDM | Ivanti | Ivanti Endpoint Manager Mobile (EPMM), as detailed in VID 11566 | System 12 | NIAP Validation Completed (at Acumen) | 2025.10.15 | ",
+            "text": "MDM | Ivanti | Ivanti Endpoint Manager Mobile (EPMM), as detailed in VID 11566 | System 12 | NIAP Validation Completed (at Acumen) | 2025.10.15 | ",
+            "content_sha256": "f850066f90534d474449b1acdbebac6e5064328739638ac3587352c5420e512b",
+            "_old_text": "MDM | Ivanti | Ivanti Endpoint Manager Mobile (EPMM) | System 12 | NIAP Validation Completed (at Acumen) | 2025.10.15 | "
+          },
+          {
+            "name": "Aruba\u00a0Gateways and Mobility Controllers, as detailed in VID 11646",
+            "type": "WLAN Access System",
+            "vendor": "HPE Aruba Networking",
+            "link": "https://www.niap-ccevs.org/Products/11646",
+            "href": "https://www.niap-ccevs.org/Products/11646",
+            "raw_text": "WLAN Access System | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers, as detailed in VID 11646 | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | ",
+            "text": "WLAN Access System | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers, as detailed in VID 11646 | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | ",
+            "content_sha256": "e0927569bd3724900a09ae21f56cfb8c2c422b96c2d24b54bb76546e3278adb0",
+            "_old_text": "WLAN Access System | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | "
+          },
+          {
+            "name": "Aruba\u00a0Gateways and Mobility Controllers, as detailed in VID 11646",
+            "type": "Traffic Filtering Firewall",
+            "vendor": "HPE Aruba Networking",
+            "link": "https://www.niap-ccevs.org/Products/11646",
+            "href": "https://www.niap-ccevs.org/Products/11646",
+            "raw_text": "Traffic Filtering Firewall | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers, as detailed in VID 11646 | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | ",
+            "text": "Traffic Filtering Firewall | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers, as detailed in VID 11646 | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | ",
+            "content_sha256": "5a68055d3c3bfbb0ded2c38cab63295b9c3ec99d7685b2d45460576fc434df19",
+            "_old_text": "Traffic Filtering Firewall | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | "
+          }
+        ]
+      }
+    },
+    "selection_links": {},
+    "documents": {
+      "added": [],
+      "removed": [],
+      "updated": []
+    },
+    "feeds": {
+      "CISA Alerts": [
+        {
+          "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+          "link": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+          "summary": "<p>CISA has added one new vulnerability to its&nbsp;<a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\">Known Exploited Vulnerabilities (KEV) Catalog</a>, based on evidence of active exploitation.</p>\n<ul type=\"disc\">\n<li><a class=\"Hyperlink SCXW132809344 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-140097\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-140097</u></a>&nbsp;Vite Improper Encoding or Escaping of Output Vulnerability</li>\n</ul>\n<p>This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise.</p>\n<p><a href=\"https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk\">Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk</a> establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA\u2019s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.</p>\n<p>While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of&nbsp;<a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\">KEV Catalog vulnerabilities</a>. CISA will continue to add vulnerabilities to the catalog that meet the&nbsp;<a href=\"https://www.cisa.gov/known-exploited-vulnerabilities\">specified criteria</a>.</p>\n<p>Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA\u2019s&nbsp;<a href=\"https://cisasurvey.gov1.qualtrics.com/jfe/form/SV_1Zwu52kgK2OYf3w\" target=\"_blank\">KEV Nomination Form</a>. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.</p>",
+          "published": "Fri, 11 Dec 26 12:00:00 +0000",
+          "id": "/node/25922",
+          "_category": "CISA"
+        }
+      ]
+    }
+  },
+  "cc_crypto": {
+    "pages": {}
+  },
+  "nato": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "eucc": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "nd_itc": {
+    "nit_rfis": {
+      "added": [],
+      "status_changes": [],
+      "revised": [],
+      "newly_archived": []
+    },
+    "awl": {
+      "added": [],
+      "removed": [],
+      "version_changes": [],
+      "list_updates": []
+    },
+    "baseline_reset": false,
+    "collection_failure": false
+  },
+  "ietf_cnsa": {
+    "added": [],
+    "removed": [],
+    "updated": [],
+    "rfc9846_adoption": []
+  },
+  "ieee_pqc": {
+    "added": [],
+    "removed": [],
+    "updated": []
+  },
+  "source_health": {
+    "niap": {
+      "label": "NIAP",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "PCL products",
+          "observed": 1777,
+          "minimum": 50
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 272,
+          "minimum": 10
+        },
+        {
+          "name": "PQC PP file-version records",
+          "observed": 11,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "PQC PP full-content hashes",
+          "observed": 7,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-11T22:44:46.133585+00:00",
+      "subcollections": {
+        "news": {
+          "label": "News announcements",
+          "status": "healthy",
+          "observed": 360,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "events": {
+          "label": "Events",
+          "status": "healthy",
+          "observed": 0,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "policies": {
+          "label": "Policy letters",
+          "status": "healthy",
+          "observed": 40,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        }
+      }
+    },
+    "cc_portal": {
+      "label": "CC Portal",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "news items",
+          "observed": 179,
+          "minimum": 1
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 290,
+          "minimum": 100
+        },
+        {
+          "name": "certified products",
+          "observed": 1756,
+          "minimum": 500
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-11T22:44:46.133585+00:00"
+    },
+    "cctl_labs": {
+      "label": "CCTL Labs",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "lab feed items",
+          "observed": 19,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-11T22:44:46.133585+00:00"
+    },
+    "csfc": {
+      "label": "CSfC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "APL items",
+          "observed": 107,
+          "minimum": 5
+        },
+        {
+          "name": "announcements",
+          "observed": 8,
+          "minimum": 1
+        },
+        {
+          "name": "tracked capability packages",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "capability-package hashes",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-11T22:44:46.133585+00:00",
+      "feeds": {
+        "NSA News": {
+          "label": "NSA News",
+          "status": "healthy",
+          "observed": 20,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "NSA Press Releases": {
+          "label": "NSA Press Releases",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA News": {
+          "label": "CISA News",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA Alerts": {
+          "label": "CISA Alerts",
+          "status": "healthy",
+          "observed": 30,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "DISA STIGs & APL News": {
+          "label": "DISA STIGs & APL News",
+          "status": "failed",
+          "observed": 0,
+          "consecutive_failures": 8,
+          "using_last_known_good": false,
+          "detail": "returned 0 items; minimum expected 1"
+        }
+      }
+    },
+    "cc_crypto": {
+      "label": "CC Crypto",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "publications",
+          "observed": 118,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-11T22:44:46.133585+00:00"
+    },
+    "nato": {
+      "label": "NATO NIAPCL",
+      "status": "stale",
+      "mode": "manual",
+      "checks": [],
+      "captured_at": "",
+      "consecutive_failures": 8,
+      "using_last_known_good": true,
+      "detail": "manual baseline (40 Cisco product(s)); no manual capture date recorded; older than 14 days, submit a new capture via the NATO Cisco Baseline Update issue form",
+      "checked_at": "2026-12-11T22:44:46.133585+00:00"
+    },
+    "eucc": {
+      "label": "EUCC / ENISA",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "certificates",
+          "observed": 155,
+          "minimum": 100
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-11T22:44:46.133585+00:00"
+    },
+    "nd_itc": {
+      "label": "ND-iTC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "NIT RFIs",
+          "observed": 32,
+          "minimum": 5
+        },
+        {
+          "name": "Allowed-With entries",
+          "observed": 28,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-11T22:44:46.133585+00:00"
+    },
+    "ietf_cnsa": {
+      "label": "IETF CNSA 2.0",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "CNSA profile/RFC records",
+          "observed": 5,
+          "minimum": 5
+        },
+        {
+          "name": "CNSA full-text hashes",
+          "observed": 5,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-11T22:44:46.133585+00:00"
+    },
+    "ieee_pqc": {
+      "label": "IEEE 802.11bt",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "P802.11bt project records",
+          "observed": 1,
+          "minimum": 1
+        },
+        {
+          "name": "P802.11bt timeline hashes",
+          "observed": 1,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-11T22:44:46.133585+00:00"
+    }
+  },
+  "alerts": []
+}
