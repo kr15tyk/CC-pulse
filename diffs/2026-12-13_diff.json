@@ -1,6 +1,6 @@
 {
-  "period_start": "2026-11-11T13:22:53.160129+00:00",
-  "period_end": "2026-11-12T14:27:50.223478+00:00",
+  "period_start": "2026-12-12T21:25:07.342236+00:00",
+  "period_end": "2026-12-13T20:45:18.530497+00:00",
   "niap": {
     "pps": {
       "added": [],
@@ -27,7 +27,7 @@
     "in_evaluation": {
       "added": [],
       "removed": [],
-      "current_count": 34
+      "current_count": 29
     },
     "news": {
       "added": [],
@@ -83,28 +83,7 @@
     "baseline_reset": false
   },
   "eucc": {
-    "pages": {
-      "certificates": {
-        "added": [
-          {
-            "name": "SPNP IEG 1.0.1",
-            "text": "SPNP IEG 1.0.1 | 20 August 2026 | The SPNP IEG 1.0.1 can provide secure, bidirectional information exchange between security domains of equal or different security classifications.",
-            "href": "https://certification.enisa.europa.eu/certificates/eucc-3135-2026-000002-i-00_en",
-            "cert_date": "2026-08-20T12:00:00Z",
-            "description": "The SPNP IEG 1.0.1 can provide secure, bidirectional information exchange between security domains of equal or different security classifications."
-          }
-        ],
-        "removed": [
-          {
-            "name": "CombICAO Applet v2.1 and v2.2 in EAC configuration on ID-ONE Cosmo V9.2",
-            "text": "CombICAO Applet v2.1 and v2.2 in EAC configuration on ID-ONE Cosmo V9.2 | 26 May 2026 | The evaluated product implements electronic travel document functions in accordance with the specifications of the International Civil Aviation Organization (ICAO).",
-            "href": "https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000040-i-00_en",
-            "cert_date": "2026-05-26T12:00:00Z",
-            "description": "The evaluated product implements electronic travel document functions in accordance with the specifications of the International Civil Aviation Organization (ICAO)."
-          }
-        ]
-      }
-    },
+    "pages": {},
     "cisco_added": [],
     "cisco_removed": [],
     "baseline_reset": false
@@ -143,7 +122,7 @@
       "checks": [
         {
           "name": "PCL products",
-          "observed": 1773,
+          "observed": 1777,
           "minimum": 50
         },
         {
@@ -166,7 +145,7 @@
       ],
       "consecutive_failures": 0,
       "using_last_known_good": false,
-      "checked_at": "2026-11-12T14:27:50.223478+00:00",
+      "checked_at": "2026-12-13T20:45:18.530497+00:00",
       "subcollections": {
         "news": {
           "label": "News announcements",
@@ -196,14 +175,24 @@
       "status": "healthy",
       "checks": [
         {
-          "name": "portal records",
-          "observed": 180,
+          "name": "news items",
+          "observed": 179,
           "minimum": 1
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 290,
+          "minimum": 100
+        },
+        {
+          "name": "certified products",
+          "observed": 1756,
+          "minimum": 500
         }
       ],
       "consecutive_failures": 0,
       "using_last_known_good": false,
-      "checked_at": "2026-11-12T14:27:50.223478+00:00"
+      "checked_at": "2026-12-13T20:45:18.530497+00:00"
     },
     "cctl_labs": {
       "label": "CCTL Labs",
@@ -217,7 +206,7 @@
       ],
       "consecutive_failures": 0,
       "using_last_known_good": false,
-      "checked_at": "2026-11-12T14:27:50.223478+00:00"
+      "checked_at": "2026-12-13T20:45:18.530497+00:00"
     },
     "csfc": {
       "label": "CSfC",
@@ -225,7 +214,7 @@
       "checks": [
         {
           "name": "APL items",
-          "observed": 116,
+          "observed": 107,
           "minimum": 5
         },
         {
@@ -248,7 +237,45 @@
       ],
       "consecutive_failures": 0,
       "using_last_known_good": false,
-      "checked_at": "2026-11-12T14:27:50.223478+00:00"
+      "checked_at": "2026-12-13T20:45:18.530497+00:00",
+      "feeds": {
+        "NSA News": {
+          "label": "NSA News",
+          "status": "healthy",
+          "observed": 20,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "NSA Press Releases": {
+          "label": "NSA Press Releases",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA News": {
+          "label": "CISA News",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA Alerts": {
+          "label": "CISA Alerts",
+          "status": "healthy",
+          "observed": 30,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "DISA STIGs & APL News": {
+          "label": "DISA STIGs & APL News",
+          "status": "failed",
+          "observed": 0,
+          "consecutive_failures": 10,
+          "using_last_known_good": false,
+          "detail": "returned 0 items; minimum expected 1"
+        }
+      }
     },
     "cc_crypto": {
       "label": "CC Crypto",
@@ -262,17 +289,18 @@
       ],
       "consecutive_failures": 0,
       "using_last_known_good": false,
-      "checked_at": "2026-11-12T14:27:50.223478+00:00"
+      "checked_at": "2026-12-13T20:45:18.530497+00:00"
     },
     "nato": {
       "label": "NATO NIAPCL",
-      "status": "healthy",
+      "status": "stale",
       "mode": "manual",
       "checks": [],
-      "consecutive_failures": 0,
-      "using_last_known_good": false,
-      "detail": "manual baseline (40 Cisco product(s)); updated via the NATO capture GitHub issue workflow",
-      "checked_at": "2026-11-12T14:27:50.223478+00:00"
+      "captured_at": "",
+      "consecutive_failures": 10,
+      "using_last_known_good": true,
+      "detail": "manual baseline (40 Cisco product(s)); no manual capture date recorded; older than 14 days, submit a new capture via the NATO Cisco Baseline Update issue form",
+      "checked_at": "2026-12-13T20:45:18.530497+00:00"
     },
     "eucc": {
       "label": "EUCC / ENISA",
@@ -280,13 +308,13 @@
       "checks": [
         {
           "name": "certificates",
-          "observed": 50,
-          "minimum": 2
+          "observed": 155,
+          "minimum": 100
         }
       ],
       "consecutive_failures": 0,
       "using_last_known_good": false,
-      "checked_at": "2026-11-12T14:27:50.223478+00:00"
+      "checked_at": "2026-12-13T20:45:18.530497+00:00"
     },
     "nd_itc": {
       "label": "ND-iTC",
@@ -305,7 +333,7 @@
       ],
       "consecutive_failures": 0,
       "using_last_known_good": false,
-      "checked_at": "2026-11-12T14:27:50.223478+00:00"
+      "checked_at": "2026-12-13T20:45:18.530497+00:00"
     },
     "ietf_cnsa": {
       "label": "IETF CNSA 2.0",
@@ -324,7 +352,7 @@
       ],
       "consecutive_failures": 0,
       "using_last_known_good": false,
-      "checked_at": "2026-11-12T14:27:50.223478+00:00"
+      "checked_at": "2026-12-13T20:45:18.530497+00:00"
     },
     "ieee_pqc": {
       "label": "IEEE 802.11bt",
@@ -343,7 +371,7 @@
       ],
       "consecutive_failures": 0,
       "using_last_known_good": false,
-      "checked_at": "2026-11-12T14:27:50.223478+00:00"
+      "checked_at": "2026-12-13T20:45:18.530497+00:00"
     }
   },
   "alerts": []
