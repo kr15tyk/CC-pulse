@@ -179,7 +179,7 @@
   <span class="nav-title">CC Pulse Dashboard</span>
   <span class="nav-spacer"></span>
   <div class="ham-wrap">
-    <span class="nav-meta">Last run: 2026-12-13 15:45 ET</span>
+    <span class="nav-meta">Last run: 2026-12-14 19:09 ET</span>
     <button class="ham-btn" id="ham-btn" onclick="toggleHamMenu()" aria-expanded="false" aria-haspopup="true" title="Open menu">&#9776;</button>
     <div class="ham-menu" id="ham-menu" role="menu">
       <a class="ham-item" href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" role="menuitem"><span class="ham-icon">&#127968;</span>Home</a>
@@ -263,7 +263,7 @@
 <div class="sticky-top">
   <div class="trend-bar">
     <div class="stat"><a href="#sec-niap-pp" onclick="navigateTo('sec-niap-pp');return false;">
-      <div class="stat-num ">0</div>
+      <div class="stat-num active-num">57</div>
       <div class="stat-lbl">NIAP Changes</div>
     </a></div>
     <div class="stat"><a href="#sec-csfc" onclick="navigateTo('sec-csfc');return false;">
@@ -271,7 +271,7 @@
       <div class="stat-lbl">CSfC Selection Updates</div>
     </a></div>
     <div class="stat"><a href="#sec-cc-portal" onclick="navigateTo('sec-cc-portal');return false;">
-      <div class="stat-num ">0</div>
+      <div class="stat-num active-num">1</div>
       <div class="stat-lbl">CC Portal</div>
     </a></div>
     <div class="stat"><a href="#sec-nato" onclick="navigateTo('sec-nato');return false;">
@@ -287,11 +287,11 @@
       <div class="stat-lbl">EUCC Changes</div>
     </a></div>
     <div class="stat"><a href="#sec-ietf-cnsa" onclick="navigateTo('sec-ietf-cnsa');return false;">
-      <div class="stat-num ">0</div>
+      <div class="stat-num active-num">1</div>
       <div class="stat-lbl">CNSA / PQC Standards</div>
     </a></div>
     <div class="stat"><a href="#sec-alerts" onclick="navigateTo('sec-alerts');return false;">
-      <div class="stat-num ">0</div>
+      <div class="stat-num alert-num">1</div>
       <div class="stat-lbl">Alerts</div>
     </a></div>
   </div>
@@ -317,6 +317,28 @@
       
 <!-- Alerts -->
 
+<div class="section-group">
+<div class="card card-alert" id="sec-alerts">
+  <div class="card-hdr" onclick="toggleCard(this)">
+    <span>Alerts</span>
+    <span class="card-count">1 alert</span>
+    <span class="toggle-icon">&#9660;</span>
+  </div>
+  <div class="card-body">
+    <div class="alert-monitoring">FIPS 186-4, FIPS 186-5, NDcPP, CPP_ND, TLS 1.3, SSH, PP-Module_VPN, PP-Module_WLAN, CNSA 2.0, ML-KEM, ML-DSA, SLH-DSA, post-quantum, RFC 9846, 802.11bt, labgram, valgram, emergency, CSfC, Commercial Solutions for Classified, CSfC APL, CSfC component selections, NSA CSfC, NATO NIAPC, NIAPCL, EUCC, ENISA, CCDB-018, Crypto Catalog, cryptography working group, Specification of Functional Requirements for Cryptography, FCS_CKM, FCS_COP, FCS_RBG</div>
+    
+        <div class="item-row alert-item" data-alert-key="IETF CNSA-Commercial_National_Security_Algorithm_(CNSA)_Suite_2.0_Profile_for_IPsec" data-tab="us">
+          
+          <a class="item-link" href="https://datatracker.ietf.org/doc/draft-guthrie-cnsa2-ipsec-profile/" target="_blank">IETF CNSA: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for IPsec</a>
+          
+          <span class="item-meta">updated &middot; CNSA, PQC</span>
+          <div class="item-sub">IETF CNSA profile metadata or full text changed: states</div>
+          <button class="dismiss-btn" onclick="dismissAlert(this)" title="Mark as seen">&#10003; Seen</button>
+        </div>
+        
+  </div>
+</div>
+
 <div class="tab-nav" id="region-tabs">
         <button class="tab-btn active" data-tab="us" onclick="switchTab(this)">&#127482;&#127480; US (NIAP / CSfC)</button>
         <button class="tab-btn" data-tab="intl" onclick="switchTab(this)">&#127760; International</button>
@@ -330,17 +352,156 @@
 <div class="section-group">
   <div class="section-label">NIAP</div>
   <!-- Cisco NDcPP -->
-<div class="card " id="sec-cisco" data-has-changes="0">
+<div class="card card-new" id="sec-cisco" data-has-changes="17">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>Cisco NDcPP Certifications</span>
-    <span class="card-count">0 changes</span>
-    <span class="toggle-icon">&#9658;</span>
+    <span class="card-count">17 changes</span>
+    <span class="toggle-icon">&#9660;</span>
   </div>
-  <div class="card-body collapsed">
+  <div class="card-body ">
     
     
     
-    <p class="no-change">No changes detected. <span class="last-active">(last: 2026-12-10)</span></p>
+    <div class="sub-hdr sub-updated">Newly Archived (17)</div>
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.12</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_WLAN_AS_v1.0</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco Aggregation Services Router 9000 (ASR9K) running IOS-XR 7.11</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_MACSEC_V1.0</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco ASA 9.20 on Firepower 4100 and 9300 Security Appliances</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco Secure Firewall Threat Defense Virtual 7.4 with FMC/FMCv</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco ASA 9.20 on Cisco Secure Firewall 4200 Series</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco FTD 7.4 on Firepower 4100 and 9300 Series with FMC/FMCv</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco ASA 9.20 on Cisco Secure Firewall 3100 Series</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco Embedded Services 9300 and 3300 Series Switches (ESS9300 &amp; ESS3300) running IOS-XE 17.12</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_MACSEC_V1.0</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco FTD 7.4 on Cisco Secure Firewall 4200 Series with FMC/FMCv</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco FTD 7.4 on Firepower 1000 Series with FMC/FMCv</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco MDS 9000 Series Switches Running NX-OS 9.4</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco Network Convergence System 1004 (NCS1004) Running IOS-XR 24.1</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco FTD 7.4 on Firepower 2100 Series with FMC/FMCv</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco Nexus 9000 Series Switches Running NX-OS 10.4</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco FTD 7.4 on Cisco Secure Firewall 3100 Series with FMC/FMCv</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco Identity Services Engine (ISE) V3.3</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_AUTHSVR_V1.0</div>
+    
+    
+    <div class="item-row" data-source="cisco" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. &mdash; Cisco Secure Firewall ASA Virtual 9.20</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_VPNGW_v1.3</div>
+    
+    
+    
+    
   </div>
 </div>
 
@@ -422,17 +583,340 @@
 </div>
 
   <!-- NIAP PCL — All Certifications -->
-<div class="card " id="sec-niap-pcl" data-has-changes="0">
+<div class="card card-new" id="sec-niap-pcl" data-has-changes="40">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>NIAP PCL — All Certifications</span>
-    <span class="card-count">0 changes</span>
+    <span class="card-count">40 changes</span>
     </span>
   </div>
-  <div class="card-body collapsed">
+  <div class="card-body ">
+    
+    
+    <div class="sub-hdr sub-updated">Newly Archived (40)</div>
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco Secure Firewall Threat Defense Virtual 7.4 with FMC/FMCv</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Berryville Holdings LLC -- Berryville Holdings, LLC Warden v1.2</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco Identity Services Engine (ISE) V3.3</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_AUTHSVR_V1.0</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco Aggregation Services Router 9000 (ASR9K) running IOS-XR 7.11</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_MACSEC_V1.0</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Juniper Networks, Inc. -- Juniper SSR Software v7.0.1 on Juniper SSR120, SSR130, SSR1200, SSR1300, SSR1400, SSR1500, and HPE ProLiant DL345 Gen 11</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco Network Convergence System 1004 (NCS1004) Running IOS-XR 24.1</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Ciena Corporation -- Ciena SAOS R10.9.1 on the 3926 with Large NFV Compute Server Service Aggregation Platform</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_MACSEC_V1.0</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Forescout Technologies Inc. -- Forescout eyeInspect v5.2</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">NIKSUN, Inc. -- NIKSUN NetOmni, and NetDetector/NetVCR/LogWave running Everest Software v6.0.1.0</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Juniper Networks, Inc. -- Juniper Networks Junos OS Evolved 23.4R1 for PTX10001-36MR</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_MACSEC_V1.0</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco Embedded Services 9300 and 3300 Series Switches (ESS9300 &amp; ESS3300) running IOS-XE 17.12</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_MACSEC_V1.0</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Persistent Systems LLC -- Persistent Systems LLC, Wave Relay® Devices v1.0</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_MACSEC_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.12</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_WLAN_AS_v1.0</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Endace Measurement Systems Ltd -- EndaceProbe EP-92C8-G4, EP-94C8-G5, EP-2184-G5 and EP-2144-G5 with Endace OSm v7.2</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Juniper Networks, Inc. -- Juniper Networks Junos OS 23.4R1 for MX10004, MX10008 and MX10016</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_MACSEC_V1.0</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Juniper Networks, Inc. -- Juniper Junos OS 23.4R1 for SRX1600</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Corelight, Inc. -- Corelight Sensors with BroLin v28</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco Secure Firewall ASA Virtual 9.20</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco ASA 9.20 on Firepower 4100 and 9300 Security Appliances</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">SonicWall, Inc. -- Sonicwall SonicOS/X v7.0.1 with VPN and IPS on TZ, NSa, NSsp, and NSv Appliances</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco Nexus 9000 Series Switches Running NX-OS 10.4</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Juniper Networks, Inc. -- Juniper SSR Software v6.2.5-5r2 on Juniper SSR120, SSR130, SSR1200, SSR1300, SSR1400 and SSR1500</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco ASA 9.20 on Cisco Secure Firewall 4200 Series</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco FTD 7.4 on Firepower 4100 and 9300 Series with FMC/FMCv</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco ASA 9.20 on Cisco Secure Firewall 3100 Series</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Infinera Corporation -- Infinera GX G42 Optical Network Platform running Converged OS (COS) 6.2.10</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Broadcom -- VMware Avi Load Balancer, Version 30.2.3</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">SonicWall, Inc. -- SonicWall SonicOS/X v7.0.1 with VPN and IPS on NSsp 15700</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Ciena Corporation -- Ciena 6500 Packet Optical Platform</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">NetScout Systems, Inc. -- NETSCOUT Arbor Edge Defense 7.0.2.0</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">QuintessenceLabs Pty Ltd -- QuintessenceLabs Trusted Security Foundation 400, Version 3.2</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco FTD 7.4 on Cisco Secure Firewall 4200 Series with FMC/FMCv</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco FTD 7.4 on Firepower 1000 Series with FMC/FMCv</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Gigamon Inc -- Gigamon GigaVUE Fabric Manager v6.6</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Pure Storage, Inc. -- Pure Storage FlashArray//CR3, //CR4, //XL, //XR3, and //XR4 Appliances Running Purity 6.5</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Check Point Software Technologies Ltd. -- Quantum Force R81.20</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Musarubra US LLC (&#34;Trellix&#34;) -- Trellix Security Enterprise Security Manager v11.6.12</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco MDS 9000 Series Switches Running NX-OS 9.4</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco FTD 7.4 on Firepower 2100 Series with FMC/FMCv</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Cisco Systems, Inc. -- Cisco FTD 7.4 on Cisco Secure Firewall 3100 Series with FMC/FMCv</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_ND_V2.2E, MOD_CPP_FW_v1.4e, MOD_IPS_V1.0, MOD_VPNGW_v1.3</div>
     
     
     
-    <p class="no-change">No changes detected. <span class="last-active">(last: 2026-12-10)</span></p>
+    
+    
   </div>
 </div>
 
@@ -498,22 +982,27 @@
 
 <div class="section-group">
   <div class="section-label">CNSA 2.0 &amp; Post-Quantum Standards</div>
-  <div class="card " id="sec-ietf-cnsa" data-has-changes="0">
+  <div class="card card-updated" id="sec-ietf-cnsa" data-has-changes="1">
     <div class="card-hdr" onclick="toggleCard(this)">
       <span>IETF CNSA 2.0 Profiles</span>
-      <span class="card-count">0 updates</span>
-      <span class="toggle-icon">&#9658;</span>
+      <span class="card-count">1 update</span>
+      <span class="toggle-icon">&#9660;</span>
     </div>
-    <div class="card-body collapsed">
+    <div class="card-body ">
       
         
       
         
       
         
+        <div class="item-row" data-source="ietf-cnsa" data-kind="updated">
+          <a class="item-link" href="https://datatracker.ietf.org/doc/draft-guthrie-cnsa2-ipsec-profile/" target="_blank">Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for IPsec</a>
+          <span class="item-meta">Sent to the RFC Editor</span>
+        </div>
+        
       
       
-      <p class="no-change">No changes detected.</p>
+      
     </div>
   </div>
 
@@ -559,18 +1048,28 @@
 <div class="section-group">
   <div class="section-label">CC Portal</div>
   <!-- CC Portal (international) -->
-<div class="card " id="sec-cc-portal" data-has-changes="0">
+<div class="card card-new" id="sec-cc-portal" data-has-changes="1">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>CC Portal (International)</span>
-    <span class="card-count">0 new items</span>
+    <span class="card-count">1 new item</span>
     </span>
-    <span class="toggle-icon">&#9658;</span>
+    <span class="toggle-icon">&#9660;</span>
   </div>
-  <div class="card-body collapsed">
+  <div class="card-body ">
     
     
     
-    <p class="no-change">No new international items.</p>
+    <div class="sub-hdr sub-new">New Certified Products (1)</div>
+    
+    <div class="item-row" data-source="cc-portal" data-kind="new">
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3096-2026-001%20Certification%20Report.pdf" target="_blank">New H3C technologies Co.,Ltd.: H3C Wireless Controllers and Access Points 
+TOE hardware: H3C WX5800 Series, WX2800 Series, WX3800 Series Wireless Controllers and WA6500 Series, WA7200 Series, WA7300 Series, WA7500 Series, WA7600 Series Access Points 
+TOE firmware: H3C Comware Software, Version 7.1.064, Release 5484P23; H3C Comware Software, Version 7.1.064, Release 5817P33; H3C Comware Software, Version 9.1.061, ESS 1404P23; H3C Comware Software, Version 7.1.064, Release 2617P33;</a>
+      <span class="item-meta">ES · 2026-06-30</span>
+    </div>
+    
+    
+    
   </div>
 </div><!-- NATO NIAPCL -->
         <div class="card " id="sec-nato" data-has-changes="0">
@@ -641,7 +1140,7 @@
 <div class="card card-new" id="sec-history" data-has-changes="1">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>Change History</span>
-    <span class="card-count">53 events</span>
+    <span class="card-count">71 events</span>
     <span class="toggle-icon">▼</span>
   </div>
   <div class="card-body">
@@ -659,6 +1158,204 @@
       div>
     <div class="timeline" id="history-timeline">
     
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.12</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco Aggregation Services Router 9000 (ASR9K) running IOS-XR 7.11</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco ASA 9.20 on Firepower 4100 and 9300 Security Appliances</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco Secure Firewall Threat Defense Virtual 7.4 with FMC/FMCv</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco ASA 9.20 on Cisco Secure Firewall 4200 Series</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco FTD 7.4 on Firepower 4100 and 9300 Series with FMC/FMCv</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco ASA 9.20 on Cisco Secure Firewall 3100 Series</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco Embedded Services 9300 and 3300 Series Switches (ESS9300 &amp; ESS3300) running IOS-XE 17.12</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco FTD 7.4 on Cisco Secure Firewall 4200 Series with FMC/FMCv</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco FTD 7.4 on Firepower 1000 Series with FMC/FMCv</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco MDS 9000 Series Switches Running NX-OS 9.4</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco Network Convergence System 1004 (NCS1004) Running IOS-XR 24.1</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco FTD 7.4 on Firepower 2100 Series with FMC/FMCv</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco Nexus 9000 Series Switches Running NX-OS 10.4</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco FTD 7.4 on Cisco Secure Firewall 3100 Series with FMC/FMCv</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco Identity Services Engine (ISE) V3.3</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="cisco_archived">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/" target="_blank">Archived: Cisco Secure Firewall ASA Virtual 9.20</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="pp_new">
+        <div class="tl-date">2026-12-15</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge updated">updated</span>
+            <a href="https://datatracker.ietf.org/doc/draft-guthrie-cnsa2-ipsec-profile/" target="_blank">IETF CNSA updated: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for IPsec</a>
+          </div>
+          <div class="tl-detail">states</div>
+        </div>
+      </div>
       
       <div class="tl-entry" data-cat="csfc_change">
         <div class="tl-date">2026-12-11</div>
@@ -1253,7 +1950,7 @@
 </div><!-- /main-content -->
 <footer>
   <span>CC Pulse &middot; Auto-refreshes daily (01:00 EST) &middot; NIAP, CSfC, CC Portal, NATO NIAPCL, EUCC / ENISA</span>
-  <span>Last run: 2026-12-13 15:45 ET</span>
+  <span>Last run: 2026-12-14 19:09 ET</span>
 </footer>
 
 <script>
