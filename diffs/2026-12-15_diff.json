@@ -1,0 +1,2460 @@
+{
+  "period_start": "2026-12-13T20:45:18.530497+00:00",
+  "period_end": "2026-12-15T00:09:33.104314+00:00",
+  "niap": {
+    "pps": {
+      "added": [],
+      "removed": [],
+      "sunset_changes": [],
+      "status_changes": [],
+      "revised": [],
+      "content_changes": []
+    },
+    "tds": {
+      "added": [],
+      "removed": []
+    },
+    "cisco_ndcpp": {
+      "added": [],
+      "removed": [],
+      "newly_archived": [
+        {
+          "active_maintenances": [
+            {
+              "maintenance_id": 1605,
+              "title": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.12",
+              "completion_date": "2025-06-18T00:00:00+00:00"
+            }
+          ],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Lightship Security USA, Inc.",
+          "certification_date": "2025-04-10T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11456,
+          "product_name": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.12",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 464,
+              "pp_name": "PP-Module for Wireless Local Area Network (WLAN) Access System Version 1.0",
+              "pp_short_name": "MOD_WLAN_AS_v1.0"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device",
+            "Wireless LAN"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11456,
+          "kicked_off_date": "2024-10-17T11:04:29.402000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Lightship Security USA, Inc.",
+          "certification_date": "2025-01-23T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11484,
+          "product_name": "Cisco Aggregation Services Router 9000 (ASR9K) running IOS-XR 7.11",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 480,
+              "pp_name": "PP-Module for MACsec Ethernet Encryption Version 1.0",
+              "pp_short_name": "MOD_MACSEC_V1.0"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device",
+            " Network Encryption"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11484,
+          "kicked_off_date": "2024-10-18T11:24:13.102000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-01-10T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11512,
+          "product_name": "Cisco ASA 9.20 on Firepower 4100 and 9300 Security Appliances",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11512,
+          "kicked_off_date": "2024-08-26T10:38:56.414000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-03-18T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11510,
+          "product_name": "Cisco Secure Firewall Threat Defense Virtual 7.4 with FMC/FMCv",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network",
+            " Wireless Monitoring"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11510,
+          "kicked_off_date": "2024-10-08T11:39:55.813000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-01-13T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11461,
+          "product_name": "Cisco ASA 9.20 on Cisco Secure Firewall 4200 Series",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11461,
+          "kicked_off_date": "2024-08-26T11:00:46.313000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-02-27T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11516,
+          "product_name": "Cisco FTD 7.4 on Firepower 4100 and 9300 Series with FMC/FMCv",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            "Network Device",
+            "Virtual Private Network"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11516,
+          "kicked_off_date": "2024-09-11T18:28:08.862000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-01-06T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11459,
+          "product_name": "Cisco ASA 9.20 on Cisco Secure Firewall 3100 Series",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11459,
+          "kicked_off_date": "2024-08-26T09:39:24.683000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-03-13T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11521,
+          "product_name": "Cisco Embedded Services 9300 and 3300 Series Switches (ESS9300 & ESS3300) running IOS-XE 17.12",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 480,
+              "pp_name": "PP-Module for MACsec Ethernet Encryption Version 1.0",
+              "pp_short_name": "MOD_MACSEC_V1.0"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device",
+            "Network Encryption"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11521,
+          "kicked_off_date": "2024-09-17T11:02:26.095000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-02-19T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11460,
+          "product_name": "Cisco FTD 7.4 on Cisco Secure Firewall 4200 Series with FMC/FMCv",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network",
+            " Wireless Monitoring"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11460,
+          "kicked_off_date": "2024-08-26T11:00:19.475000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-02-19T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11496,
+          "product_name": "Cisco FTD 7.4 on Firepower 1000 Series with FMC/FMCv",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network",
+            " Wireless Monitoring"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11496,
+          "kicked_off_date": "2024-08-26T09:34:08.387000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-03-13T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11511,
+          "product_name": "Cisco MDS 9000 Series Switches Running NX-OS 9.4",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11511,
+          "kicked_off_date": "2024-09-17T10:49:36.725000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-03-04T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11508,
+          "product_name": "Cisco Network Convergence System 1004 (NCS1004) Running IOS-XR 24.1",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11508,
+          "kicked_off_date": "2024-09-12T11:13:46.182000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-02-28T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11497,
+          "product_name": "Cisco FTD 7.4 on Firepower 2100 Series with FMC/FMCv",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network",
+            " Wireless Monitoring"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11497,
+          "kicked_off_date": "2024-09-09T12:09:10.485000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-01-27T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11514,
+          "product_name": "Cisco Nexus 9000 Series Switches Running NX-OS 10.4",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11514,
+          "kicked_off_date": "2024-08-02T10:15:24.456000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-01-31T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11458,
+          "product_name": "Cisco FTD 7.4 on Cisco Secure Firewall 3100 Series with FMC/FMCv",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network",
+            " Wireless Monitoring"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11458,
+          "kicked_off_date": "2024-08-26T09:38:35.373000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-04-22T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11517,
+          "product_name": "Cisco Identity Services Engine (ISE) V3.3",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 470,
+              "pp_name": "PP-Module for Authentication Servers Version 1.0",
+              "pp_short_name": "MOD_AUTHSVR_V1.0"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11517,
+          "kicked_off_date": "2024-10-30T13:05:54.494000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-01-06T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11507,
+          "product_name": "Cisco Secure Firewall ASA Virtual 9.20",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11507,
+          "kicked_off_date": "2024-08-02T11:07:54.160000Z"
+        }
+      ]
+    },
+    "pcl_all": {
+      "added": [],
+      "removed": [],
+      "newly_archived": [
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-03-18T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11510,
+          "product_name": "Cisco Secure Firewall Threat Defense Virtual 7.4 with FMC/FMCv",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network",
+            " Wireless Monitoring"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11510,
+          "kicked_off_date": "2024-10-08T11:39:55.813000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-07-07T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11522,
+          "product_name": "Berryville Holdings, LLC Warden v1.2",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            "Network Device",
+            "Virtual Private Network",
+            "Wireless Monitoring"
+          ],
+          "vendor_id_name": "Berryville Holdings LLC",
+          "v_id": 11522,
+          "kicked_off_date": "2025-01-09T11:11:46.083000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-04-22T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11517,
+          "product_name": "Cisco Identity Services Engine (ISE) V3.3",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 470,
+              "pp_name": "PP-Module for Authentication Servers Version 1.0",
+              "pp_short_name": "MOD_AUTHSVR_V1.0"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11517,
+          "kicked_off_date": "2024-10-30T13:05:54.494000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Lightship Security USA, Inc.",
+          "certification_date": "2025-01-23T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11484,
+          "product_name": "Cisco Aggregation Services Router 9000 (ASR9K) running IOS-XR 7.11",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 480,
+              "pp_name": "PP-Module for MACsec Ethernet Encryption Version 1.0",
+              "pp_short_name": "MOD_MACSEC_V1.0"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device",
+            " Network Encryption"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11484,
+          "kicked_off_date": "2024-10-18T11:24:13.102000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Teron Labs",
+          "certification_date": "2026-03-30T00:00:00Z",
+          "from_cc_portal": true,
+          "product_id": "2026.1156",
+          "product_name": "Juniper SSR Software v7.0.1 on Juniper SSR120, SSR130, SSR1200, SSR1300, SSR1400, SSR1500, and HPE ProLiant DL345 Gen 11",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "AU",
+          "submitting_country_id_name": "Australia",
+          "sunset_date": "2031-03-30T00:00:00Z",
+          "tech_types": [
+            "Network and Network-Related Devices and Systems"
+          ],
+          "vendor_id_name": "Juniper Networks, Inc.",
+          "v_id": "2026.1156",
+          "kicked_off_date": null
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-03-04T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11508,
+          "product_name": "Cisco Network Convergence System 1004 (NCS1004) Running IOS-XR 24.1",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11508,
+          "kicked_off_date": "2024-09-12T11:13:46.182000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-02-25T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11467,
+          "product_name": "Ciena SAOS R10.9.1 on the 3926 with Large NFV Compute Server Service Aggregation Platform",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 480,
+              "pp_name": "PP-Module for MACsec Ethernet Encryption Version 1.0",
+              "pp_short_name": "MOD_MACSEC_V1.0"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device",
+            "Network Encryption"
+          ],
+          "vendor_id_name": "Ciena Corporation",
+          "v_id": 11467,
+          "kicked_off_date": "2024-10-10T10:39:44.486000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Booz Allen Hamilton Common Criteria Testing Laboratory",
+          "certification_date": "2024-12-27T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11499,
+          "product_name": "Forescout eyeInspect v5.2",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Forescout Technologies Inc.",
+          "v_id": 11499,
+          "kicked_off_date": "2024-07-02T13:17:33.671000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Advanced Data Security",
+          "certification_date": "2025-05-02T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11524,
+          "product_name": "NIKSUN NetOmni, and NetDetector/NetVCR/LogWave running Everest Software v6.0.1.0",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "NIKSUN, Inc.",
+          "v_id": 11524,
+          "kicked_off_date": "2024-11-06T11:03:56.625000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Teron Labs",
+          "certification_date": "2025-05-19T00:00:00Z",
+          "from_cc_portal": true,
+          "product_id": "2025.1151",
+          "product_name": "Juniper Networks Junos OS Evolved 23.4R1 for PTX10001-36MR",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 480,
+              "pp_name": "PP-Module for MACsec Ethernet Encryption Version 1.0",
+              "pp_short_name": "MOD_MACSEC_V1.0"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "AU",
+          "submitting_country_id_name": "Australia",
+          "sunset_date": "2030-05-19T00:00:00Z",
+          "tech_types": [
+            "Network and Network-Related Devices and Systems"
+          ],
+          "vendor_id_name": "Juniper Networks, Inc.",
+          "v_id": "2025.1151",
+          "kicked_off_date": null
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-03-13T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11521,
+          "product_name": "Cisco Embedded Services 9300 and 3300 Series Switches (ESS9300 & ESS3300) running IOS-XE 17.12",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 480,
+              "pp_name": "PP-Module for MACsec Ethernet Encryption Version 1.0",
+              "pp_short_name": "MOD_MACSEC_V1.0"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device",
+            "Network Encryption"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11521,
+          "kicked_off_date": "2024-09-17T11:02:26.095000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-03-27T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11509,
+          "product_name": "Persistent Systems LLC, Wave Relay\u00ae Devices v1.0",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 480,
+              "pp_name": "PP-Module for MACsec Ethernet Encryption Version 1.0",
+              "pp_short_name": "MOD_MACSEC_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device",
+            "Network Encryption",
+            "Virtual Private Network"
+          ],
+          "vendor_id_name": "Persistent Systems LLC",
+          "v_id": 11509,
+          "kicked_off_date": "2024-10-08T11:33:26.163000Z"
+        },
+        {
+          "active_maintenances": [
+            {
+              "maintenance_id": 1605,
+              "title": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.12",
+              "completion_date": "2025-06-18T00:00:00+00:00"
+            }
+          ],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Lightship Security USA, Inc.",
+          "certification_date": "2025-04-10T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11456,
+          "product_name": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.12",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 464,
+              "pp_name": "PP-Module for Wireless Local Area Network (WLAN) Access System Version 1.0",
+              "pp_short_name": "MOD_WLAN_AS_v1.0"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device",
+            "Wireless LAN"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11456,
+          "kicked_off_date": "2024-10-17T11:04:29.402000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Teron Labs",
+          "certification_date": "2025-07-01T00:00:00Z",
+          "from_cc_portal": true,
+          "product_id": "2025.1206",
+          "product_name": "EndaceProbe EP-92C8-G4, EP-94C8-G5, EP-2184-G5 and EP-2144-G5 with Endace OSm v7.2",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "AU",
+          "submitting_country_id_name": "Australia",
+          "sunset_date": "2030-07-01T00:00:00Z",
+          "tech_types": [
+            "Network and Network-Related Devices and Systems"
+          ],
+          "vendor_id_name": "Endace Measurement Systems Ltd",
+          "v_id": "2025.1206",
+          "kicked_off_date": null
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Teron Labs",
+          "certification_date": "2024-12-23T00:00:00Z",
+          "from_cc_portal": true,
+          "product_id": "2024.1346",
+          "product_name": "Juniper Networks Junos OS 23.4R1 for MX10004, MX10008 and MX10016",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 480,
+              "pp_name": "PP-Module for MACsec Ethernet Encryption Version 1.0",
+              "pp_short_name": "MOD_MACSEC_V1.0"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "AU",
+          "submitting_country_id_name": "Australia",
+          "sunset_date": "2029-12-23T00:00:00Z",
+          "tech_types": [
+            "Network and Network-Related Devices and Systems"
+          ],
+          "vendor_id_name": "Juniper Networks, Inc.",
+          "v_id": "2024.1346",
+          "kicked_off_date": null
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Teron Labs",
+          "certification_date": "2025-03-18T00:00:00Z",
+          "from_cc_portal": true,
+          "product_id": "2025.1096",
+          "product_name": "Juniper Junos OS 23.4R1 for SRX1600",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "AU",
+          "submitting_country_id_name": "Australia",
+          "sunset_date": "2030-03-18T00:00:00Z",
+          "tech_types": [
+            "Network and Network-Related Devices and Systems"
+          ],
+          "vendor_id_name": "Juniper Networks, Inc.",
+          "v_id": "2025.1096",
+          "kicked_off_date": null
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-01-16T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11489,
+          "product_name": "Corelight Sensors with BroLin v28",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Switch"
+          ],
+          "vendor_id_name": "Corelight, Inc.",
+          "v_id": 11489,
+          "kicked_off_date": "2024-07-23T10:48:22.180000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-01-06T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11507,
+          "product_name": "Cisco Secure Firewall ASA Virtual 9.20",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11507,
+          "kicked_off_date": "2024-08-02T11:07:54.160000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-01-10T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11512,
+          "product_name": "Cisco ASA 9.20 on Firepower 4100 and 9300 Security Appliances",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11512,
+          "kicked_off_date": "2024-08-26T10:38:56.414000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Acumen Security",
+          "certification_date": "2025-01-08T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11473,
+          "product_name": "Sonicwall SonicOS/X v7.0.1 with VPN and IPS on TZ, NSa, NSsp, and NSv Appliances",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Network Encryption",
+            " Virtual Private Network"
+          ],
+          "vendor_id_name": "SonicWall, Inc.",
+          "v_id": 11473,
+          "kicked_off_date": "2024-07-15T13:29:21.280000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-01-27T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11514,
+          "product_name": "Cisco Nexus 9000 Series Switches Running NX-OS 10.4",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11514,
+          "kicked_off_date": "2024-08-02T10:15:24.456000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Teron Labs",
+          "certification_date": "2024-09-26T00:00:00Z",
+          "from_cc_portal": true,
+          "product_id": "2024.1250",
+          "product_name": "Juniper SSR Software v6.2.5-5r2 on Juniper SSR120, SSR130, SSR1200, SSR1300, SSR1400 and SSR1500",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "AU",
+          "submitting_country_id_name": "Australia",
+          "sunset_date": "2029-09-26T00:00:00Z",
+          "tech_types": [
+            "Network and Network-Related Devices and Systems"
+          ],
+          "vendor_id_name": "Juniper Networks, Inc.",
+          "v_id": "2024.1250",
+          "kicked_off_date": null
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-01-13T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11461,
+          "product_name": "Cisco ASA 9.20 on Cisco Secure Firewall 4200 Series",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11461,
+          "kicked_off_date": "2024-08-26T11:00:46.313000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-02-27T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11516,
+          "product_name": "Cisco FTD 7.4 on Firepower 4100 and 9300 Series with FMC/FMCv",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            "Network Device",
+            "Virtual Private Network"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11516,
+          "kicked_off_date": "2024-09-11T18:28:08.862000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-01-06T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11459,
+          "product_name": "Cisco ASA 9.20 on Cisco Secure Firewall 3100 Series",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11459,
+          "kicked_off_date": "2024-08-26T09:39:24.683000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-01-16T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11502,
+          "product_name": "Infinera GX G42 Optical Network Platform running Converged OS (COS) 6.2.10",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Infinera Corporation",
+          "v_id": 11502,
+          "kicked_off_date": "2024-07-22T10:55:08.637000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Acumen Security",
+          "certification_date": "2025-05-08T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11491,
+          "product_name": "VMware Avi Load Balancer, Version 30.2.3",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Broadcom",
+          "v_id": 11491,
+          "kicked_off_date": "2024-11-15T11:08:40.712000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Acumen Security",
+          "certification_date": "2025-04-25T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11528,
+          "product_name": "SonicWall SonicOS/X v7.0.1 with VPN and IPS on NSsp 15700",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            "Network Device",
+            "Virtual Private Network"
+          ],
+          "vendor_id_name": "SonicWall, Inc.",
+          "v_id": 11528,
+          "kicked_off_date": "2024-12-05T10:15:03.053000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Acumen Security",
+          "certification_date": "2025-01-02T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11430,
+          "product_name": "Ciena 6500 Packet Optical Platform",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Ciena Corporation",
+          "v_id": 11430,
+          "kicked_off_date": "2024-07-15T13:14:39.140000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Lightship Security, Inc.",
+          "certification_date": "2024-12-12T00:00:00Z",
+          "from_cc_portal": true,
+          "product_id": "2024.1342",
+          "product_name": "NETSCOUT Arbor Edge Defense 7.0.2.0",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "CA",
+          "submitting_country_id_name": "Canada",
+          "sunset_date": "2027-02-07T00:00:00Z",
+          "tech_types": [
+            "Network and Network-Related Devices and Systems"
+          ],
+          "vendor_id_name": "NetScout Systems, Inc.",
+          "v_id": "2024.1342",
+          "kicked_off_date": null
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Leidos Common Criteria Testing Laboratory",
+          "certification_date": "2025-05-22T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11518,
+          "product_name": "QuintessenceLabs Trusted Security Foundation 400, Version 3.2",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "QuintessenceLabs Pty Ltd",
+          "v_id": 11518,
+          "kicked_off_date": "2024-11-26T14:53:50.860000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-02-19T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11460,
+          "product_name": "Cisco FTD 7.4 on Cisco Secure Firewall 4200 Series with FMC/FMCv",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network",
+            " Wireless Monitoring"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11460,
+          "kicked_off_date": "2024-08-26T11:00:19.475000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-02-19T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11496,
+          "product_name": "Cisco FTD 7.4 on Firepower 1000 Series with FMC/FMCv",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network",
+            " Wireless Monitoring"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11496,
+          "kicked_off_date": "2024-08-26T09:34:08.387000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Booz Allen Hamilton Common Criteria Testing Laboratory",
+          "certification_date": "2025-01-31T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11504,
+          "product_name": "Gigamon GigaVUE Fabric Manager v6.6",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Gigamon Inc",
+          "v_id": 11504,
+          "kicked_off_date": "2024-08-07T10:43:28.542000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Advanced Data Security",
+          "certification_date": "2025-03-27T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11525,
+          "product_name": "Pure Storage FlashArray//CR3, //CR4, //XL, //XR3, and //XR4 Appliances Running Purity 6.5",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Pure Storage, Inc.",
+          "v_id": 11525,
+          "kicked_off_date": "2024-09-30T14:47:00.890000Z"
+        },
+        {
+          "active_maintenances": [
+            {
+              "maintenance_id": 1609,
+              "title": "Quantum Force R81.20",
+              "completion_date": "2025-08-15T00:00:00+00:00"
+            }
+          ],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-04-30T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11513,
+          "product_name": "Quantum Force R81.20",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            "Network Device",
+            "Virtual Private Network"
+          ],
+          "vendor_id_name": "Check Point Software Technologies Ltd.",
+          "v_id": 11513,
+          "kicked_off_date": "2024-12-02T12:45:45.113000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Acumen Security",
+          "certification_date": "2025-03-18T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11470,
+          "product_name": "Trellix Security Enterprise Security Manager v11.6.12",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Musarubra US LLC (\"Trellix\")",
+          "v_id": 11470,
+          "kicked_off_date": "2024-12-19T09:44:26.794000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-03-13T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11511,
+          "product_name": "Cisco MDS 9000 Series Switches Running NX-OS 9.4",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11511,
+          "kicked_off_date": "2024-09-17T10:49:36.725000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-02-28T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11497,
+          "product_name": "Cisco FTD 7.4 on Firepower 2100 Series with FMC/FMCv",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network",
+            " Wireless Monitoring"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11497,
+          "kicked_off_date": "2024-09-09T12:09:10.485000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-14T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2025-01-31T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11458,
+          "product_name": "Cisco FTD 7.4 on Cisco Secure Firewall 3100 Series with FMC/FMCv",
+          "protection_profiles": [
+            {
+              "pp_id": 447,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 2.2e",
+              "pp_short_name": "CPP_ND_V2.2E"
+            },
+            {
+              "pp_id": 448,
+              "pp_name": "collaborative Protection Profile Module for Stateful Traffic Filter Firewalls v1.4 + Errata 20200625",
+              "pp_short_name": "MOD_CPP_FW_v1.4e"
+            },
+            {
+              "pp_id": 460,
+              "pp_name": "PP-Module for Intrusion Prevention Systems (IPS), Version 1.0",
+              "pp_short_name": "MOD_IPS_V1.0"
+            },
+            {
+              "pp_id": 481,
+              "pp_name": "PP-Module for Virtual Private Network (VPN) Gateways Version 1.3",
+              "pp_short_name": "MOD_VPNGW_v1.3"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Firewall",
+            " Network Device",
+            " Virtual Private Network",
+            " Wireless Monitoring"
+          ],
+          "vendor_id_name": "Cisco Systems, Inc.",
+          "v_id": 11458,
+          "kicked_off_date": "2024-08-26T09:38:35.373000Z"
+        }
+      ]
+    },
+    "in_evaluation": {
+      "added": [],
+      "removed": [],
+      "current_count": 29
+    },
+    "news": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "events": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "policies": {
+      "added": [],
+      "revised": [],
+      "archived": [],
+      "reactivated": [],
+      "removed": []
+    }
+  },
+  "cc_portal": {
+    "news": {
+      "added": []
+    },
+    "pps": {
+      "added": []
+    },
+    "products": {
+      "added": [
+        {
+          "id": "2026.1385",
+          "title": "New H3C technologies Co.,Ltd.: H3C Wireless Controllers and Access Points \r\nTOE hardware: H3C WX5800 Series, WX2800 Series, WX3800 Series Wireless Controllers and WA6500 Series, WA7200 Series, WA7300 Series, WA7500 Series, WA7600 Series Access Points \r\nTOE firmware: H3C Comware Software, Version 7.1.064, Release 5484P23; H3C Comware Software, Version 7.1.064, Release 5817P33; H3C Comware Software, Version 9.1.061, ESS 1404P23; H3C Comware Software, Version 7.1.064, Release 2617P33;",
+          "name": "H3C Wireless Controllers and Access Points \r\nTOE hardware: H3C WX5800 Series, WX2800 Series, WX3800 Series Wireless Controllers and WA6500 Series, WA7200 Series, WA7300 Series, WA7500 Series, WA7600 Series Access Points \r\nTOE firmware: H3C Comware Software, Version 7.1.064, Release 5484P23; H3C Comware Software, Version 7.1.064, Release 5817P33; H3C Comware Software, Version 9.1.061, ESS 1404P23; H3C Comware Software, Version 7.1.064, Release 2617P33;",
+          "vendor": "New H3C technologies Co.,Ltd.",
+          "scheme": "ES",
+          "category": "Network and Network-Related Devices and Systems",
+          "eal": "EAL1",
+          "pps": [
+            "2023.0003"
+          ],
+          "certified": "2026-06-30",
+          "archive_date": "2031-06-30",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3096-2026-001%20Certification%20Report.pdf"
+        }
+      ]
+    }
+  },
+  "cctl_labs": {},
+  "csfc": {
+    "pages": {},
+    "selection_links": {},
+    "documents": {
+      "added": [],
+      "removed": [],
+      "updated": []
+    },
+    "feeds": {
+      "CISA Alerts": [
+        {
+          "title": "G7 Cybersecurity Working Group Statement on Strengthening Small and Medium-Sized Enterprises\u2019 Cybersecurity Capabilities",
+          "link": "https://www.cisa.gov/resources-tools/resources/g7-cybersecurity-working-group-statement-strengthening-small-and-medium-sized-enterprises",
+          "summary": "<p>This <a href=\"https://cyber.gouv.fr/en/publications/jointly-led-international-publications/statement-on-strengthening-small-and-medium-sized-enterprises-cybersecurity-capabilities/\" target=\"_blank\">joint statement</a> from the Cybersecurity and Infrastructure Security Agency (CISA) and Group of Seven (G7) Cybersecurity Working Group partners recognizes the important role small and medium enterprises (SMEs) play in national economies, employment, and global supply chains. Cyber incidents affecting SMEs can disrupt business operations, harm economic stability, and reduce organizational resilience. SMEs face increasing cyber threats while navigating resource constraints, limited cybersecurity expertise, and digital dependencies that increase exposure and potential compromise.</p>\n<p>The statement highlights cybersecurity initiatives, resources, and tools used across G7 partner countries that can help strengthen SME cybersecurity. These include cyber hygiene guidance, cybersecurity maturity assessment tools, certifications, trusted service providers, secure products, insurance and banking incentives, and financial support programs.</p>\n<p>The statement calls for a collaborative, whole-of-ecosystem approach that provides SMEs with practical cybersecurity resources, recognizes and rewards stronger cybersecurity practices, and promotes <a href=\"https://www.cisa.gov/securebydesign\">Secure by Design</a> technologies. SMEs implementing cybersecurity measures may experience reputational and commercial benefits\u2014including increased customer trust, business continuity, financial resilience, and reduced legal and regulatory exposure.</p>\n<p>Visit CISA\u2019s <a href=\"https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/smb-resources\">resources for small and medium businesses</a>.&nbsp;</p>",
+          "published": "Mon, 14 Dec 26 12:00:00 +0000",
+          "id": "/node/25923",
+          "_category": "NEWS"
+        }
+      ]
+    }
+  },
+  "cc_crypto": {
+    "pages": {}
+  },
+  "nato": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "eucc": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "nd_itc": {
+    "nit_rfis": {
+      "added": [],
+      "status_changes": [],
+      "revised": [],
+      "newly_archived": []
+    },
+    "awl": {
+      "added": [],
+      "removed": [],
+      "version_changes": [],
+      "list_updates": []
+    },
+    "baseline_reset": false,
+    "collection_failure": false
+  },
+  "ietf_cnsa": {
+    "added": [],
+    "removed": [],
+    "updated": [
+      {
+        "name": "draft-guthrie-cnsa2-ipsec-profile",
+        "title": "Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for IPsec",
+        "revision": "06",
+        "expires": "2027-06-11T13:48:55Z",
+        "updated_at": "2026-12-14T20:41:46Z",
+        "rfc_number": null,
+        "document_url": "https://datatracker.ietf.org/doc/draft-guthrie-cnsa2-ipsec-profile/",
+        "text_url": "https://www.ietf.org/archive/id/draft-guthrie-cnsa2-ipsec-profile-06.txt",
+        "content_sha256": "eccf7f44436fea0e2bbb415066d605810158ea87996ac99808098789a1b30350",
+        "content_size": 39235,
+        "content_etag": "\"6b180aa3-9943\"",
+        "content_last_modified": "Tue, 08 Dec 2026 13:48:19 GMT",
+        "states": [
+          {
+            "type": "draft",
+            "slug": "active",
+            "name": "Active"
+          },
+          {
+            "type": "draft-iana-action",
+            "slug": "noic",
+            "name": "No IANA Actions"
+          },
+          {
+            "type": "draft-iana-review",
+            "slug": "changed",
+            "name": "Version Changed - Review Needed"
+          },
+          {
+            "type": "draft-iesg",
+            "slug": "idexists",
+            "name": "I-D Exists"
+          },
+          {
+            "type": "draft-rfceditor",
+            "slug": "in_progress",
+            "name": "In Progress"
+          },
+          {
+            "type": "draft-stream-ise",
+            "slug": "rfc-edit",
+            "name": "Sent to the RFC Editor"
+          }
+        ],
+        "workflow_state": "Sent to the RFC Editor",
+        "references_rfc8446": false,
+        "references_rfc9846": false,
+        "cnsa_markers": [
+          "CNSA 2.0",
+          "LMS",
+          "ML-DSA",
+          "ML-KEM",
+          "XMSS",
+          "post-quantum"
+        ],
+        "relations": [],
+        "changed_fields": [
+          "states"
+        ],
+        "old_revision": "06",
+        "old_workflow_state": "Sent to the RFC Editor",
+        "old_expires": "2027-06-11T13:48:55Z",
+        "old_content_sha256": "eccf7f44436fea0e2bbb415066d605810158ea87996ac99808098789a1b30350"
+      }
+    ],
+    "rfc9846_adoption": []
+  },
+  "ieee_pqc": {
+    "added": [],
+    "removed": [],
+    "updated": []
+  },
+  "source_health": {
+    "niap": {
+      "label": "NIAP",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "PCL products",
+          "observed": 1777,
+          "minimum": 50
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 272,
+          "minimum": 10
+        },
+        {
+          "name": "PQC PP file-version records",
+          "observed": 11,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "PQC PP full-content hashes",
+          "observed": 7,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-15T00:09:33.104314+00:00",
+      "subcollections": {
+        "news": {
+          "label": "News announcements",
+          "status": "healthy",
+          "observed": 360,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "events": {
+          "label": "Events",
+          "status": "healthy",
+          "observed": 0,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "policies": {
+          "label": "Policy letters",
+          "status": "healthy",
+          "observed": 40,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        }
+      }
+    },
+    "cc_portal": {
+      "label": "CC Portal",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "news items",
+          "observed": 179,
+          "minimum": 1
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 290,
+          "minimum": 100
+        },
+        {
+          "name": "certified products",
+          "observed": 1723,
+          "minimum": 500
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-15T00:09:33.104314+00:00"
+    },
+    "cctl_labs": {
+      "label": "CCTL Labs",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "lab feed items",
+          "observed": 19,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-15T00:09:33.104314+00:00"
+    },
+    "csfc": {
+      "label": "CSfC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "APL items",
+          "observed": 107,
+          "minimum": 5
+        },
+        {
+          "name": "announcements",
+          "observed": 8,
+          "minimum": 1
+        },
+        {
+          "name": "tracked capability packages",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "capability-package hashes",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-15T00:09:33.104314+00:00",
+      "feeds": {
+        "NSA News": {
+          "label": "NSA News",
+          "status": "healthy",
+          "observed": 20,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "NSA Press Releases": {
+          "label": "NSA Press Releases",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA News": {
+          "label": "CISA News",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA Alerts": {
+          "label": "CISA Alerts",
+          "status": "healthy",
+          "observed": 30,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "DISA STIGs & APL News": {
+          "label": "DISA STIGs & APL News",
+          "status": "failed",
+          "observed": 0,
+          "consecutive_failures": 11,
+          "using_last_known_good": false,
+          "detail": "returned 0 items; minimum expected 1"
+        }
+      }
+    },
+    "cc_crypto": {
+      "label": "CC Crypto",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "publications",
+          "observed": 118,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-15T00:09:33.104314+00:00"
+    },
+    "nato": {
+      "label": "NATO NIAPCL",
+      "status": "stale",
+      "mode": "manual",
+      "checks": [],
+      "captured_at": "",
+      "consecutive_failures": 11,
+      "using_last_known_good": true,
+      "detail": "manual baseline (40 Cisco product(s)); no manual capture date recorded; older than 14 days, submit a new capture via the NATO Cisco Baseline Update issue form",
+      "checked_at": "2026-12-15T00:09:33.104314+00:00"
+    },
+    "eucc": {
+      "label": "EUCC / ENISA",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "certificates",
+          "observed": 155,
+          "minimum": 100
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-15T00:09:33.104314+00:00"
+    },
+    "nd_itc": {
+      "label": "ND-iTC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "NIT RFIs",
+          "observed": 32,
+          "minimum": 5
+        },
+        {
+          "name": "Allowed-With entries",
+          "observed": 28,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-15T00:09:33.104314+00:00"
+    },
+    "ietf_cnsa": {
+      "label": "IETF CNSA 2.0",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "CNSA profile/RFC records",
+          "observed": 5,
+          "minimum": 5
+        },
+        {
+          "name": "CNSA full-text hashes",
+          "observed": 5,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-15T00:09:33.104314+00:00"
+    },
+    "ieee_pqc": {
+      "label": "IEEE 802.11bt",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "P802.11bt project records",
+          "observed": 1,
+          "minimum": 1
+        },
+        {
+          "name": "P802.11bt timeline hashes",
+          "observed": 1,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-15T00:09:33.104314+00:00"
+    }
+  },
+  "alerts": [
+    {
+      "source": "IETF CNSA",
+      "kind": "updated",
+      "title": "Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for IPsec",
+      "url": "https://datatracker.ietf.org/doc/draft-guthrie-cnsa2-ipsec-profile/",
+      "detail": "IETF CNSA profile metadata or full text changed: states",
+      "matched_keywords": [
+        "CNSA",
+        "PQC"
+      ],
+      "tab": "us"
+    }
+  ]
+}
