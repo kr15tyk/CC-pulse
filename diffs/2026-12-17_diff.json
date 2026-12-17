@@ -1,0 +1,612 @@
+{
+  "period_start": "2026-12-16T01:58:37.795656+00:00",
+  "period_end": "2026-12-17T12:13:29.168822+00:00",
+  "niap": {
+    "pps": {
+      "added": [],
+      "removed": [],
+      "sunset_changes": [],
+      "status_changes": [],
+      "revised": [],
+      "content_changes": []
+    },
+    "tds": {
+      "added": [],
+      "removed": []
+    },
+    "cisco_ndcpp": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "pcl_all": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "in_evaluation": {
+      "added": [],
+      "removed": [],
+      "current_count": 29
+    },
+    "news": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "events": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "policies": {
+      "added": [],
+      "revised": [],
+      "archived": [],
+      "reactivated": [],
+      "removed": []
+    }
+  },
+  "cc_portal": {
+    "news": {
+      "added": []
+    },
+    "pps": {
+      "added": []
+    },
+    "products": {
+      "added": [
+        {
+          "id": "2026.1387",
+          "title": "Infineon Technologies AG: IFX_CCI_00007Ch/88h/89h/8Ah/8Bh/9ch/A4h G12/R12 Rev. 2.9",
+          "name": "IFX_CCI_00007Ch/88h/89h/8Ah/8Bh/9ch/A4h G12/R12 Rev. 2.9",
+          "vendor": "Infineon Technologies AG",
+          "scheme": "DE",
+          "category": "ICs, Smart Cards and Smart Card-Related Devices and Systems",
+          "eal": "EAL6+",
+          "pps": [
+            "2014.0004"
+          ],
+          "certified": "2026-11-17",
+          "archive_date": "2031-11-17",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3087-2026-0022-I-00_Certification%20Report.pdf"
+        },
+        {
+          "id": "2026.1389",
+          "title": "NXP Semiconductors Netherlands B.V.: Java Card Platform NXP JCOP 8.x/9.x on SN300 B2 Secure Element in versions JCOP 8.0 R1.38.0.1, JCOP 8.1 R1.06.0.1, JCOP 8.2 R1.06.0.1, JCOP 8.3 R1.07.0.1, JCOP 9.0 R1.07.0.1, JCOP 9.1 R1.07.0.1, JCOP 9.2 R1.08.0.1.",
+          "name": "Java Card Platform NXP JCOP 8.x/9.x on SN300 B2 Secure Element in versions JCOP 8.0 R1.38.0.1, JCOP 8.1 R1.06.0.1, JCOP 8.2 R1.06.0.1, JCOP 8.3 R1.07.0.1, JCOP 9.0 R1.07.0.1, JCOP 9.1 R1.07.0.1, JCOP 9.2 R1.08.0.1.",
+          "vendor": "NXP Semiconductors Netherlands B.V.",
+          "scheme": "DE",
+          "category": "ICs, Smart Cards and Smart Card-Related Devices and Systems",
+          "eal": "EAL5+",
+          "pps": [
+            "2017.0017"
+          ],
+          "certified": "2026-12-08",
+          "archive_date": "2031-12-08",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3087-2026-0024-I-00%20Certification%20Report.pdf"
+        },
+        {
+          "id": "2026.1386",
+          "title": "NXP Semiconductors Netherlands B.V.: NXP JCOP 8.x on SE310 A0 Secure Element: JCOP 8.0 R1.38.0.1, JCOP 8.1 R1.06.0.1, JCOP 8.2 R1.06.0.1, JCOP 8.3 R1.07.0.1",
+          "name": "NXP JCOP 8.x on SE310 A0 Secure Element: JCOP 8.0 R1.38.0.1, JCOP 8.1 R1.06.0.1, JCOP 8.2 R1.06.0.1, JCOP 8.3 R1.07.0.1",
+          "vendor": "NXP Semiconductors Netherlands B.V.",
+          "scheme": "DE",
+          "category": "",
+          "eal": "EAL5+",
+          "pps": [
+            "2024.0015"
+          ],
+          "certified": "2026-12-08",
+          "archive_date": "2031-08-12",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3087-2026-0023-I-00%20Certification%20Report.pdf"
+        },
+        {
+          "id": "2026.1388",
+          "title": "Giesecke+Devrient ePayments GmbH: STARCOS 3.7 ID ePA C3, STARCOS 3.7 ID eAT C3, STARCOS 3.7 ID ePass C3",
+          "name": "STARCOS 3.7 ID ePA C3, STARCOS 3.7 ID eAT C3, STARCOS 3.7 ID ePass C3",
+          "vendor": "Giesecke+Devrient ePayments GmbH",
+          "scheme": "DE",
+          "category": "ICs, Smart Cards and Smart Card-Related Devices and Systems",
+          "eal": "EAL4+",
+          "pps": [
+            "2016.0011"
+          ],
+          "certified": "2026-11-20",
+          "archive_date": "2031-11-20",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3087-2026-0020%20Certification%20Report.pdf"
+        }
+      ]
+    }
+  },
+  "cctl_labs": {},
+  "csfc": {
+    "pages": {
+      "apl": {
+        "added": [],
+        "removed": [
+          {
+            "name": "EX4100 Series Switches and MX304 Router, as detailed in VID 2024.1081",
+            "type": "MACSEC Ethernet Encryption Devices",
+            "vendor": "Juniper",
+            "link": "https://www.niap-ccevs.org/products/international-product/2024.1081",
+            "href": "https://www.niap-ccevs.org/products/international-product/2024.1081",
+            "raw_text": "MACSEC Ethernet Encryption Devices | Juniper | EX4100 Series Switches and MX304 Router, as detailed in VID 2024.1081 | JunOS v22.4R2 | NIAP Validation Completed (at Teron Labs) | 2024.04.02 | Certification extended \u2013 Maintenance Update completed on 2026.04.02",
+            "text": "MACSEC Ethernet Encryption Devices | Juniper | EX4100 Series Switches and MX304 Router, as detailed in VID 2024.1081 | JunOS v22.4R2 | NIAP Validation Completed (at Teron Labs) | 2024.04.02 | Certification extended \u2013 Maintenance Update completed on 2026.04.02",
+            "content_sha256": "bebe2e676a1a53148e7fe1dd37eececb4820eb9528912d2a0b3ab482c0c4f123"
+          }
+        ],
+        "updated": [
+          {
+            "name": "Aruba\u00a0Gateways and Mobility Controllers, as detailed in VID 11646",
+            "type": "WLAN Access System",
+            "vendor": "HPE Aruba Networking",
+            "link": "https://www.niap-ccevs.org/Products/11646",
+            "href": "https://www.niap-ccevs.org/Products/11646",
+            "raw_text": "WLAN Access System | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers, as detailed in VID 11646 | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | ",
+            "text": "WLAN Access System | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers, as detailed in VID 11646 | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | ",
+            "content_sha256": "e0927569bd3724900a09ae21f56cfb8c2c422b96c2d24b54bb76546e3278adb0",
+            "_old_text": "WLAN Access System | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | "
+          },
+          {
+            "name": "Aruba\u00a0Gateways and Mobility Controllers, as detailed in VID 11646",
+            "type": "Traffic Filtering Firewall",
+            "vendor": "HPE Aruba Networking",
+            "link": "https://www.niap-ccevs.org/Products/11646",
+            "href": "https://www.niap-ccevs.org/Products/11646",
+            "raw_text": "Traffic Filtering Firewall | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers, as detailed in VID 11646 | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | ",
+            "text": "Traffic Filtering Firewall | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers, as detailed in VID 11646 | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | ",
+            "content_sha256": "5a68055d3c3bfbb0ded2c38cab63295b9c3ec99d7685b2d45460576fc434df19",
+            "_old_text": "Traffic Filtering Firewall | HPE Aruba Networking | Aruba\u00a0Gateways and Mobility Controllers | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | "
+          },
+          {
+            "name": "Ivanti Endpoint Manager Mobile (EPMM), as detailed in VID 11566",
+            "type": "MDM",
+            "vendor": "Ivanti",
+            "link": "https://www.niap-ccevs.org/Products/11566",
+            "href": "https://www.niap-ccevs.org/Products/11566",
+            "raw_text": "MDM | Ivanti | Ivanti Endpoint Manager Mobile (EPMM), as detailed in VID 11566 | System 12 | NIAP Validation Completed (at Acumen) | 2025.10.15 | ",
+            "text": "MDM | Ivanti | Ivanti Endpoint Manager Mobile (EPMM), as detailed in VID 11566 | System 12 | NIAP Validation Completed (at Acumen) | 2025.10.15 | ",
+            "content_sha256": "f850066f90534d474449b1acdbebac6e5064328739638ac3587352c5420e512b",
+            "_old_text": "MDM | Ivanti | Ivanti Endpoint Manager Mobile (EPMM) | System 12 | NIAP Validation Completed (at Acumen) | 2025.10.15 | "
+          }
+        ]
+      }
+    },
+    "selection_links": {},
+    "documents": {
+      "added": [],
+      "removed": [],
+      "updated": []
+    },
+    "feeds": {
+      "CISA Alerts": [
+        {
+          "title": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog",
+          "link": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+          "summary": "<p>CISA has added 22 new vulnerabilities to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p>\n<ul>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2022-0342\" target=\"_blank\"><u>CVE-2022-0342</u></a> Zyxel Multiple Firewalls Improper Authentication Vulnerability</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2022-26771\" target=\"_blank\"><u>CVE-2022-26771</u></a> Apple Multiple Products Out-of-Bounds Write Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2022-32793\" target=\"_blank\"><u>CVE-2022-32793</u></a> Apple Multiple Products Out-of-Bounds Write Vulnerability&nbsp;&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2023-45648\" target=\"_blank\"><u>CVE-2023-45648</u></a> Apache Tomcat Improper Input Validation Vulnerability&nbsp;&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2024-3157\" target=\"_blank\"><u>CVE-2024-3157</u></a> Google Chromium Out-of-Bounds Write Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2024-25608\" target=\"_blank\"><u>CVE-2024-25608</u></a> Liferay Portal and DXP Open Redirect Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2024-37152\" target=\"_blank\"><u>CVE-2024-37152</u></a> Argo Project Argo CD Improper Authentication Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2024-38474\" target=\"_blank\"><u>CVE-2024-38474</u></a> Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2025-4123\" target=\"_blank\"><u>CVE-2025-4123</u></a> Grafana Cross-Site Scripting and Open Redirect Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2025-4388\" target=\"_blank\"><u>CVE-2025-4388</u></a> Liferay Portal and DXP Cross-Site Scripting Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2025-4576\" target=\"_blank\"><u>CVE-2025-4576</u></a> Liferay Portal and DXP Cross-Site Scripting Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2025-29927\" target=\"_blank\"><u>CVE-2025-29927</u></a> Vercel Next.js Improper Authorization Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2025-46337\" target=\"_blank\"><u>CVE-2025-46337</u></a> ADOdb SQL Injection Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2025-54249\" target=\"_blank\"><u>CVE-2025-54249</u></a> Adobe Experience Manager Server-Side Request Forgery Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-58072\" target=\"_blank\"><u>CVE-2026-58072</u></a> Veeam Service Provider Console Path Traversal Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-58073\" target=\"_blank\"><u>CVE-2026-58073</u></a> Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-41225\" target=\"_blank\"><u>CVE-2026-41225</u></a> F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-86934\" target=\"_blank\"><u>CVE-2026-86934</u></a> Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-120017\" target=\"_blank\"><u>CVE-2026-120017</u></a> SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-131524\" target=\"_blank\"><u>CVE-2026-131524</u></a> Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-142383\" target=\"_blank\"><u>CVE-2026-142383</u></a> Fortinet FortiWeb Path Traversal Vulnerability&nbsp;</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-145705\" target=\"_blank\"><u>CVE-2026-145705</u></a> Microsoft Windows Out-of-bounds Read Vulnerability&nbsp;</li>\n</ul>\n<div class=\"OutlineElement Ltr SCXW254366518 BCX8\">\n<p>These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.&nbsp;</p>\n<p><a href=\"https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk\"><u>Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk</u></a> establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA\u2019s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.&nbsp;</p>\n<p>While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>KEV Catalog vulnerabilities</u></a>. CISA will continue to add vulnerabilities to the catalog that meet the <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities\"><u>specified criteria</u></a>.&nbsp;</p>\n<p>Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA\u2019s <a href=\"https://cisasurvey.gov1.qualtrics.com/jfe/form/SV_1Zwu52kgK2OYf3w\" target=\"_blank\"><u>KEV Nomination Form</u></a>. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.&nbsp;</p>\n</div>",
+          "published": "Wed, 16 Dec 26 12:00:00 +0000",
+          "id": "/node/25971",
+          "_category": "CISA"
+        }
+      ]
+    }
+  },
+  "cc_crypto": {
+    "pages": {}
+  },
+  "nato": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "eucc": {
+    "pages": {
+      "certificates": {
+        "added": [
+          {
+            "name": "eTravel Essential 1.3-2.0 BAC and AA activated",
+            "text": "eTravel Essential 1.3-2.0 BAC and AA activated | 8 December 2026 | The product evaluated is \u00ab eTravel Essential 1.3-2.0 BAC and AA activated, Version 1.1 \u00bb developed by THALES DIS FRANCE SAS.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000100-i-00_en",
+            "cert_date": "2026-12-08T12:00:00Z",
+            "description": "The product evaluated is \u00ab eTravel Essential 1.3-2.0 BAC and AA activated, Version 1.1 \u00bb developed by THALES DIS FRANCE SAS."
+          },
+          {
+            "name": "eTravel Essential 1.3-2.0 \u2013 BAC, EAC and AA activated",
+            "text": "eTravel Essential 1.3-2.0 \u2013 BAC, EAC and AA activated | 8 December 2026 | The product evaluated is \u00ab eTravel Essential 1.3-2.0 \u2013 BAC, EAC and AA activated, Version 1.1 \u00bb developed by THALES DIS FRANCE SAS.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000101-i-00_en",
+            "cert_date": "2026-12-08T12:00:00Z",
+            "description": "The product evaluated is \u00ab eTravel Essential 1.3-2.0 \u2013 BAC, EAC and AA activated, Version 1.1 \u00bb developed by THALES DIS FRANCE SAS."
+          },
+          {
+            "name": "eTravel Essential 1.3-2.0 - PACE, EAC and AA",
+            "text": "eTravel Essential 1.3-2.0 - PACE, EAC and AA | 8 December 2026 | The product evaluated is \u00ab eTravel Essential 1.3-2.0 - PACE, EAC and AA , Version 1.1 \u00bb developed by THALES DIS FRANCE SAS.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000102-i-00_en",
+            "cert_date": "2026-12-08T12:00:00Z",
+            "description": "The product evaluated is \u00ab eTravel Essential 1.3-2.0 - PACE, EAC and AA , Version 1.1 \u00bb developed by THALES DIS FRANCE SAS."
+          },
+          {
+            "name": "MultiApp V5.0 Platform",
+            "text": "MultiApp V5.0 Platform | 8 December 2026 | The product evaluated is \u00abMultiApp V5.0 Platform, Configuration 1: 5.0.1 version 3a & Configuration 2: 5.0.1 version 3b \u00bb developed by THALES DIS FRANCE SAS.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000077-i-00_en",
+            "cert_date": "2026-12-08T12:00:00Z",
+            "description": "The product evaluated is \u00abMultiApp V5.0 Platform, Configuration 1: 5.0.1 version 3a & Configuration 2: 5.0.1 version 3b \u00bb developed by THALES DIS FRANCE SAS."
+          },
+          {
+            "name": "NXP JCOP 8.x on SE310 A0 Secure Element: JCOP 8.0 R1.38.0.1, JCOP 8.1 R1.06.0.1, JCOP 8.2 R1.06.0.1, JCOP 8.3 R1.07.0.1",
+            "text": "NXP JCOP 8.x on SE310 A0 Secure Element: JCOP 8.0 R1.38.0.1, JCOP 8.1 R1.06.0.1, JCOP 8.2 R1.06.0.1, JCOP 8.3 R1.07.0.1 | 8 December 2026 | Java Card Platform NXP JCOP 8.x on SE310 A0 Secure Element in versions JCOP 8.0 R1.38.0.1, JCOP 8.1 R1.06.0.1, JCOP 8.2 R1.06.0.1, JCOP 8.3 R1.07.0.1.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3087-2026-000023-i-00_en",
+            "cert_date": "2026-12-08T12:00:00Z",
+            "description": "Java Card Platform NXP JCOP 8.x on SE310 A0 Secure Element in versions JCOP 8.0 R1.38.0.1, JCOP 8.1 R1.06.0.1, JCOP 8.2 R1.06.0.1, JCOP 8.3 R1.07.0.1."
+          },
+          {
+            "name": "S3NSN6H",
+            "text": "S3NSN6H | 8 December 2026 | S3NSN6H",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000107-i-00_en",
+            "cert_date": "2026-12-08T12:00:00Z",
+            "description": "S3NSN6H"
+          },
+          {
+            "name": "Java Card Platform NXP JCOP 8.x/9.x on SN300 B2 Secure Element in versions JCOP 8.0 R1.38.0.1, JCOP 8.1 R1.06.0.1, JCOP 8.2 R1.06.0.1, JCOP 8.3 R1.07.0.1, JCOP 9.0 R1.07.0.1, JCOP 9.1 R1.07.0.1, JCOP 9.2 R1.08.0.1.",
+            "text": "Java Card Platform NXP JCOP 8.x/9.x on SN300 B2 Secure Element in versions JCOP 8.0 R1.38.0.1, JCOP 8.1 R1.06.0.1, JCOP 8.2 R1.06.0.1, JCOP 8.3 R1.07.0.1, JCOP 9.0 R1.07.0.1, JCOP 9.1 R1.07.0.1, JCOP 9.2 R1.08.0.1. | 8 December 2026 | Java Card Platform NXP JCOP 8.x/9.x on SN300 B2 Secure Element",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3087-2026-000024-i-00_en",
+            "cert_date": "2026-12-08T12:00:00Z",
+            "description": "Java Card Platform NXP JCOP 8.x/9.x on SN300 B2 Secure Element"
+          },
+          {
+            "name": "Vitale 2 on ID-One Cosmo XE",
+            "text": "Vitale 2 on ID-One Cosmo XE | 25 November 2026 | The product evaluated is \u00abVitale 2 on ID-One Cosmo XE, version 1 \u00bb developed by IN SMART IDENTITY.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000085-i-00_en",
+            "cert_date": "2026-11-25T12:00:00Z",
+            "description": "The product evaluated is \u00abVitale 2 on ID-One Cosmo XE, version 1 \u00bb developed by IN SMART IDENTITY."
+          },
+          {
+            "name": "ChipDoc v3.3 on JCOP 4 P71 in ICAO BAC configuration",
+            "text": "ChipDoc v3.3 on JCOP 4 P71 in ICAO BAC configuration | 25 November 2026 | The product evaluated is \u00ab ChipDoc v3.3 on JCOP 4 P71 in ICAO BAC configuration, Version 3.3.0.52 \u00bb developed by NXP SEMICONDUCTORS.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000093-i-00_en",
+            "cert_date": "2026-11-25T12:00:00Z",
+            "description": "The product evaluated is \u00ab ChipDoc v3.3 on JCOP 4 P71 in ICAO BAC configuration, Version 3.3.0.52 \u00bb developed by NXP SEMICONDUCTORS."
+          },
+          {
+            "name": "ChipDoc v3.3 on JCOP 4 P71 in ICAO EAC(1&2) with PACE configuration",
+            "text": "ChipDoc v3.3 on JCOP 4 P71 in ICAO EAC(1&2) with PACE configuration | 25 November 2026 | The product evaluated is \u00ab ChipDoc v3.3 on JCOP 4 P71 in ICAO EAC(1&2) with PACE configuration, Version 3.3.0.52 \u00bb developed by NXP SEMICONDUCTORS GERMANY GMBH.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000094-i-00_en",
+            "cert_date": "2026-11-25T12:00:00Z",
+            "description": "The product evaluated is \u00ab ChipDoc v3.3 on JCOP 4 P71 in ICAO EAC(1&2) with PACE configuration, Version 3.3.0.52 \u00bb developed by NXP SEMICONDUCTORS GERMANY GMBH."
+          },
+          {
+            "name": "ChipDoc v3.3 on JCOP 4 P71 in SSCD configuration",
+            "text": "ChipDoc v3.3 on JCOP 4 P71 in SSCD configuration | 25 November 2026 | The product evaluated is \u00ab ChipDoc v3.3 on JCOP 4 P71 in SSCD configuration, Version 3.3.0.52 \u00bb developed by NXP SEMICONDUCTORS GERMANY GMBH.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000095-i-00_en",
+            "cert_date": "2026-11-25T12:00:00Z",
+            "description": "The product evaluated is \u00ab ChipDoc v3.3 on JCOP 4 P71 in SSCD configuration, Version 3.3.0.52 \u00bb developed by NXP SEMICONDUCTORS GERMANY GMBH."
+          },
+          {
+            "name": "eTravel Essential 1.4-2.1 - PACE, EAC and AA activated",
+            "text": "eTravel Essential 1.4-2.1 - PACE, EAC and AA activated | 20 November 2026 | The product evaluated is \u00abeTravel Essential 1.4-2.1 - PACE, EAC and AA activated, Version 1.0 \u00bb developed by THALES DIS FRANCE SAS.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000083-i-00_en",
+            "cert_date": "2026-11-20T12:00:00Z",
+            "description": "The product evaluated is \u00abeTravel Essential 1.4-2.1 - PACE, EAC and AA activated, Version 1.0 \u00bb developed by THALES DIS FRANCE SAS."
+          },
+          {
+            "name": "eTravel Essential 1.4-2.1 - BAC, EAC and AA activated",
+            "text": "eTravel Essential 1.4-2.1 - BAC, EAC and AA activated | 17 November 2026 | The product evaluated is \u00abeTravel Essential 1.4-2.1 - BAC, EAC and AA activated, Version 1.0 \u00bb developed by THALES DIS FRANCE SAS.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000082-i-00_en",
+            "cert_date": "2026-11-17T12:00:00Z",
+            "description": "The product evaluated is \u00abeTravel Essential 1.4-2.1 - BAC, EAC and AA activated, Version 1.0 \u00bb developed by THALES DIS FRANCE SAS."
+          },
+          {
+            "name": "eTravel Essential 1.4-2.1 - BAC and AA activated",
+            "text": "eTravel Essential 1.4-2.1 - BAC and AA activated | 17 November 2026 | The product evaluated is \u00abeTravel Essential 1.4-2.1 - BAC and AA activated, Version 1.0 \u00bb developed by THALES DIS FRANCE SAS.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000081-i-00_en",
+            "cert_date": "2026-11-17T12:00:00Z",
+            "description": "The product evaluated is \u00abeTravel Essential 1.4-2.1 - BAC and AA activated, Version 1.0 \u00bb developed by THALES DIS FRANCE SAS."
+          },
+          {
+            "name": "IFX_CCI_00007Ch/88h/89h/8Ah/8Bh/9ch/A4h G12/R12 Rev. 2.9",
+            "text": "IFX_CCI_00007Ch/88h/89h/8Ah/8Bh/9ch/A4h G12/R12 Rev. 2.9 | 17 November 2026 | The Target of Evaluation (TOE) is the Infineon Security Controller IFX_CCI_00007Ch/88h/89h/8Ah/8Bh/9ch/A4h G12/R12 Rev. 2.9.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3087-2026-000022-i-00_en",
+            "cert_date": "2026-11-17T12:00:00Z",
+            "description": "The Target of Evaluation (TOE) is the Infineon Security Controller IFX_CCI_00007Ch/88h/89h/8Ah/8Bh/9ch/A4h G12/R12 Rev. 2.9."
+          }
+        ],
+        "removed": []
+      }
+    },
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "nd_itc": {
+    "nit_rfis": {
+      "added": [],
+      "status_changes": [],
+      "revised": [],
+      "newly_archived": []
+    },
+    "awl": {
+      "added": [],
+      "removed": [],
+      "version_changes": [],
+      "list_updates": []
+    },
+    "baseline_reset": false,
+    "collection_failure": false
+  },
+  "ietf_cnsa": {
+    "added": [],
+    "removed": [],
+    "updated": [],
+    "rfc9846_adoption": []
+  },
+  "ieee_pqc": {
+    "added": [],
+    "removed": [],
+    "updated": []
+  },
+  "source_health": {
+    "niap": {
+      "label": "NIAP",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "PCL products",
+          "observed": 1777,
+          "minimum": 50
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 272,
+          "minimum": 10
+        },
+        {
+          "name": "PQC PP file-version records",
+          "observed": 11,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "PQC PP full-content hashes",
+          "observed": 7,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-17T12:13:29.168822+00:00",
+      "subcollections": {
+        "news": {
+          "label": "News announcements",
+          "status": "healthy",
+          "observed": 360,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "events": {
+          "label": "Events",
+          "status": "healthy",
+          "observed": 0,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "policies": {
+          "label": "Policy letters",
+          "status": "healthy",
+          "observed": 40,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        }
+      }
+    },
+    "cc_portal": {
+      "label": "CC Portal",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "news items",
+          "observed": 179,
+          "minimum": 1
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 290,
+          "minimum": 100
+        },
+        {
+          "name": "certified products",
+          "observed": 1725,
+          "minimum": 500
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-17T12:13:29.168822+00:00"
+    },
+    "cctl_labs": {
+      "label": "CCTL Labs",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "lab feed items",
+          "observed": 19,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-17T12:13:29.168822+00:00"
+    },
+    "csfc": {
+      "label": "CSfC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "APL items",
+          "observed": 107,
+          "minimum": 5
+        },
+        {
+          "name": "announcements",
+          "observed": 8,
+          "minimum": 1
+        },
+        {
+          "name": "tracked capability packages",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "capability-package hashes",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-17T12:13:29.168822+00:00",
+      "feeds": {
+        "NSA News": {
+          "label": "NSA News",
+          "status": "healthy",
+          "observed": 20,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "NSA Press Releases": {
+          "label": "NSA Press Releases",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA News": {
+          "label": "CISA News",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA Alerts": {
+          "label": "CISA Alerts",
+          "status": "healthy",
+          "observed": 30,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "DISA STIGs & APL News": {
+          "label": "DISA STIGs & APL News",
+          "status": "failed",
+          "observed": 0,
+          "consecutive_failures": 13,
+          "using_last_known_good": false,
+          "detail": "returned 0 items; minimum expected 1"
+        }
+      }
+    },
+    "cc_crypto": {
+      "label": "CC Crypto",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "publications",
+          "observed": 118,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-17T12:13:29.168822+00:00"
+    },
+    "nato": {
+      "label": "NATO NIAPCL",
+      "status": "stale",
+      "mode": "manual",
+      "checks": [],
+      "captured_at": "",
+      "consecutive_failures": 13,
+      "using_last_known_good": true,
+      "detail": "manual baseline (40 Cisco product(s)); no manual capture date recorded; older than 14 days, submit a new capture via the NATO Cisco Baseline Update issue form",
+      "checked_at": "2026-12-17T12:13:29.168822+00:00"
+    },
+    "eucc": {
+      "label": "EUCC / ENISA",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "certificates",
+          "observed": 170,
+          "minimum": 100
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-17T12:13:29.168822+00:00"
+    },
+    "nd_itc": {
+      "label": "ND-iTC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "NIT RFIs",
+          "observed": 32,
+          "minimum": 5
+        },
+        {
+          "name": "Allowed-With entries",
+          "observed": 28,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-17T12:13:29.168822+00:00"
+    },
+    "ietf_cnsa": {
+      "label": "IETF CNSA 2.0",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "CNSA profile/RFC records",
+          "observed": 5,
+          "minimum": 5
+        },
+        {
+          "name": "CNSA full-text hashes",
+          "observed": 5,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-17T12:13:29.168822+00:00"
+    },
+    "ieee_pqc": {
+      "label": "IEEE 802.11bt",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "P802.11bt project records",
+          "observed": 1,
+          "minimum": 1
+        },
+        {
+          "name": "P802.11bt timeline hashes",
+          "observed": 1,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-17T12:13:29.168822+00:00"
+    }
+  },
+  "alerts": []
+}
