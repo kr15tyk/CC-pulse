@@ -179,7 +179,7 @@
   <span class="nav-title">CC Pulse Dashboard</span>
   <span class="nav-spacer"></span>
   <div class="ham-wrap">
-    <span class="nav-meta">Last run: 2026-12-15 20:58 ET</span>
+    <span class="nav-meta">Last run: 2026-12-17 07:13 ET</span>
     <button class="ham-btn" id="ham-btn" onclick="toggleHamMenu()" aria-expanded="false" aria-haspopup="true" title="Open menu">&#9776;</button>
     <div class="ham-menu" id="ham-menu" role="menu">
       <a class="ham-item" href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" role="menuitem"><span class="ham-icon">&#127968;</span>Home</a>
@@ -271,7 +271,7 @@
       <div class="stat-lbl">CSfC Selection Updates</div>
     </a></div>
     <div class="stat"><a href="#sec-cc-portal" onclick="navigateTo('sec-cc-portal');return false;">
-      <div class="stat-num active-num">1</div>
+      <div class="stat-num active-num">4</div>
       <div class="stat-lbl">CC Portal</div>
     </a></div>
     <div class="stat"><a href="#sec-nato" onclick="navigateTo('sec-nato');return false;">
@@ -279,19 +279,19 @@
       <div class="stat-lbl">NATO NIAPCL</div>
     </a></div>
     <div class="stat"><a href="#sec-cctl" onclick="navigateTo('sec-cctl');return false;">
-      <div class="stat-num active-num">1</div>
+      <div class="stat-num ">0</div>
       <div class="stat-lbl">CCTL Updates</div>
     </a></div>
     <div class="stat"><a href="#sec-eucc-req" onclick="navigateTo('sec-eucc-req');return false;">
-      <div class="stat-num ">0</div>
+      <div class="stat-num active-num">15</div>
       <div class="stat-lbl">EUCC Changes</div>
     </a></div>
     <div class="stat"><a href="#sec-ietf-cnsa" onclick="navigateTo('sec-ietf-cnsa');return false;">
-      <div class="stat-num active-num">1</div>
+      <div class="stat-num ">0</div>
       <div class="stat-lbl">CNSA / PQC Standards</div>
     </a></div>
     <div class="stat"><a href="#sec-alerts" onclick="navigateTo('sec-alerts');return false;">
-      <div class="stat-num alert-num">1</div>
+      <div class="stat-num ">0</div>
       <div class="stat-lbl">Alerts</div>
     </a></div>
   </div>
@@ -316,28 +316,6 @@
       
       
 <!-- Alerts -->
-
-<div class="section-group">
-<div class="card card-alert" id="sec-alerts">
-  <div class="card-hdr" onclick="toggleCard(this)">
-    <span>Alerts</span>
-    <span class="card-count">1 alert</span>
-    <span class="toggle-icon">&#9660;</span>
-  </div>
-  <div class="card-body">
-    <div class="alert-monitoring">FIPS 186-4, FIPS 186-5, NDcPP, CPP_ND, TLS 1.3, SSH, PP-Module_VPN, PP-Module_WLAN, CNSA 2.0, ML-KEM, ML-DSA, SLH-DSA, post-quantum, RFC 9846, 802.11bt, labgram, valgram, emergency, CSfC, Commercial Solutions for Classified, CSfC APL, CSfC component selections, NSA CSfC, NATO NIAPC, NIAPCL, EUCC, ENISA, CCDB-018, Crypto Catalog, cryptography working group, Specification of Functional Requirements for Cryptography, FCS_CKM, FCS_COP, FCS_RBG</div>
-    
-        <div class="item-row alert-item" data-alert-key="IETF CNSA-Commercial_National_Security_Algorithm_(CNSA)_Suite_2.0_Profile_for_SSH" data-tab="us">
-          
-          <a class="item-link" href="https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/" target="_blank">IETF CNSA: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH</a>
-          
-          <span class="item-meta">updated &middot; CNSA, PQC</span>
-          <div class="item-sub">IETF CNSA profile metadata or full text changed: states</div>
-          <button class="dismiss-btn" onclick="dismissAlert(this)" title="Mark as seen">&#10003; Seen</button>
-        </div>
-        
-  </div>
-</div>
 
 <div class="tab-nav" id="region-tabs">
         <button class="tab-btn active" data-tab="us" onclick="switchTab(this)">&#127482;&#127480; US (NIAP / CSfC)</button>
@@ -488,7 +466,7 @@
   <div class="card-body collapsed">
     
     
-    <p class="no-change">No changes detected. <span class="last-active">(last: 2026-12-09)</span></p>
+    <p class="no-change">No changes detected.</p>
   </div>
 </div>
 </div>
@@ -508,25 +486,25 @@
     
       
         
-        <div class="item-row" data-source="csfc" data-kind="new">
+        
+        <div class="item-row" data-source="csfc" data-kind="removed">
           <a class="item-link" href="https://www.niap-ccevs.org/products/international-product/2024.1081" target="_blank">MACSEC Ethernet Encryption Devices | Juniper | EX4100 Series Switches and MX304 Router, as detailed in VID 2024.1081 | JunOS v22.4R2 | NIAP Validation Completed (at Teron Labs) | 2024.04.02 | Certification extended – Maintenance Update completed on 2026.04.02</a>
-          <span class="item-meta">component added</span>
+          <span class="item-meta">component removed</span>
         </div>
         
         
-        
         <div class="item-row" data-source="csfc" data-kind="updated">
-          <a class="item-link" href="https://www.niap-ccevs.org/Products/11646" target="_blank">WLAN Access System | HPE Aruba Networking | Aruba Gateways and Mobility Controllers | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | </a>
+          <a class="item-link" href="https://www.niap-ccevs.org/Products/11646" target="_blank">WLAN Access System | HPE Aruba Networking | Aruba Gateways and Mobility Controllers, as detailed in VID 11646 | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | </a>
           <span class="item-meta">component updated</span>
         </div>
         
         <div class="item-row" data-source="csfc" data-kind="updated">
-          <a class="item-link" href="https://www.niap-ccevs.org/Products/11646" target="_blank">Traffic Filtering Firewall | HPE Aruba Networking | Aruba Gateways and Mobility Controllers | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | </a>
+          <a class="item-link" href="https://www.niap-ccevs.org/Products/11646" target="_blank">Traffic Filtering Firewall | HPE Aruba Networking | Aruba Gateways and Mobility Controllers, as detailed in VID 11646 | ArubaOS 8.13.0 | NIAP Validation Completed (at Gossamer) | 2026.02.13 | </a>
           <span class="item-meta">component updated</span>
         </div>
         
         <div class="item-row" data-source="csfc" data-kind="updated">
-          <a class="item-link" href="https://www.niap-ccevs.org/Products/11566" target="_blank">MDM | Ivanti | Ivanti Endpoint Manager Mobile (EPMM) | System 12 | NIAP Validation Completed (at Acumen) | 2025.10.15 | </a>
+          <a class="item-link" href="https://www.niap-ccevs.org/Products/11566" target="_blank">MDM | Ivanti | Ivanti Endpoint Manager Mobile (EPMM), as detailed in VID 11566 | System 12 | NIAP Validation Completed (at Acumen) | 2025.10.15 | </a>
           <span class="item-meta">component updated</span>
         </div>
         
@@ -546,27 +524,22 @@
 
 <div class="section-group">
   <div class="section-label">CNSA 2.0 &amp; Post-Quantum Standards</div>
-  <div class="card card-updated" id="sec-ietf-cnsa" data-has-changes="1">
+  <div class="card " id="sec-ietf-cnsa" data-has-changes="0">
     <div class="card-hdr" onclick="toggleCard(this)">
       <span>IETF CNSA 2.0 Profiles</span>
-      <span class="card-count">1 update</span>
-      <span class="toggle-icon">&#9660;</span>
+      <span class="card-count">0 updates</span>
+      <span class="toggle-icon">&#9658;</span>
     </div>
-    <div class="card-body ">
+    <div class="card-body collapsed">
       
         
       
         
       
         
-        <div class="item-row" data-source="ietf-cnsa" data-kind="updated">
-          <a class="item-link" href="https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/" target="_blank">Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH</a>
-          <span class="item-meta">Sent to the RFC Editor</span>
-        </div>
-        
       
       
-      
+      <p class="no-change">No changes detected.</p>
     </div>
   </div>
 
@@ -612,10 +585,10 @@
 <div class="section-group">
   <div class="section-label">CC Portal</div>
   <!-- CC Portal (international) -->
-<div class="card card-new" id="sec-cc-portal" data-has-changes="1">
+<div class="card card-new" id="sec-cc-portal" data-has-changes="4">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>CC Portal (International)</span>
-    <span class="card-count">1 new item</span>
+    <span class="card-count">4 new items</span>
     </span>
     <span class="toggle-icon">&#9660;</span>
   </div>
@@ -623,11 +596,26 @@
     
     
     
-    <div class="sub-hdr sub-new">New Certified Products (1)</div>
+    <div class="sub-hdr sub-new">New Certified Products (4)</div>
     
     <div class="item-row" data-source="cc-portal" data-kind="new">
-      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/st_vid11581-vr.pdf" target="_blank">Cisco Systems, Inc.: Cisco Catalyst 9300/9300L/9300LM/9400/9500/9600 Series Switches 17.15</a>
-      <span class="item-meta">US · 2025-08-07</span>
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3087-2026-0022-I-00_Certification%20Report.pdf" target="_blank">Infineon Technologies AG: IFX_CCI_00007Ch/88h/89h/8Ah/8Bh/9ch/A4h G12/R12 Rev. 2.9</a>
+      <span class="item-meta">DE · 2026-11-17</span>
+    </div>
+    
+    <div class="item-row" data-source="cc-portal" data-kind="new">
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3087-2026-0024-I-00%20Certification%20Report.pdf" target="_blank">NXP Semiconductors Netherlands B.V.: Java Card Platform NXP JCOP 8.x/9.x on SN300 B2 Secure Element in versions JCOP 8.0 R1.38.0.1, JCOP 8.1 R1.06.0.1, JCOP 8.2 R1.06.0.1, JCOP 8.3 R1.07.0.1, JCOP 9.0 R1.07.0.1, JCOP 9.1 R1.07.0.1, JCOP 9.2 R1.08.0.1.</a>
+      <span class="item-meta">DE · 2026-12-08</span>
+    </div>
+    
+    <div class="item-row" data-source="cc-portal" data-kind="new">
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3087-2026-0023-I-00%20Certification%20Report.pdf" target="_blank">NXP Semiconductors Netherlands B.V.: NXP JCOP 8.x on SE310 A0 Secure Element: JCOP 8.0 R1.38.0.1, JCOP 8.1 R1.06.0.1, JCOP 8.2 R1.06.0.1, JCOP 8.3 R1.07.0.1</a>
+      <span class="item-meta">DE · 2026-12-08</span>
+    </div>
+    
+    <div class="item-row" data-source="cc-portal" data-kind="new">
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3087-2026-0020%20Certification%20Report.pdf" target="_blank">Giesecke+Devrient ePayments GmbH: STARCOS 3.7 ID ePA C3, STARCOS 3.7 ID eAT C3, STARCOS 3.7 ID ePass C3</a>
+      <span class="item-meta">DE · 2026-11-20</span>
     </div>
     
     
@@ -650,34 +638,16 @@
 <div class="section-group">
   <div class="section-label">CCTL</div>
   <!-- CCTL Updates -->
-<div class="card card-new" id="sec-cctl" data-has-changes="1">
+<div class="card " id="sec-cctl" data-has-changes="0">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>CCTL Updates</span>
-    <span class="card-count">1 new item</span>
+    <span class="card-count">0 new items</span>
     </span>
     <span class="toggle-icon collapsed">▼</span>
   </div>
-  <div class="card-body ">
+  <div class="card-body collapsed">
     
-    
-    <div class="lab-row">
-      <div class="lab-hdr" onclick="toggleLab(this)">
-        <span class="lab-name">atsec</span>
-        <span class="lab-cnt">1 item</span>
-        <span class="lab-toggle">▼</span>
-      </div>
-      <div class="lab-body collapsed">
-        
-        <div class="item-row" data-source="cctl" data-kind="new">
-          <a class="item-link" href="https://www.atsec.com/happy-holidays-from-atsec-2026/" target="_blank">Happy Holidays from atsec</a>
-          <span class="item-meta"></span>
-        </div>
-        
-      </div>
-    </div>
-    
-    
-    
+    <p class="no-change">No new items. <span class="last-active">Last: 2026-12-16</span></p>
   </div>
 </div>
 </div>      
@@ -699,16 +669,93 @@
           </div>
         </div>
         <!-- EUCC Certificates -->
-        <div class="card " id="sec-eucc-certs" data-has-changes="0">
+        <div class="card card-new" id="sec-eucc-certs" data-has-changes="15">
           <div class="card-hdr" onclick="toggleCard(this)">
             <span>EUCC Certified Products</span>
-            <span class="card-count">0 new items</span>
-            <span class="toggle-icon">&#9658;</span>
+            <span class="card-count">15 new items</span>
+            <span class="toggle-icon">&#9660;</span>
           </div>
-          <div class="card-body collapsed">
+          <div class="card-body ">
             
             
-            <p class="no-change">No new EUCC certified products.</p>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000100-i-00_en" target="_blank">eTravel Essential 1.3-2.0 BAC and AA activated</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000101-i-00_en" target="_blank">eTravel Essential 1.3-2.0 – BAC, EAC and AA activated</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000102-i-00_en" target="_blank">eTravel Essential 1.3-2.0 - PACE, EAC and AA</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000077-i-00_en" target="_blank">MultiApp V5.0 Platform</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3087-2026-000023-i-00_en" target="_blank">NXP JCOP 8.x on SE310 A0 Secure Element: JCOP 8.0 R1.38.0.1, JCOP 8.1 R1.06.0.1, JCOP 8.2 R1.06.0.1, JCOP 8.3 R1.07.0.1</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000107-i-00_en" target="_blank">S3NSN6H</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3087-2026-000024-i-00_en" target="_blank">Java Card Platform NXP JCOP 8.x/9.x on SN300 B2 Secure Element in versions JCOP 8.0 R1.38.0.1, JCOP 8.1 R1.06.0.1, JCOP 8.2 R1.06.0.1, JCOP 8.3 R1.07.0.1, JCOP 9.0 R1.07.0.1, JCOP 9.1 R1.07.0.1, JCOP 9.2 R1.08.0.1.</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000085-i-00_en" target="_blank">Vitale 2 on ID-One Cosmo XE</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000093-i-00_en" target="_blank">ChipDoc v3.3 on JCOP 4 P71 in ICAO BAC configuration</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000094-i-00_en" target="_blank">ChipDoc v3.3 on JCOP 4 P71 in ICAO EAC(1&amp;2) with PACE configuration</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000095-i-00_en" target="_blank">ChipDoc v3.3 on JCOP 4 P71 in SSCD configuration</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000083-i-00_en" target="_blank">eTravel Essential 1.4-2.1 - PACE, EAC and AA activated</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000082-i-00_en" target="_blank">eTravel Essential 1.4-2.1 - BAC, EAC and AA activated</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3090-2026-000081-i-00_en" target="_blank">eTravel Essential 1.4-2.1 - BAC and AA activated</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3087-2026-000022-i-00_en" target="_blank">IFX_CCI_00007Ch/88h/89h/8Ah/8Bh/9ch/A4h G12/R12 Rev. 2.9</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            
+            
           </div>
         </div>
       </div>
@@ -720,7 +767,7 @@
 <div class="card card-new" id="sec-history" data-has-changes="1">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>Change History</span>
-    <span class="card-count">74 events</span>
+    <span class="card-count">78 events</span>
     <span class="toggle-icon">▼</span>
   </div>
   <div class="card-body">
@@ -738,6 +785,50 @@
       div>
     <div class="timeline" id="history-timeline">
     
+      
+      <div class="tl-entry" data-cat="csfc_change">
+        <div class="tl-date">2026-12-17</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge removed">removed</span>
+            <a href="https://www.niap-ccevs.org/products/international-product/2024.1081" target="_blank">CSfC Component: MACSEC Ethernet Encryption Devices | Juniper | EX4100 Series Switches and MX304 </a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="csfc_change">
+        <div class="tl-date">2026-12-17</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge updated">updated</span>
+            <a href="https://www.niap-ccevs.org/Products/11646" target="_blank">CSfC Component updated: WLAN Access System | HPE Aruba Networking | Aruba Gateways and Mobility Controll</a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="csfc_change">
+        <div class="tl-date">2026-12-17</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge updated">updated</span>
+            <a href="https://www.niap-ccevs.org/Products/11646" target="_blank">CSfC Component updated: Traffic Filtering Firewall | HPE Aruba Networking | Aruba Gateways and Mobility </a>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="tl-entry" data-cat="csfc_change">
+        <div class="tl-date">2026-12-17</div>
+        <div class="tl-body">
+          <div class="tl-title">
+            <span class="tl-badge updated">updated</span>
+            <a href="https://www.niap-ccevs.org/Products/11566" target="_blank">CSfC Component updated: MDM | Ivanti | Ivanti Endpoint Manager Mobile (EPMM), as detailed in VID 11566 |</a>
+          </div>
+          
+        </div>
+      </div>
       
       <div class="tl-entry" data-cat="csfc_change">
         <div class="tl-date">2026-12-16</div>
@@ -1563,7 +1654,7 @@
 </div><!-- /main-content -->
 <footer>
   <span>CC Pulse &middot; Auto-refreshes daily (01:00 EST) &middot; NIAP, CSfC, CC Portal, NATO NIAPCL, EUCC / ENISA</span>
-  <span>Last run: 2026-12-15 20:58 ET</span>
+  <span>Last run: 2026-12-17 07:13 ET</span>
 </footer>
 
 <script>
