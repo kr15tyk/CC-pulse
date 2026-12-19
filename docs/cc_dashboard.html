@@ -179,7 +179,7 @@
   <span class="nav-title">CC Pulse Dashboard</span>
   <span class="nav-spacer"></span>
   <div class="ham-wrap">
-    <span class="nav-meta">Last run: 2026-12-18 06:52 ET</span>
+    <span class="nav-meta">Last run: 2026-12-19 06:21 ET</span>
     <button class="ham-btn" id="ham-btn" onclick="toggleHamMenu()" aria-expanded="false" aria-haspopup="true" title="Open menu">&#9776;</button>
     <div class="ham-menu" id="ham-menu" role="menu">
       <a class="ham-item" href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" role="menuitem"><span class="ham-icon">&#127968;</span>Home</a>
@@ -263,7 +263,7 @@
 <div class="sticky-top">
   <div class="trend-bar">
     <div class="stat"><a href="#sec-niap-pp" onclick="navigateTo('sec-niap-pp');return false;">
-      <div class="stat-num active-num">1</div>
+      <div class="stat-num active-num">3</div>
       <div class="stat-lbl">NIAP Changes</div>
     </a></div>
     <div class="stat"><a href="#sec-csfc" onclick="navigateTo('sec-csfc');return false;">
@@ -271,7 +271,7 @@
       <div class="stat-lbl">CSfC Selection Updates</div>
     </a></div>
     <div class="stat"><a href="#sec-cc-portal" onclick="navigateTo('sec-cc-portal');return false;">
-      <div class="stat-num active-num">5</div>
+      <div class="stat-num ">0</div>
       <div class="stat-lbl">CC Portal</div>
     </a></div>
     <div class="stat"><a href="#sec-nato" onclick="navigateTo('sec-nato');return false;">
@@ -279,7 +279,7 @@
       <div class="stat-lbl">NATO NIAPCL</div>
     </a></div>
     <div class="stat"><a href="#sec-cctl" onclick="navigateTo('sec-cctl');return false;">
-      <div class="stat-num ">0</div>
+      <div class="stat-num active-num">1</div>
       <div class="stat-lbl">CCTL Updates</div>
     </a></div>
     <div class="stat"><a href="#sec-eucc-req" onclick="navigateTo('sec-eucc-req');return false;">
@@ -340,22 +340,31 @@
     
     
     
-    <p class="no-change">No changes detected. <span class="last-active">(last: 2026-12-18)</span></p>
+    <p class="no-change">No changes detected. <span class="last-active">(last: 2026-12-19)</span></p>
   </div>
 </div>
 
   <!-- NIAP In-Evaluation -->
-<div class="card " id="sec-niap-inevaluation" data-has-changes="0">
+<div class="card card-new" id="sec-niap-inevaluation" data-has-changes="1">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>NIAP In-Evaluation Products</span>
-    <span class="card-count">29 active</span>
+    <span class="card-count">1 change</span>
     </span>
   </div>
-  <div class="card-body collapsed">
+  <div class="card-body ">
+    
+    <div class="sub-hdr sub-new">Newly In Evaluation (1)</div>
+    
+    <div class="item-row" data-source="niap-inevaluation" data-kind="new">
+      <span class="item-link">CIQ -- Rocky Linux from CIQ Pro 9.6</span>
+      <span class="item-meta">Acumen Security</span>
+    </div>
+    
+    <div class="item-sub">Operating System</div>
     
     
     
-    <p class="no-change">No evaluation changes detected. 29 products currently in evaluation.</p>
+    
     
   </div>
 </div>
@@ -422,23 +431,31 @@
 </div>
 
   <!-- NIAP PCL — All Certifications -->
-<div class="card card-new" id="sec-niap-pcl" data-has-changes="1">
+<div class="card card-new" id="sec-niap-pcl" data-has-changes="2">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>NIAP PCL — All Certifications</span>
-    <span class="card-count">1 change</span>
+    <span class="card-count">2 changes</span>
     </span>
   </div>
   <div class="card-body ">
     
-    <div class="sub-hdr sub-new">New Certifications (1)</div>
     
-    <div class="item-row" data-source="niap-pcl" data-kind="new">
-      <span class="item-link">LevelBlue -- DbProtect v6.7.0</span>
-      <span class="item-meta">2026-11-16</span>
+    <div class="sub-hdr sub-updated">Newly Archived (2)</div>
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">HP Inc. -- HP Color LaserJet Enterprise MFP M776, HP Color LaserJet Enterprise Flow MFP M776, HP LaserJet Enterprise MFP M632/M633/M634/M635/M636, HP LaserJet Enterprise Flow MFP M634/M635/M636, HP LaserJet Managed MFP E62655/E62665 and HP LaserJet Managed Flow MFP E62665/E62675 multifunction printers (MFPs) with HP FutureSmart 5.7.1.1 Firmware</span>
+      <span class="item-meta">Archived</span>
     </div>
     
-    <div class="item-sub">PP_APP_v1.4</div>
+    <div class="item-sub">PP_HCD_V1.0</div>
     
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">HP Inc. -- HP Color LaserJet Enterprise M856, HP LaserJet Enterprise M610/M611/M612, HP LaserJet Enterprise M507, HP Color LaserJet Enterprise M751 and HP Color LaserJet Managed E75245 printers with HP FutureSmart 5.7.1.1 Firmware</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">PP_HCD_V1.0</div>
     
     
     
@@ -570,46 +587,18 @@
 <div class="section-group">
   <div class="section-label">CC Portal</div>
   <!-- CC Portal (international) -->
-<div class="card card-new" id="sec-cc-portal" data-has-changes="5">
+<div class="card " id="sec-cc-portal" data-has-changes="0">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>CC Portal (International)</span>
-    <span class="card-count">5 new items</span>
+    <span class="card-count">0 new items</span>
     </span>
-    <span class="toggle-icon">&#9660;</span>
+    <span class="toggle-icon">&#9658;</span>
   </div>
-  <div class="card-body ">
+  <div class="card-body collapsed">
     
     
     
-    <div class="sub-hdr sub-new">New Certified Products (5)</div>
-    
-    <div class="item-row" data-source="cc-portal" data-kind="new">
-      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3090-2026-59-rapport.pdf" target="_blank">Samsung Electronics Co., Ltd.: ArcaShield Platform , Version 0003050B (EUCC-3090-2026-59)</a>
-      <span class="item-meta">FR · 2026-12-16</span>
-    </div>
-    
-    <div class="item-row" data-source="cc-portal" data-kind="new">
-      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/st_vid11693-vr.pdf" target="_blank">LevelBlue: DbProtect v6.7.0</a>
-      <span class="item-meta">US · 2026-11-16</span>
-    </div>
-    
-    <div class="item-row" data-source="cc-portal" data-kind="new">
-      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3090-2026-79-rapport.pdf" target="_blank">THALES DIS FRANCE SA: MultiApp V5.0 GP-SE Platform , Configuration 1 : 5.0.1 version 3a, configuration 2 : 5.0.1 version 3b (EUCC-3090-2026-79)</a>
-      <span class="item-meta">FR · 2026-12-16</span>
-    </div>
-    
-    <div class="item-row" data-source="cc-portal" data-kind="new">
-      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3090-2026-86-rapport.pdf" target="_blank">Samsung Electronics Co., Ltd.: S3SSE1A , S3SSE1A_20260901 (EUCC-3090-2026-86)</a>
-      <span class="item-meta">FR · 2026-12-16</span>
-    </div>
-    
-    <div class="item-row" data-source="cc-portal" data-kind="new">
-      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3090-2026-78-rapport.pdf" target="_blank">THALES DIS FRANCE SA: Tachograph G1, G2V1, G2V2 ON IFX_CCI_000039H , Version 2.2.1.N configuration 2 (EUCC-3090-2026-78)</a>
-      <span class="item-meta">FR · 2026-12-16</span>
-    </div>
-    
-    
-    
+    <p class="no-change">No new international items.</p>
   </div>
 </div><!-- NATO NIAPCL -->
         <div class="card " id="sec-nato" data-has-changes="0">
@@ -628,16 +617,34 @@
 <div class="section-group">
   <div class="section-label">CCTL</div>
   <!-- CCTL Updates -->
-<div class="card " id="sec-cctl" data-has-changes="0">
+<div class="card card-new" id="sec-cctl" data-has-changes="1">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>CCTL Updates</span>
-    <span class="card-count">0 new items</span>
+    <span class="card-count">1 new item</span>
     </span>
     <span class="toggle-icon collapsed">▼</span>
   </div>
-  <div class="card-body collapsed">
+  <div class="card-body ">
     
-    <p class="no-change">No new items. <span class="last-active">Last: 2026-12-16</span></p>
+    
+    <div class="lab-row">
+      <div class="lab-hdr" onclick="toggleLab(this)">
+        <span class="lab-name">atsec</span>
+        <span class="lab-cnt">1 item</span>
+        <span class="lab-toggle">▼</span>
+      </div>
+      <div class="lab-body collapsed">
+        
+        <div class="item-row" data-source="cctl" data-kind="new">
+          <a class="item-link" href="https://www.atsec.com/celebrating-the-holidays-with-600-certificates/" target="_blank">Making Spirits Bright with 600 Certificates – A Year-End Celebration!</a>
+          <span class="item-meta"></span>
+        </div>
+        
+      </div>
+    </div>
+    
+    
+    
   </div>
 </div>
 </div>      
@@ -680,7 +687,7 @@
 <div class="card card-new" id="sec-history" data-has-changes="1">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>Change History</span>
-    <span class="card-count">79 events</span>
+    <span class="card-count">78 events</span>
     <span class="toggle-icon">▼</span>
   </div>
   <div class="card-body">
@@ -1557,17 +1564,6 @@
         </div>
       </div>
       
-      <div class="tl-entry" data-cat="pp_new">
-        <div class="tl-date">2026-11-17</div>
-        <div class="tl-body">
-          <div class="tl-title">
-            <span class="tl-badge updated">updated</span>
-            <a href="https://datatracker.ietf.org/doc/draft-becker-cnsa2-ssh-profile/" target="_blank">IETF CNSA updated: Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for SSH</a>
-          </div>
-          <div class="tl-detail">states</div>
-        </div>
-      </div>
-      
     
     </div>
   </div>
@@ -1578,7 +1574,7 @@
 </div><!-- /main-content -->
 <footer>
   <span>CC Pulse &middot; Auto-refreshes daily (01:00 EST) &middot; NIAP, CSfC, CC Portal, NATO NIAPCL, EUCC / ENISA</span>
-  <span>Last run: 2026-12-18 06:52 ET</span>
+  <span>Last run: 2026-12-19 06:21 ET</span>
 </footer>
 
 <script>
