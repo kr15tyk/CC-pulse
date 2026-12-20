@@ -1,0 +1,437 @@
+{
+  "period_start": "2026-12-19T11:21:38.565186+00:00",
+  "period_end": "2026-12-20T11:29:08.108793+00:00",
+  "niap": {
+    "pps": {
+      "added": [],
+      "removed": [],
+      "sunset_changes": [],
+      "status_changes": [],
+      "revised": [],
+      "content_changes": []
+    },
+    "tds": {
+      "added": [],
+      "removed": []
+    },
+    "cisco_ndcpp": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "pcl_all": {
+      "added": [],
+      "removed": [],
+      "newly_archived": [
+        {
+          "active_maintenances": [
+            {
+              "maintenance_id": 1621,
+              "title": "Nubo Client Version 3.3.1",
+              "completion_date": "2026-02-13T00:00:00+00:00"
+            }
+          ],
+          "am_sort": "2026-12-20T00:00:00Z",
+          "assigned_lab_name": "Acumen Security",
+          "certification_date": "2023-12-20T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11380,
+          "product_name": "Nubo Client Version 3.2",
+          "protection_profiles": [
+            {
+              "pp_id": 439,
+              "pp_name": "Functional Package for TLS Version 1.1",
+              "pp_short_name": "PKG_TLS_V1.1"
+            },
+            {
+              "pp_id": 462,
+              "pp_name": "Protection Profile for Application Software Version 1.4",
+              "pp_short_name": "PP_APP_v1.4"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": "2025-12-20T00:00:00Z",
+          "tech_types": [
+            "Application Software"
+          ],
+          "vendor_id_name": "Nubo Software LTD",
+          "v_id": 11380,
+          "kicked_off_date": "2023-07-06T00:00:00Z"
+        }
+      ]
+    },
+    "in_evaluation": {
+      "added": [],
+      "removed": [],
+      "current_count": 30
+    },
+    "news": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "events": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "policies": {
+      "added": [],
+      "revised": [],
+      "archived": [],
+      "reactivated": [],
+      "removed": []
+    }
+  },
+  "cc_portal": {
+    "news": {
+      "added": []
+    },
+    "pps": {
+      "added": []
+    },
+    "products": {
+      "added": []
+    }
+  },
+  "cctl_labs": {},
+  "csfc": {
+    "pages": {},
+    "selection_links": {},
+    "documents": {
+      "added": [],
+      "removed": [],
+      "updated": []
+    },
+    "feeds": {}
+  },
+  "cc_crypto": {
+    "pages": {}
+  },
+  "nato": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "eucc": {
+    "pages": {
+      "certificates": {
+        "added": [
+          {
+            "name": "IFX_CCI_000007h",
+            "text": "IFX_CCI_000007h | 21 October 2026 | The TOE provides a platform for an operating system and application software used requiring a high level of resistance against attackers.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3087-2026-000019-i-00_en",
+            "cert_date": "2026-10-21T12:00:00Z",
+            "description": "The TOE provides a platform for an operating system and application software used requiring a high level of resistance against attackers."
+          }
+        ],
+        "removed": [
+          {
+            "name": "IFX_CCI_000007h",
+            "text": "IFX_CCI_000007h | 20 October 2026 | The TOE provides a platform for an operating system and application software used requiring a high level of resistance against attackers.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3087-2026-000019-i-00_en",
+            "cert_date": "2026-10-20T12:00:00Z",
+            "description": "The TOE provides a platform for an operating system and application software used requiring a high level of resistance against attackers."
+          }
+        ]
+      }
+    },
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "nd_itc": {
+    "nit_rfis": {
+      "added": [],
+      "status_changes": [],
+      "revised": [],
+      "newly_archived": []
+    },
+    "awl": {
+      "added": [],
+      "removed": [],
+      "version_changes": [],
+      "list_updates": []
+    },
+    "baseline_reset": false,
+    "collection_failure": false
+  },
+  "ietf_cnsa": {
+    "added": [],
+    "removed": [],
+    "updated": [],
+    "rfc9846_adoption": []
+  },
+  "ieee_pqc": {
+    "added": [],
+    "removed": [],
+    "updated": []
+  },
+  "source_health": {
+    "niap": {
+      "label": "NIAP",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "PCL products",
+          "observed": 1779,
+          "minimum": 50
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 272,
+          "minimum": 10
+        },
+        {
+          "name": "PQC PP file-version records",
+          "observed": 11,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "PQC PP full-content hashes",
+          "observed": 7,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-20T11:29:08.108793+00:00",
+      "subcollections": {
+        "news": {
+          "label": "News announcements",
+          "status": "healthy",
+          "observed": 360,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "events": {
+          "label": "Events",
+          "status": "healthy",
+          "observed": 0,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "policies": {
+          "label": "Policy letters",
+          "status": "healthy",
+          "observed": 40,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        }
+      }
+    },
+    "cc_portal": {
+      "label": "CC Portal",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "news items",
+          "observed": 179,
+          "minimum": 1
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 290,
+          "minimum": 100
+        },
+        {
+          "name": "certified products",
+          "observed": 1729,
+          "minimum": 500
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-20T11:29:08.108793+00:00"
+    },
+    "cctl_labs": {
+      "label": "CCTL Labs",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "lab feed items",
+          "observed": 19,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-20T11:29:08.108793+00:00"
+    },
+    "csfc": {
+      "label": "CSfC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "APL items",
+          "observed": 107,
+          "minimum": 5
+        },
+        {
+          "name": "announcements",
+          "observed": 8,
+          "minimum": 1
+        },
+        {
+          "name": "tracked capability packages",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "capability-package hashes",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-20T11:29:08.108793+00:00",
+      "feeds": {
+        "NSA News": {
+          "label": "NSA News",
+          "status": "healthy",
+          "observed": 20,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "NSA Press Releases": {
+          "label": "NSA Press Releases",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA News": {
+          "label": "CISA News",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA Alerts": {
+          "label": "CISA Alerts",
+          "status": "healthy",
+          "observed": 30,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "DISA STIGs & APL News": {
+          "label": "DISA STIGs & APL News",
+          "status": "failed",
+          "observed": 0,
+          "consecutive_failures": 16,
+          "using_last_known_good": false,
+          "detail": "returned 0 items; minimum expected 1"
+        }
+      }
+    },
+    "cc_crypto": {
+      "label": "CC Crypto",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "publications",
+          "observed": 118,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-20T11:29:08.108793+00:00"
+    },
+    "nato": {
+      "label": "NATO NIAPCL",
+      "status": "stale",
+      "mode": "manual",
+      "checks": [],
+      "captured_at": "",
+      "consecutive_failures": 16,
+      "using_last_known_good": true,
+      "detail": "manual baseline (40 Cisco product(s)); no manual capture date recorded; older than 14 days, submit a new capture via the NATO Cisco Baseline Update issue form",
+      "checked_at": "2026-12-20T11:29:08.108793+00:00"
+    },
+    "eucc": {
+      "label": "EUCC / ENISA",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "certificates",
+          "observed": 170,
+          "minimum": 100
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-20T11:29:08.108793+00:00"
+    },
+    "nd_itc": {
+      "label": "ND-iTC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "NIT RFIs",
+          "observed": 32,
+          "minimum": 5
+        },
+        {
+          "name": "Allowed-With entries",
+          "observed": 28,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-20T11:29:08.108793+00:00"
+    },
+    "ietf_cnsa": {
+      "label": "IETF CNSA 2.0",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "CNSA profile/RFC records",
+          "observed": 5,
+          "minimum": 5
+        },
+        {
+          "name": "CNSA full-text hashes",
+          "observed": 5,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-20T11:29:08.108793+00:00"
+    },
+    "ieee_pqc": {
+      "label": "IEEE 802.11bt",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "P802.11bt project records",
+          "observed": 1,
+          "minimum": 1
+        },
+        {
+          "name": "P802.11bt timeline hashes",
+          "observed": 1,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-20T11:29:08.108793+00:00"
+    }
+  },
+  "alerts": []
+}
