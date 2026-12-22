@@ -234,7 +234,7 @@ def _apply_csfc_feed_health(
 ) -> dict[str, dict]:
     """Report health per CSfC news feed and retain last-known-good items.
 
-    The feeds (NSA News, NSA Press Releases, CISA News, CISA Alerts, DISA) are
+    The feeds (NSA News, NSA Press Releases, CISA News, CISA Alerts) are
     independent sources. A failing feed keeps its prior items so it can't
     produce a spurious diff, but it does not change the CSfC domain's status:
     one broken feed must not stop APL and selection-document diffs.

@@ -1,5 +1,6 @@
 """NATO manual-capture intake: parsing pasted NIAPCL text."""
 import importlib.util
+import json
 from pathlib import Path
 
 _spec = importlib.util.spec_from_file_location(
@@ -65,3 +66,30 @@ def test_issue_form_fields_old_and_new_layouts():
     fields = intake._parse_issue_body(body)
     assert intake._clean(fields["Capture date"]) == "2026-12-04"
     assert len(intake._parse_product_text(intake._clean(fields["Product text (all pages)"]))) == 1
+
+
+def test_capture_updates_latest_snapshot_without_creating_todays(tmp_path, monkeypatch):
+    """A new file dated today would make that day's scheduled run skip itself."""
+    snapshots = tmp_path / "snapshots"
+    snapshots.mkdir()
+    latest = snapshots / "2026-01-02.json"
+    stored = intake._parse_product_text(_product("Cisco ASR 1000"))
+    latest.write_text(json.dumps({
+        "niap": {"kept": True},
+        "nato": {"pages": {"cisco_products": stored}, "cisco_products": stored},
+    }))
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+    monkeypatch.setattr(intake.config, "SNAPSHOT_DIR", str(snapshots))
+    monkeypatch.setattr(intake.config, "DRY_RUN", True)
+    monkeypatch.setenv("ISSUE_BODY", (
+        "### Capture date\n\n2026-01-03\n\n"
+        "### Product text (all pages)\n\n```text\n" + _product("Cisco ASR 1000") + "\n```\n"
+    ))
+
+    intake.main()
+
+    assert [p.name for p in snapshots.iterdir()] == ["2026-01-02.json"]
+    saved = json.loads(latest.read_text())
+    assert saved["nato"]["captured_at"] == "2026-01-03"
+    assert saved["niap"] == {"kept": True}

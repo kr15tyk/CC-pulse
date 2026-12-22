@@ -240,8 +240,10 @@ def main() -> None:
     summary_lines.append(f"Capture date recorded: {captured_at}.")
 
     full_snapshot[DOMAIN_KEY] = new_nato
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    out_path = os.path.join(snapshot_dir, f"{today}.json")
+    # Update the latest snapshot in place. Writing a new file dated today would
+    # make that day's scheduled run see "today's snapshot already exists" and
+    # skip all monitoring. The next run carries this baseline forward.
+    out_path = snap_path
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(full_snapshot, f, indent=2, default=str)
 
