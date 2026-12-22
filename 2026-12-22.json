@@ -161024,249 +161024,263 @@
   },
   "nato": {
     "pages": {
-      "all_products": [
+      "cisco_products": [
         {
           "name": "Cisco ASA 5500-X Series Next-Generation Firewalls",
           "manufacturer": "Cisco Systems",
-          "category": "Firewall and Mailguard , VPN (Virtual Private Network)",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-ASA-5500-X-Series-Next-Generation-Firewalls_589",
-          "raw_text": "Cisco ASA 5500-X Series Next-Generation Firewalls | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | , | VPN (Virtual Private Network) | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility and Availability | Classification: | NATO RESTRICTED | Country: | United States"
+          "category": "Firewall and Mailguard, VPN (Virtual Private Network)",
+          "link": null,
+          "raw_text": "Cisco ASA 5500-X Series Next-Generation Firewalls"
         },
         {
           "name": "AnyConnect 5.0 for Windows 10",
           "manufacturer": "Cisco Systems",
           "category": "VPN (Virtual Private Network)",
-          "link": "https://www.ia.nato.int/niapc/Product/AnyConnect-5.0-for-Windows-10_643",
-          "raw_text": "AnyConnect 5.0 for Windows 10 | Manufacturer : | Cisco Systems | Categories: | VPN (Virtual Private Network) | Security Mechanism Groups: | Cryptography | , | Identity Management and Access Protection | Classification: | NATO RESTRICTED | Country: | United States"
+          "link": null,
+          "raw_text": "AnyConnect 5.0 for Windows 10"
         },
         {
           "name": "Cisco ASR 1000 Series (IOS XE 17.15)",
           "manufacturer": "Cisco Systems",
           "category": "VPN (Virtual Private Network)",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-ASR-1000-Series--IOS-XE-17.15-_722",
-          "raw_text": "Cisco ASR 1000 Series (IOS XE 17.15) | Manufacturer : | Cisco Systems | Categories: | VPN (Virtual Private Network) | Security Mechanism Groups: | Cryptography | , | Identity Management and Access Protection | Classification: | NATO RESTRICTED | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco ASR 1000 Series (IOS XE 17.15)"
         },
         {
           "name": "Cisco FirePower 2100 Series (with FMC/FMCv Cisco FTD 7.4)",
           "manufacturer": "Cisco Systems",
-          "category": "VPN (Virtual Private Network) , Intrusion Detection and Prevention , Firewall and Mailguard , Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-FirePower-2100-Series--with-FMC-FMCv-Cisco-FTD-7.4-_750",
-          "raw_text": "Cisco FirePower 2100 Series (with FMC/FMCv Cisco FTD 7.4) | Manufacturer : | Cisco Systems | Categories: | VPN (Virtual Private Network) | , | Intrusion Detection and Prevention | , | Firewall and Mailguard | , | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility and"
+          "category": "VPN (Virtual Private Network), Intrusion Detection and Prevention, Firewall and Mailguard, Firewall and Mailguard",
+          "link": null,
+          "raw_text": "Cisco FirePower 2100 Series (with FMC/FMCv Cisco FTD 7.4)"
         },
         {
           "name": "Cisco FirePower 4100 Series (with FMC/FMCv Cisco FTD 7.4)",
           "manufacturer": "Cisco Systems",
-          "category": "Intrusion Detection and Prevention , VPN (Virtual Private Network) , Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-FirePower-4100-Series--with-FMC-FMCv-Cisco-FTD-7.4-_751",
-          "raw_text": "Cisco FirePower 4100 Series (with FMC/FMCv Cisco FTD 7.4) | Manufacturer : | Cisco Systems | Categories: | Intrusion Detection and Prevention | , | VPN (Virtual Private Network) | , | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility and Availability | , | Malware P"
+          "category": "Intrusion Detection and Prevention, VPN (Virtual Private Network), Firewall and Mailguard",
+          "link": null,
+          "raw_text": "Cisco FirePower 4100 Series (with FMC/FMCv Cisco FTD 7.4)"
         },
         {
           "name": "Cisco FirePower 9300 Series (with FMC/FMCv Cisco FTD 7.4)",
           "manufacturer": "Cisco Systems",
-          "category": "Firewall and Mailguard , VPN (Virtual Private Network)",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-FirePower-9300-Series--with-FMC-FMCv-Cisco-FTD-7.4-_752",
-          "raw_text": "Cisco FirePower 9300 Series (with FMC/FMCv Cisco FTD 7.4) | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | , | VPN (Virtual Private Network) | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility and Availability | Classification: | NATO RESTRICTED | Country: | United "
+          "category": "Firewall and Mailguard, VPN (Virtual Private Network)",
+          "link": null,
+          "raw_text": "Cisco FirePower 9300 Series (with FMC/FMCv Cisco FTD 7.4)"
         },
         {
           "name": "CISCO Firepower 1000 Series (with FMC/FMCv Cisco FTD 7.4)",
           "manufacturer": "Cisco Systems",
-          "category": "Intrusion Detection and Prevention , Communications Encryption , VPN (Virtual Private Network) , Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/https---www.cisco.com-c-en-us-support-security-firepower-1000-series-series.html_832",
-          "raw_text": "CISCO Firepower 1000 Series (with FMC/FMCv Cisco FTD 7.4) | Manufacturer : | Cisco Systems | Categories: | Intrusion Detection and Prevention | , | Communications Encryption | , | VPN (Virtual Private Network) | , | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility "
+          "category": "Intrusion Detection and Prevention, Communications Encryption, VPN (Virtual Private Network), Firewall and Mailguard",
+          "link": null,
+          "raw_text": "CISCO Firepower 1000 Series (with FMC/FMCv Cisco FTD 7.4)"
         },
         {
           "name": "Cisco APIC",
           "manufacturer": "Cisco Systems",
           "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-APIC_897",
-          "raw_text": "Cisco APIC | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco APIC"
         },
         {
           "name": "Cisco Nexus 9000 Series (NX-OS 10.4)",
           "manufacturer": "Cisco Systems",
           "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Nexus-9000-Series--NX-OS-10.4-_898",
-          "raw_text": "Cisco Nexus 9000 Series (NX-OS 10.4) | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Nexus 9000 Series (NX-OS 10.4)"
         },
         {
           "name": "Cisco MDS 9000 Series Switches (NX-OS 9.4)",
           "manufacturer": "Cisco Systems",
           "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-MDS-9000-Series-Switches--NX-OS-9.4-_899",
-          "raw_text": "Cisco MDS 9000 Series Switches (NX-OS 9.4) | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco MDS 9000 Series Switches (NX-OS 9.4)"
         },
         {
           "name": "Cisco Catalyst 8000 (Cat8K) Series Edge Routers (IOS-XE 17.15)",
           "manufacturer": "Cisco Systems",
           "category": "Network Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-8000--Cat8K--Series-Edge-Routers--IOS-XE-17.15-_900",
-          "raw_text": "Cisco Catalyst 8000 (Cat8K) Series Edge Routers (IOS-XE 17.15) | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Catalyst 8000 (Cat8K) Series Edge Routers (IOS-XE 17.15)"
         },
         {
           "name": "Cisco Catalyst 8300 Series (IOS-XE 17.6)",
           "manufacturer": "Cisco Systems",
           "category": "Network Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-8300-Series--IOS-XE-17.6-_901",
-          "raw_text": "Cisco Catalyst 8300 Series (IOS-XE 17.6) | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Catalyst 8300 Series (IOS-XE 17.6)"
         },
         {
           "name": "Cisco Catalyst 8500 Series Edge Routers (IOS-XE 17.15)",
           "manufacturer": "Cisco Systems",
-          "category": "Communications Encryption , Network Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-8500-Series-Edge-Routers--IOS-XE-17.15-_902",
-          "raw_text": "Cisco Catalyst 8500 Series Edge Routers (IOS-XE 17.15) | Manufacturer : | Cisco Systems | Categories: | Communications Encryption | , | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | , | Cryptography | Country: | United States"
+          "category": "Communications Encryption, Network Management",
+          "link": null,
+          "raw_text": "Cisco Catalyst 8500 Series Edge Routers (IOS-XE 17.15)"
         },
         {
           "name": "Cisco Catalyst C9000X/CX Series Switches 17.12",
           "manufacturer": "Cisco Systems",
           "category": "Network Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-C9000X-CX-Series-Switches-17.12_924",
-          "raw_text": "Cisco Catalyst C9000X/CX Series Switches 17.12 | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Catalyst C9000X/CX Series Switches 17.12"
         },
         {
           "name": "AnyConnect 5.1 for RHEL 8.2",
           "manufacturer": "Cisco Systems",
           "category": "VPN (Virtual Private Network)",
-          "link": "https://www.ia.nato.int/niapc/Product/AnyConnect-5.1-for-RHEL-8.2_941",
-          "raw_text": "AnyConnect 5.1 for RHEL 8.2 | Manufacturer : | Cisco Systems | Categories: | VPN (Virtual Private Network) | Security Mechanism Groups: | Cryptography | , | Identity Management and Access Protection | Country: | United States"
+          "link": null,
+          "raw_text": "AnyConnect 5.1 for RHEL 8.2"
         },
         {
           "name": "Cisco Secure Firewall ASA Virtual 9.20",
           "manufacturer": "Cisco Systems",
-          "category": "VPN (Virtual Private Network) , Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Secure-Firewall-ASA-Virtual-9.20_942",
-          "raw_text": "Cisco Secure Firewall ASA Virtual 9.20 | Manufacturer : | Cisco Systems | Categories: | VPN (Virtual Private Network) | , | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility and Availability | Country: | United States"
+          "category": "VPN (Virtual Private Network), Firewall and Mailguard",
+          "link": null,
+          "raw_text": "Cisco Secure Firewall ASA Virtual 9.20"
         },
         {
           "name": "Cisco Secure Firewall Threat Defense (FTD) Virtual 7.4 with FMC/FMCv",
           "manufacturer": "Cisco Systems",
           "category": "Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Secure-Firewall-Threat-Defense--FTD--Virtual-7.4-with-FMC-FMCv_943",
-          "raw_text": "Cisco Secure Firewall Threat Defense (FTD) Virtual 7.4 with FMC/FMCv | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Interruptibility and Availability | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Secure Firewall Threat Defense (FTD) Virtual 7.4 with FMC/FMCv"
         },
         {
           "name": "Cisco Network Convergence System 1004 (IOS-XR 24.1)",
           "manufacturer": "Cisco Systems",
           "category": "Network Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Network-Convergence-System-1004--IOS-XR-24.1-_944",
-          "raw_text": "Cisco Network Convergence System 1004 (IOS-XR 24.1) | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Network Convergence System 1004 (IOS-XR 24.1)"
         },
         {
           "name": "Cisco Identity Services Engine (ISE) V3.3",
           "manufacturer": "Cisco Systems",
           "category": "Authentication",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Identity-Services-Engine--ISE--V3.3_945",
-          "raw_text": "Cisco Identity Services Engine (ISE) V3.3 | Manufacturer : | Cisco Systems | Categories: | Authentication | Security Mechanism Groups: | Identity Management and Access Protection | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Identity Services Engine (ISE) V3.3"
         },
         {
           "name": "Cisco Email Security Appliance with AsyncOS 15.5",
           "manufacturer": "Cisco Systems",
           "category": "Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Email-Security-Appliance-with-AsyncOS-15.5_946",
-          "raw_text": "Cisco Email Security Appliance with AsyncOS 15.5 | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Interruptibility and Availability | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Email Security Appliance with AsyncOS 15.5"
         },
         {
           "name": "Cisco Embedded Services Switch (ESS) 9300 Series (IOS-XE 17.12)",
           "manufacturer": "Cisco Systems",
           "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Embedded-Services-Switch--ESS--9300-Series--IOS-XE-17.12-_947",
-          "raw_text": "Cisco Embedded Services Switch (ESS) 9300 Series (IOS-XE 17.12) | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Embedded Services Switch (ESS) 9300 Series (IOS-XE 17.12)"
         },
         {
           "name": "Cisco Embedded Services Switch (ESS) 3300 Series (IOS-XE 17.12)",
           "manufacturer": "Cisco Systems",
           "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Embedded-Services-Switch--ESS--3300-Series--IOS-XE-17.12-_948",
-          "raw_text": "Cisco Embedded Services Switch (ESS) 3300 Series (IOS-XE 17.12) | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Embedded Services Switch (ESS) 3300 Series (IOS-XE 17.12)"
         },
         {
           "name": "Cisco Embedded Services Router (ESR) 6300 v17.12",
           "manufacturer": "Cisco Systems",
           "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Embedded-Services-Router--ESR--6300-v17.12_949",
-          "raw_text": "Cisco Embedded Services Router (ESR) 6300 v17.12 | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Embedded Services Router (ESR) 6300 v17.12"
         },
         {
           "name": "Cisco Embedded Services Router (ESR) 6300 v17.15",
           "manufacturer": "Cisco Systems",
           "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Embedded-Services-Router--ESR--6300-v17.15_950",
-          "raw_text": "Cisco Embedded Services Router (ESR) 6300 v17.15 | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Embedded Services Router (ESR) 6300 v17.15"
         },
         {
           "name": "Cisco Secure Firewall 3100 Series with FMC/FMCv FTD 7.4",
           "manufacturer": "Cisco Systems",
           "category": "Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Secure-Firewall-3100-Series-with-FMC-FMCv-FTD-7.4_951",
-          "raw_text": "Cisco Secure Firewall 3100 Series with FMC/FMCv FTD 7.4 | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Interruptibility and Availability | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Secure Firewall 3100 Series with FMC/FMCv FTD 7.4"
         },
         {
           "name": "Cisco Secure Firewall 4200 Series (with FMC/FMCv Cisco FTD 7.4)",
           "manufacturer": "Cisco Systems",
           "category": "Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Secure-Firewall-4200-Series--with-FMC-FMCv-Cisco-FTD-7.4-_952",
-          "raw_text": "Cisco Secure Firewall 4200 Series (with FMC/FMCv Cisco FTD 7.4) | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Interruptibility and Availability | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Secure Firewall 4200 Series (with FMC/FMCv Cisco FTD 7.4)"
         },
         {
           "name": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.12",
           "manufacturer": "Cisco Systems",
           "category": "Access Control",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-9800-Series-Wireless-Controllers-and-Access-Points-17.12_953",
-          "raw_text": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.12 | Manufacturer : | Cisco Systems | Categories: | Access Control | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Identity Management and Access Protection | , | Physical Security | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.12"
         },
         {
           "name": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.6",
           "manufacturer": "Cisco Systems",
           "category": "Network Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-9800-Series-Wireless-Controllers-and-Access-Points-17.6_954",
-          "raw_text": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.6 | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.6"
         },
         {
           "name": "Cisco Catalyst Industrial Ethernet 3000 (IE3x00) Rugged Series Switches running IOS-XE 17.12",
           "manufacturer": "Cisco Systems",
           "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-Industrial-Ethernet-3000--IE3x00--Rugged-Series-Switches-running-IOS-XE-17.12_955",
-          "raw_text": "Cisco Catalyst Industrial Ethernet 3000 (IE3x00) Rugged Series Switches running IOS-XE 17.12 | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Catalyst Industrial Ethernet 3000 (IE3x00) Rugged Series Switches running IOS-XE 17.12"
         },
         {
           "name": "Cisco Catalyst Industrial Ethernet 9300 Rugged Series Switches running IOS-XE 17.12",
           "manufacturer": "Cisco Systems",
           "category": "Network Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-Industrial-Ethernet-9300-Rugged-Series-Switches-running-IOS-XE-17.12_956",
-          "raw_text": "Cisco Catalyst Industrial Ethernet 9300 Rugged Series Switches running IOS-XE 17.12 | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Cisco Catalyst Industrial Ethernet 9300 Rugged Series Switches running IOS-XE 17.12"
         },
         {
           "name": "Cisco Aggregation Services Router 9000 (ASR9K) (IOS-XR 7.11)",
           "manufacturer": "Cisco Systems",
-          "category": "Network Management , Communications Encryption",
+          "category": "Communications Encryption, Network Management",
           "link": null,
           "raw_text": "Cisco Aggregation Services Router 9000 (ASR9K) (IOS-XR 7.11)"
         },
         {
+          "name": "Cisco Catalyst 9200/9200L Series Switches (IOS-XE17.15/ 17.18)",
+          "manufacturer": "Cisco Systems",
+          "category": "Communications Encryption, Network Management",
+          "link": null,
+          "raw_text": "Cisco Catalyst 9200/9200L Series Switches (IOS-XE17.15/ 17.18)"
+        },
+        {
           "name": "Cisco Catalyst 9000X/CX Series Switches IOS-XE 17.15",
           "manufacturer": "Cisco Systems",
-          "category": "Network Management , Communications Encryption , Network Security Management",
+          "category": "Network Security Management, Communications Encryption, Network Management",
           "link": null,
           "raw_text": "Cisco Catalyst 9000X/CX Series Switches IOS-XE 17.15"
         },
         {
-          "name": "Cisco Catalyst 9200/9200L Series Switches (IOS-XE17.15)",
+          "name": "Cisco Secure Firewall 3100 Series (Running ASA 9.20)",
           "manufacturer": "Cisco Systems",
-          "category": "Network Management , Communications Encryption",
+          "category": "VPN (Virtual Private Network), Communications Encryption, Firewall and Mailguard",
           "link": null,
-          "raw_text": "Cisco Catalyst 9200/9200L Series Switches (IOS-XE17.15)"
+          "raw_text": "Cisco Secure Firewall 3100 Series (Running ASA 9.20)"
+        },
+        {
+          "name": "Cisco Secure Firewall 4200 Series (running ASA 9.20)",
+          "manufacturer": "Cisco Systems",
+          "category": "VPN (Virtual Private Network), Communications Encryption, Intrusion Detection and Prevention, Firewall and Mailguard",
+          "link": null,
+          "raw_text": "Cisco Secure Firewall 4200 Series (running ASA 9.20)"
         },
         {
           "name": "Cisco Firepower 1000 Series (running ASA 9.20)",
           "manufacturer": "Cisco Systems",
-          "category": "Firewall and Mailguard , Communications Encryption , Intrusion Detection and Prevention , VPN (Virtual Private Network)",
+          "category": "VPN (Virtual Private Network), Communications Encryption, Intrusion Detection and Prevention, Firewall and Mailguard",
           "link": null,
           "raw_text": "Cisco Firepower 1000 Series (running ASA 9.20)"
         },
         {
           "name": "Cisco Firepower 2100 Series (running ASA 9.20)",
           "manufacturer": "Cisco Systems",
-          "category": "Firewall and Mailguard , Communications Encryption , Intrusion Detection and Prevention , VPN (Virtual Private Network)",
+          "category": "Communications Encryption, VPN (Virtual Private Network), Intrusion Detection and Prevention, Firewall and Mailguard",
           "link": null,
           "raw_text": "Cisco Firepower 2100 Series (running ASA 9.20)"
         },
@@ -161280,242 +161294,37 @@
         {
           "name": "Cisco Firepower 9300 Security Appliances (running ASA 9.20)",
           "manufacturer": "Cisco Systems",
-          "category": "Firewall and Mailguard , Communications Encryption , Intrusion Detection and Prevention , VPN (Virtual Private Network)",
+          "category": "Communications Encryption, VPN (Virtual Private Network), Intrusion Detection and Prevention, Firewall and Mailguard",
           "link": null,
           "raw_text": "Cisco Firepower 9300 Security Appliances (running ASA 9.20)"
         },
         {
-          "name": "Cisco Secure Firewall 3100 Series (Running ASA 9.20)",
-          "manufacturer": "Cisco Systems",
-          "category": "Firewall and Mailguard , Communications Encryption , VPN (Virtual Private Network)",
-          "link": null,
-          "raw_text": "Cisco Secure Firewall 3100 Series (Running ASA 9.20)"
-        },
-        {
-          "name": "Cisco Secure Firewall 4200 Series (running ASA 9.20)",
-          "manufacturer": "Cisco Systems",
-          "category": "Firewall and Mailguard , Communications Encryption , Intrusion Detection and Prevention , VPN (Virtual Private Network)",
-          "link": null,
-          "raw_text": "Cisco Secure Firewall 4200 Series (running ASA 9.20)"
-        },
-        {
-          "name": "The Cisco Catalyst C8000 Series Edge Routers (IOS-XE 17.18)",
+          "name": "Cisco Catalyst 8000 Series Secure Routers (C8000) running IOS-XE 17.18",
           "manufacturer": "Cisco Systems",
           "category": "Network Management",
           "link": null,
-          "raw_text": "The Cisco Catalyst C8000 Series Edge Routers (IOS-XE 17.18)"
-        }
-      ],
-      "cisco_products": [
-        {
-          "name": "Cisco ASA 5500-X Series Next-Generation Firewalls",
-          "manufacturer": "Cisco Systems",
-          "category": "Firewall and Mailguard , VPN (Virtual Private Network)",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-ASA-5500-X-Series-Next-Generation-Firewalls_589",
-          "raw_text": "Cisco ASA 5500-X Series Next-Generation Firewalls | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | , | VPN (Virtual Private Network) | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility and Availability | Classification: | NATO RESTRICTED | Country: | United States"
+          "raw_text": "Cisco Catalyst 8000 Series Secure Routers (C8000) running IOS-XE 17.18"
         },
         {
-          "name": "AnyConnect 5.0 for Windows 10",
-          "manufacturer": "Cisco Systems",
-          "category": "VPN (Virtual Private Network)",
-          "link": "https://www.ia.nato.int/niapc/Product/AnyConnect-5.0-for-Windows-10_643",
-          "raw_text": "AnyConnect 5.0 for Windows 10 | Manufacturer : | Cisco Systems | Categories: | VPN (Virtual Private Network) | Security Mechanism Groups: | Cryptography | , | Identity Management and Access Protection | Classification: | NATO RESTRICTED | Country: | United States"
-        },
-        {
-          "name": "Cisco ASR 1000 Series (IOS XE 17.15)",
-          "manufacturer": "Cisco Systems",
-          "category": "VPN (Virtual Private Network)",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-ASR-1000-Series--IOS-XE-17.15-_722",
-          "raw_text": "Cisco ASR 1000 Series (IOS XE 17.15) | Manufacturer : | Cisco Systems | Categories: | VPN (Virtual Private Network) | Security Mechanism Groups: | Cryptography | , | Identity Management and Access Protection | Classification: | NATO RESTRICTED | Country: | United States"
-        },
-        {
-          "name": "Cisco FirePower 2100 Series (with FMC/FMCv Cisco FTD 7.4)",
-          "manufacturer": "Cisco Systems",
-          "category": "VPN (Virtual Private Network) , Intrusion Detection and Prevention , Firewall and Mailguard , Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-FirePower-2100-Series--with-FMC-FMCv-Cisco-FTD-7.4-_750",
-          "raw_text": "Cisco FirePower 2100 Series (with FMC/FMCv Cisco FTD 7.4) | Manufacturer : | Cisco Systems | Categories: | VPN (Virtual Private Network) | , | Intrusion Detection and Prevention | , | Firewall and Mailguard | , | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility and"
-        },
-        {
-          "name": "Cisco FirePower 4100 Series (with FMC/FMCv Cisco FTD 7.4)",
-          "manufacturer": "Cisco Systems",
-          "category": "Intrusion Detection and Prevention , VPN (Virtual Private Network) , Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-FirePower-4100-Series--with-FMC-FMCv-Cisco-FTD-7.4-_751",
-          "raw_text": "Cisco FirePower 4100 Series (with FMC/FMCv Cisco FTD 7.4) | Manufacturer : | Cisco Systems | Categories: | Intrusion Detection and Prevention | , | VPN (Virtual Private Network) | , | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility and Availability | , | Malware P"
-        },
-        {
-          "name": "Cisco FirePower 9300 Series (with FMC/FMCv Cisco FTD 7.4)",
-          "manufacturer": "Cisco Systems",
-          "category": "Firewall and Mailguard , VPN (Virtual Private Network)",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-FirePower-9300-Series--with-FMC-FMCv-Cisco-FTD-7.4-_752",
-          "raw_text": "Cisco FirePower 9300 Series (with FMC/FMCv Cisco FTD 7.4) | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | , | VPN (Virtual Private Network) | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility and Availability | Classification: | NATO RESTRICTED | Country: | United "
-        },
-        {
-          "name": "CISCO Firepower 1000 Series (with FMC/FMCv Cisco FTD 7.4)",
-          "manufacturer": "Cisco Systems",
-          "category": "Intrusion Detection and Prevention , Communications Encryption , VPN (Virtual Private Network) , Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/https---www.cisco.com-c-en-us-support-security-firepower-1000-series-series.html_832",
-          "raw_text": "CISCO Firepower 1000 Series (with FMC/FMCv Cisco FTD 7.4) | Manufacturer : | Cisco Systems | Categories: | Intrusion Detection and Prevention | , | Communications Encryption | , | VPN (Virtual Private Network) | , | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility "
-        },
-        {
-          "name": "Cisco APIC",
+          "name": "Catalyst 9200/9200L Series Switches IOS 17.18",
           "manufacturer": "Cisco Systems",
           "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-APIC_897",
-          "raw_text": "Cisco APIC | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Catalyst 9200/9200L Series Switches IOS 17.18"
         },
         {
-          "name": "Cisco Nexus 9000 Series (NX-OS 10.4)",
+          "name": "ESS9300 & ESS3300 on IOS-XE 17.15",
           "manufacturer": "Cisco Systems",
           "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Nexus-9000-Series--NX-OS-10.4-_898",
-          "raw_text": "Cisco Nexus 9000 Series (NX-OS 10.4) | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "ESS9300 & ESS3300 on IOS-XE 17.15"
         },
         {
-          "name": "Cisco MDS 9000 Series Switches (NX-OS 9.4)",
+          "name": "Catalyst 8000V Edge (C8000V) running IOS-XE 17.15",
           "manufacturer": "Cisco Systems",
           "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-MDS-9000-Series-Switches--NX-OS-9.4-_899",
-          "raw_text": "Cisco MDS 9000 Series Switches (NX-OS 9.4) | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
-        },
-        {
-          "name": "Cisco Catalyst 8000 (Cat8K) Series Edge Routers (IOS-XE 17.15)",
-          "manufacturer": "Cisco Systems",
-          "category": "Network Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-8000--Cat8K--Series-Edge-Routers--IOS-XE-17.15-_900",
-          "raw_text": "Cisco Catalyst 8000 (Cat8K) Series Edge Routers (IOS-XE 17.15) | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
-        },
-        {
-          "name": "Cisco Catalyst 8300 Series (IOS-XE 17.6)",
-          "manufacturer": "Cisco Systems",
-          "category": "Network Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-8300-Series--IOS-XE-17.6-_901",
-          "raw_text": "Cisco Catalyst 8300 Series (IOS-XE 17.6) | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
-        },
-        {
-          "name": "Cisco Catalyst 8500 Series Edge Routers (IOS-XE 17.15)",
-          "manufacturer": "Cisco Systems",
-          "category": "Communications Encryption , Network Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-8500-Series-Edge-Routers--IOS-XE-17.15-_902",
-          "raw_text": "Cisco Catalyst 8500 Series Edge Routers (IOS-XE 17.15) | Manufacturer : | Cisco Systems | Categories: | Communications Encryption | , | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | , | Cryptography | Country: | United States"
-        },
-        {
-          "name": "Cisco Catalyst C9000X/CX Series Switches 17.12",
-          "manufacturer": "Cisco Systems",
-          "category": "Network Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-C9000X-CX-Series-Switches-17.12_924",
-          "raw_text": "Cisco Catalyst C9000X/CX Series Switches 17.12 | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
-        },
-        {
-          "name": "AnyConnect 5.1 for RHEL 8.2",
-          "manufacturer": "Cisco Systems",
-          "category": "VPN (Virtual Private Network)",
-          "link": "https://www.ia.nato.int/niapc/Product/AnyConnect-5.1-for-RHEL-8.2_941",
-          "raw_text": "AnyConnect 5.1 for RHEL 8.2 | Manufacturer : | Cisco Systems | Categories: | VPN (Virtual Private Network) | Security Mechanism Groups: | Cryptography | , | Identity Management and Access Protection | Country: | United States"
-        },
-        {
-          "name": "Cisco Secure Firewall ASA Virtual 9.20",
-          "manufacturer": "Cisco Systems",
-          "category": "VPN (Virtual Private Network) , Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Secure-Firewall-ASA-Virtual-9.20_942",
-          "raw_text": "Cisco Secure Firewall ASA Virtual 9.20 | Manufacturer : | Cisco Systems | Categories: | VPN (Virtual Private Network) | , | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility and Availability | Country: | United States"
-        },
-        {
-          "name": "Cisco Secure Firewall Threat Defense (FTD) Virtual 7.4 with FMC/FMCv",
-          "manufacturer": "Cisco Systems",
-          "category": "Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Secure-Firewall-Threat-Defense--FTD--Virtual-7.4-with-FMC-FMCv_943",
-          "raw_text": "Cisco Secure Firewall Threat Defense (FTD) Virtual 7.4 with FMC/FMCv | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Interruptibility and Availability | Country: | United States"
-        },
-        {
-          "name": "Cisco Network Convergence System 1004 (IOS-XR 24.1)",
-          "manufacturer": "Cisco Systems",
-          "category": "Network Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Network-Convergence-System-1004--IOS-XR-24.1-_944",
-          "raw_text": "Cisco Network Convergence System 1004 (IOS-XR 24.1) | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
-        },
-        {
-          "name": "Cisco Identity Services Engine (ISE) V3.3",
-          "manufacturer": "Cisco Systems",
-          "category": "Authentication",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Identity-Services-Engine--ISE--V3.3_945",
-          "raw_text": "Cisco Identity Services Engine (ISE) V3.3 | Manufacturer : | Cisco Systems | Categories: | Authentication | Security Mechanism Groups: | Identity Management and Access Protection | Country: | United States"
-        },
-        {
-          "name": "Cisco Email Security Appliance with AsyncOS 15.5",
-          "manufacturer": "Cisco Systems",
-          "category": "Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Email-Security-Appliance-with-AsyncOS-15.5_946",
-          "raw_text": "Cisco Email Security Appliance with AsyncOS 15.5 | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Interruptibility and Availability | Country: | United States"
-        },
-        {
-          "name": "Cisco Embedded Services Switch (ESS) 9300 Series (IOS-XE 17.12)",
-          "manufacturer": "Cisco Systems",
-          "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Embedded-Services-Switch--ESS--9300-Series--IOS-XE-17.12-_947",
-          "raw_text": "Cisco Embedded Services Switch (ESS) 9300 Series (IOS-XE 17.12) | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
-        },
-        {
-          "name": "Cisco Embedded Services Switch (ESS) 3300 Series (IOS-XE 17.12)",
-          "manufacturer": "Cisco Systems",
-          "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Embedded-Services-Switch--ESS--3300-Series--IOS-XE-17.12-_948",
-          "raw_text": "Cisco Embedded Services Switch (ESS) 3300 Series (IOS-XE 17.12) | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
-        },
-        {
-          "name": "Cisco Embedded Services Router (ESR) 6300 v17.12",
-          "manufacturer": "Cisco Systems",
-          "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Embedded-Services-Router--ESR--6300-v17.12_949",
-          "raw_text": "Cisco Embedded Services Router (ESR) 6300 v17.12 | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
-        },
-        {
-          "name": "Cisco Embedded Services Router (ESR) 6300 v17.15",
-          "manufacturer": "Cisco Systems",
-          "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Embedded-Services-Router--ESR--6300-v17.15_950",
-          "raw_text": "Cisco Embedded Services Router (ESR) 6300 v17.15 | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
-        },
-        {
-          "name": "Cisco Secure Firewall 3100 Series with FMC/FMCv FTD 7.4",
-          "manufacturer": "Cisco Systems",
-          "category": "Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Secure-Firewall-3100-Series-with-FMC-FMCv-FTD-7.4_951",
-          "raw_text": "Cisco Secure Firewall 3100 Series with FMC/FMCv FTD 7.4 | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Interruptibility and Availability | Country: | United States"
-        },
-        {
-          "name": "Cisco Secure Firewall 4200 Series (with FMC/FMCv Cisco FTD 7.4)",
-          "manufacturer": "Cisco Systems",
-          "category": "Firewall and Mailguard",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Secure-Firewall-4200-Series--with-FMC-FMCv-Cisco-FTD-7.4-_952",
-          "raw_text": "Cisco Secure Firewall 4200 Series (with FMC/FMCv Cisco FTD 7.4) | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Interruptibility and Availability | Country: | United States"
-        },
-        {
-          "name": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.12",
-          "manufacturer": "Cisco Systems",
-          "category": "Access Control",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-9800-Series-Wireless-Controllers-and-Access-Points-17.12_953",
-          "raw_text": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.12 | Manufacturer : | Cisco Systems | Categories: | Access Control | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Identity Management and Access Protection | , | Physical Security | Country: | United States"
-        },
-        {
-          "name": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.6",
-          "manufacturer": "Cisco Systems",
-          "category": "Network Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-9800-Series-Wireless-Controllers-and-Access-Points-17.6_954",
-          "raw_text": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.6 | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
-        },
-        {
-          "name": "Cisco Catalyst Industrial Ethernet 3000 (IE3x00) Rugged Series Switches running IOS-XE 17.12",
-          "manufacturer": "Cisco Systems",
-          "category": "Network Security Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-Industrial-Ethernet-3000--IE3x00--Rugged-Series-Switches-running-IOS-XE-17.12_955",
-          "raw_text": "Cisco Catalyst Industrial Ethernet 3000 (IE3x00) Rugged Series Switches running IOS-XE 17.12 | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
-        },
-        {
-          "name": "Cisco Catalyst Industrial Ethernet 9300 Rugged Series Switches running IOS-XE 17.12",
-          "manufacturer": "Cisco Systems",
-          "category": "Network Management",
-          "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-Industrial-Ethernet-9300-Rugged-Series-Switches-running-IOS-XE-17.12_956",
-          "raw_text": "Cisco Catalyst Industrial Ethernet 9300 Rugged Series Switches running IOS-XE 17.12 | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
+          "link": null,
+          "raw_text": "Catalyst 8000V Edge (C8000V) running IOS-XE 17.15"
         }
       ]
     },
@@ -161523,245 +161332,259 @@
       {
         "name": "Cisco ASA 5500-X Series Next-Generation Firewalls",
         "manufacturer": "Cisco Systems",
-        "category": "Firewall and Mailguard , VPN (Virtual Private Network)",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-ASA-5500-X-Series-Next-Generation-Firewalls_589",
-        "raw_text": "Cisco ASA 5500-X Series Next-Generation Firewalls | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | , | VPN (Virtual Private Network) | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility and Availability | Classification: | NATO RESTRICTED | Country: | United States"
+        "category": "Firewall and Mailguard, VPN (Virtual Private Network)",
+        "link": null,
+        "raw_text": "Cisco ASA 5500-X Series Next-Generation Firewalls"
       },
       {
         "name": "AnyConnect 5.0 for Windows 10",
         "manufacturer": "Cisco Systems",
         "category": "VPN (Virtual Private Network)",
-        "link": "https://www.ia.nato.int/niapc/Product/AnyConnect-5.0-for-Windows-10_643",
-        "raw_text": "AnyConnect 5.0 for Windows 10 | Manufacturer : | Cisco Systems | Categories: | VPN (Virtual Private Network) | Security Mechanism Groups: | Cryptography | , | Identity Management and Access Protection | Classification: | NATO RESTRICTED | Country: | United States"
+        "link": null,
+        "raw_text": "AnyConnect 5.0 for Windows 10"
       },
       {
         "name": "Cisco ASR 1000 Series (IOS XE 17.15)",
         "manufacturer": "Cisco Systems",
         "category": "VPN (Virtual Private Network)",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-ASR-1000-Series--IOS-XE-17.15-_722",
-        "raw_text": "Cisco ASR 1000 Series (IOS XE 17.15) | Manufacturer : | Cisco Systems | Categories: | VPN (Virtual Private Network) | Security Mechanism Groups: | Cryptography | , | Identity Management and Access Protection | Classification: | NATO RESTRICTED | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco ASR 1000 Series (IOS XE 17.15)"
       },
       {
         "name": "Cisco FirePower 2100 Series (with FMC/FMCv Cisco FTD 7.4)",
         "manufacturer": "Cisco Systems",
-        "category": "VPN (Virtual Private Network) , Intrusion Detection and Prevention , Firewall and Mailguard , Firewall and Mailguard",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-FirePower-2100-Series--with-FMC-FMCv-Cisco-FTD-7.4-_750",
-        "raw_text": "Cisco FirePower 2100 Series (with FMC/FMCv Cisco FTD 7.4) | Manufacturer : | Cisco Systems | Categories: | VPN (Virtual Private Network) | , | Intrusion Detection and Prevention | , | Firewall and Mailguard | , | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility and"
+        "category": "VPN (Virtual Private Network), Intrusion Detection and Prevention, Firewall and Mailguard, Firewall and Mailguard",
+        "link": null,
+        "raw_text": "Cisco FirePower 2100 Series (with FMC/FMCv Cisco FTD 7.4)"
       },
       {
         "name": "Cisco FirePower 4100 Series (with FMC/FMCv Cisco FTD 7.4)",
         "manufacturer": "Cisco Systems",
-        "category": "Intrusion Detection and Prevention , VPN (Virtual Private Network) , Firewall and Mailguard",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-FirePower-4100-Series--with-FMC-FMCv-Cisco-FTD-7.4-_751",
-        "raw_text": "Cisco FirePower 4100 Series (with FMC/FMCv Cisco FTD 7.4) | Manufacturer : | Cisco Systems | Categories: | Intrusion Detection and Prevention | , | VPN (Virtual Private Network) | , | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility and Availability | , | Malware P"
+        "category": "Intrusion Detection and Prevention, VPN (Virtual Private Network), Firewall and Mailguard",
+        "link": null,
+        "raw_text": "Cisco FirePower 4100 Series (with FMC/FMCv Cisco FTD 7.4)"
       },
       {
         "name": "Cisco FirePower 9300 Series (with FMC/FMCv Cisco FTD 7.4)",
         "manufacturer": "Cisco Systems",
-        "category": "Firewall and Mailguard , VPN (Virtual Private Network)",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-FirePower-9300-Series--with-FMC-FMCv-Cisco-FTD-7.4-_752",
-        "raw_text": "Cisco FirePower 9300 Series (with FMC/FMCv Cisco FTD 7.4) | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | , | VPN (Virtual Private Network) | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility and Availability | Classification: | NATO RESTRICTED | Country: | United "
+        "category": "Firewall and Mailguard, VPN (Virtual Private Network)",
+        "link": null,
+        "raw_text": "Cisco FirePower 9300 Series (with FMC/FMCv Cisco FTD 7.4)"
       },
       {
         "name": "CISCO Firepower 1000 Series (with FMC/FMCv Cisco FTD 7.4)",
         "manufacturer": "Cisco Systems",
-        "category": "Intrusion Detection and Prevention , Communications Encryption , VPN (Virtual Private Network) , Firewall and Mailguard",
-        "link": "https://www.ia.nato.int/niapc/Product/https---www.cisco.com-c-en-us-support-security-firepower-1000-series-series.html_832",
-        "raw_text": "CISCO Firepower 1000 Series (with FMC/FMCv Cisco FTD 7.4) | Manufacturer : | Cisco Systems | Categories: | Intrusion Detection and Prevention | , | Communications Encryption | , | VPN (Virtual Private Network) | , | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility "
+        "category": "Intrusion Detection and Prevention, Communications Encryption, VPN (Virtual Private Network), Firewall and Mailguard",
+        "link": null,
+        "raw_text": "CISCO Firepower 1000 Series (with FMC/FMCv Cisco FTD 7.4)"
       },
       {
         "name": "Cisco APIC",
         "manufacturer": "Cisco Systems",
         "category": "Network Security Management",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-APIC_897",
-        "raw_text": "Cisco APIC | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco APIC"
       },
       {
         "name": "Cisco Nexus 9000 Series (NX-OS 10.4)",
         "manufacturer": "Cisco Systems",
         "category": "Network Security Management",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Nexus-9000-Series--NX-OS-10.4-_898",
-        "raw_text": "Cisco Nexus 9000 Series (NX-OS 10.4) | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Nexus 9000 Series (NX-OS 10.4)"
       },
       {
         "name": "Cisco MDS 9000 Series Switches (NX-OS 9.4)",
         "manufacturer": "Cisco Systems",
         "category": "Network Security Management",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-MDS-9000-Series-Switches--NX-OS-9.4-_899",
-        "raw_text": "Cisco MDS 9000 Series Switches (NX-OS 9.4) | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco MDS 9000 Series Switches (NX-OS 9.4)"
       },
       {
         "name": "Cisco Catalyst 8000 (Cat8K) Series Edge Routers (IOS-XE 17.15)",
         "manufacturer": "Cisco Systems",
         "category": "Network Management",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-8000--Cat8K--Series-Edge-Routers--IOS-XE-17.15-_900",
-        "raw_text": "Cisco Catalyst 8000 (Cat8K) Series Edge Routers (IOS-XE 17.15) | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Catalyst 8000 (Cat8K) Series Edge Routers (IOS-XE 17.15)"
       },
       {
         "name": "Cisco Catalyst 8300 Series (IOS-XE 17.6)",
         "manufacturer": "Cisco Systems",
         "category": "Network Management",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-8300-Series--IOS-XE-17.6-_901",
-        "raw_text": "Cisco Catalyst 8300 Series (IOS-XE 17.6) | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Catalyst 8300 Series (IOS-XE 17.6)"
       },
       {
         "name": "Cisco Catalyst 8500 Series Edge Routers (IOS-XE 17.15)",
         "manufacturer": "Cisco Systems",
-        "category": "Communications Encryption , Network Management",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-8500-Series-Edge-Routers--IOS-XE-17.15-_902",
-        "raw_text": "Cisco Catalyst 8500 Series Edge Routers (IOS-XE 17.15) | Manufacturer : | Cisco Systems | Categories: | Communications Encryption | , | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | , | Cryptography | Country: | United States"
+        "category": "Communications Encryption, Network Management",
+        "link": null,
+        "raw_text": "Cisco Catalyst 8500 Series Edge Routers (IOS-XE 17.15)"
       },
       {
         "name": "Cisco Catalyst C9000X/CX Series Switches 17.12",
         "manufacturer": "Cisco Systems",
         "category": "Network Management",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-C9000X-CX-Series-Switches-17.12_924",
-        "raw_text": "Cisco Catalyst C9000X/CX Series Switches 17.12 | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Catalyst C9000X/CX Series Switches 17.12"
       },
       {
         "name": "AnyConnect 5.1 for RHEL 8.2",
         "manufacturer": "Cisco Systems",
         "category": "VPN (Virtual Private Network)",
-        "link": "https://www.ia.nato.int/niapc/Product/AnyConnect-5.1-for-RHEL-8.2_941",
-        "raw_text": "AnyConnect 5.1 for RHEL 8.2 | Manufacturer : | Cisco Systems | Categories: | VPN (Virtual Private Network) | Security Mechanism Groups: | Cryptography | , | Identity Management and Access Protection | Country: | United States"
+        "link": null,
+        "raw_text": "AnyConnect 5.1 for RHEL 8.2"
       },
       {
         "name": "Cisco Secure Firewall ASA Virtual 9.20",
         "manufacturer": "Cisco Systems",
-        "category": "VPN (Virtual Private Network) , Firewall and Mailguard",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Secure-Firewall-ASA-Virtual-9.20_942",
-        "raw_text": "Cisco Secure Firewall ASA Virtual 9.20 | Manufacturer : | Cisco Systems | Categories: | VPN (Virtual Private Network) | , | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Cryptography | , | Identity Management and Access Protection | , | Interruptibility and Availability | Country: | United States"
+        "category": "VPN (Virtual Private Network), Firewall and Mailguard",
+        "link": null,
+        "raw_text": "Cisco Secure Firewall ASA Virtual 9.20"
       },
       {
         "name": "Cisco Secure Firewall Threat Defense (FTD) Virtual 7.4 with FMC/FMCv",
         "manufacturer": "Cisco Systems",
         "category": "Firewall and Mailguard",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Secure-Firewall-Threat-Defense--FTD--Virtual-7.4-with-FMC-FMCv_943",
-        "raw_text": "Cisco Secure Firewall Threat Defense (FTD) Virtual 7.4 with FMC/FMCv | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Interruptibility and Availability | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Secure Firewall Threat Defense (FTD) Virtual 7.4 with FMC/FMCv"
       },
       {
         "name": "Cisco Network Convergence System 1004 (IOS-XR 24.1)",
         "manufacturer": "Cisco Systems",
         "category": "Network Management",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Network-Convergence-System-1004--IOS-XR-24.1-_944",
-        "raw_text": "Cisco Network Convergence System 1004 (IOS-XR 24.1) | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Network Convergence System 1004 (IOS-XR 24.1)"
       },
       {
         "name": "Cisco Identity Services Engine (ISE) V3.3",
         "manufacturer": "Cisco Systems",
         "category": "Authentication",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Identity-Services-Engine--ISE--V3.3_945",
-        "raw_text": "Cisco Identity Services Engine (ISE) V3.3 | Manufacturer : | Cisco Systems | Categories: | Authentication | Security Mechanism Groups: | Identity Management and Access Protection | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Identity Services Engine (ISE) V3.3"
       },
       {
         "name": "Cisco Email Security Appliance with AsyncOS 15.5",
         "manufacturer": "Cisco Systems",
         "category": "Firewall and Mailguard",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Email-Security-Appliance-with-AsyncOS-15.5_946",
-        "raw_text": "Cisco Email Security Appliance with AsyncOS 15.5 | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Interruptibility and Availability | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Email Security Appliance with AsyncOS 15.5"
       },
       {
         "name": "Cisco Embedded Services Switch (ESS) 9300 Series (IOS-XE 17.12)",
         "manufacturer": "Cisco Systems",
         "category": "Network Security Management",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Embedded-Services-Switch--ESS--9300-Series--IOS-XE-17.12-_947",
-        "raw_text": "Cisco Embedded Services Switch (ESS) 9300 Series (IOS-XE 17.12) | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Embedded Services Switch (ESS) 9300 Series (IOS-XE 17.12)"
       },
       {
         "name": "Cisco Embedded Services Switch (ESS) 3300 Series (IOS-XE 17.12)",
         "manufacturer": "Cisco Systems",
         "category": "Network Security Management",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Embedded-Services-Switch--ESS--3300-Series--IOS-XE-17.12-_948",
-        "raw_text": "Cisco Embedded Services Switch (ESS) 3300 Series (IOS-XE 17.12) | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Embedded Services Switch (ESS) 3300 Series (IOS-XE 17.12)"
       },
       {
         "name": "Cisco Embedded Services Router (ESR) 6300 v17.12",
         "manufacturer": "Cisco Systems",
         "category": "Network Security Management",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Embedded-Services-Router--ESR--6300-v17.12_949",
-        "raw_text": "Cisco Embedded Services Router (ESR) 6300 v17.12 | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Embedded Services Router (ESR) 6300 v17.12"
       },
       {
         "name": "Cisco Embedded Services Router (ESR) 6300 v17.15",
         "manufacturer": "Cisco Systems",
         "category": "Network Security Management",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Embedded-Services-Router--ESR--6300-v17.15_950",
-        "raw_text": "Cisco Embedded Services Router (ESR) 6300 v17.15 | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Embedded Services Router (ESR) 6300 v17.15"
       },
       {
         "name": "Cisco Secure Firewall 3100 Series with FMC/FMCv FTD 7.4",
         "manufacturer": "Cisco Systems",
         "category": "Firewall and Mailguard",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Secure-Firewall-3100-Series-with-FMC-FMCv-FTD-7.4_951",
-        "raw_text": "Cisco Secure Firewall 3100 Series with FMC/FMCv FTD 7.4 | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Interruptibility and Availability | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Secure Firewall 3100 Series with FMC/FMCv FTD 7.4"
       },
       {
         "name": "Cisco Secure Firewall 4200 Series (with FMC/FMCv Cisco FTD 7.4)",
         "manufacturer": "Cisco Systems",
         "category": "Firewall and Mailguard",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Secure-Firewall-4200-Series--with-FMC-FMCv-Cisco-FTD-7.4-_952",
-        "raw_text": "Cisco Secure Firewall 4200 Series (with FMC/FMCv Cisco FTD 7.4) | Manufacturer : | Cisco Systems | Categories: | Firewall and Mailguard | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Interruptibility and Availability | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Secure Firewall 4200 Series (with FMC/FMCv Cisco FTD 7.4)"
       },
       {
         "name": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.12",
         "manufacturer": "Cisco Systems",
         "category": "Access Control",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-9800-Series-Wireless-Controllers-and-Access-Points-17.12_953",
-        "raw_text": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.12 | Manufacturer : | Cisco Systems | Categories: | Access Control | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Identity Management and Access Protection | , | Physical Security | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.12"
       },
       {
         "name": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.6",
         "manufacturer": "Cisco Systems",
         "category": "Network Management",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-9800-Series-Wireless-Controllers-and-Access-Points-17.6_954",
-        "raw_text": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.6 | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Catalyst 9800 Series Wireless Controllers and Access Points 17.6"
       },
       {
         "name": "Cisco Catalyst Industrial Ethernet 3000 (IE3x00) Rugged Series Switches running IOS-XE 17.12",
         "manufacturer": "Cisco Systems",
         "category": "Network Security Management",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-Industrial-Ethernet-3000--IE3x00--Rugged-Series-Switches-running-IOS-XE-17.12_955",
-        "raw_text": "Cisco Catalyst Industrial Ethernet 3000 (IE3x00) Rugged Series Switches running IOS-XE 17.12 | Manufacturer : | Cisco Systems | Categories: | Network Security Management | Security Mechanism Groups: | Boundary Protection Devices and Systems | , | Compliance and Configuration Control | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Catalyst Industrial Ethernet 3000 (IE3x00) Rugged Series Switches running IOS-XE 17.12"
       },
       {
         "name": "Cisco Catalyst Industrial Ethernet 9300 Rugged Series Switches running IOS-XE 17.12",
         "manufacturer": "Cisco Systems",
         "category": "Network Management",
-        "link": "https://www.ia.nato.int/niapc/Product/Cisco-Catalyst-Industrial-Ethernet-9300-Rugged-Series-Switches-running-IOS-XE-17.12_956",
-        "raw_text": "Cisco Catalyst Industrial Ethernet 9300 Rugged Series Switches running IOS-XE 17.12 | Manufacturer : | Cisco Systems | Categories: | Network Management | Security Mechanism Groups: | Compliance and Configuration Control | Country: | United States"
+        "link": null,
+        "raw_text": "Cisco Catalyst Industrial Ethernet 9300 Rugged Series Switches running IOS-XE 17.12"
       },
       {
         "name": "Cisco Aggregation Services Router 9000 (ASR9K) (IOS-XR 7.11)",
         "manufacturer": "Cisco Systems",
-        "category": "Network Management , Communications Encryption",
+        "category": "Communications Encryption, Network Management",
         "link": null,
         "raw_text": "Cisco Aggregation Services Router 9000 (ASR9K) (IOS-XR 7.11)"
       },
       {
+        "name": "Cisco Catalyst 9200/9200L Series Switches (IOS-XE17.15/ 17.18)",
+        "manufacturer": "Cisco Systems",
+        "category": "Communications Encryption, Network Management",
+        "link": null,
+        "raw_text": "Cisco Catalyst 9200/9200L Series Switches (IOS-XE17.15/ 17.18)"
+      },
+      {
         "name": "Cisco Catalyst 9000X/CX Series Switches IOS-XE 17.15",
         "manufacturer": "Cisco Systems",
-        "category": "Network Management , Communications Encryption , Network Security Management",
+        "category": "Network Security Management, Communications Encryption, Network Management",
         "link": null,
         "raw_text": "Cisco Catalyst 9000X/CX Series Switches IOS-XE 17.15"
       },
       {
-        "name": "Cisco Catalyst 9200/9200L Series Switches (IOS-XE17.15)",
+        "name": "Cisco Secure Firewall 3100 Series (Running ASA 9.20)",
         "manufacturer": "Cisco Systems",
-        "category": "Network Management , Communications Encryption",
+        "category": "VPN (Virtual Private Network), Communications Encryption, Firewall and Mailguard",
         "link": null,
-        "raw_text": "Cisco Catalyst 9200/9200L Series Switches (IOS-XE17.15)"
+        "raw_text": "Cisco Secure Firewall 3100 Series (Running ASA 9.20)"
+      },
+      {
+        "name": "Cisco Secure Firewall 4200 Series (running ASA 9.20)",
+        "manufacturer": "Cisco Systems",
+        "category": "VPN (Virtual Private Network), Communications Encryption, Intrusion Detection and Prevention, Firewall and Mailguard",
+        "link": null,
+        "raw_text": "Cisco Secure Firewall 4200 Series (running ASA 9.20)"
       },
       {
         "name": "Cisco Firepower 1000 Series (running ASA 9.20)",
         "manufacturer": "Cisco Systems",
-        "category": "Firewall and Mailguard , Communications Encryption , Intrusion Detection and Prevention , VPN (Virtual Private Network)",
+        "category": "VPN (Virtual Private Network), Communications Encryption, Intrusion Detection and Prevention, Firewall and Mailguard",
         "link": null,
         "raw_text": "Cisco Firepower 1000 Series (running ASA 9.20)"
       },
       {
         "name": "Cisco Firepower 2100 Series (running ASA 9.20)",
         "manufacturer": "Cisco Systems",
-        "category": "Firewall and Mailguard , Communications Encryption , Intrusion Detection and Prevention , VPN (Virtual Private Network)",
+        "category": "Communications Encryption, VPN (Virtual Private Network), Intrusion Detection and Prevention, Firewall and Mailguard",
         "link": null,
         "raw_text": "Cisco Firepower 2100 Series (running ASA 9.20)"
       },
@@ -161775,32 +161598,40 @@
       {
         "name": "Cisco Firepower 9300 Security Appliances (running ASA 9.20)",
         "manufacturer": "Cisco Systems",
-        "category": "Firewall and Mailguard , Communications Encryption , Intrusion Detection and Prevention , VPN (Virtual Private Network)",
+        "category": "Communications Encryption, VPN (Virtual Private Network), Intrusion Detection and Prevention, Firewall and Mailguard",
         "link": null,
         "raw_text": "Cisco Firepower 9300 Security Appliances (running ASA 9.20)"
       },
       {
-        "name": "Cisco Secure Firewall 3100 Series (Running ASA 9.20)",
-        "manufacturer": "Cisco Systems",
-        "category": "Firewall and Mailguard , Communications Encryption , VPN (Virtual Private Network)",
-        "link": null,
-        "raw_text": "Cisco Secure Firewall 3100 Series (Running ASA 9.20)"
-      },
-      {
-        "name": "Cisco Secure Firewall 4200 Series (running ASA 9.20)",
-        "manufacturer": "Cisco Systems",
-        "category": "Firewall and Mailguard , Communications Encryption , Intrusion Detection and Prevention , VPN (Virtual Private Network)",
-        "link": null,
-        "raw_text": "Cisco Secure Firewall 4200 Series (running ASA 9.20)"
-      },
-      {
-        "name": "The Cisco Catalyst C8000 Series Edge Routers (IOS-XE 17.18)",
+        "name": "Cisco Catalyst 8000 Series Secure Routers (C8000) running IOS-XE 17.18",
         "manufacturer": "Cisco Systems",
         "category": "Network Management",
         "link": null,
-        "raw_text": "The Cisco Catalyst C8000 Series Edge Routers (IOS-XE 17.18)"
+        "raw_text": "Cisco Catalyst 8000 Series Secure Routers (C8000) running IOS-XE 17.18"
+      },
+      {
+        "name": "Catalyst 9200/9200L Series Switches IOS 17.18",
+        "manufacturer": "Cisco Systems",
+        "category": "Network Security Management",
+        "link": null,
+        "raw_text": "Catalyst 9200/9200L Series Switches IOS 17.18"
+      },
+      {
+        "name": "ESS9300 & ESS3300 on IOS-XE 17.15",
+        "manufacturer": "Cisco Systems",
+        "category": "Network Security Management",
+        "link": null,
+        "raw_text": "ESS9300 & ESS3300 on IOS-XE 17.15"
+      },
+      {
+        "name": "Catalyst 8000V Edge (C8000V) running IOS-XE 17.15",
+        "manufacturer": "Cisco Systems",
+        "category": "Network Security Management",
+        "link": null,
+        "raw_text": "Catalyst 8000V Edge (C8000V) running IOS-XE 17.15"
       }
-    ]
+    ],
+    "captured_at": "2026-12-22"
   },
   "eucc": {
     "pages": {
