@@ -49,4 +49,6 @@ Domains listed in `config.MANUAL_DOMAINS` (currently NATO NIAPCL) are never coll
 
 EUCC certificates, NATO NIAPCL products, and ND-iTC Allowed-With entries are keyed by their stable URL (NIT RFIs by their RFI ID), with display text only as a fallback for records without a link. Display text embeds dates and descriptions, so keying on it re-detects the entire list whenever a source reformats — ENISA's card-title change on 2026-07-09 made 45 unchanged certificates look "new."
 
+NATO captures are pasted text and often have no URLs. The intake then carries links over from earlier snapshots, and treats an unmatched removal and addition as a likely rename when the model numbers are the same and the new name keeps every software version of the old one. Likely renames are listed in the issue comment and not announced.
+
 If most of a previously non-trivial list still re-registers as new (a format change that also alters URLs), the diff is flagged as a **baseline reset**: the changes remain visible on the dashboard, but no Webex, email, or keyword-alert notifications fire for that run.

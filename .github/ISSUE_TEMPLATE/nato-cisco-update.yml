@@ -19,7 +19,7 @@ body:
     id: product_text
     attributes:
       label: Product text (all pages)
-      description: Paste the copied text from every results page, one after another.
+      description: Paste the copied text from every results page, one after another. Product URLs are optional but improve matching; write a name as [name](url), or put the URL on the line after the name.
       render: text
     validations:
       required: true

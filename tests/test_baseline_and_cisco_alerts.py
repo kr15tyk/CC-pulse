@@ -218,3 +218,47 @@ def test_cisco_cert_not_double_alerted_via_page_loop():
     }}
     alerts = [a for a in differ.flag_alerts(diff) if a["source"] == "EUCC Certificates"]
     assert len(alerts) == 1
+
+
+# ── NATO renames ─────────────────────────────────────────────────────────────
+
+def _named(*names):
+    products = [{"name": n, "link": None, "raw_text": n} for n in names]
+    return {"cisco_products": products, "pages": {"cisco_products": products}}
+
+
+def test_nato_december_2026_capture_splits_renames_from_new_listings():
+    kept = [f"Cisco product {i}" for i in range(38)]
+    d = differ.diff_nato(
+        _named(*kept,
+               "Cisco Catalyst 9200/9200L Series Switches (IOS-XE17.15)",
+               "The Cisco Catalyst C8000 Series Edge Routers (IOS-XE 17.18)"),
+        _named(*kept,
+               "Cisco Catalyst 9200/9200L Series Switches (IOS-XE17.15/ 17.18)",
+               "Cisco Catalyst 8000 Series Secure Routers (C8000) running IOS-XE 17.18",
+               "Catalyst 9200/9200L Series Switches IOS 17.18",
+               "ESS9300 & ESS3300 on IOS-XE 17.15",
+               "Catalyst 8000V Edge (C8000V) running IOS-XE 17.15"))
+    assert [p["name"] for p in d["cisco_added"]] == [
+        "Catalyst 9200/9200L Series Switches IOS 17.18",
+        "ESS9300 & ESS3300 on IOS-XE 17.15",
+        "Catalyst 8000V Edge (C8000V) running IOS-XE 17.15",
+    ]
+    assert d["cisco_removed"] == []
+    assert len(d["cisco_renamed"]) == 2
+    assert len(d["pages"]["cisco_products"]["added"]) == 3
+
+
+def test_nato_version_replacement_is_still_new():
+    kept = [f"Cisco product {i}" for i in range(10)]
+    d = differ.diff_nato(_named(*kept, "Cisco ASR 1000 Series (IOS XE 17.12)"),
+                         _named(*kept, "Cisco ASR 1000 Series (IOS XE 17.15)"))
+    assert len(d["cisco_added"]) == 1 and d["cisco_renamed"] == []
+
+
+def test_nato_ambiguous_rename_is_left_as_new():
+    kept = [f"Cisco product {i}" for i in range(10)]
+    d = differ.diff_nato(_named(*kept, "Cisco ASR 1000 (IOS XE 17.15)"),
+                         _named(*kept, "Cisco ASR 1000 Series IOS XE 17.15",
+                                "ASR 1000 Routers on IOS XE 17.15"))
+    assert len(d["cisco_added"]) == 2 and d["cisco_renamed"] == []

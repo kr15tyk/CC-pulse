@@ -13,7 +13,7 @@ NIAP announcement, event, and policy notifications identify whether an item was 
 
 ## Cisco certification notices
 
-New Cisco certifications trigger a Webex celebration and a matching email. These are **source-aware**: the subject, header, and links name the actual registry (NIAP NDcPP PCL, CSfC Components List, NATO NIAPCL, or EUCC), and each product links directly to its own certification page — a NIAP product page, an ENISA certificate page, and so on. There is no registry-wide footer button; the per-product links and the dashboard link are the navigation.
+New Cisco certifications trigger a Webex celebration and a matching email. These are **source-aware**: the subject, header, and links name the actual registry (NIAP NDcPP PCL, CSfC Components List, NATO NIAPCL, or EUCC), and each product links directly to its own certification page — a NIAP product page, an ENISA certificate page, and so on. NATO NIAPCL entries are called listings, since the catalogue does not certify products. There is no registry-wide footer button; the per-product links and the dashboard link are the navigation.
 
 Notices are suppressed when the source diff is flagged as a baseline reset (see Monitoring) — a mass re-detection caused by a source format change is not a wave of new certifications.
 

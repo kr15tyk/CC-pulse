@@ -16,6 +16,7 @@ from __future__ import annotations
 import glob
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 
@@ -83,6 +84,61 @@ def _field(line: str):
     return None
 
 
+# Only NIAPCL product pages are accepted: the pasted text ends up as links in
+# Webex and email.
+_PRODUCT_URL = r"https://www\.ia\.nato\.int/niapc/Product/[^\s()<>]+"
+_MARKDOWN_LINK_RE = re.compile(rf"^\[(.+)\]\(({_PRODUCT_URL})\)$", re.IGNORECASE)
+_URL_LINE_RE = re.compile(rf"^<?({_PRODUCT_URL})>?$", re.IGNORECASE)
+
+
+def _extract_links(lines: list) -> tuple[list, dict]:
+    """Strip product URLs from lines; return (lines, {line index: url}).
+
+    Accepts "[name](url)" or a product URL on the line after the name.
+    """
+    kept, links = [], {}
+    for line in lines:
+        markdown = _MARKDOWN_LINK_RE.match(line)
+        bare = _URL_LINE_RE.match(line)
+        if markdown:
+            links[len(kept)] = markdown.group(2)
+            kept.append(markdown.group(1).strip())
+        elif bare:
+            if kept:
+                links[len(kept) - 1] = bare.group(1)
+        else:
+            kept.append(line)
+    return kept, links
+
+
+def _name_key(product: dict) -> str:
+    return " ".join(str(product.get("name") or "").split()).casefold()
+
+
+def _restore_links(products: list, snapshot_dir: str, renamed: list) -> int:
+    """Fill missing links from stored snapshots; return how many were filled.
+
+    Pasted text usually has no URLs, so without this each capture would drop
+    the links already on record, along with the ability to match on them.
+    """
+    missing = {_name_key(p): p for p in products if not p.get("link")}
+    aliases = {_name_key(pair["old"]): _name_key(pair["new"]) for pair in renamed}
+    filled = 0
+    for path in sorted(glob.glob(os.path.join(snapshot_dir, "*.json")), reverse=True):
+        if not missing:
+            break
+        with open(path, encoding="utf-8") as f:
+            stored = json.load(f).get(DOMAIN_KEY, {}).get("cisco_products", [])
+        for item in stored:
+            key = _name_key(item)
+            product = missing.get(key) or missing.get(aliases.get(key, ""))
+            if item.get("link") and product:
+                product["link"] = item["link"]
+                del missing[_name_key(product)]
+                filled += 1
+    return filled
+
+
 def _parse_product_text(text: str) -> list:
     """Parse select-all-and-copy text from the Cisco NIAPCL search results.
 
@@ -94,7 +150,8 @@ def _parse_product_text(text: str) -> list:
     products, which is what rejected the first two attempts in #55.
     Text from several result pages can be pasted together.
     """
-    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    lines, links = _extract_links(
+        [ln.strip() for ln in text.splitlines() if ln.strip()])
     products = []
     current = None
     for index, line in enumerate(lines):
@@ -113,7 +170,7 @@ def _parse_product_text(text: str) -> list:
                 "name": line,
                 "manufacturer": "",
                 "category": "",
-                "link": None,
+                "link": links.get(index),
                 "raw_text": line,
             }
             products.append(current)
@@ -122,7 +179,7 @@ def _parse_product_text(text: str) -> list:
     # The same product can be pasted twice when pages overlap.
     unique, seen = [], set()
     for product in products:
-        key = " ".join(product["name"].split()).casefold()
+        key = _name_key(product)
         if key not in seen:
             seen.add(key)
             unique.append(product)
@@ -211,6 +268,7 @@ def main() -> None:
     diff = differ.diff_nato(old_nato, new_nato)
     cisco_added = diff["cisco_added"]
     cisco_removed = diff["cisco_removed"]
+    cisco_renamed = diff["cisco_renamed"]
     baseline_reset = diff["baseline_reset"]
 
     if cisco_added and baseline_reset:
@@ -235,9 +293,28 @@ def main() -> None:
             "Removed since last baseline:\n" + "\n".join(removed_lines)
         )
 
-    if not cisco_added and not cisco_removed:
+    if cisco_renamed:
+        renamed_lines = [
+            f"- {pair['old'].get('name')} → {pair['new'].get('name')}"
+            for pair in cisco_renamed
+        ]
+        summary_lines.append(
+            "Likely renames, not announced as new. If one is really a different "
+            "product, announce it by hand:\n" + "\n".join(renamed_lines)
+        )
+
+    if not cisco_added and not cisco_removed and not cisco_renamed:
         summary_lines.append("No changes from the current stored baseline.")
     summary_lines.append(f"Capture date recorded: {captured_at}.")
+
+    pasted_links = sum(1 for p in parsed if p.get("link"))
+    restored = _restore_links(parsed, snapshot_dir, cisco_renamed)
+    if not pasted_links:
+        summary_lines.append(
+            f"Warning: the paste had no product URLs. {restored} of {len(parsed)} "
+            f"link(s) were carried over from earlier snapshots; without a link, a "
+            f"reworded listing can only be matched by name."
+        )
 
     full_snapshot[DOMAIN_KEY] = new_nato
     # Update the latest snapshot in place. Writing a new file dated today would

@@ -841,6 +841,8 @@ CERT_SOURCES: dict[str, dict[str, str]] = {
         "added_to":       "NATO Information Assurance Product Catalogue (NIAPCL)",
         "registry_url":   config.NATO_NIAPCL_URL,
         "link_label":     "View on NATO NIAPCL",
+        # NIAPCL is a product catalogue; a listing is not a certification.
+        "noun":           "listing",
     },
     "eucc": {
         "program":        "EUCC",
@@ -962,7 +964,7 @@ def send_cisco_cert_celebration(new_certs: list[dict], source: str = "niap") -> 
     meta      = CERT_SOURCES.get(source, CERT_SOURCES["niap"])
     count     = len(new_certs)
     meme_url  = _cert_meme_url()
-    cert_word = "certification" if count == 1 else "certifications"
+    cert_word = meta.get("noun", "certification") + ("" if count == 1 else "s")
 
     header = (
         f"# 🏆 Cisco {meta['program']} — {count} New {cert_word.title()}!\n\n"
@@ -1244,7 +1246,7 @@ def send_cisco_cert_email(new_certs: list[dict], source: str = "niap") -> None:
     meta      = CERT_SOURCES.get(source, CERT_SOURCES["niap"])
     date_str  = datetime.now(ET).strftime("%Y-%m-%d")
     count     = len(new_certs)
-    cert_word = "Certification" if count == 1 else "Certifications"
+    cert_word = meta.get("noun", "certification").title() + ("" if count == 1 else "s")
     subject   = (
         f"\U0001f3c6 CC Pulse \u2014 {count} New Cisco "
         f"{meta['program']} {cert_word} on {date_str}"

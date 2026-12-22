@@ -1128,6 +1128,51 @@ def _match_nato_products(old_items: list, new_items: list) -> tuple[list, list]:
   return added, removed
 
 
+_NATO_MODEL_RE = re.compile(r"[a-z]*\d{3,}[a-z]*")
+_NATO_VERSION_RE = re.compile(r"\d+\.\d+")
+
+
+def _nato_models_and_versions(product: dict) -> tuple[frozenset, frozenset]:
+  """Return the model numbers and software versions in a listing name."""
+  name = _nato_key(product)
+  versions = frozenset(_NATO_VERSION_RE.findall(name))
+  # "C8000" and "8000" are the same model; NIAPCL uses both spellings.
+  models = frozenset(
+      re.sub(r"^c(?=\d)", "", model)
+      for model in _NATO_MODEL_RE.findall(_NATO_VERSION_RE.sub(" ", name))
+  )
+  return models, versions
+
+
+def _split_nato_renames(added: list, removed: list) -> tuple[list, list, list]:
+  """Pull likely renames out of (added, removed).
+
+  Without links, a reworded listing shows up as one removal plus one
+  addition. Pair them when the model numbers are the same and the new name
+  still carries every software version of the old one. A listing whose
+  version changed outright stays new. Ambiguous pairings are left alone.
+
+  Returns (added, removed, renamed), renamed being {"old", "new"} dicts.
+  """
+  def is_rename(old: dict, new: dict) -> bool:
+    old_models, old_versions = _nato_models_and_versions(old)
+    new_models, new_versions = _nato_models_and_versions(new)
+    return bool(old_models and old_versions
+                and old_models == new_models and old_versions <= new_versions)
+
+  pairs = [(o, n) for o, old in enumerate(removed)
+           for n, new in enumerate(added) if is_rename(old, new)]
+  pairs = [(o, n) for o, n in pairs
+           if sum(p[0] == o for p in pairs) == 1 and sum(p[1] == n for p in pairs) == 1]
+  old_used = {o for o, _ in pairs}
+  new_used = {n for _, n in pairs}
+  return (
+      [p for n, p in enumerate(added) if n not in new_used],
+      [p for o, p in enumerate(removed) if o not in old_used],
+      [{"old": removed[o], "new": added[n]} for o, n in pairs],
+  )
+
+
 def _diff_nato_pages(old_pages: dict, new_pages: dict) -> dict:
   """Diff two NATO {page_key: [product_records]} dicts.
 
@@ -1140,7 +1185,8 @@ def _diff_nato_pages(old_pages: dict, new_pages: dict) -> dict:
   for page_key in set(old_pages) | set(new_pages):
     old_items = old_pages.get(page_key, [])
     new_items = new_pages.get(page_key, [])
-    added, removed = _match_nato_products(old_items, new_items)
+    added, removed, _ = _split_nato_renames(
+        *_match_nato_products(old_items, new_items))
     if added or removed:
       result[page_key] = {"added": added, "removed": removed}
   return result
@@ -1159,9 +1205,12 @@ def diff_nato(old_nato: Snapshot, new_nato: Snapshot) -> Snapshot:
     new_list = new_nato.get("cisco_products", [])
     cisco_added, cisco_removed = _match_nato_products(old_list, new_list)
 
+    # Counted before renames are split out, so a mass reword still registers.
     baseline_reset = _is_baseline_reset(
         len(old_list), len(cisco_added), len(new_list),
     )
+    cisco_added, cisco_removed, cisco_renamed = _split_nato_renames(
+        cisco_added, cisco_removed)
     if baseline_reset:
         log.warning(
             "[NATO Diff] %d of %d Cisco products re-detected as new — "
@@ -1170,12 +1219,15 @@ def diff_nato(old_nato: Snapshot, new_nato: Snapshot) -> Snapshot:
         )
 
     page_changes = sum(len(v.get("added", [])) for v in pages.values())
-    log.info("[NATO Diff] page-items-added:%d cisco-added:%d cisco-removed:%d baseline-reset:%s",
-             page_changes, len(cisco_added), len(cisco_removed), baseline_reset)
+    log.info("[NATO Diff] page-items-added:%d cisco-added:%d cisco-removed:%d "
+             "cisco-renamed:%d baseline-reset:%s",
+             page_changes, len(cisco_added), len(cisco_removed),
+             len(cisco_renamed), baseline_reset)
     return {
         "pages": pages,
         "cisco_added": cisco_added,
         "cisco_removed": cisco_removed,
+        "cisco_renamed": cisco_renamed,
         "baseline_reset": baseline_reset,
     }
 
