@@ -476,6 +476,66 @@ def _collection_iter(domain_data: dict):
                     yield (f"{key}.{subkey}", subval)
 
 
+# A partial Components List read can lose entries without falling below half,
+# which the collapse guard would miss. The largest real one-day drop seen in
+# Nov-Dec 2026 was 8 of 120 (7%).
+CSFC_APL_MAX_DROP = 0.20
+CSFC_APL_DROP_HOLD_RUNS = 3
+
+
+def _apply_csfc_apl_drop_guard(
+    new_snapshot: dict,
+    prior_snapshot: dict,
+    source_health: dict[str, dict],
+) -> None:
+    """Hold the prior CSfC Components List when it shrinks sharply.
+
+    The hold lasts CSFC_APL_DROP_HOLD_RUNS runs, long enough to trigger the
+    source-health email. If the list is still short after that, the drop is
+    accepted as real and its removals are reported. Drops below half are left
+    to _apply_collection_collapse_guard, which never accepts them.
+    """
+    health = source_health.get("csfc", {})
+    if not isinstance(prior_snapshot, dict) or health.get("status") != "healthy":
+        return
+    new_pages = new_snapshot.get("csfc", {}).get("pages", {})
+    prior_apl = prior_snapshot.get("csfc", {}).get("pages", {}).get("apl") or []
+    observed, prior_count = len(new_pages.get("apl") or []), len(prior_apl)
+    if (
+        prior_count < _config_minimum("COLLAPSE_MIN_BASELINE", 8)
+        or observed < prior_count // 2
+        or observed >= prior_count * (1 - CSFC_APL_MAX_DROP)
+    ):
+        return
+
+    prior_health = prior_snapshot.get("source_health", {}).get("csfc", {})
+    held_runs = prior_health.get("apl_drop_runs", 0)
+    if held_runs >= CSFC_APL_DROP_HOLD_RUNS:
+        log.warning(
+            "[Health] CSfC Components List still %d/%d after %d held run(s); "
+            "accepting the drop as real.", observed, prior_count, held_runs,
+        )
+        return
+
+    new_pages["apl"] = copy.deepcopy(prior_apl)
+    previous_failures = (
+        prior_health.get("consecutive_failures", 0)
+        if prior_health.get("status") in ("stale", "failed") else 0
+    )
+    health.update({
+        "status": "stale",
+        "consecutive_failures": previous_failures + 1,
+        "using_last_known_good": True,
+        "apl_drop_runs": held_runs + 1,
+        "detail": (
+            f"Components List dropped to {observed}/{prior_count} (prior list "
+            f"retained; accepted as real after {CSFC_APL_DROP_HOLD_RUNS} runs)"
+        ),
+    })
+    log.warning("[Health] csfc degraded to stale (failure #%d): %s",
+                health["consecutive_failures"], health["detail"])
+
+
 def _apply_collection_collapse_guard(
     new_snapshot: dict,
     prior_snapshot: dict,
@@ -609,6 +669,10 @@ def _apply_source_health(
                 f"last manual capture {captured_at} ({age_days} day(s) ago)"
                 if age_days is not None else "no manual capture date recorded"
             )
+            stale_reason = (
+                f"older than {max_age} days" if age_days is not None
+                else "capture age unknown"
+            )
             source_health[domain] = {
                 "label": DOMAIN_LABELS[domain],
                 "status": "healthy" if fresh else "stale",
@@ -620,7 +684,7 @@ def _apply_source_health(
                 "detail": (
                     f"manual baseline ({baseline_count} Cisco product(s)); {capture_note}"
                     + ("" if fresh else
-                       f"; older than {max_age} days, submit a new capture via the "
+                       f"; {stale_reason}, submit a new capture via the "
                        "NATO Cisco Baseline Update issue form")
                 ),
                 "checked_at": checked_at,
@@ -719,6 +783,7 @@ def _apply_source_health(
     if csfc_feed_health and "csfc" in source_health:
         source_health["csfc"]["feeds"] = csfc_feed_health
     _apply_collection_collapse_guard(new_snapshot, prior_snapshot, source_health)
+    _apply_csfc_apl_drop_guard(new_snapshot, prior_snapshot, source_health)
     new_snapshot["source_health"] = source_health
     return new_snapshot
 

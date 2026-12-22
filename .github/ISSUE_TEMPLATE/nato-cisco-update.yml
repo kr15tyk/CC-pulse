@@ -11,7 +11,7 @@ body:
     id: capture_date
     attributes:
       label: Capture date
-      description: The date you visited the site (YYYY-MM-DD). Defaults to today if left in another format.
+      description: The date you visited the site (YYYY-MM-DD). The capture is rejected if the date is in another format.
       placeholder: "2026-12-04"
     validations:
       required: true

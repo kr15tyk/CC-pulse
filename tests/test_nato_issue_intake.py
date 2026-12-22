@@ -55,7 +55,8 @@ def test_overlapping_pages_do_not_duplicate_products():
 
 def test_capture_date_validation():
     assert intake._capture_date("2026-12-04") == "2026-12-04"
-    assert len(intake._capture_date("next friday")) == 10  # falls back to today
+    for bad in ("next friday", "", "12/04/2026", "2099-01-01"):
+        assert intake._capture_date(bad) is None
 
 
 def test_issue_form_fields_old_and_new_layouts():
@@ -103,7 +104,7 @@ def _nato(name, link=None):
             "link": link, "raw_text": name}
 
 
-def _run(tmp_path, monkeypatch, snapshots, pasted):
+def _run(tmp_path, monkeypatch, snapshots, pasted, date="2026-01-03"):
     store = tmp_path / "snapshots"
     store.mkdir()
     for name, products in snapshots.items():
@@ -117,7 +118,8 @@ def _run(tmp_path, monkeypatch, snapshots, pasted):
     for sender in ("send_cisco_cert_celebration", "send_cisco_cert_email"):
         monkeypatch.setattr(intake.emailer, sender,
                             lambda items, source: sent.append([p["name"] for p in items]))
-    monkeypatch.setenv("ISSUE_BODY", "### Product text (all pages)\n\n" + pasted)
+    monkeypatch.setenv("ISSUE_BODY", f"### Capture date\n\n{date}\n\n"
+                       "### Product text (all pages)\n\n" + pasted)
     intake.main()
     saved = json.loads((store / max(snapshots)).read_text())["nato"]["cisco_products"]
     return saved, sent, (tmp_path / "nato_issue_summary.txt").read_text()
@@ -155,3 +157,13 @@ def test_rename_is_reported_but_not_announced(tmp_path, monkeypatch):
     assert sent == []
     assert f"{old} → {new}" in summary
     assert saved[0]["link"] == _URL
+
+
+def test_bad_capture_date_changes_and_announces_nothing(tmp_path, monkeypatch):
+    before = [_nato("Cisco ASR 1000")]
+    saved, sent, summary = _run(
+        tmp_path, monkeypatch, {"2026-01-02.json": before},
+        _product("Cisco ASR 1000") + "\n" + _product("Cisco APIC"), date="Dec 4")
+    assert saved == before
+    assert sent == []
+    assert "baseline was not updated" in summary

@@ -265,6 +265,8 @@ class TestSourceHealth:
         health = current["source_health"]["nato"]
         assert health["status"] == "stale"
         assert "no manual capture date recorded" in health["detail"]
+        assert "capture age unknown" in health["detail"]
+        assert "older than" not in health["detail"]
 
     def test_manual_domain_carries_prior_baseline_forward(self):
         """The stored NATO baseline (updated via issue intake) survives the
@@ -982,3 +984,38 @@ class TestCcPortalHealth:
         assert health["status"] == "failed"
         assert "Protection Profiles 0/100" in health["detail"]
         assert "certified products 0/500" in health["detail"]
+
+
+class TestCsfcAplDropGuard:
+    @staticmethod
+    def _snap(count, health=None):
+        return {
+            "csfc": {"pages": {"apl": [{"name": f"p{i}"} for i in range(count)]}},
+            "source_health": {"csfc": health or {"status": "healthy"}},
+        }
+
+    def _run(self, prior, count):
+        new = self._snap(count)
+        main._apply_csfc_apl_drop_guard(new, prior, new["source_health"])
+        return new
+
+    def test_normal_shrink_is_accepted(self):
+        new = self._run(self._snap(120), 112)
+        assert len(new["csfc"]["pages"]["apl"]) == 112
+        assert new["source_health"]["csfc"]["status"] == "healthy"
+
+    def test_sharp_drop_is_held_then_accepted(self):
+        snap = self._snap(100)
+        for run in (1, 2, 3):
+            snap = self._run(snap, 70)
+            health = snap["source_health"]["csfc"]
+            assert len(snap["csfc"]["pages"]["apl"]) == 100
+            assert health["status"] == "stale" and health["consecutive_failures"] == run
+        snap = self._run(snap, 70)
+        assert len(snap["csfc"]["pages"]["apl"]) == 70
+        assert snap["source_health"]["csfc"]["status"] == "healthy"
+
+    def test_recovery_resets_the_hold(self):
+        held = self._run(self._snap(100), 70)
+        recovered = self._run(held, 100)
+        assert recovered["source_health"]["csfc"] == {"status": "healthy"}

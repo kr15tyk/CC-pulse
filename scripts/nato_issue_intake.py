@@ -18,7 +18,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 # Running as `python scripts/nato_issue_intake.py` only puts this file's own
 # directory (scripts/) on sys.path, not the repo root -- add the root
@@ -186,12 +186,19 @@ def _parse_product_text(text: str) -> list:
     return unique
 
 
-def _capture_date(value: str) -> str:
-    """Validate a YYYY-MM-DD capture date; default to today (UTC)."""
+def _capture_date(value: str) -> str | None:
+    """Return a valid YYYY-MM-DD capture date, or None.
+
+    Never substitutes today: that would make an old capture look current.
+    One day ahead is allowed for time zones ahead of UTC.
+    """
     try:
-        return datetime.strptime(value.strip(), "%Y-%m-%d").strftime("%Y-%m-%d")
+        captured = datetime.strptime(value.strip(), "%Y-%m-%d").date()
     except ValueError:
-        return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        return None
+    if captured > datetime.now(timezone.utc).date() + timedelta(days=1):
+        return None
+    return captured.isoformat()
 
 
 def _load_latest_snapshot(snapshot_dir: str):
@@ -228,6 +235,15 @@ def main() -> None:
     parsed = _parse_product_text(pasted)
 
     summary_lines = [f"Parsed **{len(parsed)}** product(s) from the pasted text."]
+
+    if captured_at is None:
+        summary_lines.append(
+            "The capture date is missing, invalid or in the future, so the "
+            "baseline was not updated and nothing was announced. Edit this issue "
+            "with the date you visited the site (YYYY-MM-DD) to retry."
+        )
+        _write_outputs(applied=False, summary="\n\n".join(summary_lines))
+        return
 
     snapshot_dir = config.SNAPSHOT_DIR
     snap_path, full_snapshot = _load_latest_snapshot(snapshot_dir)

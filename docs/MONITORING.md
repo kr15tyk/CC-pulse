@@ -33,6 +33,7 @@ Each source domain is validated before diffing. NIAP announcements, events, and 
 When a collection fails, is incomplete, or drops suspiciously:
 
 1. The affected collection keeps its last-known-good records. This applies at three levels: a whole domain that fails its representative check, a NIAP subcollection (announcements, events, policies) validated independently, and any secondary collection — any domain's `pages`/`feeds`/top-level list — that collapses to below half its prior size from a baseline of at least `COLLAPSE_MIN_BASELINE` items. The last catches partial-fetch collapses in collections that aren't the domain's representative check (for example a NIAP `tds`/`pcl_all`/`in_evaluation` list, or an EUCC/CSfC secondary page/feed) which would otherwise pass domain-level health while emitting false removals.
+   The CSfC Components List has a tighter limit: a drop of more than 20% keeps the prior list for three runs, then is accepted as real if it persists.
 2. Healthy domains continue normally; a collection collapse downgrades only the affected domain to `stale`, carrying its failure counter forward.
 3. The degraded state is recorded in `source_health` metadata and workflow logs.
 4. No false mass-removal diff is generated.
