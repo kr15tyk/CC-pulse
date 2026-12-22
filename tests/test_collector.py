@@ -768,6 +768,8 @@ def test_parsecc_products_reads_embedded_productlist(monkeypatch):
     ]
 
 
-def test_cc_portal_parsers_handle_missing_pages():
+def test_cc_portal_parsers_handle_missing_pages(monkeypatch):
+    monkeypatch.setattr(collector.config, "CC_PORTAL_BASE",
+                        "https://www.commoncriteriaportal.org", raising=False)
     assert collector.parsecc_pps(None) == []
     assert collector.parsecc_products("<html>no data</html>") == []

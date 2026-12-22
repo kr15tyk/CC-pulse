@@ -126,3 +126,14 @@ def test_email_niap_shape_unchanged(monkeypatch):
     assert "NDcPP" in captured["subject"]
     assert "https://www.niap-ccevs.org/products/11111" in captured["html"]
     assert "CPP_ND_V3.0E" in captured["html"]
+
+
+def test_nato_email_says_listing_not_certification(monkeypatch):
+    captured = {}
+    monkeypatch.setattr(
+        emailer, "_send_email",
+        lambda subject, html: captured.update(subject=subject, html=html),
+    )
+    emailer.send_cisco_cert_email([NATO, NATO], source="nato")
+    assert "2 New Cisco NATO NIAPCL Listings" in captured["subject"]
+    assert "ertification" not in captured["subject"] + captured["html"]

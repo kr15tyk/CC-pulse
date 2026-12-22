@@ -93,3 +93,65 @@ def test_capture_updates_latest_snapshot_without_creating_todays(tmp_path, monke
     saved = json.loads(latest.read_text())
     assert saved["nato"]["captured_at"] == "2026-01-03"
     assert saved["niap"] == {"kept": True}
+
+
+_URL = "https://www.ia.nato.int/niapc/Product/Cisco-ASR-1000_722"
+
+
+def _nato(name, link=None):
+    return {"name": name, "manufacturer": "Cisco Systems", "category": "",
+            "link": link, "raw_text": name}
+
+
+def _run(tmp_path, monkeypatch, snapshots, pasted):
+    store = tmp_path / "snapshots"
+    store.mkdir()
+    for name, products in snapshots.items():
+        (store / name).write_text(json.dumps(
+            {"nato": {"pages": {"cisco_products": products}, "cisco_products": products}}))
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+    monkeypatch.setattr(intake.config, "SNAPSHOT_DIR", str(store))
+    monkeypatch.setattr(intake.config, "DRY_RUN", False)
+    sent = []
+    for sender in ("send_cisco_cert_celebration", "send_cisco_cert_email"):
+        monkeypatch.setattr(intake.emailer, sender,
+                            lambda items, source: sent.append([p["name"] for p in items]))
+    monkeypatch.setenv("ISSUE_BODY", "### Product text (all pages)\n\n" + pasted)
+    intake.main()
+    saved = json.loads((store / max(snapshots)).read_text())["nato"]["cisco_products"]
+    return saved, sent, (tmp_path / "nato_issue_summary.txt").read_text()
+
+
+def test_product_urls_are_kept_in_either_form():
+    pasted = "\n".join([
+        _product(f"[Cisco ASR 1000 (IOS XE 17.15)]({_URL})"),
+        _product(f"Cisco APIC\n{_URL}7"),
+    ])
+    assert [(p["name"], p["link"]) for p in intake._parse_product_text(pasted)] == [
+        ("Cisco ASR 1000 (IOS XE 17.15)", _URL), ("Cisco APIC", _URL + "7")]
+
+
+def test_urls_outside_the_catalogue_are_not_used():
+    pasted = _product("[Cisco APIC](https://evil.example/niapc/Product/x)")
+    assert intake._parse_product_text(pasted)[0]["link"] is None
+
+
+def test_capture_without_urls_restores_links_and_warns(tmp_path, monkeypatch):
+    saved, sent, summary = _run(tmp_path, monkeypatch, {
+        "2026-01-01.json": [_nato("Cisco ASR 1000", _URL)],
+        "2026-01-02.json": [_nato("Cisco ASR 1000")],  # an earlier capture lost it
+    }, _product("Cisco ASR 1000"))
+    assert saved[0]["link"] == _URL
+    assert sent == []
+    assert "no product URLs. 1 of 1" in summary
+
+
+def test_rename_is_reported_but_not_announced(tmp_path, monkeypatch):
+    old = "The Cisco Catalyst C8000 Series Edge Routers (IOS-XE 17.18)"
+    new = "Cisco Catalyst 8000 Series Secure Routers (C8000) running IOS-XE 17.18"
+    saved, sent, summary = _run(
+        tmp_path, monkeypatch, {"2026-01-02.json": [_nato(old, _URL)]}, _product(new))
+    assert sent == []
+    assert f"{old} → {new}" in summary
+    assert saved[0]["link"] == _URL
