@@ -238,7 +238,6 @@ CSFC_FEEDS = [
     {"name": "CISA News", "rss": "https://www.cisa.gov/news.xml", "scrape": False,
      "relevance_filter": True, "body_selector": ".c-wysiwyg"},
     {"name": "CISA Alerts", "rss": "https://www.cisa.gov/cybersecurity-advisories/all.xml", "scrape": False},
-    {"name": "DISA STIGs & APL News", "rss": None, "url": "https://public.cyber.mil/stigs/", "scrape": True},
 ]
 
 CSFC_APL_COMPONENT_KEYWORDS = {

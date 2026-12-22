@@ -47,17 +47,15 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_MODE: ${{ github.event.inputs.mode }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             echo "mode=${INPUT_MODE:-daily}" >> "$GITHUB_OUTPUT"
           else
-            HOUR=$(date -u +%H)
-            MINUTE=$(date -u +%M)
-            DOW=$(date -u +%u)
-            if [ "$HOUR" = "07" ] && [ "$DOW" = "1" ]; then
+            # Match the cron entry that fired, not the clock: GitHub often
+            # starts scheduled runs hours late. Keep in sync with "schedule".
+            if [ "$EVENT_SCHEDULE" = "0 7 * * 1" ]; then
               echo "mode=weekly" >> "$GITHUB_OUTPUT"
-        
-          
             else
               echo "mode=daily" >> "$GITHUB_OUTPUT"
             fi
