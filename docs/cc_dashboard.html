@@ -179,7 +179,7 @@
   <span class="nav-title">CC Pulse Dashboard</span>
   <span class="nav-spacer"></span>
   <div class="ham-wrap">
-    <span class="nav-meta">Last run: 2026-12-22 08:19 ET</span>
+    <span class="nav-meta">Last run: 2026-12-23 07:58 ET</span>
     <button class="ham-btn" id="ham-btn" onclick="toggleHamMenu()" aria-expanded="false" aria-haspopup="true" title="Open menu">&#9776;</button>
     <div class="ham-menu" id="ham-menu" role="menu">
       <a class="ham-item" href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" role="menuitem"><span class="ham-icon">&#127968;</span>Home</a>
@@ -263,7 +263,7 @@
 <div class="sticky-top">
   <div class="trend-bar">
     <div class="stat"><a href="#sec-niap-pp" onclick="navigateTo('sec-niap-pp');return false;">
-      <div class="stat-num ">0</div>
+      <div class="stat-num active-num">2</div>
       <div class="stat-lbl">NIAP Changes</div>
     </a></div>
     <div class="stat"><a href="#sec-csfc" onclick="navigateTo('sec-csfc');return false;">
@@ -271,7 +271,7 @@
       <div class="stat-lbl">CSfC Selection Updates</div>
     </a></div>
     <div class="stat"><a href="#sec-cc-portal" onclick="navigateTo('sec-cc-portal');return false;">
-      <div class="stat-num ">0</div>
+      <div class="stat-num active-num">6</div>
       <div class="stat-lbl">CC Portal</div>
     </a></div>
     <div class="stat"><a href="#sec-nato" onclick="navigateTo('sec-nato');return false;">
@@ -283,7 +283,7 @@
       <div class="stat-lbl">CCTL Updates</div>
     </a></div>
     <div class="stat"><a href="#sec-eucc-req" onclick="navigateTo('sec-eucc-req');return false;">
-      <div class="stat-num ">0</div>
+      <div class="stat-num active-num">3</div>
       <div class="stat-lbl">EUCC Changes</div>
     </a></div>
     <div class="stat"><a href="#sec-ietf-cnsa" onclick="navigateTo('sec-ietf-cnsa');return false;">
@@ -340,7 +340,7 @@
     
     
     
-    <p class="no-change">No changes detected. <span class="last-active">(last: 2026-12-20)</span></p>
+    <p class="no-change">No changes detected. <span class="last-active">(last: 2026-12-23)</span></p>
   </div>
 </div>
 
@@ -422,17 +422,36 @@
 </div>
 
   <!-- NIAP PCL — All Certifications -->
-<div class="card " id="sec-niap-pcl" data-has-changes="0">
+<div class="card card-new" id="sec-niap-pcl" data-has-changes="2">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>NIAP PCL — All Certifications</span>
-    <span class="card-count">0 changes</span>
+    <span class="card-count">2 changes</span>
     </span>
   </div>
-  <div class="card-body collapsed">
+  <div class="card-body ">
+    
+    
+    <div class="sub-hdr sub-updated">Newly Archived (2)</div>
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">Samsung Electronics Co., Ltd. -- Samsung Galaxy Devices on Android 14 - Fall</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">MOD_BT_V1.0, PKG_TLS_V1.1, MOD_WLANC_v1.0, MOD_VPNC_V2.4, PP_MDF_V3.3, MOD_CPP_BIO_V1.1</div>
+    
+    
+    <div class="item-row" data-source="niap-pcl" data-kind="archived">
+      <span class="item-link">L3Harris -- L3Harris Common Data Loader Version 02.01</span>
+      <span class="item-meta">Archived</span>
+    </div>
+    
+    <div class="item-sub">CPP_FDE_AA_V2.0E, CPP_FDE_EE_V2.0E</div>
     
     
     
-    <p class="no-change">No changes detected. <span class="last-active">(last: 2026-12-20)</span></p>
+    
+    
   </div>
 </div>
 
@@ -559,18 +578,53 @@
 <div class="section-group">
   <div class="section-label">CC Portal</div>
   <!-- CC Portal (international) -->
-<div class="card " id="sec-cc-portal" data-has-changes="0">
+<div class="card card-new" id="sec-cc-portal" data-has-changes="6">
   <div class="card-hdr" onclick="toggleCard(this)">
     <span>CC Portal (International)</span>
-    <span class="card-count">0 new items</span>
+    <span class="card-count">6 new items</span>
     </span>
-    <span class="toggle-icon">&#9658;</span>
+    <span class="toggle-icon">&#9660;</span>
   </div>
-  <div class="card-body collapsed">
+  <div class="card-body ">
     
     
     
-    <p class="no-change">No new international items.</p>
+    <div class="sub-hdr sub-new">New Certified Products (6)</div>
+    
+    <div class="item-row" data-source="cc-portal" data-kind="new">
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/c0880_erpt.pdf" target="_blank">FUJIFILM Business Innovation Corp.: FUJIFILM Apeos 5330 / 4830 models with Copy, Print, Fax, Scan and Overwrite Storage
+Controller ROM Ver. 21.50.9</a>
+      <span class="item-meta">JP · 2026-11-18</span>
+    </div>
+    
+    <div class="item-row" data-source="cc-portal" data-kind="new">
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/693-LSS%20CR%20v1.0.pdf" target="_blank">Fortinet, Inc.: FortiGate with FortiOS 7.6</a>
+      <span class="item-meta">CA · 2026-12-21</span>
+    </div>
+    
+    <div class="item-row" data-source="cc-portal" data-kind="new">
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/c0881_erpt.pdf" target="_blank">FUJIFILM Business Innovation Corp.: Fuji Xerox ApeosPort C7070 / C6570 / C5570 / C4570 / C3570 / C2570 models with Copy, Print, Fax, Scan and Overwrite Storage
+Controller ROM Ver. 1.62.2, Fax ROM Ver. 2.2.1</a>
+      <span class="item-meta">JP · 2026-11-18</span>
+    </div>
+    
+    <div class="item-row" data-source="cc-portal" data-kind="new">
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3114-2026-0017%20Certification%20Report.pdf" target="_blank">HP Inc.: HP LaserJet Enterprise SFP (Color 5700 / X55745 / 6700 / 6701 / X65455 / X65465 / 4701 / X45135; 8501 / 5501 / 5502 / X50352 / X50452 / 6500 / 6501 / X60257 / X60357) - Firmware versions: Jetdirect Inside JOL25100061 System 2510081_067386 / 387 / 388 / 389 / 405 / 470 / 474; Jetdirect Inside JOL25100567 System 2510569_000062</a>
+      <span class="item-meta">IT · 2026-12-22</span>
+    </div>
+    
+    <div class="item-row" data-source="cc-portal" data-kind="new">
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3114-2026-0018%20Certification%20Report.pdf" target="_blank">HP Inc.: HP LaserJet MFP (Color Enterprise Flow 8801, Color Enterprise 4801 / 8801 / X47635 / X77823 / X77830, Color Managed Flow E78625 / E78630 / E78635 / E87740 / E87750 / E87760 / E87770, Color Managed E78625 / E78630 / E78635 / E87740 / E87750 / E87760 / E87770, Enterprise Flow 5602 / 6600 / 8601 / X53052 / X62757, Enterprise 5601 / 5602 / 6600 / 8601 / X52952 / X53052 / X62757 / X72826 / X72831, Managed Flow E73130 / E73135 / E73140 / E82650 / E82660 / E82670, Managed E73025 / E73030 / E73130 / E73135 / E73140 / E82650 / E82660 / E82670) - Firmware versions: Jetdirect Inside JOL25100061 System 2510081_067370 / 372 / 384 / 396 / 399 / 423 / 467 / 478; Jetdirect Inside JOL25100567 System 2510569_000058 / 059 / 060</a>
+      <span class="item-meta">IT · 2026-12-22</span>
+    </div>
+    
+    <div class="item-row" data-source="cc-portal" data-kind="new">
+      <a class="item-link" href="https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3087-2026-0020%20Certification%20Report.pdf" target="_blank">Giesecke+Devrient ePayments GmbH: STARCOS 3.7 ID ePA C3, STARCOS 3.7 ID eAT C3, STARCOS 3.7 ID ePass C3</a>
+      <span class="item-meta">DE · 2026-11-20</span>
+    </div>
+    
+    
+    
   </div>
 </div><!-- NATO NIAPCL -->
         <div class="card " id="sec-nato" data-has-changes="0">
@@ -620,16 +674,33 @@
           </div>
         </div>
         <!-- EUCC Certificates -->
-        <div class="card " id="sec-eucc-certs" data-has-changes="0">
+        <div class="card card-new" id="sec-eucc-certs" data-has-changes="3">
           <div class="card-hdr" onclick="toggleCard(this)">
             <span>EUCC Certified Products</span>
-            <span class="card-count">0 new items</span>
-            <span class="toggle-icon">&#9658;</span>
+            <span class="card-count">3 new items</span>
+            <span class="toggle-icon">&#9660;</span>
           </div>
-          <div class="card-body collapsed">
+          <div class="card-body ">
             
             
-            <p class="no-change">No new EUCC certified products.</p>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3100-2026-000005-i-00_en" target="_blank">Huawei Server intelligent Baseboard Management Controller iBMC Firmware</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3100-2026-000004-i-00_en" target="_blank">Huawei iTrustee</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            <div class="item-row" data-source="eucc" data-kind="new">
+              <a class="item-link" href="https://certification.enisa.europa.eu/certificates/eucc-3095-2026-000001-i-00_en" target="_blank">Distromel Waste Container Identification System</a>
+              <span class="item-meta"></span>
+            </div>
+            
+            
+            
           </div>
         </div>
       </div>
@@ -1484,7 +1555,7 @@
 </div><!-- /main-content -->
 <footer>
   <span>CC Pulse &middot; Auto-refreshes daily (01:00 EST) &middot; NIAP, CSfC, CC Portal, NATO NIAPCL, EUCC / ENISA</span>
-  <span>Last run: 2026-12-22 08:19 ET</span>
+  <span>Last run: 2026-12-23 07:58 ET</span>
 </footer>
 
 <script>
