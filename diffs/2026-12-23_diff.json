@@ -1,0 +1,598 @@
+{
+  "period_start": "2026-12-22T13:19:49.585664+00:00",
+  "period_end": "2026-12-23T12:58:19.955347+00:00",
+  "niap": {
+    "pps": {
+      "added": [],
+      "removed": [],
+      "sunset_changes": [],
+      "status_changes": [],
+      "revised": [],
+      "content_changes": []
+    },
+    "tds": {
+      "added": [],
+      "removed": []
+    },
+    "cisco_ndcpp": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "pcl_all": {
+      "added": [],
+      "removed": [],
+      "newly_archived": [
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-23T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2024-12-23T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11539,
+          "product_name": "Samsung Galaxy Devices on Android 14 - Fall",
+          "protection_profiles": [
+            {
+              "pp_id": 425,
+              "pp_name": "PP-Module for Bluetooth Version 1.0",
+              "pp_short_name": "MOD_BT_V1.0"
+            },
+            {
+              "pp_id": 439,
+              "pp_name": "Functional Package for TLS Version 1.1",
+              "pp_short_name": "PKG_TLS_V1.1"
+            },
+            {
+              "pp_id": 463,
+              "pp_name": "PP-Module for Wireless Local Area Network (WLAN) Client Version 1.0",
+              "pp_short_name": "MOD_WLANC_v1.0"
+            },
+            {
+              "pp_id": 467,
+              "pp_name": "PP-Module for VPN Client, Version 2.4",
+              "pp_short_name": "MOD_VPNC_V2.4"
+            },
+            {
+              "pp_id": 468,
+              "pp_name": "Protection Profile for Mobile Device Fundamentals Version 3.3",
+              "pp_short_name": "PP_MDF_V3.3"
+            },
+            {
+              "pp_id": 476,
+              "pp_name": "collaborative Protection Profile Module for Biometric enrolment and verification - for unlocking the device v1.1",
+              "pp_short_name": "MOD_CPP_BIO_V1.1"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Biometrics",
+            "Mobility",
+            "Virtual Private Network",
+            "Wireless LAN"
+          ],
+          "vendor_id_name": "Samsung Electronics Co., Ltd.",
+          "v_id": 11539,
+          "kicked_off_date": "2024-10-15T12:19:58.592000Z"
+        },
+        {
+          "active_maintenances": [],
+          "am_sort": "2026-12-23T00:00:00Z",
+          "assigned_lab_name": "Gossamer Security Solutions",
+          "certification_date": "2024-12-23T00:00:00Z",
+          "from_cc_portal": false,
+          "product_id": 11503,
+          "product_name": "L3Harris Common Data Loader Version 02.01",
+          "protection_profiles": [
+            {
+              "pp_id": 437,
+              "pp_name": "collaborative Protection Profile for Full Drive Encryption - Authorization Acquisition Version 2.0 + Errata 20190201",
+              "pp_short_name": "CPP_FDE_AA_V2.0E"
+            },
+            {
+              "pp_id": 438,
+              "pp_name": "collaborative Protection Profile for Full Drive Encryption - Encryption Engine Version 2.0 + Errata 20190201",
+              "pp_short_name": "CPP_FDE_EE_V2.0E"
+            }
+          ],
+          "status_sort": "Archived",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Encrypted Storage"
+          ],
+          "vendor_id_name": "L3Harris",
+          "v_id": 11503,
+          "kicked_off_date": "2024-09-30T15:47:47.272000Z"
+        }
+      ]
+    },
+    "in_evaluation": {
+      "added": [],
+      "removed": [],
+      "current_count": 30
+    },
+    "news": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "events": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "policies": {
+      "added": [],
+      "revised": [],
+      "archived": [],
+      "reactivated": [],
+      "removed": []
+    }
+  },
+  "cc_portal": {
+    "news": {
+      "added": []
+    },
+    "pps": {
+      "added": []
+    },
+    "products": {
+      "added": [
+        {
+          "id": "2026.1400",
+          "title": "FUJIFILM Business Innovation Corp.: FUJIFILM Apeos 5330 / 4830 models with Copy, Print, Fax, Scan and Overwrite Storage\r\nController ROM Ver. 21.50.9",
+          "name": "FUJIFILM Apeos 5330 / 4830 models with Copy, Print, Fax, Scan and Overwrite Storage\r\nController ROM Ver. 21.50.9",
+          "vendor": "FUJIFILM Business Innovation Corp.",
+          "scheme": "JP",
+          "category": "Multi-Function Devices",
+          "eal": "None",
+          "pps": [
+            "2017.0010"
+          ],
+          "certified": "2026-11-18",
+          "archive_date": "2031-11-18",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/c0880_erpt.pdf"
+        },
+        {
+          "id": "2026.1399",
+          "title": "Fortinet, Inc.: FortiGate with FortiOS 7.6",
+          "name": "FortiGate with FortiOS 7.6",
+          "vendor": "Fortinet, Inc.",
+          "scheme": "CA",
+          "category": "Network and Network-Related Devices and Systems",
+          "eal": "None",
+          "pps": [
+            "2023.0003",
+            "2020.0010",
+            "2023.0012",
+            "2023.0001"
+          ],
+          "certified": "2026-12-21",
+          "archive_date": "2031-12-21",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/693-LSS%20CR%20v1.0.pdf"
+        },
+        {
+          "id": "2026.1402",
+          "title": "FUJIFILM Business Innovation Corp.: Fuji Xerox ApeosPort C7070 / C6570 / C5570 / C4570 / C3570 / C2570 models with Copy, Print, Fax, Scan and Overwrite Storage\r\nController ROM Ver. 1.62.2, Fax ROM Ver. 2.2.1",
+          "name": "Fuji Xerox ApeosPort C7070 / C6570 / C5570 / C4570 / C3570 / C2570 models with Copy, Print, Fax, Scan and Overwrite Storage\r\nController ROM Ver. 1.62.2, Fax ROM Ver. 2.2.1",
+          "vendor": "FUJIFILM Business Innovation Corp.",
+          "scheme": "JP",
+          "category": "Multi-Function Devices",
+          "eal": "None",
+          "pps": [
+            "2017.0010"
+          ],
+          "certified": "2026-11-18",
+          "archive_date": "2031-11-18",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/c0881_erpt.pdf"
+        },
+        {
+          "id": "2026.1397",
+          "title": "HP Inc.: HP LaserJet Enterprise SFP (Color 5700 / X55745 / 6700 / 6701 / X65455 / X65465 / 4701 / X45135; 8501 / 5501 / 5502 / X50352 / X50452 / 6500 / 6501 / X60257 / X60357) - Firmware versions: Jetdirect Inside JOL25100061 System 2510081_067386 / 387 / 388 / 389 / 405 / 470 / 474; Jetdirect Inside JOL25100567 System 2510569_000062",
+          "name": "HP LaserJet Enterprise SFP (Color 5700 / X55745 / 6700 / 6701 / X65455 / X65465 / 4701 / X45135; 8501 / 5501 / 5502 / X50352 / X50452 / 6500 / 6501 / X60257 / X60357) - Firmware versions: Jetdirect Inside JOL25100061 System 2510081_067386 / 387 / 388 / 389 / 405 / 470 / 474; Jetdirect Inside JOL25100567 System 2510569_000062",
+          "vendor": "HP Inc.",
+          "scheme": "IT",
+          "category": "Multi-Function Devices",
+          "eal": "None",
+          "pps": [
+            "2026.0013"
+          ],
+          "certified": "2026-12-22",
+          "archive_date": "2031-12-22",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3114-2026-0017%20Certification%20Report.pdf"
+        },
+        {
+          "id": "2026.1398",
+          "title": "HP Inc.: HP LaserJet MFP (Color Enterprise Flow 8801, Color Enterprise 4801 / 8801 / X47635 / X77823 / X77830, Color Managed Flow E78625 / E78630 / E78635 / E87740 / E87750 / E87760 / E87770, Color Managed E78625 / E78630 / E78635 / E87740 / E87750 / E87760 / E87770, Enterprise Flow 5602 / 6600 / 8601 / X53052 / X62757, Enterprise 5601 / 5602 / 6600 / 8601 / X52952 / X53052 / X62757 / X72826 / X72831, Managed Flow E73130 / E73135 / E73140 / E82650 / E82660 / E82670, Managed E73025 / E73030 / E73130 / E73135 / E73140 / E82650 / E82660 / E82670) - Firmware versions: Jetdirect Inside JOL25100061 System 2510081_067370 / 372 / 384 / 396 / 399 / 423 / 467 / 478; Jetdirect Inside JOL25100567 System 2510569_000058 / 059 / 060",
+          "name": "HP LaserJet MFP (Color Enterprise Flow 8801, Color Enterprise 4801 / 8801 / X47635 / X77823 / X77830, Color Managed Flow E78625 / E78630 / E78635 / E87740 / E87750 / E87760 / E87770, Color Managed E78625 / E78630 / E78635 / E87740 / E87750 / E87760 / E87770, Enterprise Flow 5602 / 6600 / 8601 / X53052 / X62757, Enterprise 5601 / 5602 / 6600 / 8601 / X52952 / X53052 / X62757 / X72826 / X72831, Managed Flow E73130 / E73135 / E73140 / E82650 / E82660 / E82670, Managed E73025 / E73030 / E73130 / E73135 / E73140 / E82650 / E82660 / E82670) - Firmware versions: Jetdirect Inside JOL25100061 System 2510081_067370 / 372 / 384 / 396 / 399 / 423 / 467 / 478; Jetdirect Inside JOL25100567 System 2510569_000058 / 059 / 060",
+          "vendor": "HP Inc.",
+          "scheme": "IT",
+          "category": "Multi-Function Devices",
+          "eal": "None",
+          "pps": [
+            "2026.0013"
+          ],
+          "certified": "2026-12-22",
+          "archive_date": "2031-12-22",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3114-2026-0018%20Certification%20Report.pdf"
+        },
+        {
+          "id": "2026.1403",
+          "title": "Giesecke+Devrient ePayments GmbH: STARCOS 3.7 ID ePA C3, STARCOS 3.7 ID eAT C3, STARCOS 3.7 ID ePass C3",
+          "name": "STARCOS 3.7 ID ePA C3, STARCOS 3.7 ID eAT C3, STARCOS 3.7 ID ePass C3",
+          "vendor": "Giesecke+Devrient ePayments GmbH",
+          "scheme": "DE",
+          "category": "ICs, Smart Cards and Smart Card-Related Devices and Systems",
+          "eal": "EAL4+",
+          "pps": [
+            "2016.0006",
+            "2016.0011"
+          ],
+          "certified": "2026-11-20",
+          "archive_date": "2031-11-20",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3087-2026-0020%20Certification%20Report.pdf"
+        }
+      ]
+    }
+  },
+  "cctl_labs": {},
+  "csfc": {
+    "pages": {},
+    "selection_links": {},
+    "documents": {
+      "added": [],
+      "removed": [],
+      "updated": []
+    },
+    "feeds": {
+      "CISA Alerts": [
+        {
+          "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+          "link": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+          "summary": "<div class=\"OutlineElement Ltr SCXW1462417 BCX8\">\n<p>CISA has added two new vulnerabilities to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p>\n<ul>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-138442\" target=\"_blank\">CVE-2026-138442</a> ServiceNow AI Platform Unsafe Reflection Vulnerability</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2026-145459\" target=\"_blank\">CVE-2026-145459</a> Apple iOS and iPadOS SQL Injection Vulnerability</li>\n</ul>\n<p>These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW1462417 BCX8\">\n<p><a href=\"https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk\"><u>Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk</u></a> establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA\u2019s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW1462417 BCX8\">\n<p>While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>KEV Catalog vulnerabilities</u></a>. CISA will continue to add vulnerabilities to the catalog that meet the <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities\"><u>specified criteria</u></a>.</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW1462417 BCX8\">\n<p>Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA\u2019s <a href=\"https://cisasurvey.gov1.qualtrics.com/jfe/form/SV_1Zwu52kgK2OYf3w\" target=\"_blank\"><u>KEV Nomination Form</u></a>. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.</p>\n</div>",
+          "published": "Tue, 22 Dec 26 12:00:00 +0000",
+          "id": "/node/26002",
+          "_category": "CISA"
+        }
+      ]
+    }
+  },
+  "cc_crypto": {
+    "pages": {}
+  },
+  "nato": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "cisco_renamed": [],
+    "baseline_reset": false
+  },
+  "eucc": {
+    "pages": {
+      "certificates": {
+        "added": [
+          {
+            "name": "Huawei Server intelligent Baseboard Management Controller iBMC Firmware",
+            "text": "Huawei Server intelligent Baseboard Management Controller iBMC Firmware | 22 December 2026 | The Huawei Server iBMC Firmware is the firmware part of the Huawei Server iBMC providing multiple out-of-band server management functionalities.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3100-2026-000005-i-00_en",
+            "cert_date": "2026-12-22T12:00:00Z",
+            "description": "The Huawei Server iBMC Firmware is the firmware part of the Huawei Server iBMC providing multiple out-of-band server management functionalities."
+          },
+          {
+            "name": "Huawei iTrustee",
+            "text": "Huawei iTrustee | 22 December 2026 | Huawei iTrustee provides the TEE, where users' critical data or applications can be used and run in this environment without being stolen, abused, or tampered with.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3100-2026-000004-i-00_en",
+            "cert_date": "2026-12-22T12:00:00Z",
+            "description": "Huawei iTrustee provides the TEE, where users' critical data or applications can be used and run in this environment without being stolen, abused, or tampered with."
+          },
+          {
+            "name": "Distromel Waste Container Identification System",
+            "text": "Distromel Waste Container Identification System | 28 April 2026 | The Distromel Waste Container Identification System is a component of a Waste Bin Identification System (WBIS) that ensures the reliable identification of waste containers and the integrity of collection data. It comprises an RFID tag attached to eac.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3095-2026-000001-i-00_en",
+            "cert_date": "2026-04-28T12:00:00Z",
+            "description": "The Distromel Waste Container Identification System is a component of a Waste Bin Identification System (WBIS) that ensures the reliable identification of waste containers and the integrity of collection data. It comprises an RFID tag attached to eac."
+          }
+        ],
+        "removed": [
+          {
+            "name": "Waste container identification and data integrity solution",
+            "text": "Waste container identification and data integrity solution | 28 April 2026 | The Distromel Waste Container Identification System is a component of a Waste Bin Identification System (WBIS) that ensures the reliable identification of waste containers and the integrity of collection data. It comprises an RFID tag attached to eac.",
+            "href": "https://certification.enisa.europa.eu/certificates/eucc-3095-2026-000001-i-00_en",
+            "cert_date": "2026-04-28T12:00:00Z",
+            "description": "The Distromel Waste Container Identification System is a component of a Waste Bin Identification System (WBIS) that ensures the reliable identification of waste containers and the integrity of collection data. It comprises an RFID tag attached to eac."
+          }
+        ]
+      }
+    },
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "nd_itc": {
+    "nit_rfis": {
+      "added": [],
+      "status_changes": [],
+      "revised": [],
+      "newly_archived": []
+    },
+    "awl": {
+      "added": [],
+      "removed": [],
+      "version_changes": [],
+      "list_updates": []
+    },
+    "baseline_reset": false,
+    "collection_failure": false
+  },
+  "ietf_cnsa": {
+    "added": [],
+    "removed": [],
+    "updated": [],
+    "rfc9846_adoption": []
+  },
+  "ieee_pqc": {
+    "added": [],
+    "removed": [],
+    "updated": []
+  },
+  "source_health": {
+    "niap": {
+      "label": "NIAP",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "PCL products",
+          "observed": 1779,
+          "minimum": 50
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 272,
+          "minimum": 10
+        },
+        {
+          "name": "PQC PP file-version records",
+          "observed": 11,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "PQC PP full-content hashes",
+          "observed": 7,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-23T12:58:19.955347+00:00",
+      "subcollections": {
+        "news": {
+          "label": "News announcements",
+          "status": "healthy",
+          "observed": 360,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "events": {
+          "label": "Events",
+          "status": "healthy",
+          "observed": 0,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "policies": {
+          "label": "Policy letters",
+          "status": "healthy",
+          "observed": 40,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        }
+      }
+    },
+    "cc_portal": {
+      "label": "CC Portal",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "news items",
+          "observed": 179,
+          "minimum": 1
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 290,
+          "minimum": 100
+        },
+        {
+          "name": "certified products",
+          "observed": 1734,
+          "minimum": 500
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-23T12:58:19.955347+00:00"
+    },
+    "cctl_labs": {
+      "label": "CCTL Labs",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "lab feed items",
+          "observed": 19,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-23T12:58:19.955347+00:00"
+    },
+    "csfc": {
+      "label": "CSfC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "APL items",
+          "observed": 107,
+          "minimum": 5
+        },
+        {
+          "name": "announcements",
+          "observed": 8,
+          "minimum": 1
+        },
+        {
+          "name": "tracked capability packages",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "capability-package hashes",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-23T12:58:19.955347+00:00",
+      "feeds": {
+        "NSA News": {
+          "label": "NSA News",
+          "status": "healthy",
+          "observed": 20,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "NSA Press Releases": {
+          "label": "NSA Press Releases",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA News": {
+          "label": "CISA News",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA Alerts": {
+          "label": "CISA Alerts",
+          "status": "healthy",
+          "observed": 30,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        }
+      }
+    },
+    "cc_crypto": {
+      "label": "CC Crypto",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "publications",
+          "observed": 118,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-23T12:58:19.955347+00:00"
+    },
+    "nato": {
+      "label": "NATO NIAPCL",
+      "status": "healthy",
+      "mode": "manual",
+      "checks": [],
+      "captured_at": "2026-12-22",
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "detail": "manual baseline (43 Cisco product(s)); last manual capture 2026-12-22 (1 day(s) ago)",
+      "checked_at": "2026-12-23T12:58:19.955347+00:00"
+    },
+    "eucc": {
+      "label": "EUCC / ENISA",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "certificates",
+          "observed": 172,
+          "minimum": 100
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-23T12:58:19.955347+00:00"
+    },
+    "nd_itc": {
+      "label": "ND-iTC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "NIT RFIs",
+          "observed": 32,
+          "minimum": 5
+        },
+        {
+          "name": "Allowed-With entries",
+          "observed": 28,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-23T12:58:19.955347+00:00"
+    },
+    "ietf_cnsa": {
+      "label": "IETF CNSA 2.0",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "CNSA profile/RFC records",
+          "observed": 5,
+          "minimum": 5
+        },
+        {
+          "name": "CNSA full-text hashes",
+          "observed": 5,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-23T12:58:19.955347+00:00"
+    },
+    "ieee_pqc": {
+      "label": "IEEE 802.11bt",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "P802.11bt project records",
+          "observed": 1,
+          "minimum": 1
+        },
+        {
+          "name": "P802.11bt timeline hashes",
+          "observed": 1,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-23T12:58:19.955347+00:00"
+    }
+  },
+  "alerts": []
+}
