@@ -255,16 +255,33 @@ class TestSourceHealth:
         assert health["status"] == "stale"
         assert health["consecutive_failures"] == 1
         assert "2026-06-01 (31 day(s) ago)" in health["detail"]
+        assert "older than 14 days" in health["detail"]
+        assert "capture age unknown" not in health["detail"]
 
-    def test_manual_domain_without_capture_date_is_stale(self):
+    @pytest.mark.parametrize("capture, reason", [
+        (None, "no manual capture date recorded"),
+        ("2026-02-30", "invalid manual capture date"),
+        ("2026-07-03", "manual capture date is in the future"),
+    ])
+    def test_manual_domain_with_unusable_capture_date_is_stale(self, capture, reason):
         current = _healthy_snapshot()
-        current["nato"].pop("captured_at")
+        if capture is None:
+            current["nato"].pop("captured_at")
+        else:
+            current["nato"]["captured_at"] = capture
+        baseline = copy.deepcopy(current["nato"])
 
         main._apply_source_health(current)
 
         health = current["source_health"]["nato"]
         assert health["status"] == "stale"
-        assert "no manual capture date recorded" in health["detail"]
+        assert health["using_last_known_good"] and health["capture_overdue"]
+        assert current["nato"] == baseline
+        assert reason in health["detail"]
+        assert "capture age unknown" in health["detail"]
+        assert "older than" not in health["detail"]
+        assert "day(s) ago" not in health["detail"]
+        assert "NATO Cisco Baseline Update" in health["detail"]
 
     def test_manual_domain_carries_prior_baseline_forward(self):
         """The stored NATO baseline (updated via issue intake) survives the

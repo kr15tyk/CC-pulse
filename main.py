@@ -584,9 +584,8 @@ def _apply_source_health(
         if domain in config.MANUAL_DOMAINS:
             # Manual-only domain (e.g. NATO NIAPCL): never collected
             # automatically, so fetch-based health checks don't apply.
-            # Carry the stored baseline forward from the prior snapshot
-            # (the GitHub issue intake updates it out-of-band) and report
-            # healthy so the daily status email doesn't flag it degraded.
+            # GitHub issue intake updates the stored baseline between runs.
+            # Retain it even when its freshness cannot be verified.
             prior_data = prior_snapshot.get(domain)
             if prior_data:
                 new_snapshot[domain] = copy.deepcopy(prior_data)
@@ -611,10 +610,16 @@ def _apply_source_health(
                 previous.get("consecutive_failures", 0)
                 if previous.get("status") in ("stale", "failed") else 0
             )
-            capture_note = (
-                f"last manual capture {captured_at} ({age_days} day(s) ago)"
-                if age_days is not None else "no manual capture date recorded"
-            )
+            if age_days is None:
+                capture_note = "invalid manual capture date" if captured_at else "no manual capture date recorded"
+            elif age_days < 0:
+                capture_note = "manual capture date is in the future"
+            else:
+                capture_note = f"last manual capture {captured_at} ({age_days} day(s) ago)"
+            if not fresh:
+                reason = (f"older than {max_age} days" if age_days is not None and age_days > max_age
+                          else "capture age unknown")
+                capture_note += f"; {reason}, submit a new capture via the NATO Cisco Baseline Update issue form"
             source_health[domain] = {
                 "label": DOMAIN_LABELS[domain],
                 "status": "healthy" if fresh else "stale",
@@ -624,12 +629,7 @@ def _apply_source_health(
                 "capture_overdue": age_days is None or age_days > 7 or age_days < 0,
                 "consecutive_failures": 0 if fresh else previous_failures + 1,
                 "using_last_known_good": not fresh,
-                "detail": (
-                    f"manual baseline ({baseline_count} Cisco product(s)); {capture_note}"
-                    + ("" if fresh else
-                       f"; older than {max_age} days, submit a new capture via the "
-                       "NATO Cisco Baseline Update issue form")
-                ),
+                "detail": f"manual baseline ({baseline_count} Cisco product(s)); {capture_note}",
                 "checked_at": checked_at,
             }
             continue
