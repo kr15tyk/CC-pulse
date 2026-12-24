@@ -108,11 +108,27 @@ def get_html(url, timeout=30):
         log.warning("get_html returning None for %s", url)
     return result
 
-def get_rss(url):
+def get_rss(url, require_items=False):
+    """Fetch an RSS feed; return [] on permanent failure.
+
+    The request has a timeout and raises on HTTP errors, which feedparser
+    does not do when it fetches a URL itself. With require_items, a response
+    that parses to no entries (an empty body, or a web page served in place
+    of the feed) is also retried and logged. feedparser's own User-Agent is
+    kept, since these hosts already accept it.
+    """
     def _parse(u, **kw):
-        feed = feedparser.parse(u)
+        r = requests.get(u, timeout=30, headers={"User-Agent": feedparser.USER_AGENT})
+        r.raise_for_status()
+        feed = feedparser.parse(r.content)
         if feed.get("bozo") and not feed.entries:
             raise ValueError(f"feedparser bozo error: {feed.get('bozo_exception')}")
+        if require_items and not feed.entries:
+            raise ValueError(
+                f"no feed entries (HTTP {r.status_code}, "
+                f"{r.headers.get('Content-Type', 'no content type')}, "
+                f"{len(r.content)} bytes)"
+            )
         return [
             {
                 "title":     e.get("title", ""),
@@ -130,8 +146,7 @@ def get_rss(url):
 def _fetch_rss_items(url: str) -> list | None:
     """Fetch an RSS feed through the project HTTP session.
 
-    Unlike get_rss(), this uses SESSION (shared headers, a request timeout)
-    instead of letting feedparser fetch the URL itself, and returns None on
+    Unlike get_rss(), this uses SESSION (shared headers) and returns None on
     failure so callers can tell a failed fetch from an empty feed.
     """
     def _do(u, **kw):
@@ -918,7 +933,7 @@ def collect_cctl_labs():
     for lab in rss_labs:
         name = lab["name"]
         log.debug("  [RSS] %s...", name)
-        items = get_rss(lab["rss"])
+        items = get_rss(lab["rss"], require_items=True)
         results[name] = items or []
         log.debug("    -> %d items", len(results[name]))
 

@@ -32,7 +32,7 @@ Every detected ND-iTC change alerts unconditionally at tier 1, under two sources
 ## Internal operational outputs
 
 - Workflow logs record every source-health failure.
-- Daily status email reports degraded sources from the first failure.
+- Daily status email reports degraded sources from the first failure, and lists every change recorded in the run whether or not it triggered an alert.
 - Dedicated operational email escalates a persistent failure on run three and every seventh failed run afterward.
 
 Operational health warnings are intentionally excluded from the public dashboard and Webex.

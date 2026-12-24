@@ -1518,6 +1518,62 @@ def send_source_health_email(source_health: dict[str, dict]) -> None:
     _send_email(subject, html)
 
 
+_STATUS_DOMAINS = {
+    "niap": "NIAP", "cc_portal": "CC Portal", "cctl_labs": "CCTL Labs",
+    "csfc": "CSfC", "cc_crypto": "CC Crypto", "nato": "NATO NIAPCL",
+    "eucc": "EUCC", "nd_itc": "ND iTC", "ietf_cnsa": "IETF CNSA",
+    "ieee_pqc": "IEEE PQC",
+}
+_STATUS_SECTIONS = {
+    "pps": "PPs", "tds": "TDs", "pcl_all": "PCL", "in_evaluation": "in evaluation",
+    "apl": "Components List", "nit_rfis": "NIT RFIs", "awl": "Allowed-With List",
+    "cisco_added": "Cisco listings added", "cisco_removed": "Cisco listings removed",
+    "cisco_renamed": "Cisco listings renamed",
+}
+# Sections that repeat records already counted in another section.
+_STATUS_DUPLICATES = {
+    ("niap", "cisco_ndcpp"), ("nato", "pages"),
+    ("eucc", "cisco_added"), ("eucc", "cisco_removed"),
+}
+
+
+def _recorded_changes(diff: dict) -> list[tuple[str, int]]:
+    """Return (description, count) for every change in the diff, alerted or not."""
+    recorded = []
+
+    def add(label: str, section) -> None:
+        if isinstance(section, list):
+            if section:
+                recorded.append((f"{label}: {len(section)}", len(section)))
+        elif isinstance(section, dict):
+            kinds = {k: len(v) for k, v in section.items() if isinstance(v, list) and v}
+            if kinds:
+                detail = ", ".join(f"{n} {k.replace('_', ' ')}" for k, n in kinds.items())
+                recorded.append((f"{label}: {detail}", sum(kinds.values())))
+
+    for domain, name in _STATUS_DOMAINS.items():
+        data = diff.get(domain) or {}
+        if data.get("baseline_reset"):
+            continue  # re-detections, not changes
+        for key, section in data.items():
+            if (domain, key) in _STATUS_DUPLICATES:
+                continue
+            if key == "feeds" and isinstance(section, dict):
+                for feed, items in section.items():
+                    add(feed, {"new": items})
+            elif key == "pages" and isinstance(section, dict):
+                for sub, value in section.items():
+                    add(f"{name} {_STATUS_SECTIONS.get(sub, sub.replace('_', ' '))}", value)
+            elif key == "selection_links" and isinstance(section, dict):
+                changed = sum(1 for v in section.values()
+                              if isinstance(v, dict) and v.get("changed"))
+                if changed:
+                    recorded.append((f"{name} selection links: {changed} changed", changed))
+            else:
+                add(f"{name} {_STATUS_SECTIONS.get(key, key.replace('_', ' '))}", section)
+    return recorded
+
+
 def send_daily_status_email(diff: dict, run_date: str = "") -> None:
     """Send a brief daily status email summarising what CC Pulse found today.
 
@@ -1564,6 +1620,14 @@ def send_daily_status_email(diff: dict, run_date: str = "") -> None:
                     "label": f"{health.get('label', source)} feed: {name}",
                 }
 
+    recorded = _recorded_changes(diff)
+    recorded_total = sum(count for _, count in recorded)
+    recorded_html = (
+        "<p style='margin:0 0 12px;color:#94a3b8;font-size:14px;'>"
+        "Changes recorded in this run:<br><br>"
+        + "<br>".join("&bull; " + _esc(text) for text, _ in recorded) + "</p>"
+    ) if recorded else ""
+
     if unhealthy_sources:
         status_icon = "⚠️"
         status_label = f"{len(unhealthy_sources)} source(s) degraded"
@@ -1581,6 +1645,11 @@ def send_daily_status_email(diff: dict, run_date: str = "") -> None:
             + "<br>".join("&bull; " + line for line in health_lines)
             + "</p>"
         )
+    elif total_changes == 0 and recorded_total:
+        status_icon  = "✅"
+        status_label = f"{recorded_total} change(s) recorded, no alerts"
+        status_color = "#16A34A"
+        body_detail  = ""
     elif total_changes == 0:
         status_icon  = "✅"
         status_label = "No changes detected"
@@ -1623,6 +1692,7 @@ def send_daily_status_email(diff: dict, run_date: str = "") -> None:
         <p style="margin:0 0 8px;font-size:26px;">{status_icon}</p>
         <p style="margin:0 0 16px;font-size:20px;font-weight:600;color:{status_color};">{status_label}</p>
         {body_detail}
+        {recorded_html}
         <p style="margin:0;color:#64748b;font-size:12px;">Run completed at {ts_plain}</p>
       </td></tr>
       <tr><td style="background:#12102e;padding:16px 32px;border-top:1px solid #2d2b50;">
