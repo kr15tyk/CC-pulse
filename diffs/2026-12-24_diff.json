@@ -1,0 +1,463 @@
+{
+  "period_start": "2026-12-23T12:58:19.955347+00:00",
+  "period_end": "2026-12-24T13:04:17.294420+00:00",
+  "niap": {
+    "pps": {
+      "added": [],
+      "removed": [],
+      "sunset_changes": [],
+      "status_changes": [],
+      "revised": [],
+      "content_changes": []
+    },
+    "tds": {
+      "added": [],
+      "removed": []
+    },
+    "cisco_ndcpp": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "pcl_all": {
+      "added": [],
+      "removed": [],
+      "newly_archived": []
+    },
+    "in_evaluation": {
+      "added": [
+        {
+          "active_maintenances": [],
+          "am_sort": null,
+          "assigned_lab_name": "Lightship Security USA, Inc.",
+          "certification_date": null,
+          "from_cc_portal": false,
+          "product_id": 11718,
+          "product_name": "Fortinet FortiManager 7.6",
+          "protection_profiles": [
+            {
+              "pp_id": 459,
+              "pp_name": "Functional Package for SSH Version 1.0",
+              "pp_short_name": "PKG_SSH_V1.0"
+            },
+            {
+              "pp_id": 482,
+              "pp_name": "collaborative Protection Profile for Network Devices Version 3.0e",
+              "pp_short_name": "CPP_ND_V3.0E"
+            }
+          ],
+          "status_sort": "In Progress",
+          "submitting_country_id_code": "US",
+          "submitting_country_id_name": "United States",
+          "sunset_date": null,
+          "tech_types": [
+            "Network Device"
+          ],
+          "vendor_id_name": "Fortinet, Inc.",
+          "v_id": 11718,
+          "kicked_off_date": "2026-12-23T20:36:07.134000Z"
+        }
+      ],
+      "removed": [],
+      "current_count": 31
+    },
+    "news": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "events": {
+      "added": [],
+      "revised": [],
+      "deactivated": [],
+      "reactivated": [],
+      "removed": []
+    },
+    "policies": {
+      "added": [],
+      "revised": [],
+      "archived": [],
+      "reactivated": [],
+      "removed": []
+    }
+  },
+  "cc_portal": {
+    "news": {
+      "added": []
+    },
+    "pps": {
+      "added": []
+    },
+    "products": {
+      "added": [
+        {
+          "id": "2026.1404",
+          "title": "THALES DIS FRANCE SA: AQUARIUS_BA_09 & CA_09 , Ref. AQUARIUS_TOE_v3, Hardware Revision B & C (EUCC-3090-2026-112)",
+          "name": "AQUARIUS_BA_09 & CA_09 , Ref. AQUARIUS_TOE_v3, Hardware Revision B & C (EUCC-3090-2026-112)",
+          "vendor": "THALES DIS FRANCE SA",
+          "scheme": "FR",
+          "category": "ICs, Smart Cards and Smart Card-Related Devices and Systems",
+          "eal": "EAL5+",
+          "pps": [
+            "2014.0004"
+          ],
+          "certified": "2026-12-23",
+          "archive_date": "2031-12-23",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/EUCC-3090-2026-112-rapport.pdf"
+        },
+        {
+          "id": "2026.1406",
+          "title": "Belkin International, Inc.: Belkin F1DN-FLTR-HID-4 Firmware Version 40404-0E7",
+          "name": "Belkin F1DN-FLTR-HID-4 Firmware Version 40404-0E7",
+          "vendor": "Belkin International, Inc.",
+          "scheme": "CA",
+          "category": "Other Devices and Systems",
+          "eal": "None",
+          "pps": [
+            "2019.0022",
+            "2019.0024"
+          ],
+          "certified": "2026-12-18",
+          "archive_date": "2031-12-18",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/712-EWA%20CRv1.0.pdf"
+        },
+        {
+          "id": "2026.1405",
+          "title": "Belkin International, Inc.: Belkin F1DN002MOD-KM-4 and F1DN004MOD-KM-4 Firmware Version 40404-0E7",
+          "name": "Belkin F1DN002MOD-KM-4 and F1DN004MOD-KM-4 Firmware Version 40404-0E7",
+          "vendor": "Belkin International, Inc.",
+          "scheme": "CA",
+          "category": "Other Devices and Systems",
+          "eal": "None",
+          "pps": [
+            "2019.0022",
+            "2019.0024"
+          ],
+          "certified": "2026-12-18",
+          "archive_date": "2031-12-18",
+          "link": "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/epfiles/711-EWA%20CRv1.0.pdf"
+        }
+      ]
+    }
+  },
+  "cctl_labs": {},
+  "csfc": {
+    "pages": {},
+    "selection_links": {},
+    "documents": {
+      "added": [],
+      "removed": [],
+      "updated": []
+    },
+    "feeds": {
+      "CISA Alerts": [
+        {
+          "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+          "link": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+          "summary": "<div class=\"OutlineElement Ltr SCXW227576086 BCX8\">\n<p>CISA has added four new vulnerabilities to its <a class=\"Hyperlink SCXW227576086 BCX8\" href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\" rel=\"noreferrer noopener\" target=\"_blank\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.&nbsp;</p>\n</div>\n<div class=\"SCXW227576086 BCX8\">\n<div class=\"ListContainerWrapper SCXW227576086 BCX8\">\n<ul type=\"disc\">\n<li><a class=\"Hyperlink SCXW227576086 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-125615\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-125615</u></a> Six Apart Movable Type OS Command Injection Vulnerability&nbsp;</li>\n</ul>\n</div>\n<div class=\"ListContainerWrapper SCXW227576086 BCX8\">\n<ul type=\"disc\">\n<li><a class=\"Hyperlink SCXW227576086 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-144980\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-144980</u></a> Six Apart Movable Type Observable Discrepancy Vulnerability&nbsp;</li>\n</ul>\n</div>\n<div class=\"ListContainerWrapper SCXW227576086 BCX8\">\n<ul type=\"disc\">\n<li><a class=\"Hyperlink SCXW227576086 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-156441\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-156441</u></a> Quantum CatDV Server Missing Authentication for Critical Function Vulnerability&nbsp;</li>\n</ul>\n</div>\n<div class=\"ListContainerWrapper SCXW227576086 BCX8\">\n<ul type=\"disc\">\n<li><a class=\"Hyperlink SCXW227576086 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-156442\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-156442</u></a> Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability&nbsp;</li>\n</ul>\n<p>These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.&nbsp;</p>\n<p><a class=\"Hyperlink SCXW227576086 BCX8\" href=\"https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk\" rel=\"noreferrer noopener\" target=\"_blank\"><u>Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk</u></a> establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA\u2019s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.&nbsp;</p>\n<p>While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of <a class=\"Hyperlink SCXW227576086 BCX8\" href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\" rel=\"noreferrer noopener\" target=\"_blank\"><u>KEV Catalog vulnerabilities</u></a>. CISA will continue to add vulnerabilities to the catalog that meet the <a class=\"Hyperlink SCXW227576086 BCX8\" href=\"https://www.cisa.gov/known-exploited-vulnerabilities\" rel=\"noreferrer noopener\" target=\"_blank\"><u>specified criteria</u></a>.&nbsp;</p>\n</div>\n<div class=\"OutlineElement Ltr SCXW227576086 BCX8\">\n<p>Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA\u2019s <a class=\"Hyperlink SCXW227576086 BCX8\" href=\"https://cisasurvey.gov1.qualtrics.com/jfe/form/SV_1Zwu52kgK2OYf3w\" rel=\"noreferrer noopener\" target=\"_blank\"><u>KEV Nomination Form</u></a>. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.&nbsp;</p>\n</div>\n</div>",
+          "published": "Wed, 23 Dec 26 12:00:00 +0000",
+          "id": "/node/26007",
+          "_category": "CISA"
+        }
+      ]
+    }
+  },
+  "cc_crypto": {
+    "pages": {}
+  },
+  "nato": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "cisco_renamed": [],
+    "baseline_reset": false
+  },
+  "eucc": {
+    "pages": {},
+    "cisco_added": [],
+    "cisco_removed": [],
+    "baseline_reset": false
+  },
+  "nd_itc": {
+    "nit_rfis": {
+      "added": [],
+      "status_changes": [],
+      "revised": [],
+      "newly_archived": []
+    },
+    "awl": {
+      "added": [],
+      "removed": [],
+      "version_changes": [],
+      "list_updates": []
+    },
+    "baseline_reset": false,
+    "collection_failure": false
+  },
+  "ietf_cnsa": {
+    "added": [],
+    "removed": [],
+    "updated": [],
+    "rfc9846_adoption": []
+  },
+  "ieee_pqc": {
+    "added": [],
+    "removed": [],
+    "updated": []
+  },
+  "source_health": {
+    "niap": {
+      "label": "NIAP",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "PCL products",
+          "observed": 1780,
+          "minimum": 50
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 272,
+          "minimum": 10
+        },
+        {
+          "name": "PQC PP file-version records",
+          "observed": 11,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "PQC PP full-content hashes",
+          "observed": 7,
+          "minimum": 1,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-24T13:04:17.294420+00:00",
+      "subcollections": {
+        "news": {
+          "label": "News announcements",
+          "status": "healthy",
+          "observed": 360,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "events": {
+          "label": "Events",
+          "status": "healthy",
+          "observed": 0,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "policies": {
+          "label": "Policy letters",
+          "status": "healthy",
+          "observed": 40,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        }
+      }
+    },
+    "cc_portal": {
+      "label": "CC Portal",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "news items",
+          "observed": 179,
+          "minimum": 1
+        },
+        {
+          "name": "Protection Profiles",
+          "observed": 290,
+          "minimum": 100
+        },
+        {
+          "name": "certified products",
+          "observed": 1727,
+          "minimum": 500
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-24T13:04:17.294420+00:00"
+    },
+    "cctl_labs": {
+      "label": "CCTL Labs",
+      "status": "stale",
+      "checks": [
+        {
+          "name": "lab feed items",
+          "observed": 9,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 1,
+      "using_last_known_good": true,
+      "checked_at": "2026-12-24T13:04:17.294420+00:00",
+      "detail": "collection collapse (retained last-known-good): Lightship Security 0/10"
+    },
+    "csfc": {
+      "label": "CSfC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "APL items",
+          "observed": 107,
+          "minimum": 5
+        },
+        {
+          "name": "announcements",
+          "observed": 8,
+          "minimum": 1
+        },
+        {
+          "name": "tracked capability packages",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        },
+        {
+          "name": "capability-package hashes",
+          "observed": 5,
+          "minimum": 5,
+          "required_for_diff_baseline": false
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-24T13:04:17.294420+00:00",
+      "feeds": {
+        "NSA News": {
+          "label": "NSA News",
+          "status": "healthy",
+          "observed": 20,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "NSA Press Releases": {
+          "label": "NSA Press Releases",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA News": {
+          "label": "CISA News",
+          "status": "healthy",
+          "observed": 10,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        },
+        "CISA Alerts": {
+          "label": "CISA Alerts",
+          "status": "healthy",
+          "observed": 30,
+          "consecutive_failures": 0,
+          "using_last_known_good": false
+        }
+      }
+    },
+    "cc_crypto": {
+      "label": "CC Crypto",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "publications",
+          "observed": 118,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-24T13:04:17.294420+00:00"
+    },
+    "nato": {
+      "label": "NATO NIAPCL",
+      "status": "healthy",
+      "mode": "manual",
+      "checks": [],
+      "captured_at": "2026-12-22",
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "detail": "manual baseline (43 Cisco product(s)); last manual capture 2026-12-22 (2 day(s) ago)",
+      "checked_at": "2026-12-24T13:04:17.294420+00:00"
+    },
+    "eucc": {
+      "label": "EUCC / ENISA",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "certificates",
+          "observed": 172,
+          "minimum": 100
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-24T13:04:17.294420+00:00"
+    },
+    "nd_itc": {
+      "label": "ND-iTC",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "NIT RFIs",
+          "observed": 32,
+          "minimum": 5
+        },
+        {
+          "name": "Allowed-With entries",
+          "observed": 28,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-24T13:04:17.294420+00:00"
+    },
+    "ietf_cnsa": {
+      "label": "IETF CNSA 2.0",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "CNSA profile/RFC records",
+          "observed": 5,
+          "minimum": 5
+        },
+        {
+          "name": "CNSA full-text hashes",
+          "observed": 5,
+          "minimum": 5
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-24T13:04:17.294420+00:00"
+    },
+    "ieee_pqc": {
+      "label": "IEEE 802.11bt",
+      "status": "healthy",
+      "checks": [
+        {
+          "name": "P802.11bt project records",
+          "observed": 1,
+          "minimum": 1
+        },
+        {
+          "name": "P802.11bt timeline hashes",
+          "observed": 1,
+          "minimum": 1
+        }
+      ],
+      "consecutive_failures": 0,
+      "using_last_known_good": false,
+      "checked_at": "2026-12-24T13:04:17.294420+00:00"
+    }
+  },
+  "alerts": []
+}
