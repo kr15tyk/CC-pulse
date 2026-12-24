@@ -342,6 +342,8 @@ _PUBLIC_FIELDS = (
 
 
 def _explorer_data(view: dict, safe_url) -> dict:
+    from competitor_data import public_catalog
+
     def public_rows(rows):
         for row in rows:
             item = {key: row[key] for key in _PUBLIC_FIELDS if row.get(key) not in (None, "")}
@@ -365,6 +367,7 @@ def _explorer_data(view: dict, safe_url) -> dict:
             data["nato_age"] += " · Stale" if days > 14 else " · Overdue"
     data["gaps"] = view.get("gaps", [])
     data["freshness"] = view.get("freshness", {})
+    data["catalog"] = public_catalog(view.get("catalog"), safe_url)
     for key in ("events", "today", "inventory", "milestones"):
         data[key] = list(public_rows(view.get(key, [])))
     return data
@@ -387,16 +390,19 @@ _GROUPS = (
 )
 
 
+def _source_group(source):
+    name = source.lower()
+    return next((key for key, _, _, names in _GROUPS if name.startswith(names)), "other")
+
+
 def _daily_groups(events):
     groups = {
         key: {"id": key, "label": label, "tab": tab, "rows": []}
         for key, label, tab, _ in _GROUPS
     }
     for event in events:
-        source = event["source"].lower()
-        key = next((key for key, _, _, names in _GROUPS if source.startswith(names)), None)
-        if key is None:
-            key = "other"
+        key = _source_group(event["source"])
+        if key == "other":
             groups.setdefault(key, {"id": key, "label": "Other sources", "tab": "intl", "rows": []})
         groups[key]["rows"].append(event)
     for group in groups.values():
@@ -594,7 +600,11 @@ DASHBOARD_TEMPLATE = """
 .tl-filter-btn{background:none;border:1px solid var(--border);color:var(--text-light);font-size:.72rem;padding:3px 10px;border-radius:12px;cursor:pointer;transition:all .15s}
 .tl-filter-btn:hover,.tl-filter-btn.active{border-color:var(--primary);color:var(--primary);background:rgba(4,159,217,.07)}
 .tl-empty{color:var(--muted);font-size:.82rem;padding:.5rem 0;font-style:italic}
-{% if explorer %}{% include "explorer.css" %}{% endif %}
+{% if explorer %}
+{% include "explorer.css" %}
+{% include "panels.css" %}
+{% include "competitors.css" %}
+{% endif %}
 </style>
 </head>
 <body>
@@ -1535,7 +1545,13 @@ document.addEventListener('keydown', function(e) {
   closeHamMenu();
 });
 {% if explorer %}
+(() => {
+  "use strict";
 {% include "explorer.js" %}
+{% include "competitors.js" %}
+  initSeen();
+  route();
+})();
 {% else %}
 function initEnhancements() {
   // Dark mode restore
@@ -2061,6 +2077,23 @@ def render_dashboard(diff: dict, output_dir: str = "docs") -> None:
 
     env.filters["safe_url"] = _safe_url
     explorer = _explorer_data(view, _safe_url) if view is not None else None
+    if explorer:
+        # Use the same source grouping for Today, Activity, and milestones.
+        # Relevance tags also describe cross-listings and serve the RSS feeds.
+        areas = {key: area for key, _, area, _ in _GROUPS}
+        sources = {r.get("source", "") for field in ("events", "milestones")
+                   for r in explorer[field]}
+        explorer["areas"] = {s: areas.get(_source_group(s), "intl") for s in sorted(sources)}
+        # Expose only a status for each public source, never collection diagnostics.
+        health = diff.get("source_health") or {}
+        states = {v.get("label", k): v.get("status") for k, v in health.items()
+                  if isinstance(v, dict)} if isinstance(health, dict) else {}
+        explorer["health"] = {
+            name: ("Manual" if name.startswith("NATO") else "Unavailable" if not date
+                   else "Retained" if states.get(name) not in (None, "healthy") or date < explorer["as_of"]
+                   else "Current")
+            for name, date in explorer["freshness"].items()
+        }
     tmpl = env.from_string(DASHBOARD_TEMPLATE)
     html = tmpl.render(
         diff            = diff,

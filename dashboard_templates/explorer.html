@@ -1,31 +1,7 @@
 <script type="application/json" id="pulse-data">{{ client_data | tojson }}</script>
 <main id="pulse" class="main-content">
-  <div class="heading">
-    <div>
-      <h1>Latest changes <span>{{ explorer.as_of }}</span></h1>
-      <p>{{ explorer.today | length }} change{{ "" if explorer.today | length == 1 else "s" }} · {{ alert_total }} priority alert{{ "" if alert_total == 1 else "s" }}
-        · <button class="link-btn" onclick="showSourcesModal()">Source dates</button></p>
-    </div>
-    <details class="help">
-      <summary>Keyboard shortcuts</summary>
-      <p>1–9 switch tabs. E expands cards, C collapses them and F toggles empty cards. Press / to search. Esc closes menus.</p>
-    </details>
-  </div>
-  <div class="trend-bar" aria-label="Changes by source">
-    {% for group in groups %}
-    <a class="stat {{ 'has-data' if group.rows else 'no-data' }}" href="#sec-{{ group.id }}">
-      <span class="stat-num {{ 'active-num' if group.rows }}">{{ group.rows | length }}</span>
-      <span class="stat-lbl">{{ group.label }}</span>
-    </a>
-    {% endfor %}
-    <a class="stat {{ 'has-alert' if alert_total else 'no-data' }}" href="#sec-alerts">
-      <span class="stat-num {{ 'alert-num' if alert_total }}">{{ alert_total }}</span>
-      <span class="stat-lbl">Alerts</span>
-    </a>
-  </div>
-
   <nav class="tab-nav" id="region-tabs" aria-label="Dashboard views">
-    {% for key, label in [('today','All changes'), ('us','US'), ('intl','International'), ('eu','EU'), ('history','History'), ('watchlist','Cisco Watchlist'), ('nato','NATO'), ('milestones','Milestones'), ('trends','Trends')] %}
+    {% for key, label in [('today','Today'), ('watchlist','Cisco Watchlist'), ('competitors','Competitors'), ('history','Activity')] %}
     <a class="tab-btn {{ 'active' if loop.first }}" data-tab="{{ key }}" href="?tab={{ key }}">{{ label }}</a>
     {% endfor %}
   </nav>
@@ -34,13 +10,93 @@
   <p class="notice"><a href="?tab=nato">NATO manual capture</a> · {{ explorer.nato_date }} · {{ explorer.nato_age }} as of {{ explorer.as_of }}</p>
   {% endif %}
   <section id="latest" aria-label="Latest collection">
-    <div class="actions">
-      <button id="expand">Expand all</button>
-      <button id="collapse">Collapse all</button>
-      <button id="hide-empty" aria-pressed="false">Hide empty</button>
-      <a class="end" href="?tab=history&amp;period=7">Review the last 7 days →</a>
+    <div class="heading">
+      <div>
+        <h1>Today <span>{{ explorer.as_of }}</span></h1>
+        <p>{{ explorer.today | length }} change{{ "" if explorer.today | length == 1 else "s" }} · {{ alert_total }} priority alert{{ "" if alert_total == 1 else "s" }} · <span id="cisco-total"></span>
+          <button class="link-btn" onclick="showSourcesModal()">Source dates</button></p>
+      </div>
+      <div class="tools">
+        <a href="?tab=history&amp;period=7">Review the last 7 days →</a>
+        <details class="help">
+          <summary>Keyboard shortcuts</summary>
+          <p>1–4 switch tabs. E expands source cards, C collapses them and F toggles quiet sources. Press / to search. Esc closes menus.</p>
+        </details>
+      </div>
     </div>
-    <p class="note" id="daily-empty" hidden>No changes recorded in this view. Show empty sources or open History for previous dates.</p>
+    {% if explorer.health %}
+    {% set issues = explorer.health.values() | reject('in', ['Current', 'Manual']) | list %}
+    <details id="health" class="pc-box pc-slim {{ 'pc-flag' if issues }}">
+      <summary>
+        <strong>{{ 'Partial coverage' if issues else 'Source health' }}</strong>
+        {% for name, state in explorer.health.items() if state not in ['Current','Manual'] %}
+        · {{ name }} {{ state | lower }}{% if explorer.freshness[name] %} {{ explorer.freshness[name] }} data{% endif %}
+        {% endfor %}
+        · {{ explorer.health.values() | select('equalto', 'Current') | list | length }} current
+        · NATO manual capture {{ explorer.nato_date or 'unavailable' }}
+      </summary>
+      <div class="pc-health">
+        {% for name, state in explorer.health.items() %}
+        <div class="pc-flex pc-apart"><strong>{{ name }}</strong><span>{{ state }} · {{ explorer.freshness[name] or 'No confirmed date' }}</span></div>
+        {% endfor %}
+      </div>
+    </details>
+    {% endif %}
+    <div class="trend-bar" aria-label="Changes by source">
+      <a class="stat has-data" data-source="all" href="?tab=today"><span class="stat-num active-num">{{ explorer.today | length }}</span><span class="stat-lbl">All sources</span></a>
+      {% for group in groups | sort(attribute='count', reverse=true) %}
+      <a class="stat {{ 'has-data' if group.rows else 'no-data' }}" data-source="{{ group.id }}" href="?tab=today&amp;group={{ group.id }}">
+        <span class="stat-num {{ 'active-num' if group.rows }}">{{ group.rows | length }}</span>
+        <span class="stat-lbl">{{ group.label }}</span>
+      </a>
+      {% endfor %}
+      {% if alert_total %}
+      <a class="stat has-alert" href="#sec-alerts"><span class="stat-num alert-num">{{ alert_total }}</span><span class="stat-lbl">Priority alerts</span></a>
+      {% endif %}
+    </div>
+    <div class="actions">
+      <button id="hide-empty" class="link-btn" aria-pressed="false">Hide quiet sources</button>
+      <p class="end" id="daily-kinds"></p>
+    </div>
+    <div class="pc-panels" id="daily-highlights" hidden>
+      <section class="pc-box">
+        <h3>Cisco Watchlist</h3>
+        <strong id="cisco-week"></strong>
+        <p id="cisco-summary"></p>
+        <a href="?tab=history&amp;period=7&amp;tag=cisco">See Cisco changes →</a>
+      </section>
+      <section class="pc-box">
+        <h3>Followed competitors</h3>
+        <strong id="peer-today"></strong>
+        <p id="peer-summary"></p>
+        <a href="?tab=competitors&amp;period=7">Open competitors →</a>
+      </section>
+    </div>
+    <section id="next-dates" class="pc-box pc-flex pc-apart">
+      <div>
+        <h3>Upcoming dates</h3>
+        {% if explorer.milestones %}
+        {% set next = explorer.milestones[0] %}
+        <p>{{ next.deadline }} · {{ next.title }} · {{ next.deadline_type }}</p>
+        {% else %}<p>No upcoming dates published.</p>{% endif %}
+      </div>
+      <div class="tools">
+        {% for days in [30,60,90] %}
+        <a class="choice" href="?tab=milestones&amp;days={{ days }}">{{ days }} days · {{ explorer.milestones | selectattr('days','defined') | selectattr('days','le',days) | list | length }}</a>
+        {% endfor %}
+        <a href="?tab=milestones&amp;view=all">All {{ explorer.milestones | length }} dates →</a>
+      </div>
+    </section>
+    <div class="actions">
+      <nav class="tools" id="daily-areas" aria-label="Filter today's sources">
+        {% for key,label in [('today','All sources'),('us','US'),('intl','International'),('eu','EUCC / ENISA')] %}
+        <a class="choice" href="?tab={{ key }}" data-area="{{ key }}">{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <span class="end tools"><button id="expand">Expand all</button><button id="collapse">Collapse all</button></span>
+    </div>
+    <p id="daily-scope" class="note" aria-live="polite"></p>
+    <p class="note" id="daily-empty" hidden>No changes recorded in this view. Show quiet sources or open Activity for previous dates.</p>
     <details id="sec-alerts" class="card card-alert" data-count="{{ alert_total }}" {% if alert_total %}open{% endif %}>
       <summary>Priority alerts <span class="card-count">{{ alert_total }} alert{{ "" if alert_total == 1 else "s" }}</span></summary>
       <div class="card-body">
@@ -96,21 +152,30 @@
     <noscript>Enable JavaScript to filter changes, search records and export results.</noscript>
   </section>
 
+  <section id="competitors" aria-label="Competitor dashboard" hidden></section>
   <section id="explore" hidden aria-labelledby="view-title">
     <h2 id="view-title" tabindex="-1"></h2>
+    <nav id="sections" class="tools" aria-label="Browse records"></nav>
     <p id="view-help" class="note"></p>
     <form id="filters" class="card" role="search">
-      <div id="fields"></div>
+      <div class="tools" id="areas" aria-label="Filter sources"></div>
+      <div id="fields" class="filter-grid"></div>
+      <details id="advanced" hidden>
+        <summary>More filters</summary>
+        <div id="extra-fields" class="filter-grid"></div>
+      </details>
       <div class="actions">
         <label id="exact-vendor"><input name="exact" type="checkbox" value="1"> Exact vendor name</label>
         <button type="reset">Reset filters</button>
         <button type="button" id="save-filters">Save as default</button>
+        <button type="button" id="forget" hidden>Clear saved default</button>
         <button type="button" id="share" class="end">Copy link</button>
         <button type="button" id="export">Export CSV</button>
       </div>
     </form>
     <div id="coverage" class="note" hidden></div>
-    <div id="overview"></div>
+    <div id="date-options" class="pc-grid pc-four" hidden></div>
+    <details id="charts" hidden><summary>Trends</summary><div id="overview"></div></details>
     <div class="heading">
       <h3 id="results-heading" tabindex="-1" aria-live="polite"></h3>
       <div id="pagination" class="actions">
@@ -119,6 +184,9 @@
       </div>
     </div>
     <div id="results"></div>
+    <div class="actions" id="bottom-pages" hidden>
+      <button id="previous-bottom">Previous</button><span id="page-label"></span><button id="next-bottom">Next</button>
+    </div>
   </section>
 </main>
 <footer><span>CC Pulse · Last collection {{ collected_at }}</span><span>Page generated {{ generated_at }}</span></footer>

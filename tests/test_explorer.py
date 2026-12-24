@@ -86,3 +86,33 @@ def test_dashboard_discovers_five_feeds_without_replacing_them(render, tmp_path)
         assert html.count(f'href="cc_pulse{suffix}.rss"') == 2
     assert html.count('rel="alternate" type="application/rss+xml"') == 5
     assert rss.read_text(encoding="utf-8") == "rolling feed"
+
+
+def test_four_destinations_and_source_filters_use_registry_not_event_tags(render):
+    records = [
+        dict(source="CC Portal Products", title="EUCC-listed device", tags=["international"]),
+        dict(source="EUCC Certificates", title="Same device", tags=[]),
+        dict(source="NIAP PCL", title="Archived product", tags=["international"]),
+        dict(source="CCTL · atsec", title="Lab news", tags=[]),
+    ]
+    html, data = render(dict(as_of="2026-12-24", events=records, today=records,
+                             milestones=[dict(source="NIAP Protection Profiles", days=1)]))
+    assert re.findall(r'data-tab="([^"]+)"', html) == ["today", "watchlist", "competitors", "history"]
+    assert data["areas"] == {
+        "NIAP PCL": "us", "CC Portal Products": "intl", "EUCC Certificates": "eu",
+        "CCTL · atsec": "intl", "NIAP Protection Profiles": "us",
+    }
+    assert data["events"] == records
+    assert 'id="competitors"' in html and 'id="date-options"' in html
+
+
+def test_source_summary_exposes_only_public_dates_and_states(render):
+    html, data = render(dict(
+        as_of="2026-12-24", nato_date="2026-12-22",
+        freshness={"CCTL Labs": "2026-12-23", "NIAP": "2026-12-24",
+                   "NATO NIAPCL": "2026-12-22", "CC Portal": ""},
+    ), source_health={"cctl_labs": {"label": "CCTL Labs", "status": "stale",
+                                   "detail": "private lab diagnostic"}})
+    assert data["health"] == {"CCTL Labs": "Retained", "NIAP": "Current",
+                              "NATO NIAPCL": "Manual", "CC Portal": "Unavailable"}
+    assert "Partial coverage" in html and "private lab diagnostic" not in html

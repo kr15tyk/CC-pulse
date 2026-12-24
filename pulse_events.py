@@ -479,7 +479,7 @@ def history(as_of, persist=False):
     return daily, [e for rows in manual.values() for e in rows]
 
 
-def view(snapshot, as_of, diff=None, persist=False, archive=None):
+def view(snapshot, as_of, diff=None, persist=False, archive=None, *, include_catalog=False):
     daily, manual = archive if archive is not None else history(as_of, persist)
     daily = {day: items for day, items in daily.items() if day <= as_of}
     if diff is not None:
@@ -515,9 +515,20 @@ def view(snapshot, as_of, diff=None, persist=False, archive=None):
                     value = earlier.get("checked_at") or path.name[:10]
                     break
         fresh[health.get("label", key)] = iso(value)
-    return dict(events=rows, today=[e for e in rows if e["date"] == as_of], inventory=watch,
-                milestones=deadlines, freshness=fresh, gaps=[d for d in dates if d not in daily],
-                nato_date=iso(snapshot.get("nato", {}).get("captured_at")), as_of=as_of, history_start=start)
+    result = dict(events=rows, today=[e for e in rows if e["date"] == as_of], inventory=watch,
+                  milestones=deadlines, freshness=fresh, gaps=[d for d in dates if d not in daily],
+                  nato_date=iso(snapshot.get("nato", {}).get("captured_at")), as_of=as_of, history_start=start)
+    if include_catalog:
+        try:
+            from competitor_data import build_catalog
+            result["catalog"] = build_catalog(snapshot)
+        except Exception:
+            # A vendor comparison is optional. Preserve all other dashboard
+            # sections and the daily report if its projection fails.
+            import logging
+            logging.getLogger(__name__).exception("Unable to build the vendor comparison catalog")
+            result["catalog"] = {"products": [], "pp": {}}
+    return result
 
 
 def permalink(item):

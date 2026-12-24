@@ -31,8 +31,11 @@ Run syntax and patch checks before handing off changes:
 ```bash
 python -m py_compile *.py scripts/*.py scripts/webex/*.py
 node --check dashboard_templates/explorer.js
+node --check dashboard_templates/competitors.js
 git diff --check
 ```
+
+For optional browser checks, use a local installation of Playwright with Chromium. Run `node tests/dashboard_browser.cjs docs/cc_dashboard.html` or pass the path to a replayed dashboard. Set `CHROME_CHANNEL=chrome` to use installed Google Chrome. The test blocks external page requests, reads counts from the generated page and exercises the four views, older links, region filters and mobile widths. Playwright is not required by the scheduled workflows.
 
 ## Architecture
 

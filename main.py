@@ -1106,7 +1106,7 @@ def _render(diff, dest):
 def _publish_daily(day, snapshot, diff, receipt, output_dir=None):
     import emailer
     import pulse_events as pe
-    diff["_view"] = pe.view(snapshot, str(day), diff, persist=True)
+    diff["_view"] = pe.view(snapshot, str(day), diff, persist=True, include_catalog=True)
     _rotate_old_files()
     latest = _prior(date.max)
     dest = output_dir or config.DASHBOARD_DIR
@@ -1313,7 +1313,7 @@ def run_preview(requested=None, output_dir="preview"):
     recomputed = bool(old or not saved)
     diff = _prepare_diff(old, snapshot, day) if recomputed else copy.deepcopy(saved)
     archive = pe.history(str(day))
-    data = pe.view(snapshot, str(day), diff, archive=archive)
+    data = pe.view(snapshot, str(day), diff, archive=archive, include_catalog=True)
     diff["_view"] = data
     _render(diff, dest)
     daily, weekly = (Delivery(day, mode, preview=True) for mode in ("daily", "weekly"))
@@ -1404,7 +1404,7 @@ def run_redash(output_dir: str = None) -> None:
     day = Path(latest).name[:10]
     snapshot = pe.read(Path(config.SNAPSHOT_DIR) / f"{day}.json")
     as_of = max(day, snapshot.get("nato", {}).get("captured_at") or day)
-    diff["_view"] = pe.view(snapshot, as_of)
+    diff["_view"] = pe.view(snapshot, as_of, include_catalog=True)
     _render(diff, dest)
     log.info("[Redash] Dashboard re-rendered to %s from %s", dest, latest)
 

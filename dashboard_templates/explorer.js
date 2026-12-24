@@ -1,15 +1,14 @@
-(() => {
-  "use strict";
+  // Included in the dashboard's private script scope with competitors.js.
   const el = id => document.getElementById(id);
   const data = JSON.parse(el("pulse-data").textContent);
   el("pulse-data").remove();
   const tabs = Array.from(document.querySelectorAll("#region-tabs a"));
-  const daily = Array.from(el("latest").querySelectorAll("details"));
+  const daily = Array.from(el("latest").querySelectorAll("details.card"));
   const form = el("filters");
   const asOf = data.as_of || data.events[0]?.date || new Date().toISOString().slice(0,10);
   const firstDate = data.history_start || data.events.at(-1)?.date || asOf;
-  const pageSize = 50;
-  let tab, rows, results, page, eventId, hideEmpty, filterKeys;
+  const pageSize = 20;
+  let tab, rows, results, page, eventId, hideEmpty, filterKeys, subset, area, recordKey;
 
   function node(tag, text, cls) {
     const n = document.createElement(tag);
@@ -52,7 +51,7 @@
     if (record.family) return record.family;
     const name = (record.title || "").replace(/^Cisco(?: Systems)?\s+/i, "");
     const known = name.match(/^(Catalyst|Nexus|Meraki|Firepower|Secure Firewall|Secure Client|ASA|ASR|ISR|IOS XR|IOS XE|UCS|Webex|AnyConnect|Identity Services Engine|ISE|SD-WAN|Wireless|[0-9]000 Series)\b/i);
-    return known ? known[0] : name.split(/\s+/).slice(0,2).join(" ");
+    return known ? (/^firepower$/i.test(known[0]) ? "Firepower" : known[0]) : name.split(/\s+/).slice(0,2).join(" ");
   }
   for (const row of data.inventory) row.family = family(row);
   const nato = data.inventory.filter(row => /^nato/i.test(row.source));
@@ -60,14 +59,35 @@
   const natoLinks = nato.filter(row => row.url && !row.catalogue_search).length;
 
   const views = {
-    history: ["History", "Search by product, certificate ID or keyword. Dates show when CC Pulse recorded the change."],
+    history: ["Activity", "Dates show when CC Pulse recorded each change."],
     watchlist: ["Cisco Watchlist", "Each row represents a source listing. A product can have several CSfC roles and can remain listed after NIAP archives its record."],
     nato: ["Cisco NATO listings", "Last manual capture · " + (data.nato_date || "Unavailable") + natoAge +
       ". Direct product links for " + natoLinks + " of " + nato.length + " listings. Confirm current details in the NATO catalogue."],
-    milestones: ["Upcoming milestones", "Published archive, sunset and expiration dates as of " + asOf + ". Records without an explicit date are excluded."],
-    trends: ["Trends & competitor activity", "Counts use the date CC Pulse detected each change. A single product may appear at several stages or in several registries."],
+    milestones: ["Activity", "Published archive, sunset and expiration dates as of " + asOf + "."],
+    "cisco-dates": ["Cisco Watchlist", "Published dates for Cisco products as of " + asOf + "."],
+    trends: ["Activity", "Counts use the date CC Pulse detected each change."],
   };
   function isHistory() { return tab === "history" || tab === "trends"; }
+  function isDates() { return tab === "milestones" || tab === "cisco-dates"; }
+  function isCisco(row) { return row.tags?.includes("cisco"); }
+  function inArea(region, selected) {
+    return !selected || selected === "today" || selected === region || (selected === "intl" && region === "eu");
+  }
+  const regions = [["", "All sources"], ["us", "US"], ["intl", "International"], ["eu", "EUCC / ENISA"]];
+  const scopeText = {
+    intl:"International includes CC Portal, NATO, ND-iTC, CCTL labs and EUCC / ENISA.",
+    eu:"Only the EUCC / ENISA feed is selected.",
+    us:"US includes NIAP, CSfC, agency news, CNSA / PQC and CC Crypto."
+  };
+  const ciscoDates = data.milestones.filter(isCisco);
+  const inventories = {
+    current: data.inventory.filter(r => r.status !== "Archived").sort((a,b) =>
+      Number(b.status === "In Progress") - Number(a.status === "In Progress") ||
+      (a.deadline || "9999").localeCompare(b.deadline || "9999")),
+    archived: data.inventory.filter(r => r.status === "Archived"),
+    csfc: data.inventory.filter(r => r.source === "CSfC APL"),
+    all: data.inventory
+  };
 
   function createFilter(name, label, type, options) {
     const wrap = node("label", label);
@@ -88,12 +108,19 @@
       }
     }
     wrap.append(field);
-    el("fields").append(wrap);
+    const advanced = ["family","role","profile","lab","version"].includes(name) ||
+      (name === "niap_status" && subset !== "csfc") ||
+      (isHistory() && ["vendor","kind"].includes(name) && window.matchMedia("(max-width:690px)").matches);
+    el(advanced ? "extra-fields" : "fields").append(wrap);
     filterKeys.push(name);
   }
 
   function createFilters(params) {
     el("fields").replaceChildren();
+    // Keep the vendor checkbox registered while rebuilding the filter fields.
+    form.querySelector(".actions").prepend(el("exact-vendor"));
+    el("extra-fields").replaceChildren();
+    el("advanced").open = false;
     filterKeys = [];
     el("exact-vendor").hidden = !isHistory();
     form.elements.exact.checked = false;
@@ -103,7 +130,7 @@
     createFilter("q", "Search", "search");
     if (isHistory()) {
       createFilter("period", "Date range", "select", [
-        ["7","Last 7 days"], ["30","Last 30 days"], ["90","Last 90 days"],
+        ["7","Last 7 days"], ["1","Today"], ["30","Last 30 days"], ["90","Last 90 days"],
         ["365","Last year"], ["custom","Custom dates"], ["all","All history"]
       ]);
       createFilter("from", "From", "date");
@@ -114,10 +141,12 @@
       createFilter("source", "Source", "select", [["","All"], ...sources.map(name => [name,name])]);
       select("kind", "Change");
       createFilter("tag", "Relevance", "select", [
-        ["","All"], ["cisco","Cisco"], ["standards","Standards"],
-        ["international","International"], ["industry","Industry"], ["peers","Other vendors"]
+        ["","All"], ["cisco","Cisco"], ["following","Followed vendors"], ["peers","Other vendors"],
+        ["standards","Standards"], ["industry","Industry"], ["shared-cisco","Cisco · shared registries"]
       ]);
-    } else if (tab === "milestones") {
+    } else if (isDates()) {
+      if (tab === "milestones") createFilter("scope", "Date type", "select",
+        [["","All"],["cisco","Cisco products"],["profiles","Protection Profiles"]]);
       createFilter("days", "Due within", "select", [
         ["","All dates"], ["0","Today"], ...[7,14,30,60,90].map(day => [String(day), day + " days"])
       ]);
@@ -127,9 +156,9 @@
     } else {
       select("family", "Product family");
       if (tab === "watchlist") {
-        select("source", "Scheme or source");
-        select("status", "Status");
-        select("role", "CSfC role");
+        if (subset !== "csfc") select("source", "Scheme or source");
+        if (subset !== "csfc" && subset !== "archived") select("status", "Listing status");
+        if (subset !== "archived") select("role", "CSfC role");
         select("niap_status", "NIAP status");
         createFilter("profile", "Protection profile", "search", choices("profile"));
         select("lab", "Lab");
@@ -140,7 +169,8 @@
       const field = form.elements.namedItem(name);
       if (!params.has(name)) continue;
       // Preserve links and preferences created before agency feeds were separated.
-      const value = name === "source" ? params.get(name).replace(/^CSfC Feed · /, "") : params.get(name);
+      let value = name === "source" ? params.get(name).replace(/^CSfC Feed · /, "") : params.get(name);
+      if (name === "family" && /^firepower$/i.test(value)) value = "Firepower";
       if (field.type === "checkbox") {
         field.checked = value === "1";
         continue;
@@ -151,12 +181,24 @@
         field.add(new Option(value, value));
       }
       field.value = value;
+      if (value && field.closest("#extra-fields")) el("advanced").open = true;
     }
+    const vendorField = form.elements.namedItem("vendor");
+    const exact = el("exact-vendor");
+    if (vendorField?.closest("#extra-fields")) {
+      el("extra-fields").append(exact);
+      if (form.elements.exact.checked) el("advanced").open = true;
+    }
+    el("advanced").hidden = !el("extra-fields").childElementCount;
+    el("forget").hidden = !read(tab, "");
     if (tab === "trends" && !params.has("period")) form.elements.period.value = "30";
   }
 
   function getFilters() {
     const filters = {};
+    if (tab === "watchlist") filters.subset = subset;
+    if (area) filters.area = area;
+    if (recordKey) filters.record = recordKey;
     for (const name of filterKeys) {
       const field = form.elements.namedItem(name);
       if (field.type === "checkbox" && !field.checked) continue;
@@ -188,8 +230,14 @@
   }
   function matches(row, filters, start, end, terms) {
     if (isHistory() && (row.date < start || row.date > end)) return false;
-    if (filters.days && (row.days == null || row.days < 0 || row.days > Number(filters.days))) return false;
-    if (filters.tag && !(filters.tag === "peers" ? isPeer(row) : row.tags?.includes(filters.tag))) return false;
+    if (area && !inArea(data.areas[row.source], area)) return false;
+    if (filters.scope && (filters.scope === "cisco") !== Boolean(isCisco(row))) return false;
+    if (filters.record && identity(row) !== filters.record) return false;
+    if (filters.tag === "peers") { if (!isPeer(row)) return false; }
+    else if (filters.tag === "following") { if (!competitors.isFollowed(row)) return false; }
+    else if (filters.tag === "shared-cisco") {
+      if (!isCisco(row) || !["NIAP PCL","CSfC APL","CC Portal Products"].includes(row.source)) return false;
+    } else if (filters.tag && !row.tags?.includes(filters.tag)) return false;
     if (filters.source && row.source !== filters.source && !(isHistory() && row.scope === filters.source)) return false;
     for (const key of ["kind","family","lab","deadline_type","status","role","niap_status"]) {
       if (filters[key] && row[key] !== filters[key]) return false;
@@ -209,6 +257,18 @@
     url.search = new URLSearchParams({tab: selectedTab, ...filters});
     url.hash = id ? "event-" + id : "";
     return url;
+  }
+  function identity(row) {
+    return JSON.stringify([row.source, String(row.product_id || row.vid ||
+      (row.catalogue_search ? row.title : row.url || row.title)), row.role || ""]);
+  }
+  function showActivity({period, source, vendor, area:group}) {
+    const filters = {period};
+    if (source && source !== "All") filters.source = source;
+    if (vendor === "Cisco shared") filters.tag = "shared-cisco";
+    if (group === "EUCC / ENISA") filters.area = "eu";
+    navigate(makeURL("history", filters));
+    el("region-tabs").scrollIntoView({block:"nearest"});
   }
   function navigate(url) {
     // Local file previews and some embedded browsers restrict History API calls.
@@ -253,7 +313,7 @@
   function entry(row) {
     const article = node("article", null, "record");
     const body = node("div");
-    const label = isHistory() ? row.kind : tab === "milestones" ? row.deadline_type : row.status;
+    const label = isHistory() ? row.kind : isDates() ? row.deadline_type : row.status;
     const tone = /^(new|added|listed|certified|reactivated|evaluation)$/i.test(label) ? "new" :
       /^(removed|archived|deactivated)$/i.test(label) ? "removed" : "updated";
     article.append(node("span", String(label || "Listing").replaceAll("_"," "), "tl-badge " + tone), body);
@@ -303,16 +363,18 @@
       "  →  After · " + (row.after || "—"), "delta"));
     if (isHistory()) {
       article.id = "event-" + row.id;
+      // pushState changes the URL without updating the browser's :target.
+      if (row.id === eventId) article.classList.add("linked");
       article.tabIndex = -1;
       const share = node("button", "Copy link");
       share.setAttribute("aria-label", "Copy link to " + row.title);
       share.onclick = () => copy(makeURL("history", {}, row.id).href);
       article.append(share);
-    } else if (tab === "milestones") {
+    } else if (isDates()) {
       article.append(node("strong", !row.days ? "Today" : row.days === 1 ? "Tomorrow" : row.days + " days"));
     } else {
       const a = node("a", "Search history", "permalink");
-      a.href = makeURL("history", {period:"all", q:row.product_id || row.title});
+      a.href = makeURL("history", {period:"all", record:identity(row)});
       article.append(a);
     }
     return article;
@@ -349,17 +411,19 @@
   function drawOverview(filters, start, end) {
     const box = el("overview");
     box.replaceChildren();
-    if (!results.length) return;
+    const details = el("charts");
+    details.hidden = !results.length || tab === "nato" || isDates();
+    details.querySelector("summary").textContent = isHistory() ? "Trends" : "Breakdown by status and source";
+    if (details.hidden) return;
     const charts = node("div", null, "breakdowns");
-    if (tab === "trends") {
+    if (isHistory()) {
       // Count each result once. Calendar buckets include quiet dates, with
       // incomplete windows marked to distinguish missing reports from zeroes.
       const lo = start < firstDate ? firstDate : start;
       const hi = end > asOf ? asOf : end;
       const days = 1 + Math.round((Date.parse(hi) - Date.parse(lo)) / 86400000);
-      const step = Math.max(1, Math.ceil(days / 12));
+      const step = Math.max(1, Math.ceil(days / 7));
       const buckets = [], windows = new Map(), byDay = new Map();
-      const peers = results.filter(isPeer);
       const short = lo.slice(0,4) === hi.slice(0,4);
       for (const row of results) byDay.set(row.date, (byDay.get(row.date) || 0) + 1);
       for (let day = lo; day <= hi; day = calendarOffset(day, step)) {
@@ -376,21 +440,9 @@
       charts.append(
         bars("Changes by date", buckets,
           name => makeURL("history", {...filters, period:"custom", ...windows.get(name)})),
-        bars("Most active sources", counts(results, "source").slice(0,8),
-          name => makeURL("history", {...filters, source:name})),
-        bars("Other vendors by activity", counts(peers, "vendor").slice(0,8),
-          name => makeURL("history", {...filters, vendor:name, exact:"1"}))
+        bars("Most active sources", counts(results, "source").slice(0,7),
+          name => makeURL("history", {...filters, source:name}))
       );
-      const drill = node("a", "Browse " + peers.length + " changes from other vendors →");
-      drill.href = makeURL("history", {...filters, tag:"peers"});
-      const note = node("p", "Vendor counts exclude Cisco and records with no identified vendor. ", "trend-actions");
-      if (peers.length && (!filters.tag || filters.tag === "peers")) note.append(drill);
-      box.append(charts, note);
-    } else if (tab === "milestones") {
-      const limits = [0,7,14,30,60,90];
-      charts.append(bars("Upcoming dates · cumulative", limits.map(days =>
-        [days ? "Within " + days + " days" : "Today", results.filter(r => r.days <= days).length])),
-        bars("Milestone types", counts(results, "deadline_type")));
       box.append(charts);
     } else if (tab === "watchlist") {
       charts.append(bars("Status", counts(results, "status"), status => makeURL(tab, {...filters, status})),
@@ -417,21 +469,23 @@
     list.replaceChildren();
     const offset = page * pageSize;
     const pages = Math.ceil(results.length / pageSize);
-    const title = isHistory() ? "changes" : tab === "milestones" ? "milestones" : "listings";
+    const title = isHistory() ? "changes" : isDates() ? "milestones" : "listings";
     el("results-heading").textContent = results.length + " " + (results.length === 1 ? title.slice(0,-1) : title)
       + (pages > 1 ? " · Page " + (page+1) + " of " + pages : "");
-    el("pagination").hidden = pages < 2;
-    el("previous").disabled = page === 0;
-    el("next").disabled = page + 1 >= pages;
+    el("pagination").hidden = el("bottom-pages").hidden = pages < 2;
+    el("previous").disabled = el("previous-bottom").disabled = page === 0;
+    el("next").disabled = el("next-bottom").disabled = page + 1 >= pages;
+    el("page-label").textContent = "Page " + (page+1) + " of " + pages;
     el("export").disabled = !results.length;
     if (!results.length) {
-      list.append(node("p", rows.length ? "No matches. Try a wider date range or reset the filters." :
+      list.append(node("p", recordKey ? "No recorded change for this exact listing during the selected period." :
+        rows.length ? "No matching records. Try resetting the filters." :
         "No records are available in this view."));
       return;
     }
     let lastKey, card;
     for (const row of results.slice(offset, offset + pageSize)) {
-      const key = isHistory() ? row.date : tab === "milestones" ? row.deadline : row.source;
+      const key = isHistory() ? row.date : isDates() ? row.deadline : row.source;
       if (key !== lastKey || !card) {
         card = node("section", null, "card");
         card.append(node("h4", key || "Other", "group-heading"));
@@ -442,16 +496,29 @@
     }
   }
 
-  function filterResults() {
+  function filterResults(requestedPage = 1) {
     const filters = getFilters();
     const [start, end] = interval(filters);
     const out = el("coverage");
     message("");
-    out.hidden = !isHistory();
+    out.replaceChildren();
+    out.hidden = !isHistory() && !area;
     if (isHistory()) {
+      if (recordKey) {
+        const item = data.inventory.find(r => identity(r) === recordKey);
+        const line = node("div", "Exact listing · " + (item ? join([item.source, item.product_id, item.role, item.title]) : "Saved record") + " ");
+        const clear = node("button", "Clear listing", "link-btn");
+        clear.onclick = () => {recordKey = ""; changeFilter();};
+        line.append(clear);
+        out.append(line);
+      }
       const gaps = data.gaps.filter(day => day >= start && day <= end);
-      out.textContent = start > end ? "Choose a start date on or before the end date." :
-        "Available history · " + firstDate + " through " + asOf;
+      const lo = start > firstDate ? start : firstDate;
+      const hi = end < asOf ? end : asOf;
+      const days = Math.max(0, 1 + Math.round((Date.parse(hi) - Date.parse(lo))/86400000));
+      out.append(start > end ? "Choose a start date on or before the end date." :
+        days ? lo + " through " + hi + " · " + (days-gaps.length) + " of " + days + " days compared" :
+        "No comparisons in this range.");
       if (gaps.length) {
         const missing = node("details");
         missing.append(node("summary", "* No saved report for " + gaps.length +
@@ -459,9 +526,15 @@
         out.append(missing);
       }
     }
+    if (area) out.append(node("div", scopeText[area]));
     const terms = filters.q ? filters.q.toLowerCase().split(/\s+/) : [];
-    results = rows.filter(row => matches(row, filters, start, end, terms));
-    page = 0;
+    const eligible = isDates() ? {...filters, days:""} : filters;
+    results = rows.filter(row => matches(row, eligible, start, end, terms));
+    if (isDates()) {
+      dateChoices(results, filters);
+      if (filters.days) results = results.filter(r => r.days >= 0 && r.days <= Number(filters.days));
+    }
+    page = Math.max(0, Math.min((parseInt(requestedPage, 10)||1)-1, Math.ceil(results.length/pageSize)-1));
     if (eventId) {
       const position = results.findIndex(row => row.id === eventId);
       if (position >= 0) page = Math.floor(position / pageSize);
@@ -471,19 +544,154 @@
     showPage();
   }
 
-  function showDaily(target) {
-    let visible = 0;
-    for (const card of daily) {
-      const area = card.dataset.area;
-      const outside = area && tab !== "today" && tab !== area;
-      card.hidden = card !== target && (outside || (hideEmpty && !Number(card.dataset.count)));
-      if (!card.hidden && Number(card.dataset.count)) visible++;
-    }
-    el("daily-empty").hidden = visible > 0 || !hideEmpty;
-    el("hide-empty").textContent = hideEmpty ? "Show empty" : "Hide empty";
-    el("hide-empty").setAttribute("aria-pressed", String(hideEmpty));
+  function choice(label, href, selected) {
+    const link = node("a", label, "choice");
+    link.href = href;
+    if (selected) link.setAttribute("aria-current", "true");
+    return link;
   }
 
+  function dateChoices(eligible, filters) {
+    const container = el("date-options");
+    container.replaceChildren();
+    for (const days of ["30","60","90",""]) {
+      const count = eligible.filter(r => !days || (r.days >= 0 && r.days <= Number(days))).length;
+      const button = node("button");
+      button.setAttribute("aria-pressed", String((filters.days || "") === days));
+      button.append(node("b", count), node("span", days ? "Within " + days + " days" : "All known dates"));
+      button.onclick = () => {
+        form.elements.days.value = days;
+        changeFilter();
+      };
+      container.append(button);
+    }
+  }
+
+  function sections() {
+    const bar = el("sections");
+    bar.replaceChildren();
+    if (isHistory() || tab === "milestones") {
+      bar.append(choice("History", makeURL("history"), isHistory()),
+        choice("Upcoming dates", makeURL("milestones"), isDates()));
+    } else {
+      for (const [id, name, list] of [
+        ["current","Current",inventories.current], ["nato","NATO",nato], ["csfc","CSfC",inventories.csfc],
+        ["archived","Archived",inventories.archived], ["cisco-dates","Dates",ciscoDates], ["all","All records",inventories.all]
+      ]) {
+        const url = Object.hasOwn(inventories, id) ? makeURL("watchlist",{subset:id}) : makeURL(id,{view:"all"});
+        bar.append(choice(name + " " + list.length, url, id === (tab === "watchlist" ? subset : tab)));
+      }
+    }
+    const regionBar = el("areas");
+    regionBar.replaceChildren();
+    regionBar.hidden = !isHistory() && tab !== "milestones";
+    if (!regionBar.hidden) {
+      for (const [id, name] of regions) {
+        const button = node("button", name);
+        button.type = "button";
+        button.setAttribute("aria-pressed", String(id === area));
+        button.onclick = () => {
+          area = id;
+          form.elements.namedItem("source").value = "";
+          recordKey = "";
+          changeFilter();
+          sections();
+        };
+        regionBar.append(button);
+      }
+    }
+  }
+
+  function configure(params) {
+    area = regions.find(([id]) => id === params.get("area"))?.[0] || "";
+    if (params.get("tag") === "international") area = "intl";
+    if (tab !== "milestones" && !isHistory()) area = "";
+    recordKey = isHistory() ? params.get("record") : "";
+    subset = params.get("subset");
+    if (!Object.hasOwn(inventories, subset)) {
+      // Existing Watchlist deep links were created against all records.
+      subset = params.get("source") === "CSfC APL" ? "csfc" :
+        ["status","q","source","family","profile","version","lab","role","niap_status"].some(k => params.has(k))
+          ? "all" : "current";
+    }
+    rows = isHistory() ? data.events : tab === "nato" ? nato : tab === "watchlist" ?
+      inventories[subset] : tab === "cisco-dates" ? ciscoDates : data.milestones;
+    el("view-title").textContent = views[tab][0];
+    el("view-help").textContent = views[tab][1];
+    if (tab === "watchlist" && subset === "csfc") {
+      const count = new Set(rows.map(r => r.product_id).filter(Boolean)).size;
+      el("view-help").textContent = rows.length + " CSfC listings · " + count + " linked NIAP IDs · " +
+        rows.filter(r => r.niap_status === "Archived").length + " listings linked to archived NIAP records.";
+    }
+    if (tab === "watchlist" && subset === "current") {
+      const next = ciscoDates[0];
+      el("view-help").textContent = counts(rows,"status").map(([name,n]) => n + " " + name.toLowerCase()).join(" · ");
+      if (next) el("view-help").append(" · Next " + (next.deadline_type || "date").toLowerCase() + " " + next.deadline);
+    }
+    el("date-options").hidden = !isDates();
+    el("charts").open = isHistory() && !eventId && !recordKey &&
+      (tab === "trends" || !window.matchMedia("(max-width:690px)").matches);
+    sections();
+    createFilters(params);
+    filterResults(params.get("page"));
+  }
+
+  function highlights() {
+    const today = data.events.filter(r => r.date === asOf);
+    const pastWeek = data.events.filter(r => r.date >= calendarOffset(asOf, -6) && isCisco(r));
+    const followed = today.filter(competitors.isFollowed).sort((a,b) =>
+      Number(b.kind === "evaluation" || b.kind === "certified") - Number(a.kind === "evaluation" || a.kind === "certified"));
+    const ids = new Set(followed.map(r => r.source + "|" + (r.product_id || r.id)));
+    const qty = (n, name) => n + " " + name + (n === 1 ? "" : "s");
+    const kinds = list => counts(list, "kind").map(([kind,n]) =>
+      n + " " + (kind === "evaluation" ? "in evaluation" : kind.replaceAll("_"," "))).join(" · ");
+    el("cisco-total").textContent = qty(today.filter(isCisco).length,"Cisco change") + " · ";
+    el("daily-kinds").textContent = kinds(today);
+    el("cisco-week").textContent = qty(pastWeek.length,"change") + " in the last 7 days";
+    el("cisco-summary").textContent = join([kinds(pastWeek),inventories.current.length + " current records",
+      inventories.archived.length + " archived"]);
+    el("peer-today").textContent = qty(followed.length,"change") + " today · " + qty(ids.size,"source ID");
+    const summary = el("peer-summary");
+    summary.replaceChildren();
+    if (!followed.length) summary.textContent = "No recorded changes for your followed vendors today.";
+    for (const r of followed.slice(0,2)) {
+      const kind = r.kind || "change";
+      const action = kind === "evaluation" ? "In evaluation" : kind === "updated" && r.detail?.includes("Changed link")
+        ? "Link edit" : kind[0].toUpperCase() + kind.slice(1);
+      const link = node("a", action + " · " + r.title);
+      link.href = makeURL("history", {}, r.id);
+      summary.append(link);
+    }
+    el("daily-highlights").hidden = false;
+  }
+
+  function showDaily(target) {
+    const group = new URLSearchParams(location.search).get("group");
+    const selected = daily.find(card => card.id === "sec-" + group);
+    let visible = 0;
+    for (const card of daily) {
+      const outside = selected ? card !== selected : !inArea(card.dataset.area,tab);
+      card.hidden = card !== target && card !== selected && (outside || (hideEmpty && !Number(card.dataset.count)));
+      if (card === selected) card.open = true;
+      if (!card.hidden && card.dataset.area) visible += Number(card.dataset.count);
+    }
+    for (const tile of document.querySelectorAll(".stat[data-source]")) {
+      const active = selected ? selected.id === "sec-" + tile.dataset.source : tab === "today" && tile.dataset.source === "all";
+      tile.hidden = hideEmpty && tile.classList.contains("no-data") && !active;
+      if (active) tile.setAttribute("aria-current", "true");
+      else tile.removeAttribute("aria-current");
+    }
+    for (const link of el("daily-areas").children) {
+      if (!selected && link.dataset.area === tab) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    el("daily-empty").hidden = visible > 0 || !hideEmpty || Boolean(selected);
+    el("daily-scope").textContent = join([visible + (visible === 1 ? " change" : " changes"),
+      selected?.querySelector("summary")?.firstChild.textContent.trim() || scopeText[tab] ||
+      "All sources. International includes EUCC / ENISA."]);
+    el("hide-empty").textContent = hideEmpty ? "Show quiet sources" : "Hide quiet sources";
+    el("hide-empty").setAttribute("aria-pressed", String(!hideEmpty));
+  }
   const aliases = {
     "sec-cisco":"niap", "sec-ietf-cnsa":"standards", "sec-ieee-pqc":"standards",
     "sec-eucc-req":"eucc", "sec-eucc-certs":"eucc", "sec-history":"history"
@@ -495,29 +703,33 @@
     if (hash.startsWith("sec-niap-")) hash = "sec-niap";
     if (Object.hasOwn(aliases, hash)) hash = "sec-" + aliases[hash];
     const target = daily.find(card => card.id === hash);
-    const value = params.get("tab");
-    tab = tabs.some(t => t.dataset.tab === value) ? value : "today";
+    const value = params.get("tab") === "activity" ? "history" : params.get("tab");
+    tab = Object.hasOwn(views, value) || ["us","intl","eu","competitors"].includes(value) ? value : "today";
     if (eventId || hash === "sec-history") tab = "history";
     else if (target) tab = target.dataset.area || "today";
+    const section = isHistory() || tab === "milestones" ? "history" :
+      ["watchlist","nato","cisco-dates"].includes(tab) ? "watchlist" : tab === "competitors" ? tab : "today";
     for (const link of tabs) {
-      const current = link.dataset.tab === tab;
+      const current = link.dataset.tab === section;
       link.classList.toggle("active", current);
       if (current) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     }
     message("");
     const explore = Object.hasOwn(views, tab);
-    el("latest").hidden = explore;
+    el("latest").hidden = section !== "today";
+    el("competitors").hidden = section !== "competitors";
     el("explore").hidden = !explore;
     if (explore) {
-      el("view-title").textContent = views[tab][0];
-      el("view-help").textContent = views[tab][1];
-      rows = isHistory() ? data.events : tab === "nato" ? nato : data[tab === "watchlist" ? "inventory" : "milestones"];
       const requested = eventId ? new URLSearchParams({period:"all"}) :
         params.size > 1 ? params : new URLSearchParams(read(tab, ""));
-      createFilters(requested);
-      filterResults();
+      configure(requested);
+    } else if (tab === "competitors") {
+      if (["7","30"].includes(params.get("period"))) {
+        competitors.open({period:params.get("period"), view:"Changes", scope:"Following"});
+      } else competitors.render();
     } else {
+      highlights();
       showDaily(target);
       if (target) target.open = true;
     }
@@ -537,24 +749,31 @@
   form.addEventListener("submit", e => { e.preventDefault(); changeFilter(); });
   form.addEventListener("reset", e => {
     e.preventDefault();
-    createFilters(new URLSearchParams());
+    const params = new URLSearchParams();
+    if (tab === "watchlist") params.set("subset", subset);
+    configure(params);
     changeFilter();
-    if (save(tab, "")) message("Filters and the saved default for this view were reset.");
   });
   el("save-filters").onclick = () => {
     const saved = save(tab, new URLSearchParams(getFilters()).toString());
-    message(saved ? "Filters saved in this browser. Reset filters clears this default." :
+    el("forget").hidden = !saved;
+    message(saved ? "Filters saved in this browser." :
       "This browser blocks saved preferences. Use Copy link to keep your filters.");
   };
-  el("share").onclick = () => copy(makeURL(tab, {...getFilters(), view:"filtered"}).href);
+  el("forget").onclick = () => {
+    if (save(tab, "")) {
+      el("forget").hidden = true;
+      message("Saved default cleared. Your current filters are unchanged.");
+    }
+  };
+  const pageURL = () => makeURL(tab, {...getFilters(), view:"filtered", page:page+1});
+  el("share").onclick = () => copy(pageURL().href);
   el("export").onclick = download;
   for (const name of ["next","previous"]) {
-    el(name).onclick = () => {
+    el(name).onclick = el(name+"-bottom").onclick = () => {
       page += name === "next" ? 1 : -1;
-      if (eventId) {
-        eventId = "";
-        updateURL(makeURL(tab, getFilters()));
-      }
+      eventId = "";
+      updateURL(pageURL());
       showPage();
       el("results-heading").focus();
     };
@@ -564,7 +783,7 @@
   }
   el("expand").onclick = () => expand(true);
   el("collapse").onclick = () => expand(false);
-  hideEmpty = read("hide-empty", false);
+  hideEmpty = read("hide-empty", true);
   el("hide-empty").onclick = () => {
     hideEmpty = !hideEmpty;
     save("hide-empty", hideEmpty);
@@ -615,9 +834,11 @@
     const key = e.key.toLowerCase();
     if (key === "/") {
       e.preventDefault();
+      const search = el("competitors").querySelector('input[type="search"]');
+      if (tab === "competitors" && search) { search.focus(); return; }
       if (el("explore").hidden && !navigate(makeURL("history"))) return;
       form.elements.q.focus();
-    } else if (/^[1-9]$/.test(key)) tabs[Number(key)-1].click();
+    } else if (/^[1-4]$/.test(key)) tabs[Number(key)-1].click();
     else if (!el("latest").hidden) {
       if (key === "e") expand(true);
       if (key === "c") expand(false);
@@ -643,6 +864,3 @@
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     updateHamDarkLabel(!dark);
   } catch {}
-  initSeen();
-  route();
-})();

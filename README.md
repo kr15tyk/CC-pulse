@@ -6,7 +6,14 @@ CC Pulse monitors public cybersecurity certification and standards sources, comp
 
 ## Using the dashboard
 
-Start with **All changes** for the latest run. **History** searches older events and identifies missing comparisons. **Cisco Watchlist** filters listings by product family, lab, version and profile. **Milestones** shows only dates published by the source. **Trends** compares activity across vendors. Use **Copy link** or **Export CSV** to share a view.
+- [Today](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html) shows the latest changes, priority alerts, source dates, Cisco and followed vendors. Open a source or show quiet sources for the full breakdown.
+- [Cisco Watchlist](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=watchlist) opens on current records. Select NATO, CSfC, archived records or Cisco dates. A listed CSfC role can link to an archived NIAP record.
+- [Competitors](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=competitors) compares changes in the NIAP PCL, CC Portal products and CSfC Components List. Use **Edit watchlist** to choose vendors in this browser. These choices affect the dashboard only. Select **Current products**, **Protection Profiles** or **Upcoming dates** to inspect the latest records.
+- [Activity](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=history) combines history and trends. Filter by date range, source or vendor and use **Copy link** or **Export CSV**. **Upcoming dates** includes both Cisco products and Protection Profiles.
+
+**International** includes the CC Portal, NATO, ND-iTC, CCTL labs and EUCC. **EUCC / ENISA** isolates that feed. These filters describe where an event was observed. A certificate can appear in multiple registries.
+
+In Competitors, changes count individual observations. IDs count distinct records within each registry. A product can have multiple CSfC roles and can appear in both NIAP and the Portal. New listings and new certifications are reported separately. NATO tracks Cisco alone, and EUCC records without a vendor are available through Activity.
 
 [Team walkthrough](docs/cc-pulse-team-walkthrough.html) · [Webex setup](docs/webex.html) · [How to read the notifications](docs/NOTIFICATIONS.md)
 
