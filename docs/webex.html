@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CC Pulse for Webex</title>
+  <script src="https://binaries.webex.com/static-content-pipeline/webex-embedded-app/v1/webex-embedded-app-sdk.js" defer></script>
+  <style>
+    :root { color-scheme: light; --bg:#f4f6f9; --ink:#1a2d4e; --muted:#5c6b82; --card:#fff; --line:#dde3ed; --accent:#049fd9; }
+    body.dark { color-scheme: dark; --bg:#0d1117; --ink:#e6edf3; --muted:#9aa7b6; --card:#161b22; --line:#30363d; --accent:#58a6ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    header { background:#0d1f3e; color:#fff; padding:18px 22px; }
+    h1 { margin:0; font-size:22px; }
+    header p { margin:5px 0 0; color:#c5d2e3; }
+    main { max-width:760px; margin:28px auto; padding:0 18px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+    a, button { display:inline-block; border:0; border-radius:7px; padding:10px 14px; font:inherit; text-decoration:none; cursor:pointer; }
+    a, button { background:var(--accent); color:#fff; }
+    button:disabled { opacity:.65; cursor:default; }
+    .quiet { color:var(--muted); }
+    #status { min-height:1.5em; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CC Pulse</h1>
+    <p>Certification and standards monitoring dashboard</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Open the dashboard in Webex</h2>
+      <p>Add CC Pulse as a tab in this space to keep the live dashboard alongside your messages.</p>
+      <p><a id="open" href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html">Open CC Pulse dashboard</a></p>
+      <p><button id="add" type="button">Add dashboard to this space</button></p>
+      <p class="quiet" id="status" aria-live="polite">Preparing Webex integration…</p>
+    </section>
+  </main>
+  <script>
+    const dashboard = "https://kr15tyk.github.io/CC-pulse/cc_dashboard.html";
+    const status = document.getElementById("status");
+    const addButton = document.getElementById("add");
+    const setStatus = (message) => { status.textContent = message; };
+
+    addButton.addEventListener("click", async function () {
+      if (!window.Webex || !window.Webex.Application) {
+        window.open(dashboard, "_blank", "noopener");
+        setStatus("Opened the dashboard in a new browser tab. Add-to-space is available inside Webex.");
+        return;
+      }
+      try {
+        const app = new window.Webex.Application();
+        await app.onReady();
+        await app.setShareUrl(dashboard, dashboard, "CC Pulse");
+        setStatus("Dashboard is ready. Choose Add to tab in this Webex space.");
+      } catch (error) {
+        setStatus("Webex could not prepare the tab. Use Open CC Pulse dashboard instead.");
+      }
+    });
+
+    window.addEventListener("load", async function () {
+      if (!window.Webex || !window.Webex.Application) {
+        setStatus("This page works as a shortcut in a browser. Open it in a Webex space to add the dashboard as a tab.");
+        return;
+      }
+      try {
+        const app = new window.Webex.Application();
+        await app.onReady();
+        if (app.theme === "DARK") document.body.classList.add("dark");
+        await app.setShareUrl(dashboard, dashboard, "CC Pulse");
+        setStatus("Dashboard is ready. Choose Add to tab in this Webex space.");
+      } catch (error) {
+        setStatus("The page loaded, but Webex tab setup did not complete. Open the dashboard link instead.");
+      }
+    });
+  </script>
+</body>
+</html>

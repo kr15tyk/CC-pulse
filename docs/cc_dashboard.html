@@ -183,6 +183,7 @@
     <button class="ham-btn" id="ham-btn" onclick="toggleHamMenu()" aria-expanded="false" aria-haspopup="true" title="Open menu">&#9776;</button>
     <div class="ham-menu" id="ham-menu" role="menu">
       <a class="ham-item" href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" role="menuitem"><span class="ham-icon">&#127968;</span>Home</a>
+      <a class="ham-item" href="https://kr15tyk.github.io/CC-pulse/webex.html" role="menuitem"><span class="ham-icon">&#128225;</span>Use in Webex</a>
       <button class="ham-item" id="ham-darkmode" onclick="toggleDarkMode()" role="menuitem"><span class="ham-icon" id="ham-dark-icon">&#127769;</span><span id="ham-dark-label">Dark Mode</span></button>
       <button class="ham-item" onclick="showSourcesModal()" role="menuitem"><span class="ham-icon">&#128203;</span>Source List</button>
       <button class="ham-item ham-divider" onclick="copyFeedUrl()" role="menuitem"><span class="ham-icon">&#128225;</span>Copy RSS URL</button>
@@ -1721,6 +1722,19 @@ document.addEventListener('click', function(e) {
 document.addEventListener('DOMContentLoaded', function() {
   initAlertDismiss();
   initEnhancements();
+  const params = new URLSearchParams(window.location.search);
+  const requestedTab = params.get('tab');
+  if (requestedTab) {
+    const tabButton = document.querySelector('.tab-btn[data-tab="' + requestedTab + '"]');
+    if (tabButton) switchTab(tabButton);
+  }
+  const targetId = window.location.hash.slice(1);
+  if (targetId) {
+    setTimeout(function() {
+      const target = document.getElementById(targetId);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
 });
 
 function switchTab(btn) {

@@ -121,10 +121,22 @@ def _build_history(n: int = 90) -> list:
 
         for kind in ("revised", "content_changes"):
             for pp in niap.get("pps", {}).get(kind, []):
+                changed = pp.get("changed_fields", [])
+                old_values = pp.get("old_values", {})
+                new_values = pp.get("new_values", {})
+                comparisons = []
+                for field in changed:
+                    if field in old_values or field in new_values:
+                        old_value = old_values.get(field)
+                        new_value = new_values.get(field, pp.get(field))
+                        comparisons.append(
+                            f"{field.replace('_', ' ')}: {old_value or '∅'} → {new_value or '∅'}"
+                        )
+                detail = " · ".join(comparisons) or ", ".join(changed) or "published document changed"
                 entries.append({
                     "date": date, "category": "pp_new", "kind": "updated",
                     "title": f"Revised PP: {pp.get('pp_short_name') or pp.get('pp_name') or '?'}",
-                    "detail": ", ".join(pp.get("changed_fields", [])) or "published document changed",
+                    "detail": detail,
                     "url": pp.get("document_url") or "https://www.niap-ccevs.org/protection-profiles",
                 })
 
@@ -514,6 +526,7 @@ DASHBOARD_TEMPLATE = """
     <button class="ham-btn" id="ham-btn" onclick="toggleHamMenu()" aria-expanded="false" aria-haspopup="true" title="Open menu">&#9776;</button>
     <div class="ham-menu" id="ham-menu" role="menu">
       <a class="ham-item" href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" role="menuitem"><span class="ham-icon">&#127968;</span>Home</a>
+      <a class="ham-item" href="https://kr15tyk.github.io/CC-pulse/webex.html" role="menuitem"><span class="ham-icon">&#128225;</span>Use in Webex</a>
       <button class="ham-item" id="ham-darkmode" onclick="toggleDarkMode()" role="menuitem"><span class="ham-icon" id="ham-dark-icon">&#127769;</span><span id="ham-dark-label">Dark Mode</span></button>
       <button class="ham-item" onclick="showSourcesModal()" role="menuitem"><span class="ham-icon">&#128203;</span>Source List</button>
       <button class="ham-item ham-divider" onclick="copyFeedUrl()" role="menuitem"><span class="ham-icon">&#128225;</span>Copy RSS URL</button>
@@ -1514,6 +1527,19 @@ document.addEventListener('click', function(e) {
 document.addEventListener('DOMContentLoaded', function() {
   initAlertDismiss();
   initEnhancements();
+  const params = new URLSearchParams(window.location.search);
+  const requestedTab = params.get('tab');
+  if (requestedTab) {
+    const tabButton = document.querySelector('.tab-btn[data-tab="' + requestedTab + '"]');
+    if (tabButton) switchTab(tabButton);
+  }
+  const targetId = window.location.hash.slice(1);
+  if (targetId) {
+    setTimeout(function() {
+      const target = document.getElementById(targetId);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
 });
 
 function switchTab(btn) {

@@ -241,6 +241,15 @@ def _format_alert_lines(alerts: list[dict], max_items: int = 15) -> list[str]:
             else:
                 desc += f"\n 🔗 {url}"
 
+        tab = a.get("tab", "us")
+        if tab not in {"us", "intl", "eu", "history"}:
+            tab = "us"
+        dashboard_area = (
+            "https://kr15tyk.github.io/CC-pulse/cc_dashboard.html"
+            f"?tab={tab}#sec-alerts"
+        )
+        desc += f"\n 📊 [CC Pulse alert context]({dashboard_area})"
+
         blurb = _describe_change(kind, src)
         desc += f"\n \U0001f4ac _{blurb}_"
         desc += f"\n 🔑 _{kws}_"
