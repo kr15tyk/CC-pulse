@@ -6,17 +6,27 @@ on:
       message_id:
         description: Webex message ID to delete
         required: true
+        type: string
+      dry_run:
+        description: Validate the message ID without deleting
+        type: boolean
+        default: true
+        required: true
 
 permissions:
   contents: read
 
 jobs:
   delete:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check out repository
         # actions/checkout v6.0.2
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         # actions/setup-python v6.2.0
@@ -26,6 +36,7 @@ jobs:
 
       - name: Delete Webex message
         env:
-          CC_WEBEX_BOT_TOKEN: ${{ secrets.CC_WEBEX_BOT_TOKEN }}
+          CC_WEBEX_BOT_TOKEN: ${{ !inputs.dry_run && secrets.CC_WEBEX_BOT_TOKEN || '' }}
+          CC_DRY_RUN: ${{ inputs.dry_run }}
           MESSAGE_ID: ${{ github.event.inputs.message_id }}
         run: python3 scripts/webex/delete_message_by_id.py

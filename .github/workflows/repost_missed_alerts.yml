@@ -4,81 +4,55 @@ on:
   workflow_dispatch:
     inputs:
       dates:
-        description: 'Comma-separated diff dates to repost (e.g. 2026-04-23,2026-04-24)'
+        description: "Comma-separated UTC dates (YYYY-MM-DD). Reposts saved keyword alerts plus Webex TD notices."
         required: true
-        default: '2026-04-23,2026-04-24'
+        type: string
+      destination:
+        description: "Choose one destination"
+        required: true
+        type: choice
+        default: webex
+        options: [webex, webhook]
+      dry_run:
+        description: "Preview the selected records without sending"
+        required: true
+        default: true
+        type: boolean
 
 permissions:
   contents: read
 
 jobs:
-  repost:
+  replay:
+    if: github.ref == 'refs/heads/main' || inputs.dry_run
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout repository
-        # actions/checkout v6.0.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Read stored records
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          fetch-depth: 0
-
-      - name: Checkout snapshots branch as worktree
-        run: |
-          git fetch origin snapshots
-          git worktree add snapshot-store snapshots
-
-      - name: Set up Python
-        # actions/setup-python v6.2.0
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+          ref: snapshots
+          path: snapshot-store
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: '3.12'
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Repost missed alerts from stored diffs
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Select saved records and require confirmation of each requested delivery
         env:
-          CC_WEBEX_BOT_TOKEN: ${{ secrets.CC_WEBEX_BOT_TOKEN }}
-          CC_WEBEX_ROOM_ID: ${{ secrets.CC_WEBEX_ROOM_ID }}
-          CC_WEBHOOK_URL: ${{ secrets.CC_WEBHOOK_URL }}
           CC_SNAPSHOT_DIR: snapshot-store
           CC_DIFF_DIR: snapshot-store/diffs
-          DATES: ${{ github.event.inputs.dates }}
+          DATES: ${{ inputs.dates }}
+          DESTINATION: ${{ inputs.destination }}
+          CC_DRY_RUN: ${{ inputs.dry_run }}
+          CC_WEBEX_BOT_TOKEN: ${{ !inputs.dry_run && inputs.destination == 'webex' && secrets.CC_WEBEX_BOT_TOKEN || '' }}
+          CC_WEBEX_ROOM_ID: ${{ !inputs.dry_run && inputs.destination == 'webex' && secrets.CC_WEBEX_ROOM_ID || '' }}
+          CC_WEBHOOK_URL: ${{ !inputs.dry_run && inputs.destination == 'webhook' && secrets.CC_WEBHOOK_URL || '' }}
         run: |
-          python3 << 'PYEOF'
-          import os, json, sys, glob
-          import config, differ, emailer
-          dates = [d.strip() for d in os.environ.get('DATES', '').split(',') if d.strip()]
-          if not dates:
-              print("No dates provided, exiting.")
-              sys.exit(0)
-          for date in dates:
-              diff_path = os.path.join(config.DIFF_DIR, f"{date}_diff.json")
-              if not os.path.exists(diff_path):
-                  print(f"[{date}] Diff file not found: {diff_path} -- skipping.")
-                  continue
-              with open(diff_path) as f:
-                  diff = json.load(f)
-              # Re-run flag_alerts with the now-fixed code
-              alerts = differ.flag_alerts(diff)
-              print(f"[{date}] flag_alerts found {len(alerts)} alert(s).")
-              if alerts:
-                  print(f"[{date}] Sending Webex alert...")
-                  # Prepend date label to header so it's clear this is a backfill
-                  # Temporarily patch the header by wrapping alerts with a note
-                  emailer.send_webex_alert(alerts)
-                  emailer.send_webhook_alert(alerts)
-                  # Always post new TDs regardless of keyword matches
-                  new_tds = diff.get("niap", {}).get("tds", {}).get("added", [])
-                  if new_tds:
-                      print(f"[{date}] Sending new TDs Webex notification ({len(new_tds)} TD(s))...")
-                      emailer.send_new_tds_webex(new_tds)
-                  print(f"[{date}] Done.")
-              else:
-                  print(f"[{date}] No keyword alerts -- checking for new TDs...")
-                  new_tds = diff.get("niap", {}).get("tds", {}).get("added", [])
-                  if new_tds:
-                      print(f"[{date}] Sending new TDs Webex notification ({len(new_tds)} TD(s))...")
-                      emailer.send_new_tds_webex(new_tds)
-                  else:
-                      print(f"[{date}] No new TDs either -- nothing to post.")
-          PYEOF
+          args=(--dates="$DATES" --destination="$DESTINATION")
+          if [ "$CC_DRY_RUN" = false ]; then args+=(--send); fi
+          python -m scripts.webex.replay_stored "${args[@]}"

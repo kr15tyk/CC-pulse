@@ -4,8 +4,8 @@ main.py — Entry point for CC Pulse.
 Features:
 - Structured logging (respects config.LOG_LEVEL)
 - Daily diff JSON saved to snapshots/diffs/ (decouples weekly from re-diffing)
-- Weekly job merges pre-computed daily diff files (fast, no re-diff)
-- Webex + immediate email alert fired after daily diff if keyword alerts found
+- Weekly recap uses the previous Monday through Sunday and lists coverage gaps
+- Delivery receipts allow recovery of failed stages without replaying accepted sends
 - Graceful handling of SanityError (rejects bad snapshot, does not overwrite)
 - Snapshot rotation: keeps last 30 daily snapshots + diffs (fix #4)
 - Guard against double-run overwriting today's snapshot (fix #7)
@@ -27,10 +27,12 @@ import logging
 import os
 import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from urllib.parse import unquote
 
 import config
+import source_health as health_guard
 
 # ── Logging setup ─────────────────────────────────────────────────────────────────────────────
 def _setup_logging() -> None:
@@ -450,7 +452,7 @@ def _has_trustworthy_diff_baseline(
     health = snapshot.get("source_health", {}).get(domain, {})
     if isinstance(health, dict) and health.get("status"):
         return health.get("status") == "healthy" or bool(
-            health.get("using_last_known_good")
+            health.get("using_last_known_good") or health.get("partial")
         )
 
     baseline_checks = [
@@ -515,6 +517,9 @@ def _apply_collection_collapse_guard(
         for path, lst in _collection_iter(new_data):
             if domain == "niap" and path in niap_owned:
                 continue
+            if ((domain == "nd_itc" and path in ("awl_entries", "awl_meta"))
+                    or (domain == "csfc" and path in ("pages.apl", "apl_structured"))):
+                continue  # Page-level guard retains related rows and supports reviewed releases.
             prior_count = prior_counts.get(path, 0)
             observed = len(lst)
             if prior_count >= baseline and observed < prior_count // 2:
@@ -564,6 +569,7 @@ def _apply_source_health(
     """
     collection_errors = collection_errors or set()
     prior_snapshot = prior_snapshot or {}
+    page_issues = health_guard.retain_pages(new_snapshot, prior_snapshot, collection_errors)
     niap_subcollections = _apply_niap_subcollection_health(
         new_snapshot, prior_snapshot
     )
@@ -719,6 +725,8 @@ def _apply_source_health(
     if csfc_feed_health and "csfc" in source_health:
         source_health["csfc"]["feeds"] = csfc_feed_health
     _apply_collection_collapse_guard(new_snapshot, prior_snapshot, source_health)
+    health_guard.protect(new_snapshot, prior_snapshot, source_health,
+                         approved=os.getenv("CC_APPROVED_SOURCES", ""), page_issues=page_issues)
     new_snapshot["source_health"] = source_health
     return new_snapshot
 
@@ -832,6 +840,7 @@ def _diff_baseline_with_recoveries(old_snapshot: dict, new_snapshot: dict) -> di
                 name,
             )
 
+    health_guard.baseline_recoveries(baseline, old_snapshot, new_snapshot)
     return baseline if recovered or baseline != old_snapshot else old_snapshot
 
 
@@ -905,18 +914,32 @@ def _empty_snapshot() -> dict:
     }
 
 # ── Shared alert-firing logic ──────────────────────────────────────────────────────────────────────────
-def _fire_alerts(diff: dict, emailer) -> None:
+def _fire_alerts(diff: dict, emailer, delivery=None) -> None:
     """Send all notifications derived from a completed diff.
 
     Shared between run_daily() and run_merge() to avoid duplication.
     """
-    if config.DRY_RUN:
-        alerts = diff.get("alerts", [])
-        log.info("[DRY RUN] Notifications suppressed. Would have fired: %d alert(s), %d new TD(s), %d new Cisco cert(s).",
-                 len(alerts),
-                 len(diff.get("niap", {}).get("tds", {}).get("added", [])),
-                 len(diff.get("niap", {}).get("cisco_ndcpp", {}).get("added", [])))
+    if config.DRY_RUN and (delivery is None or not delivery.preview):
         return
+
+    def send(name, *args, **kwargs):
+        if delivery is None:
+            return getattr(emailer, "send_" + name)(*args, **kwargs)
+        if name == "cisco_cert_email":
+            kwargs["day"] = delivery.data["date"]
+        message = getattr(emailer, "build_" + name)(*args, **kwargs)
+        stage = name
+        if "source" in kwargs:
+            stage = kwargs["source"] + "_" + name
+        channel = "email" if name.endswith("_email") else "webex"
+        if name == "source_health_email":
+            channel = "operator"
+        if name == "webhook_alert":
+            channel = "webhook"
+        if name == "cisco_cert_celebration":
+            stage += "_webex"
+        delivery.send(stage, message, channel)
+
     source_health = diff.get("source_health", {})
     def reached_threshold(health: dict) -> bool:
         failures = health.get("consecutive_failures", 0)
@@ -956,61 +979,42 @@ def _fire_alerts(diff: dict, emailer) -> None:
             "%d source-health issue(s) reached a notification threshold.",
             len(health_escalations),
         )
-        emailer.send_source_health_email(health_escalations)
+        send("source_health_email", health_escalations)
 
     alerts = diff.get("alerts", [])
+    niap = diff.get("niap", {})
+    certs = {"niap": [item for item in niap.get("cisco_ndcpp", {}).get("added", [])
+                      if item.get("status_sort", "Certified") == "Certified"]}
+    certs["csfc"] = [a for a in alerts
+                     if a.get("source") in ("CSfC Components List", "CSfC APL") and a.get("kind") in ("new", "new_cert")
+                     and any(k in a.get("title", "").lower() for k in config.CISCO_VENDOR_KEYWORDS)]
+    for source in ("nato", "eucc"):
+        group = diff.get(source, {})
+        if not group.get("baseline_reset"):
+            certs[source] = group.get("cisco_added", [])
+    celebrated = {item.get("product_name") or item.get("title") or item.get("name")
+                  for rows in certs.values() for item in rows}
+    dedicated = {row.get("title") or row.get("policy_title") or row.get("pp_short_name")
+                 for section in ("tds", "pps", "news", "events", "policies")
+                 for kind, rows in niap.get(section, {}).items()
+                 if kind == "added" or (section == "pps" and kind == "sunset_changes")
+                 or (section in ("news", "events", "policies") and isinstance(rows, list))
+                 for row in rows}
+    generic = [a for a in alerts if a["title"] not in celebrated]
+    webex = [a for a in generic if a["title"] not in dedicated]
+    if webex:
+        send("webex_alert", webex)
     if alerts:
-        log.warning("%d keyword alert(s) — firing notifications...", len(alerts))
-        emailer.send_webex_alert(alerts)
-        emailer.send_webhook_alert(alerts)
-        log.warning("Sending immediate alert email...")
-        emailer.send_alert_email(alerts)
-    else:
-        log.info("No keyword alerts.")
-
-    new_tds = diff.get("niap", {}).get("tds", {}).get("added", [])
+        send("webhook_alert", alerts)
+    if generic:
+        send("alert_email", generic)
+    new_tds = niap.get("tds", {}).get("added", [])
     if new_tds:
-        log.info("%d new NIAP TD(s) — sending Webex notification...", len(new_tds))
-        emailer.send_new_tds_webex(new_tds)
-
-    new_cisco_certs = diff.get("niap", {}).get("cisco_ndcpp", {}).get("added", [])
-    if new_cisco_certs:
-        log.info("%d new Cisco NDcPP certification(s) — sending celebration...", len(new_cisco_certs))
-        emailer.send_cisco_cert_celebration(new_cisco_certs, source="niap")
-        emailer.send_cisco_cert_email(new_cisco_certs, source="niap")
-
-    new_cisco_csfc_alerts = [
-        a for a in diff.get("alerts", [])
-        if "CSfC" in a.get("source", "") and
-        a.get("kind") in ("new", "new_cert") and
-        any(kw in a.get("title", "").lower() for kw in config.CISCO_VENDOR_KEYWORDS)
-    ]
-    if new_cisco_csfc_alerts:
-        log.info("%d new Cisco CSfC alert(s) — sending celebration...", len(new_cisco_csfc_alerts))
-        emailer.send_cisco_cert_celebration(new_cisco_csfc_alerts, source="csfc")
-        emailer.send_cisco_cert_email(new_cisco_csfc_alerts, source="csfc")
-
-    new_cisco_nato = diff.get("nato", {}).get("cisco_added", [])
-    if new_cisco_nato and diff.get("nato", {}).get("baseline_reset"):
-        log.warning(
-            "%d Cisco NATO NIAPCL listing(s) detected during a baseline reset "
-            "— celebration suppressed (re-detection, not new listings).",
-            len(new_cisco_nato))
-    elif new_cisco_nato:
-        log.info("%d new Cisco NATO NIAPCL listing(s) — sending celebration...", len(new_cisco_nato))
-        emailer.send_cisco_cert_celebration(new_cisco_nato, source="nato")
-        emailer.send_cisco_cert_email(new_cisco_nato, source="nato")
-
-    new_cisco_eucc = diff.get("eucc", {}).get("cisco_added", [])
-    if new_cisco_eucc and diff.get("eucc", {}).get("baseline_reset"):
-        log.warning(
-            "%d Cisco EUCC certificate(s) detected during a baseline reset "
-            "— celebration suppressed (re-detection, not new certifications).",
-            len(new_cisco_eucc))
-    elif new_cisco_eucc:
-        log.info("%d new Cisco EUCC certification(s) — sending celebration...", len(new_cisco_eucc))
-        emailer.send_cisco_cert_celebration(new_cisco_eucc, source="eucc")
-        emailer.send_cisco_cert_email(new_cisco_eucc, source="eucc")
+        send("new_tds_webex", new_tds)
+    for source, rows in certs.items():
+        if rows:
+            send("cisco_cert_celebration", rows, source=source)
+            send("cisco_cert_email", rows, source=source)
 
     # -- NIAP PP changes (new PPs, sunset changes) --------------------------------
     new_pps = diff.get("niap", {}).get("pps", {}).get("added", [])
@@ -1020,7 +1024,7 @@ def _fire_alerts(diff: dict, emailer) -> None:
             "%d new PP(s), %d PP sunset change(s) — sending Webex notification...",
             len(new_pps), len(pp_sunsets),
         )
-        emailer.send_new_pps_webex(new_pps, pp_sunsets)
+        send("new_pps_webex", new_pps, pp_sunsets)
 
     # -- NIAP announcement and policy content changes --------------------------
     # These are genuine source-content updates, not operational health warnings.
@@ -1040,77 +1044,98 @@ def _fire_alerts(diff: dict, emailer) -> None:
                 niap_content_changes.append(item)
     if niap_content_changes:
         log.info(
-            "%d NIAP announcement/policy content change(s) — sending Webex notification...",
+            "%d NIAP announcement/policy content change(s) selected for Webex.",
             len(niap_content_changes),
         )
-        emailer.send_niap_news_webex(niap_content_changes)
+        send("niap_news_webex", niap_content_changes)
 
-    # -- Daily status heartbeat (always fires unless DRY_RUN) ----------------
-    emailer.send_daily_status_email(diff)
+    # The daily status also covers changes that had no alert.
+    if delivery is None:
+        emailer.send_daily_status_email(diff)
+    else:
+        import reports
+        delivery.send("daily_status_email", reports.daily(diff, delivery.data["date"], delivery.stages), "operator")
+        delivery.finish()
 
 # ── Run modes ─────────────────────────────────────────────────────────────────────────────────────
-def run_daily(output_dir: str = None) -> None:
-    """Collect, diff, dashboard, alert (Webex + immediate email on alerts)."""
-    _setup_logging()
-    collector, differ, dashboard, emailer = _imports()
+def _prior(day):
+    return max((p for p in Path(config.SNAPSHOT_DIR).glob("????-??-??.json")
+                if p.stem < str(day)), default=None)
 
-    log.info("=" * 55)
-    log.info("CC Pulse daily run — %s", datetime.now(timezone.utc).isoformat())
-    log.info("=" * 55)
 
-    today_path = snapshot_path()
-    if os.path.exists(today_path):
-        log.warning(
-            "Today's snapshot already exists at %s — skipping collection "
-            "to avoid duplicate diff. Delete it manually to force a re-run.",
-            today_path,
-        )
-        sys.exit(0)
-
-    try:
-        new_snap = collector.collect_all(validate=False)
-    except collector.SanityError as exc:
-        log.error("Snapshot rejected by sanity check: %s", exc)
-        log.error("Aborting — no files written.")
-        sys.exit(1)
-    prior_path = _latest_prior_snapshot()
-    first_run = prior_path is None
-    if first_run:
-        log.warning("No prior snapshot found — diff will be empty (first run). Alerts suppressed.")
-        old_snap = _empty_snapshot()
-    else:
-        log.info("Diffing against: %s", prior_path)
-        old_snap = _load_json(prior_path)
-
-    _apply_source_health(new_snap, None if first_run else old_snap)
-    try:
-        collector.validate_snapshot(new_snap)
-    except collector.SanityError as exc:
-        log.error("Snapshot rejected by sanity check after fallback: %s", exc)
-        log.error("Aborting — no files written.")
-        sys.exit(1)
-    _save_json(new_snap, today_path)
-
-    old_for_diff = old_snap if first_run else _diff_baseline_with_recoveries(old_snap, new_snap)
-    diff = differ.compute_diff(old_for_diff, new_snap)
-    if first_run:
-        log.warning("First run: suppressing all changes from diff (baseline snapshot, not a real diff).")
-        def _clear_lists(obj):
+def _prepare_diff(old, snapshot, day):
+    import differ
+    import pulse_events as pe
+    import reports
+    baseline = _diff_baseline_with_recoveries(old, snapshot) if old else snapshot
+    diff = differ.compute_diff(baseline, snapshot)
+    if not old:
+        # Baseline every domain, including manually maintained data.
+        def without_changes(obj):
             if isinstance(obj, list):
                 return []
             if isinstance(obj, dict):
-                return {k: _clear_lists(v) for k, v in obj.items()}
+                return {k: without_changes(v) for k, v in obj.items()}
             return obj
-        for section in ("niap", "cc_portal", "cctl_labs", "csfc", "cc_crypto", "nato", "eucc", "nd_itc", "ietf_cnsa", "ieee_pqc"):
-            if section in diff:
-                diff[section] = _clear_lists(diff[section])
+        for key in DOMAIN_KEYS:
+            diff[key] = without_changes(diff.get(key, {}))
         diff["alerts"] = []
-    _save_json(diff, diff_path())
+    reports.prioritize(diff, pe.events(diff, str(day)))
+    return diff
 
+
+def _render(diff, dest):
+    import dashboard
+    import pulse_events as pe
+    Path(dest).mkdir(parents=True, exist_ok=True)
+    dashboard.render_dashboard(diff, output_dir=str(dest))
+    pe.write_feeds(diff["_view"], dest)
+
+
+def _publish_daily(day, snapshot, diff, receipt, output_dir=None):
+    import emailer
+    import pulse_events as pe
+    diff["_view"] = pe.view(snapshot, str(day), diff, persist=True)
     _rotate_old_files()
-    dashboard.render_dashboard(diff, output_dir=output_dir or config.DASHBOARD_DIR)
-    _fire_alerts(diff, emailer)
-    log.info("Daily run complete.")
+    latest = _prior(date.max)
+    dest = output_dir or config.DASHBOARD_DIR
+    if latest and latest.stem > str(day):
+        # Resuming a past notification must never rewind the public dashboard.
+        receipt.step("render", lambda: run_redash(dest), local=True)
+    else:
+        receipt.step("render", lambda: _render(diff, dest), local=True)
+    _fire_alerts(diff, emailer, receipt)
+
+
+def _finish_collection(snapshot, today_path, missing=(), output_dir=None):
+    import collector
+    import pulse_events as pe
+    from delivery import Delivery
+    day = date.fromisoformat(Path(today_path).stem)
+    previous = _prior(day)
+    old = pe.read(previous) if previous else None
+    _apply_source_health(snapshot, old, collection_errors=set(missing))
+    collector.validate_snapshot(snapshot)
+    diff = _prepare_diff(old, snapshot, day)
+    receipt = Delivery(day, "daily")
+    receipt.step("snapshot", lambda: pe.save(today_path, snapshot), local=True)
+    receipt.step("comparison", lambda: pe.save(diff_path(day), diff), local=True)
+    _publish_daily(day, snapshot, diff, receipt, output_dir)
+
+
+def run_daily(output_dir: str = None) -> None:
+    """Collect all domains, including manual nato and eucc, with a shared first-run baseline."""
+    _setup_logging()
+    if config.DRY_RUN:
+        return run_preview(None, output_dir or "preview")
+    import collector
+    path = snapshot_path()
+    if Path(path).exists():
+        if os.getenv("CC_APPROVED_SOURCES"):
+            raise SystemExit("Already collected today. Submit approvals before the next UTC day's scheduled collection.")
+        log.info("Daily snapshot already exists. Use resume for incomplete stages.")
+        return
+    _finish_collection(collector.collect_all(validate=False), path, output_dir=output_dir)
 
 
 def run_merge(partial_dir: str = "snapshots/partial", output_dir: str = None) -> None:
@@ -1132,7 +1157,9 @@ def run_merge(partial_dir: str = "snapshots/partial", output_dir: str = None) ->
     events. Source health metadata keeps that degraded state visible.
     """
     _setup_logging()
-    collector, differ, dashboard, emailer = _imports()
+    if config.DRY_RUN:
+        return run_preview(None, output_dir or "preview")
+    import collector
 
     log.info("=" * 55)
     log.info("CC Pulse merge run — %s", datetime.now(timezone.utc).isoformat())
@@ -1140,6 +1167,8 @@ def run_merge(partial_dir: str = "snapshots/partial", output_dir: str = None) ->
 
     today_path = snapshot_path()
     if os.path.exists(today_path):
+        if os.getenv("CC_APPROVED_SOURCES"):
+            raise SystemExit("Already collected today. Submit approvals before the next UTC day's scheduled collection.")
         log.warning(
             "Today's snapshot already exists at %s — skipping merge "
             "to avoid duplicate diff.",
@@ -1185,87 +1214,155 @@ def run_merge(partial_dir: str = "snapshots/partial", output_dir: str = None) ->
         "ieee_pqc":  domain_data.get("ieee_pqc", {}),
     }
 
-    prior_path = _latest_prior_snapshot()
-    first_run = prior_path is None
-    if first_run:
-        log.warning("[Merge] No prior snapshot — diff suppressed (first run).")
-        old_snap = _empty_snapshot()
-    else:
-        log.info("[Merge] Diffing against: %s", prior_path)
-        old_snap = _load_json(prior_path)
-
-    _apply_source_health(
-        new_snap,
-        None if first_run else old_snap,
-        collection_errors=set(missing),
-    )
-
-    try:
-        collector.validate_snapshot(new_snap)
-    except collector.SanityError as exc:
-        log.error("[Merge] Snapshot failed sanity check: %s", exc)
-        log.error("[Merge] Aborting — no files written.")
-        sys.exit(1)
-
-    _save_json(new_snap, today_path)
-
-    old_for_diff = old_snap if first_run else _diff_baseline_with_recoveries(old_snap, new_snap)
-    diff = differ.compute_diff(old_for_diff, new_snap)
-    if first_run:
-        def _clear_lists(obj):  # fix #23
-            if isinstance(obj, list):
-                return []
-            if isinstance(obj, dict):
-                return {k: _clear_lists(v) for k, v in obj.items()}
-            return obj
-        for section in ("niap", "cc_portal", "cctl_labs", "csfc", "cc_crypto", "nato", "eucc", "nd_itc", "ietf_cnsa", "ieee_pqc"):
-            if section in diff:
-                diff[section] = _clear_lists(diff[section])
-        diff["alerts"] = []
-    _save_json(diff, diff_path())
-
-    _rotate_old_files()
-    dashboard.render_dashboard(diff, output_dir=output_dir or config.DASHBOARD_DIR)
-    _fire_alerts(diff, emailer)
-    log.info("[Merge] Merge run complete.")
+    _finish_collection(new_snap, today_path, missing, output_dir)
 
 
-def run_weekly() -> None:
-    """Merge stored daily diff files and send weekly email digest."""
+def _weekly_messages(day, snapshot, receipt, archive=None):
+    import reports
+    title, body, markdown = reports.weekly(day, snapshot, archive)
+    receipt.send("weekly_email", (title, body), "operator")
+    receipt.send("weekly_webex", markdown, "webex")
+    receipt.send("weekly_webhook", markdown, "webhook")
+    receipt.finish()
+
+
+def run_weekly(day=None, resume=False):
     _setup_logging()
-    _, differ, _, emailer = _imports()
-
-    log.info("Building weekly digest from stored daily diffs...")
-    pattern = os.path.join(config.DIFF_DIR, "*_diff.json")
-    files = sorted(glob.glob(pattern))
-    if not files:
-        log.error("No daily diff files found in %s.", config.DIFF_DIR)
-        log.error("Run the daily job at least once first.")
-        sys.exit(1)
-
-    window = files[-7:]
-    log.info(
-        "Merging %d daily diff(s): %s ... %s",
-        len(window),
-        os.path.basename(window[0]),
-        os.path.basename(window[-1]),
-    )
-    diffs = [_load_json(f) for f in window]
-
-    weekly = differ.merge_weekly_diffs([copy.deepcopy(d) for d in diffs])
+    import pulse_events as pe
+    from delivery import Delivery
+    day = day or datetime.now(timezone.utc).date()
     if config.DRY_RUN:
-        log.info("[DRY RUN] Weekly notifications suppressed. %d alert(s) in weekly digest.",
-                 len(weekly.get("alerts", [])))
+        return run_preview(None, "preview")
+    latest = _prior(day + timedelta(days=1))
+    if not latest:
+        raise SystemExit("No saved snapshot available for this week.")
+    # A late manual run and the Monday schedule share a single receipt.
+    monday = day - timedelta(days=day.weekday())
+    receipt = Delivery(monday, "weekly", resume=resume)
+    _weekly_messages(day, pe.read(latest), receipt)
+
+
+def run_resume(day, mode):
+    import pulse_events as pe
+    from delivery import Delivery
+    if mode == "weekly":
+        return run_weekly(day, resume=True)
+    path = Path(config.SNAPSHOT_DIR) / f"{day}.json"
+    if not path.exists():
+        raise SystemExit("No saved snapshot to resume.")
+    receipt = Delivery(day, "daily", resume=True)
+    snapshot = pe.read(path)
+    receipt.step("snapshot", lambda: None, local=True)
+    diff_file = Path(diff_path(day))
+    if diff_file.exists():
+        diff = pe.read(diff_file)
     else:
-        emailer.send_weekly_email(weekly)
-        emailer.send_webex_alert(weekly.get("alerts", []))
-        emailer.send_webhook_alert(weekly.get("alerts", []))
-        log.info("Weekly digest sent.")
+        previous = _prior(day)
+        if not previous:
+            raise SystemExit("Missing comparison and prior baseline. No messages sent.")
+        diff = _prepare_diff(pe.read(previous), snapshot, day)
+    receipt.step("comparison", lambda: pe.save(diff_file, diff), local=True)
+    _publish_daily(day, snapshot, diff, receipt)
+
+
+def run_preview(requested=None, output_dir="preview"):
+    """Replay accepted snapshots or collect afresh. The only writes go into a preview folder."""
+    _setup_logging()
+    config.DRY_RUN = True
+    import collector
+    import emailer
+    import pulse_events as pe
+    import reports
+    from delivery import Delivery
+    dest = Path(output_dir).resolve()
+    store = Path(config.SNAPSHOT_DIR).resolve()
+    for protected in (store, Path(config.DIFF_DIR).resolve(), Path(config.DASHBOARD_DIR).resolve(),
+                      Path(".git").resolve(), Path(__file__).parent.resolve()):
+        if protected == dest or protected.is_relative_to(dest) or (
+                protected != Path(__file__).parent.resolve() and dest.is_relative_to(protected)):
+            raise SystemExit("Choose a dedicated preview directory outside production data and docs.")
+    if dest.exists() and any(p.is_symlink() for p in dest.iterdir()):
+        raise SystemExit("Choose a preview directory without symlinks.")
+    day = requested or datetime.now(timezone.utc).date()
+    previous = _prior(day)
+    old = pe.read(previous) if previous else None
+    if requested:
+        path = store / f"{day}.json"
+        if not path.exists():
+            raise SystemExit("No saved snapshot for that date. Use a date in the retained snapshot window.")
+        snapshot = pe.read(path)
+    else:
+        snapshot = collector.collect_all(validate=False)
+        _apply_source_health(snapshot, old)
+        collector.validate_snapshot(snapshot)
+    original = Path(config.DIFF_DIR) / f"{day}_diff.json"
+    saved = pe.read(original) if original.exists() else None
+    if requested and not old and saved is None:
+        raise SystemExit("Replay needs a previous snapshot or saved comparison.")
+    recomputed = bool(old or not saved)
+    diff = _prepare_diff(old, snapshot, day) if recomputed else copy.deepcopy(saved)
+    archive = pe.history(str(day))
+    data = pe.view(snapshot, str(day), diff, archive=archive)
+    diff["_view"] = data
+    _render(diff, dest)
+    daily, weekly = (Delivery(day, mode, preview=True) for mode in ("daily", "weekly"))
+    _fire_alerts(diff, emailer, daily)
+    _weekly_messages(day, snapshot, weekly, archive)
+    files = []
+    messages = []
+    # Never leave a previous day's optional email on display after a quiet run.
+    manifest = dest / ".cc-pulse-emails.json"
+    earlier = pe.read(manifest) if manifest.exists() else []
+    def local_links(content):
+        # Keep the actual Markdown intact. Only the clickable preview links use local files.
+        return content.replace('href="' + pe.DASHBOARD, 'href="cc_dashboard.html')
+    for name, item in {**daily.messages, **weekly.messages}.items():
+        if name.endswith("_email"):
+            filename = name + ".html"
+            (dest / filename).write_text(local_links(item[1]), encoding="utf-8")
+            files.append((filename, name.replace("_", " ").title()))
+        elif "webex" in name:
+            messages.append(f"<h2>{reports.esc(name.replace('_', ' ').title())}</h2>"
+                            + local_links(reports.webex_preview(item)))
+    generated = [name for name, _ in files]
+    for name in earlier:
+        if name not in generated and re.fullmatch(r"[a-z_]+_email\.html", name):
+            (dest / name).unlink(missing_ok=True)
+    pe.save(manifest, generated)
+    if not any("webex" in k for k in daily.messages):
+        messages.insert(0, "<p>No daily team Webex message would be sent.</p>")
+    (dest / "webex-preview.html").write_text(reports.page("Webex preview · " + str(day), "".join(messages)), encoding="utf-8")
+    current = {e["id"]: e for e in pe.events(diff, str(day))}
+    prior = {e["id"]: e for e in pe.events(saved or {}, str(day))}
+    subtitle = f"Recomputed against {previous.stem}." if previous else "No earlier snapshot. Using saved changes or a first baseline."
+    comparison = f"<p>{subtitle} {len(current)} changes · {len(diff.get('alerts', []))} priority alerts.</p>"
+    if saved is not None:
+        different = [e for key, e in current.items() if key in prior and prior[key] != e]
+        comparison += (f'<p>Saved production comparison · {len(prior)} distinct changes · '
+                       f'{len(saved.get("alerts", []))} alerts.</p>')
+        for label, rows in (("Only in the new comparison", [e for k, e in current.items() if k not in prior]),
+                            ("Only in the saved comparison", [e for k, e in prior.items() if k not in current]),
+                            ("Changed details", different)):
+            comparison += f"<h3>{label} · {len(rows)}</h3>" + (reports._event_list(rows) if rows else "")
+    else:
+        comparison += "<p>No saved production comparison for this date.</p>"
+    (dest / "daily-summary.html").write_text(reports.page("Changes · " + str(day),
+        local_links(comparison + reports._event_list(data["today"]))), encoding="utf-8")
+    links = [('cc_dashboard.html', 'Open the dashboard'), ('daily-summary.html', 'Compare with production'),
+             ('webex-preview.html', 'Preview Webex'), *files]
+    nav = "".join(f'<p><a style="color:#22D3EE" href="{url}">{title}</a></p>' for url, title in links)
+    body = ("<p>Local preview only. Nothing was sent or published. Dashboard links open this local copy. Source links open the issuing site.</p>"
+            + nav + local_links(comparison))
+    (dest / "index.html").write_text(reports.page(f"CC Pulse preview · {day}", body), encoding="utf-8")
+    log.info("Preview ready at %s", dest / "index.html")
+
 
 def run_bootstrap() -> None:
     """Collect the initial snapshot without producing a diff."""
     _setup_logging()
-    collector, _, _, _ = _imports()
+    if Path(config.SNAPSHOT_DIR).exists() and _prior(date.max):
+        raise SystemExit("Bootstrap requires an empty store. Existing snapshots retained.")
+    import collector
 
     log.info("Bootstrap mode — collecting initial snapshot (no diff).")
     try:
@@ -1280,9 +1377,8 @@ def run_bootstrap() -> None:
     log.info("Run the daily job tomorrow to get your first diff.")
 
 def run_redash(output_dir: str = None) -> None:
-    """Re-render the dashboard HTML from the latest stored diff file."""
-    _imports()
-    import dashboard as dash_mod
+    """Re-render the dashboard and rolling feeds without delivery."""
+    import pulse_events as pe
     import glob as _glob
 
     diffs = sorted(_glob.glob(os.path.join(config.DIFF_DIR, "*_diff.json")))
@@ -1294,7 +1390,11 @@ def run_redash(output_dir: str = None) -> None:
     latest = diffs[-1]
     log.info("[Redash] Loading diff from %s", latest)
     diff = _load_json(latest)
-    dash_mod.render_dashboard(diff, output_dir=dest)
+    day = Path(latest).name[:10]
+    snapshot = pe.read(Path(config.SNAPSHOT_DIR) / f"{day}.json")
+    as_of = max(day, snapshot.get("nato", {}).get("captured_at") or day)
+    diff["_view"] = pe.view(snapshot, as_of)
+    _render(diff, dest)
     log.info("[Redash] Dashboard re-rendered to %s from %s", dest, latest)
 
 def main() -> None:
@@ -1335,12 +1435,29 @@ def main() -> None:
             "Used by the merge-and-notify Actions job."
         ),
     )
+    parser.add_argument("--preview", action="store_true", help="Isolated collection or replay without delivery")
+    parser.add_argument("--date", type=date.fromisoformat, help="Saved UTC day for replay or resume")
+    parser.add_argument("--output-dir", default="preview")
+    parser.add_argument("--resume", action="store_true", help="Recover missing stages for one saved date")
+    parser.add_argument("--mode", choices=("daily", "weekly"), default="daily")
     args = parser.parse_args()
+    if sum([args.preview, args.weekly, args.bootstrap, args.readme, args.redash,
+            args.staging, args.merge, args.resume]) > 1:
+        parser.error("Choose one operation")
+    if args.date and not (args.preview or args.resume):
+        parser.error("--date requires --preview or --resume")
+    if args.resume and (not args.date or config.DRY_RUN):
+        parser.error("Resume needs a date and live mode")
+    if args.preview or (config.DRY_RUN and not (args.redash or args.staging or args.readme)):
+        return run_preview(args.date, args.output_dir)
+    if args.resume:
+        return run_resume(args.date, args.mode)
 
     if args.readme:
         _setup_logging()
         _, _, _, emailer = _imports()
-        emailer.send_readme_message()
+        if not config.DRY_RUN and not emailer.send_readme_message():
+            raise SystemExit("Webex guide delivery was not confirmed.")
     elif args.staging:
         run_redash(output_dir=config.STAGING_DIR)
     elif args.redash:

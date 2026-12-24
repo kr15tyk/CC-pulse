@@ -7,10 +7,7 @@
 from __future__ import annotations
 
 import os
-import smtplib
 import sys
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
 
 # Running as `python scripts/send_nato_capture_reminder.py` only puts this
 # file's own directory (scripts/) on sys.path, not the repo root -- add the
@@ -18,8 +15,9 @@ from email.mime.text import MIMEText
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import config
+import emailer
 
-REMINDER_RECIPIENT = "kriknowl@cisco.com"
+REMINDER_RECIPIENT = os.environ.get("CC_NATO_REMINDER_RECIPIENT", "").strip() or "kriknowl@cisco.com"
 NATO_SEARCH_URL = config.NATO_NIAPCL_URL
 ISSUE_TEMPLATE_URL = (
     "https://github.com/kr15tyk/CC-pulse/issues/new?template=nato-cisco-update.yml"
@@ -37,13 +35,14 @@ HTML_BODY = f"""
           <a href="{NATO_SEARCH_URL}">{NATO_SEARCH_URL}</a></li>
       <li>On each results page, select all (Ctrl/Cmd+A) and copy. Page headings
           and the pager can come along; they are ignored.</li>
-      <li>Open the intake issue form, enter today's date, and paste everything
-          into the one product box:<br>
+      <li>Open the intake issue form, enter the capture date and the total product
+          count shown on the site, then paste all pages into the product box.<br>
           <a href="{ISSUE_TEMPLATE_URL}">{ISSUE_TEMPLATE_URL}</a></li>
       <li>Submit the issue. Diffing, the baseline update and any new-Cisco-listing
           celebration happen automatically, and the result is posted on the issue.</li>
     </ol>
-    <p>CC Pulse reports NATO as stale once the last capture is more than 14 days old.</p>
+    <p>Correct any date or count mismatch on the same issue. CC Pulse reports NATO as stale
+       once the last capture is more than {config.MANUAL_CAPTURE_MAX_AGE_DAYS} days old.</p>
     <p>Reminder: please do not use "View Page Source" for page 2+ -- it does not 
     reflect pagination. Select the visible rendered text instead.</p>
   </body>
@@ -52,22 +51,12 @@ HTML_BODY = f"""
 
 
 def main() -> None:
-    password = os.environ.get("CC_EMAIL_PASSWORD", config.EMAIL_PASSWORD)
-    if not password:
-        raise SystemExit("No email password configured -- aborting reminder send.")
-
-    msg = MIMEMultipart("alternative")
-    msg["Subject"] = SUBJECT
-    msg["From"] = config.EMAIL_FROM
-    msg["To"] = REMINDER_RECIPIENT
-    msg.attach(MIMEText(HTML_BODY, "html"))
-
-    with smtplib.SMTP(config.EMAIL_SMTP_HOST, config.EMAIL_SMTP_PORT) as smtp:
-        smtp.ehlo()
-        smtp.starttls()
-        smtp.login(config.EMAIL_USERNAME, password)
-        smtp.sendmail(config.EMAIL_USERNAME, [REMINDER_RECIPIENT], msg.as_string())
-    print(f"Reminder email sent to {REMINDER_RECIPIENT}")
+    if config.DRY_RUN:
+        print("Dry run. No reminder sent.")
+        return
+    if emailer._send_email(SUBJECT, HTML_BODY, recipients=[REMINDER_RECIPIENT]) is not True:
+        raise SystemExit("NATO reminder delivery was not confirmed.")
+    print("NATO reminder email accepted.")
 
 
 if __name__ == "__main__":

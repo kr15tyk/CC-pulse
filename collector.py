@@ -18,6 +18,7 @@ import json
 import logging
 import re
 import time
+from contextvars import ContextVar, copy_context
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import feedparser
@@ -49,23 +50,83 @@ SESSION.headers.update(HEADERS)
 
 
 # ── Retry helper ──────────────────────────────────────────────────────────────
-def _fetch_with_retry(fn, url, **kwargs):
-    """Call fn(url, **kwargs), retrying up to config.RETRY_ATTEMPTS times
-    with exponential backoff. Returns None on permanent failure."""
-    last_exc = None
-    for attempt in range(config.RETRY_ATTEMPTS):
+_retry_log = ContextVar("cc_retry_log", default=None)
+
+
+def _collect_with_report(fn):
+    """Keep retry telemetry local to one collector, including matrix jobs."""
+    retries = []
+    token = _retry_log.set(retries)
+    try:
+        data = fn()
+    finally:
+        _retry_log.reset(token)
+    if retries:
+        # Dict metadata is excluded from item counts and consumed by source_health.
+        data["_retry_report"] = {"requests": retries}
+    return data
+
+
+def _record_attempts(label, attempts, recovered):
+    entries = _retry_log.get()
+    if entries is not None:
+        entries.append({"source": label, "attempts": attempts, "recovered": recovered})
+    if recovered:
+        log.info("[Retry] %s recovered on attempt %d", label, attempts)
+
+
+def _fetch_with_retry(fn, url, *, source_label=None, **kwargs):
+    """Retry network errors and invalid responses without sleeping after the last try."""
+    label = source_label or urlsplit(url).hostname or "upstream"
+    for attempt in range(1, config.RETRY_ATTEMPTS + 1):
         try:
-            return fn(url, **kwargs)
+            value = fn(url, **kwargs)
         except Exception as exc:
-            last_exc = exc
-            delay = config.RETRY_BACKOFF_BASE ** attempt
-            log.warning(
-                "Attempt %d/%d failed for %s: %s — retrying in %ss",
-                attempt + 1, config.RETRY_ATTEMPTS, url, exc, delay,
-            )
+            if attempt == config.RETRY_ATTEMPTS:
+                _record_attempts(label, attempt, False)
+                log.error("All %d attempts failed for %s: %s", attempt, label, exc)
+                return None
+            delay = config.RETRY_BACKOFF_BASE ** (attempt - 1)
+            log.warning("Attempt %d/%d failed for %s: %s — retrying in %ss",
+                        attempt, config.RETRY_ATTEMPTS, label, exc, delay)
             time.sleep(delay)
-    log.error("All %d attempts failed for %s: %s", config.RETRY_ATTEMPTS, url, last_exc)
-    return None
+        else:
+            if attempt > 1:
+                _record_attempts(label, attempt, True)
+            return value
+
+
+def _read_page(label, read, valid=bool):
+    """Retry parsed pages that are unexpectedly empty, with bounded backoff.
+
+    Do not multiply a network request's own retry budget when it already
+    failed. A parser error is isolated to this page, not the whole domain.
+    """
+    delays = getattr(config, "PAGE_RETRY_DELAYS", (15, 30))
+    if not isinstance(delays, (list, tuple)):
+        delays = ()
+    for attempt in range(1, len(delays) + 2):
+        entries = _retry_log.get() or []
+        start = len(entries)
+        try:
+            value = read()
+            if valid(value):
+                if attempt > 1:
+                    _record_attempts(label, attempt, True)
+                return value
+            reason = "empty or incomplete page"
+        except (ValueError, KeyError, TypeError, AttributeError, IndexError) as exc:
+            reason = type(exc).__name__
+        if any(not r["recovered"] for r in (_retry_log.get() or [])[start:]):
+            # The request already logged its full retry count.
+            return None
+        if attempt > len(delays):
+            _record_attempts(label, attempt, False)
+            log.warning("[Retry] %s unavailable (%s)", label, reason)
+            return None
+        delay = delays[attempt - 1]
+        log.warning("[Retry] %s: %s, retrying in %ss", label, reason, delay)
+        time.sleep(delay)
 
 
 # ── Low-level fetch helpers ───────────────────────────────────────────────────
@@ -92,8 +153,12 @@ def _do_get_html(url, timeout=30):
                 allow_redirects=True,
             )
             browser_response.raise_for_status()
+            if not browser_response.text.strip():
+                raise ValueError("empty HTML response")
             return BeautifulSoup(browser_response.text, "lxml")
     r.raise_for_status()
+    if not r.text.strip():
+        raise ValueError("empty HTML response")
     return BeautifulSoup(r.text, "lxml")
 
 def get_json(url, params=None):
@@ -108,49 +173,42 @@ def get_html(url, timeout=30):
         log.warning("get_html returning None for %s", url)
     return result
 
-def get_rss(url):
-    def _parse(u, **kw):
-        feed = feedparser.parse(u)
-        if feed.get("bozo") and not feed.entries:
-            raise ValueError(f"feedparser bozo error: {feed.get('bozo_exception')}")
-        return [
-            {
-                "title":     e.get("title", ""),
-                "link":      e.get("link", ""),
-                "summary":   e.get("summary", ""),
-                "published": e.get("published", ""),
-                "id":        e.get("id", e.get("link", "")),
-            }
-            for e in feed.entries
-        ]
-    result = _fetch_with_retry(_parse, url)
-    return result if result is not None else []
+def _rss_entries(response, require_items):
+    response.raise_for_status()
+    feed = feedparser.parse(response.content)
+    if not feed.entries and (require_items or feed.get("bozo")):
+        raise ValueError(
+            f"no feed entries (HTTP {response.status_code}, "
+            f"{response.headers.get('Content-Type', 'unknown type')}, "
+            f"{len(response.content)} bytes)"
+        )
+    return [
+        {
+            "title": item.get("title", ""),
+            "link": item.get("link", ""),
+            "summary": item.get("summary", ""),
+            "published": item.get("published", ""),
+            "id": item.get("id") or item.get("link") or item.get("title", ""),
+        }
+        for item in feed.entries
+    ]
+
+
+def get_rss(url, require_items=False, source_label=None):
+    """Use bounded requests while retaining the feed reader's User-Agent."""
+    def read(u):
+        response = requests.get(u, timeout=30, headers={"User-Agent": feedparser.USER_AGENT})
+        return _rss_entries(response, require_items)
+
+    return _fetch_with_retry(read, url, source_label=source_label) or []
 
 
 def _fetch_rss_items(url: str) -> list | None:
-    """Fetch an RSS feed through the project HTTP session.
+    """Government feeds must contain entries. None means all retries failed."""
+    def read(u):
+        return _rss_entries(SESSION.get(u, timeout=30), require_items=True)
 
-    Unlike get_rss(), this uses SESSION (shared headers, a request timeout)
-    instead of letting feedparser fetch the URL itself, and returns None on
-    failure so callers can tell a failed fetch from an empty feed.
-    """
-    def _do(u, **kw):
-        r = SESSION.get(u, timeout=30)
-        r.raise_for_status()
-        feed = feedparser.parse(r.content)
-        if feed.get("bozo") and not feed.entries:
-            raise ValueError(f"feedparser bozo error: {feed.get('bozo_exception')}")
-        return [
-            {
-                "title":     e.get("title", ""),
-                "link":      e.get("link", ""),
-                "summary":   e.get("summary", ""),
-                "published": e.get("published", ""),
-                "id":        e.get("id", e.get("link", "")),
-            }
-            for e in feed.entries
-        ]
-    return _fetch_with_retry(_do, url)
+    return _fetch_with_retry(read, url)
 
 
 def _fetch_fixed_source(
@@ -200,6 +258,10 @@ def _fetch_fixed_source(
                 raise ValueError(f"Source exceeds {max_bytes} byte limit")
         response.close()
         payload = bytes(body)
+        if not payload.strip():
+            raise ValueError("empty document")
+        if parsed.path.lower().endswith(".pdf") and b"%PDF-" not in payload[:1024]:
+            raise ValueError("unexpected document format")
         return {
             "url": final_url,
             "content": payload,
@@ -443,6 +505,8 @@ def _hash_policy_document(url: str) -> str:
             )
             return ""
         response.raise_for_status()
+        if b"%PDF-" not in response.content[:1024]:
+            raise ValueError("unexpected policy document format")
         return hashlib.sha256(response.content).hexdigest()
 
     return _fetch_with_retry(_fetch, url) or ""
@@ -462,7 +526,7 @@ def _attach_policy_document_hashes(policies: list[dict]) -> dict:
     if targets:
         with ThreadPoolExecutor(max_workers=min(8, len(targets)), thread_name_prefix="niap_policy") as executor:
             futures = {
-                executor.submit(_hash_policy_document, url): url
+                executor.submit(copy_context().run, _hash_policy_document, url): url
                 for url in targets
             }
             for future in as_completed(futures):
@@ -601,7 +665,7 @@ def _attach_niap_pp_document_hashes(pps: list[dict]) -> dict:
         with ThreadPoolExecutor(
             max_workers=min(6, len(targets)), thread_name_prefix="niap_pp"
         ) as executor:
-            futures = {executor.submit(_fetch_niap_pp_document, record): record for record in targets}
+            futures = {executor.submit(copy_context().run, _fetch_niap_pp_document, record): record for record in targets}
             for future in as_completed(futures):
                 record = futures[future]
                 key = str(record.get("pp_id") or "")
@@ -634,32 +698,45 @@ def _attach_niap_pp_document_hashes(pps: list[dict]) -> dict:
     }
 
 
+def _niap_listing(url, label, *, fetch_json=None, allow_empty=False):
+    """Retry an incomplete API listing from its first page, keeping the last diagnosis."""
+    last = None
+
+    def read():
+        nonlocal last
+        last = _get_paginated_results(url, fetch_json=fetch_json)
+        return last
+
+    result = _read_page(label, read, lambda pair: (
+        pair[1]["complete"] and pair[1]["success"] and (allow_empty or bool(pair[0]))
+    ))
+    if result:
+        return result
+    detail = last[1].get("detail") if last else None
+    return [], {"success": False, "complete": False,
+                "detail": detail or "empty or incomplete response"}
+
+
 def collect_niap():
     log.info("[NIAP] Collecting...")
     base = config.NIAP_BASE
     eps  = config.NIAP_ENDPOINTS
     data = {}
 
-    log.info("  PCL...")
-    pcl = get_json(base + eps["pcl"])
-    data["pcl"] = pcl or []
-
-    log.info("  Protection Profiles...")
-    pps = get_json(base + eps["pps"])
-    data["pps"] = pps or []
-
-    log.info("  Technical Decisions...")
-    tds = get_json(base + eps["tds"])
-    data["tds"] = tds or []
-
+    for key, field in (("pcl", "product_id"), ("pps", "pp_id"), ("tds", "td_id")):
+        data[key] = _read_page(
+            "NIAP " + key, lambda: get_json(base + eps[key]),
+            lambda rows: isinstance(rows, list) and bool(rows)
+            and all(isinstance(row, dict) and row.get(field) is not None for row in rows),
+        ) or []
 
     collection_health = {
         "pp_documents": _attach_niap_pp_document_hashes(data["pps"]),
     }
 
     log.info("  Events...")
-    curr, curr_health = _get_paginated_results(base + eps["events_curr"])
-    prev, prev_health = _get_paginated_results(base + eps["events_prev"])
+    curr, curr_health = _niap_listing(base + eps["events_curr"], "NIAP current events", allow_empty=True)
+    prev, prev_health = _niap_listing(base + eps["events_prev"], "NIAP prior events", allow_empty=True)
     event_map = {
         str(item.get("id")): item
         for item in curr + prev
@@ -674,14 +751,14 @@ def collect_niap():
     }
 
     log.info("  News & Announcements...")
-    data["news"], collection_health["news"] = _get_paginated_results(base + eps["news"])
+    data["news"], collection_health["news"] = _niap_listing(base + eps["news"], "NIAP news")
 
     log.info("  Policy Letters...")
-    active_policies, active_health = _get_paginated_results(
-        base + eps["policies_active"], fetch_json=_get_browser_json
+    active_policies, active_health = _niap_listing(
+        base + eps["policies_active"], "NIAP active policies", fetch_json=_get_browser_json
     )
-    archived_policies, archived_health = _get_paginated_results(
-        base + eps["policies_archived"], fetch_json=_get_browser_json
+    archived_policies, archived_health = _niap_listing(
+        base + eps["policies_archived"], "NIAP archived policies", fetch_json=_get_browser_json
     )
     policies = [
         *(_policy_record(item, False) for item in active_policies),
@@ -722,7 +799,7 @@ def collect_niap():
 
 
 # ── CC Portal ─────────────────────────────────────────────────────────────────
-def parsecc_news(soup):
+def parsecc_news(soup, page_url=""):
     items = []
     if not soup:
         return items
@@ -736,7 +813,7 @@ def parsecc_news(soup):
         link = tag.find("a")
         href = link["href"] if link and link.get("href") else ""
         if len(text) > 20:
-            items.append({"text": text, "link": href})
+            items.append({"text": text, "link": urljoin(page_url, href) if href else ""})
     return items
 
 def _extract_js_array(html: str, name: str) -> list | None:
@@ -851,7 +928,7 @@ def parsecc_communities(soup):
         text = a.get_text(strip=True)
         href = a.get("href", "")
         if text:
-            items.append({"name": text, "link": href})
+            items.append({"name": text, "link": urljoin(config.CC_PORTAL_BASE, href) if href else ""})
     return items
 
 def collect_cc_portal():
@@ -860,18 +937,20 @@ def collect_cc_portal():
     pages = config.CC_PORTAL_PAGES
     data  = {}
 
-    log.info("  News...")
-    data["news"] = parsecc_news(get_html(base + pages["news"]))
-    log.info("  Protection Profiles...")
-    data["pps"] = parsecc_pps(_get_page_text(base + pages["pps"]))
-    log.info("  Certified Products...")
-    data["products"] = parsecc_products(_get_page_text(base + pages["products"]))
-    log.info("  Technical Communities...")
-    data["communities"] = parsecc_communities(get_html(base + pages["communities"]))
-    log.info("  Publications...")
-    data["publications"] = parsecc_news(get_html(base + pages["publications"]))
+    for key in ("news", "pps", "products", "communities", "publications"):
+        url = base + pages[key]
+        def read():
+            if key == "pps":
+                return parsecc_pps(_get_page_text(url))
+            if key == "products":
+                return parsecc_products(_get_page_text(url))
+            if key == "communities":
+                return parsecc_communities(get_html(url))
+            return parsecc_news(get_html(url), url)
+
+        data[key] = _read_page("CC Portal " + key, read) or []
     log.info("  PP RSS Feed...")
-    data["pp_rss"] = get_rss(config.CC_PORTAL_RSS)
+    data["pp_rss"] = get_rss(config.CC_PORTAL_RSS, require_items=True)
 
     log.info(
         "[CC Portal] News:%d PPs:%d Products:%d",
@@ -918,14 +997,14 @@ def collect_cctl_labs():
     for lab in rss_labs:
         name = lab["name"]
         log.debug("  [RSS] %s...", name)
-        items = get_rss(lab["rss"])
+        items = get_rss(lab["rss"], require_items=True, source_label=name)
         results[name] = items or []
         log.debug("    -> %d items", len(results[name]))
 
     for lab in scrape_labs:
         name = lab["name"]
         log.debug("  [Scrape] %s...", name)
-        items = scrapelab_items(lab["url"])
+        items = _read_page(name, lambda: scrapelab_items(lab["url"]))
         results[name] = items or []
         if not results[name]:
             log.warning(
@@ -1203,7 +1282,9 @@ def collect_eucc() -> dict:
     }
     for page_key, path in config.EUCC_PAGES.items():
         log.info("  [EUCC] Scraping page: %s (%s)...", page_key, path)
-        data["pages"][page_key] = _scrape_eucc_page(path, page_key)
+        data["pages"][page_key] = _read_page(
+            "EUCC " + page_key, lambda: _scrape_eucc_page(path, page_key)
+        ) or []
         log.info("  -> %d items", len(data["pages"][page_key]))
     # Marks snapshots whose certificate list covers every page, so the first
     # comparison against an older page-1-only snapshot can be a baseline.
@@ -1349,24 +1430,34 @@ def collect_nd_itc() -> dict:
     for page_key, path in config.ND_ITC_PAGES.items():
         url = config.ND_ITC_BASE + path
         log.info("  [ND-iTC] %s (%s)...", page_key, path)
-        soup = get_html(url)
-        if not soup:
-            log.warning("[ND-iTC] Failed to fetch %s", url)
-            continue
         if page_key.startswith("nit_rfis"):
-            records = _parse_nd_itc_rfi_table(soup)
             archived = page_key.endswith("archived")
-            for record in records:
+            # The archive can validly have no decisions. A failed fetch still
+            # needs separate metadata, even if the last archive was empty.
+            def read_rfis():
+                soup = get_html(url)
+                return _parse_nd_itc_rfi_table(soup) if soup else None
+
+            records = _read_page(
+                page_key, read_rfis, lambda rows: rows is not None and (archived or bool(rows))
+            )
+            data.setdefault("_page_health", {})[page_key] = records is not None
+            for record in records or []:
                 record["archived"] = archived
-            data[page_key] = records
+            data[page_key] = records or []
         else:
-            parsed = _parse_nd_itc_awl(soup, page_key)
-            data["awl_entries"].extend(parsed["entries"])
-            data["awl_meta"].append({
-                "list": page_key,
-                "awl_version": parsed["awl_version"],
-                "awl_date": parsed["awl_date"],
-            })
+            parsed = _read_page(
+                page_key, lambda: _parse_nd_itc_awl(get_html(url), page_key),
+                lambda page: bool(page["entries"] and page["awl_version"]),
+            )
+            data.setdefault("_page_health", {})[page_key] = parsed is not None
+            if parsed:
+                data["awl_entries"].extend(parsed["entries"])
+                data["awl_meta"].append({
+                    "list": page_key,
+                    "awl_version": parsed["awl_version"],
+                    "awl_date": parsed["awl_date"],
+                })
     log.info("[ND-iTC] rfis:%d archived:%d awl-entries:%d awl-lists:%d",
              len(data["nit_rfis"]), len(data["nit_rfis_archived"]),
              len(data["awl_entries"]), len(data["awl_meta"]))
@@ -1516,7 +1607,10 @@ def collect_ietf_cnsa() -> dict:
     documents = []
     for name in config.IETF_CNSA_DOCUMENTS:
         try:
-            record = _collect_ietf_document(name, state_map)
+            record = _read_page(
+                name, lambda: _collect_ietf_document(name, state_map),
+                lambda doc: bool(doc and doc.get("content_sha256")),
+            )
         except Exception as exc:
             log.warning("[IETF CNSA] Collection failed for %s: %s", name, exc)
             record = {}
@@ -1580,19 +1674,22 @@ def _parse_ieee_80211bt(timeline_soup, home_soup) -> list[dict]:
 def collect_ieee_pqc() -> dict:
     """Collect the official IEEE 802.11bt timeline and task-group status."""
     log.info("[IEEE PQC] Collecting P802.11bt...")
-    timeline = _fetch_fixed_source(
-        config.IEEE_80211_TIMELINE_URL,
-        allowed_hosts={"www.ieee802.org"},
-        max_bytes=config.IETF_TEXT_MAX_BYTES,
+    def read(url):
+        response = _fetch_fixed_source(
+            url, allowed_hosts={"www.ieee802.org"}, max_bytes=config.IETF_TEXT_MAX_BYTES,
+        )
+        return BeautifulSoup(response["content"], "lxml") if response else None
+
+    timeline = _read_page(
+        "IEEE timeline", lambda: read(config.IEEE_80211_TIMELINE_URL),
+        lambda page: bool(_parse_ieee_80211bt(page, None)),
     )
-    home = _fetch_fixed_source(
-        config.IEEE_80211_HOME_URL,
-        allowed_hosts={"www.ieee802.org"},
-        max_bytes=config.IETF_TEXT_MAX_BYTES,
-    )
-    timeline_soup = BeautifulSoup(timeline["content"], "lxml") if timeline else None
-    home_soup = BeautifulSoup(home["content"], "lxml") if home else None
-    records = _parse_ieee_80211bt(timeline_soup, home_soup)
+    if not timeline:
+        return {"projects": []}
+    records = _read_page(
+        "IEEE status", lambda: _parse_ieee_80211bt(timeline, read(config.IEEE_80211_HOME_URL)),
+        lambda rows: bool(rows and rows[0].get("status_sha256")),
+    ) or _parse_ieee_80211bt(timeline, None)
     log.info("[IEEE PQC] records:%d", len(records))
     return {"projects": records}
 
@@ -1631,7 +1728,7 @@ def collect_all(validate: bool = True):
 
     with ThreadPoolExecutor(max_workers=8, thread_name_prefix="cc_pulse") as executor:
         future_to_domain = {
-            executor.submit(fn): domain
+            executor.submit(_collect_with_report, fn): domain
             for domain, fn in domain_collectors.items()
         }
         for future in as_completed(future_to_domain):
@@ -1917,7 +2014,7 @@ def _fingerprint_csfc_documents(documents: dict) -> dict:
     ) as executor:
         futures = {
             executor.submit(
-                _fetch_fixed_source,
+                copy_context().run, _fetch_fixed_source,
                 document["url"],
                 allowed_hosts={"www.nsa.gov", "media.defense.gov"},
                 max_bytes=config.CSFC_DOCUMENT_MAX_BYTES,
@@ -1972,29 +2069,49 @@ def collect_csfc() -> dict:
         if page_key == "apl":
             # fix #24: fetch APL page once; reuse soup for both parsers to avoid
             # double GET on a WAF-protected NSA URL that intermittently 403s.
-            apl_soup = get_html(config.CSFC_BASE + path)
-            data["apl_structured"] = _parse_csfc_apl_structured(apl_soup)
-            data["pages"][page_key] = data["apl_structured"] or _scrape_csfc_page_from_soup(apl_soup)
+            def read_components():
+                soup = get_html(config.CSFC_BASE + path)
+                return _parse_csfc_apl_structured(soup), _scrape_csfc_selection_links(soup)
+
+            components, selections = _read_page(
+                "CSfC Components", read_components,
+                lambda pair: bool(pair[0] and any(row.get("vendor") for row in pair[0])),
+            ) or ([], {})
+            data["apl_structured"] = components
+            data["pages"][page_key] = components
             log.debug("    -> %d items, %d structured APL records",
                       len(data["pages"][page_key]), len(data["apl_structured"]))
             # Scrape Component Selection links from the already-fetched APL soup (fix #25)
-            data["selection_links"] = _scrape_csfc_selection_links(apl_soup)
+            data["selection_links"] = selections
             log.debug(" -> %d selection links", len(data["selection_links"]))
         elif page_key == "announcements":
-            announcements_soup = get_html(config.CSFC_BASE + path)
-            data["pages"][page_key] = _scrape_csfc_announcements(announcements_soup)
+            data["pages"][page_key] = _read_page(
+                "CSfC announcements", lambda: _scrape_csfc_announcements(get_html(config.CSFC_BASE + path))
+            ) or []
             log.debug("    -> %d dated announcements", len(data["pages"][page_key]))
         elif page_key == "cap_packages":
-            packages_soup = get_html(config.CSFC_BASE + path)
-            data["pages"][page_key] = _scrape_csfc_page_from_soup(packages_soup)
-            documents = _find_csfc_capability_documents(packages_soup)
+            def read_packages():
+                soup = get_html(config.CSFC_BASE + path)
+                return _scrape_csfc_page_from_soup(soup), _find_csfc_capability_documents(soup)
+
+            data["pages"][page_key], documents = _read_page(
+                "CSfC capability packages", read_packages, lambda pair: bool(pair[0] and pair[1]),
+            ) or ([], {})
             data["documents"] = _fingerprint_csfc_documents(documents)
             log.debug(
                 "    -> %d page items, %d capability documents",
                 len(data["pages"][page_key]), len(data["documents"]),
             )
         else:
-            data["pages"][page_key] = _scrape_csfc_page(path)
+            if page_key == "home":
+                # Navigation only. There may be no monitorable content.
+                soup = get_html(config.CSFC_BASE + path)
+                data.setdefault("_page_health", {})[page_key] = soup is not None
+                data["pages"][page_key] = _extract_csfc_page_items(soup) if soup else []
+            else:
+                data["pages"][page_key] = _read_page(
+                    "CSfC " + page_key, lambda: _scrape_csfc_page(path)
+                ) or []
             log.debug("    -> %d items", len(data["pages"][page_key]))
 
 
@@ -2012,11 +2129,11 @@ def collect_csfc() -> dict:
             if items is None:
                 detail = "RSS fetch or parse failed"
         elif feed.get("scrape") == "nsa_press" and feed.get("url"):
-            items = _scrape_nsa_press_listing(feed["url"])
+            items = _read_page(name, lambda: _scrape_nsa_press_listing(feed["url"]))
             if items is None:
                 detail = "listing page fetch failed"
         elif feed.get("scrape") and feed.get("url"):
-            items = scrapelab_items(feed["url"])
+            items = _read_page(name, lambda: scrapelab_items(feed["url"]))
         else:
             items = []
         if items is not None and feed.get("relevance_filter"):
@@ -2110,7 +2227,7 @@ def _scrape_cc_crypto_page(path: str) -> list:
         link = tag.find("a")
         href = link["href"] if link and link.get("href") else ""
         if len(text) > 10:
-            items.append({"text": text[:500], "href": href})
+            items.append({"text": text[:500], "href": urljoin(url, href) if href else ""})
     seen:   set = set()
     unique: list = []
     for item in items:
@@ -2134,7 +2251,9 @@ def collect_cc_crypto() -> dict:
 
     for page_key, path in config.CC_CRYPTO_PAGES.items():
         log.debug("  [CC Crypto] Scraping page: %s (%s)...", page_key, path)
-        data["pages"][page_key] = _scrape_cc_crypto_page(path)
+        data["pages"][page_key] = _read_page(
+            "CC Crypto " + page_key, lambda: _scrape_cc_crypto_page(path)
+        ) or []
         log.debug("    -> %d items", len(data["pages"][page_key]))
 
     pubs_count = len(data["pages"].get("publications", []))
@@ -2191,7 +2310,7 @@ def collect_domain(name: str, out_dir: str = "snapshots/partial") -> dict:
         )
 
     log.info("[collect_domain] Collecting domain: %s", name)
-    data = DOMAIN_COLLECTORS[name]()
+    data = _collect_with_report(DOMAIN_COLLECTORS[name])
 
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, f"{name}.json")

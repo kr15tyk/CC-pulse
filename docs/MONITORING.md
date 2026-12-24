@@ -1,54 +1,59 @@
-# Monitoring
+# How CC Pulse evaluates a change
 
-CC Pulse collects public records into dated JSON snapshots and compares each accepted snapshot with the latest prior snapshot.
+A quiet day means the available sources yielded no reportable changes. Check the daily report’s **Source checks** section before concluding that every site was unchanged. A stale source can coexist with confirmed updates from other pages on that site.
 
-## Sources
+## If a source looks wrong
 
-| Domain | Change detection |
-|---|---|
-| NIAP products | New certifications, archive transitions, removals, and in-evaluation changes |
-| NIAP Protection Profiles | Additions, removals, sunset-date changes, and status changes |
-| NIAP Technical Decisions | Additions and removals |
-| NIAP announcements and events | Additions, revisions, deactivations, reactivations, and removals |
-| NIAP policies | Active/archived transitions, metadata revisions, addendum changes, removals, and PDF SHA-256 changes |
-| NSA CSfC | Components List additions/removals, announcements, and selection-link version changes |
-| CC Crypto | New page items, feed items, and documents |
-| CC Portal and CCTL labs | New international portal records and laboratory posts |
-| EUCC | Certificate additions, removals, and Cisco-specific changes |
-| NATO NIAPCL | Cisco listing additions/removals — manual-only domain: ia.nato.int blocks automated access, so the baseline is updated by a human via the weekly capture reminder and the "NATO Cisco Baseline Update" issue form (`scripts/nato_issue_intake.py`) |
-| ND-iTC | NIT RFI additions, status changes, revisions, and archival; Allowed-With list entry additions/removals, version changes, and list-document updates |
+| What you see | What CC Pulse used | What to do |
+| --- | --- | --- |
+| Healthy | The current collection passed its checks. | Review any reported changes. |
+| Recovered | A retry succeeded or a previously unavailable page returned. | Look for updates since the last good read. An initial read with no prior baseline is normally silent. |
+| Stale | One or more reads failed or were held. CC Pulse kept the last usable data where available. | Check the affected page, its last successful date and the counts in the report. Other pages can still have changed. |
+| Failed | A required read has no usable prior data. | Check the source and collector logs. Review the next successful run for restored coverage. |
+| Pending | The read was usable but the size or contents changed sharply. | Review the source before approving that specific change. |
+| Empty | The CSfC landing page returned no trackable rows, as in previous reads. | Check the separate component, guidance and announcement pages for coverage. |
 
-ND-iTC Technical Decisions are reported as **NIT RFIs** everywhere in CC Pulse. NIAP also issues "Technical Decisions"; the distinct name prevents the two from being confused in notifications.
+For example, **Lightship Security 0/10** means this read found zero usable entries against ten known entries. The ten remain in the comparison baseline. That result does not establish that any article was withdrawn.
 
-## NIAP announcements and policies
+### Review a held change
 
-Announcement APIs are followed through every pagination link. Existing IDs are compared by content, so an edited announcement is reported even when its ID does not change.
+1. Find the source, page, previous count, observed count and reason in the daily report. The snapshot for that UTC date also records `source_health.<domain>.pending`, including example identifiers when available.
+2. Open the original source and check the reported differences. For CSfC, check the roles under which each component appears and whether the source changed its table layout. For ND-iTC, check the affected Allowed-With list and its published version independently.
+3. If the source is incomplete or the parser missed rows, leave the hold in place. A return to ordinary results clears it automatically. Persistent holds need investigation.
+4. If the change is genuine, open **Actions → CC Pulse — Daily & Weekly Run → Run workflow**. Before the next UTC day’s scheduled collection, select **daily** and paste the reviewed token into **approved_sources**. A previously collected UTC date is protected against duplicate runs. Separate multiple reviewed tokens with commas. A manual daily run uses the normal production publishing and notification settings.
+5. Confirm that the report lists the page as approved. If the candidate changed, review the new observation. A stale token cannot approve a different response.
 
-Active and archived policies are collected separately because the same policy number can exist in both lists. Policy and addendum PDFs are hashed when publicly retrievable, allowing same-filename replacements to be detected. If an old archived PDF is unavailable, its API metadata remains monitored and the snapshot records the document-hash coverage gap.
+The workflow passes the input as `CC_APPROVED_SOURCES`. The comparison includes the source, page, row contents and duplicate counts. Reordering rows leaves the token unchanged. A token must match a hold in the previous snapshot and the fresh read must still pass validation. A failed fetch or invalid response cannot be approved. Repeated failures never release data automatically.
 
-## Collection safety
+## What the collector checks
 
-Each source domain is validated before diffing. NIAP announcements, events, and policies are validated independently from NIAP products so one failed endpoint does not freeze otherwise healthy NIAP data.
+- Requests use bounded timeouts and up to four network attempts with waits of 1, 2 and 4 seconds. Required feeds retry when they return no usable entries. Selected page parsers also retry empty or incomplete results after 15 and 30 seconds. A request that exhausts its network attempts stops the page retry loop.
+- NIAP product, profile and technical decision records require distinct identifiers. Announcements, policy letters and events have separate pagination checks. A successful events query can be empty. Some public profile PDFs expose only file identifiers and names. CC Pulse compares hashes when both reads have them.
+- CC Portal products and profiles each have a minimum count and must retain their certificate IDs. News, communities, publications, profile RSS and the CC Crypto page collections have separate coverage checks.
+- The two ND-iTC Allowed-With lists keep their own entries and version metadata. If the firewall list fails, the network-device list can still advance. The active and archived decision pages are checked separately.
+- CSfC components and their structured records move together. Selection links, announcements, other guidance pages, capability document hashes and government feeds have separate checks. EUCC keeps the certificate list, its Cisco subset and pagination coverage together.
+- IETF full texts and IEEE status data can fall back independently. NATO uses the manual capture date and its own freshness check.
 
-When a collection fails, is incomplete, or drops suspiciously:
+For a monitored collection with at least eight prior rows, the default review triggers are a decrease greater than 30% (20% for CSfC components), an increase greater than 50%, or replacement of more than 40% of the prior identities or tracked content. Rotating lab feeds use the count checks. Required minimums, response validity and existing source-specific completeness rules also apply. Values live in [config.py](../config.py). The guard runs before the diff so a held page cannot generate a mass-removal report.
 
-1. The affected collection keeps its last-known-good records. This applies at three levels: a whole domain that fails its representative check, a NIAP subcollection (announcements, events, policies) validated independently, and any secondary collection — any domain's `pages`/`feeds`/top-level list — that collapses to below half its prior size from a baseline of at least `COLLAPSE_MIN_BASELINE` items. The last catches partial-fetch collapses in collections that aren't the domain's representative check (for example a NIAP `tds`/`pcl_all`/`in_evaluation` list, or an EUCC/CSfC secondary page/feed) which would otherwise pass domain-level health while emitting false removals.
-2. Healthy domains continue normally; a collection collapse downgrades only the affected domain to `stale`, carrying its failure counter forward.
-3. The degraded state is recorded in `source_health` metadata and workflow logs.
-4. No false mass-removal diff is generated.
+### Other monitoring rules
 
-A collapse guard covers *volume* — a collection dropping to near-zero. It does not detect a small-but-corrupt payload that stays above the volume threshold; that class of failure is caught, where it is caught, by per-source validation, not by the collapse guard.
+- NIAP compares announcements by ID and content. It distinguishes the active and archived versions of a policy with the same number. Public policy and addendum PDFs are hashed to catch replacements under an unchanged filename. For unavailable historical files the API metadata remains useful. The snapshot records hash coverage separately.
+- ND-iTC decisions appear as **NIT RFIs** in CC Pulse to distinguish them from NIAP technical decisions.
+- The weekly NATO reminder requests a manual capture through the **NATO Cisco Baseline Update** issue form. Daily runs carry forward the stored capture and flag it when it expires. [Issue intake](../scripts/nato_issue_intake.py) reuses known links for pasted records. When model numbers match and the new name retains the previous software versions, it can recognize a likely rename and list it in the issue comment without a new certification announcement.
+- A comparison can also flag a baseline reset when the source changes its format or record keys. EUCC, NATO and ND-iTC have separate safeguards against announcing a backlog as new. Baseline resets are excluded from the relevant weekly change buckets.
 
-A newly introduced source receives a silent first healthy baseline so deployment does not create an alert flood.
+## Reading a saved diff
 
-## Manual domains
+| Collection | Matching and change details |
+| --- | --- |
+| NIAP technical decisions | `td_id` links revisions and archives even if the source leaves `removed_on` blank. |
+| NIAP products | `product_id` links evaluation, certification, metadata updates and archival. `old_status` and `new_status` expose the transition when both sides exist. |
+| CC Portal products and profiles | Certificate `id` distinguishes additions, updates and removals. |
+| EUCC certificates | Detail URL matches revisions. Matching product name and certificate date reconcile migrated URLs. |
+| CSfC components | Product link and role distinguish listings of the same product in multiple categories. |
+| ND-iTC | RFIs use `rfi_id`. Allowed-With entries use list, section and object ID. |
 
-Domains listed in `config.MANUAL_DOMAINS` (currently NATO NIAPCL) are never collected automatically and have no fetch-based health checks. Each daily run carries the stored baseline forward unchanged and records the domain as `healthy` with `mode: manual` in `source_health`, so it never appears in the degraded-sources status email. The baseline changes only when the issue-intake workflow applies a manually captured update, which diffs against the stored baseline and fires the normal Cisco alerts itself.
+Revised records include `changed_fields` and `old_values` where available. Current values remain on the record. A missing date on the new record may mean that the source cleared the date. The weekly merge preserves distinct revisions and uses the latest source health and counts. Identical daily records are counted once per change category.
 
-## Record identity and baseline resets
-
-EUCC certificates, NATO NIAPCL products, and ND-iTC Allowed-With entries are keyed by their stable URL (NIT RFIs by their RFI ID), with display text only as a fallback for records without a link. Display text embeds dates and descriptions, so keying on it re-detects the entire list whenever a source reformats — ENISA's card-title change on 2026-07-09 made 45 unchanged certificates look "new."
-
-NATO captures are pasted text and often have no URLs. The intake then carries links over from earlier snapshots, and treats an unmatched removal and addition as a likely rename when the model numbers are the same and the new name keeps every software version of the old one. Likely renames are listed in the issue comment and not announced.
-
-If most of a previously non-trivial list still re-registers as new (a format change that also alters URLs), the diff is flagged as a **baseline reset**: the changes remain visible on the dashboard, but no Webex, email, or keyword-alert notifications fire for that run.
+For operational recovery and delivery procedures, see [Operations](OPERATIONS.md).

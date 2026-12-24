@@ -1,0 +1,115 @@
+<script type="application/json" id="pulse-data">{{ client_data | tojson }}</script>
+<main id="pulse" class="main-content">
+  <div class="heading">
+    <div>
+      <h1>Latest changes <span>{{ explorer.as_of }}</span></h1>
+      <p>{{ explorer.today | length }} change{{ "" if explorer.today | length == 1 else "s" }} · {{ alert_total }} priority alert{{ "" if alert_total == 1 else "s" }}
+        · <button class="link-btn" onclick="showSourcesModal()">Source dates</button></p>
+    </div>
+    <details class="help">
+      <summary>Keyboard shortcuts</summary>
+      <p>1–9 switch tabs. E expands cards, C collapses them and F toggles empty cards. Press / to search. Esc closes menus.</p>
+    </details>
+  </div>
+  <div class="trend-bar" aria-label="Changes by source">
+    {% for group in groups %}
+    <a class="stat {{ 'has-data' if group.rows else 'no-data' }}" href="#sec-{{ group.id }}">
+      <span class="stat-num {{ 'active-num' if group.rows }}">{{ group.rows | length }}</span>
+      <span class="stat-lbl">{{ group.label }}</span>
+    </a>
+    {% endfor %}
+    <a class="stat {{ 'has-alert' if alert_total else 'no-data' }}" href="#sec-alerts">
+      <span class="stat-num {{ 'alert-num' if alert_total }}">{{ alert_total }}</span>
+      <span class="stat-lbl">Alerts</span>
+    </a>
+  </div>
+
+  <nav class="tab-nav" id="region-tabs" aria-label="Dashboard views">
+    {% for key, label in [('today','All changes'), ('us','US'), ('intl','International'), ('eu','EU'), ('history','History'), ('watchlist','Cisco Watchlist'), ('nato','NATO'), ('milestones','Milestones'), ('trends','Trends')] %}
+    <a class="tab-btn {{ 'active' if loop.first }}" data-tab="{{ key }}" href="?tab={{ key }}">{{ label }}</a>
+    {% endfor %}
+  </nav>
+  <p class="notice" id="message" role="status" hidden></p>
+  <section id="latest" aria-label="Latest collection">
+    <div class="actions">
+      <button id="expand">Expand all</button>
+      <button id="collapse">Collapse all</button>
+      <button id="hide-empty" aria-pressed="false">Hide empty</button>
+      <a class="end" href="?tab=history&amp;period=7">Review the last 7 days →</a>
+    </div>
+    <p class="note" id="daily-empty" hidden>No changes recorded in this view. Show empty sources or open History for previous dates.</p>
+    <details id="sec-alerts" class="card card-alert" data-count="{{ alert_total }}" {% if alert_total %}open{% endif %}>
+      <summary>Priority alerts <span class="card-count">{{ alert_total }} alert{{ "" if alert_total == 1 else "s" }}</span></summary>
+      <div class="card-body">
+        {% if alert_total %}
+        <div class="actions"><button id="mark-all">Mark all seen</button></div>
+        {% for alert in diff.alerts %}
+        <article class="record" data-alert="{{ explorer.as_of }}-{{ loop.index }}-{{ alert.source }}-{{ alert.title }}">
+          <span class="tl-badge {{ 'new' if alert.kind in ['new', 'added', 'listed', 'certified', 'reactivated', 'evaluation'] else 'removed' if alert.kind in ['removed','archived','deactivated'] else 'updated' }}">{{ alert.kind | replace('_', ' ') }}</span>
+          <div>
+            {% if alert.url | safe_url %}<a href="{{ alert.url | safe_url }}" target="_blank" rel="noopener">{{ alert.source }}: {{ alert.title }}</a>
+            {% else %}<strong>{{ alert.source }}: {{ alert.title }}</strong>{% endif %}
+            {% if alert.detail %}<p>{{ alert.detail }}</p>{% endif %}
+            <small>{% if alert.reason %}{{ alert.reason }} · {% endif %}{{ alert.matched_keywords | join(', ') }}
+              {% if alert.event_id %}<a href="#event-{{ alert.event_id }}">History ↗</a>{% endif %}</small>
+          </div>
+          <button class="seen" aria-pressed="false">Mark seen</button>
+        </article>
+        {% endfor %}
+        {% else %}<p>No priority alerts in this collection.</p>{% endif %}
+      </div>
+    </details>
+    {% for group in groups | sort(attribute='count', reverse=true) %}
+    <details id="sec-{{ group.id }}" class="card {{ 'card-new' if group.rows }}" data-area="{{ group.tab }}"
+      data-count="{{ group.rows | length }}" {% if group.rows %}open{% endif %}>
+      <summary>{{ group.label }}
+        <span class="card-count">{{ group.rows | length }} change{{ "" if group.rows | length == 1 else "s" }}</span>
+      </summary>
+      <div class="card-body">
+        {% if group.id == 'nato' %}<p>Last manual capture · {{ explorer.nato_date or 'Unavailable' }} · <a href="?tab=nato">Browse Cisco listings</a></p>{% endif %}
+        {% for event in group.rows %}
+        <article class="record" data-event="{{ event.id }}">
+          <span class="tl-badge {{ 'new' if event.kind in ['new', 'listed', 'certified', 'reactivated', 'evaluation'] else 'removed' if event.kind in ['removed','archived','deactivated'] else 'updated' }}">{{ event.kind | replace('_', ' ') }}</span>
+          <div>
+            <small>{{ event.source }}{% if event.vendor %} · {{ event.vendor }}{% elif 'cisco' in event.tags %} · Cisco{% endif %}{% if event.product_id %} · {{ event.product_id }}{% endif %}</small>
+            {% if event.url %}<a href="{{ event.url }}" target="_blank" rel="noopener">{{ event.title }}</a>
+            {% else %}<strong>{{ event.title }}</strong>{% endif %}
+            {% if event.related_url %}<p><a href="{{ event.related_url }}" target="_blank" rel="noopener">CC Portal report</a></p>{% endif %}
+            {% if event.detail %}<p>{{ event.detail }}</p>{% endif %}
+            {% if event.profile %}<p>Profile · {{ event.profile }}</p>{% endif %}
+            {% if event.before or event.after %}<p class="delta"><b>Before</b> {{ event.before or '—' }} <span>→</span> <b>After</b> {{ event.after or '—' }}</p>{% endif %}
+          </div>
+          <a class="permalink" href="#event-{{ event.id }}">History ↗</a>
+        </article>
+        {% else %}<p>No changes recorded for this collection.</p>{% endfor %}
+      </div>
+    </details>
+    {% endfor %}
+    <noscript>Enable JavaScript to filter changes, search records and export results.</noscript>
+  </section>
+
+  <section id="explore" hidden aria-labelledby="view-title">
+    <h2 id="view-title" tabindex="-1"></h2>
+    <p id="view-help" class="note"></p>
+    <form id="filters" class="card" role="search">
+      <div id="fields"></div>
+      <div class="actions">
+        <button type="reset">Reset filters</button>
+        <button type="button" id="save-filters">Save as default</button>
+        <button type="button" id="share" class="end">Copy link</button>
+        <button type="button" id="export">Export CSV</button>
+      </div>
+    </form>
+    <p id="coverage" class="note" hidden></p>
+    <div id="overview"></div>
+    <div class="heading">
+      <h3 id="results-heading" tabindex="-1" aria-live="polite"></h3>
+      <div id="pagination" class="actions">
+        <button id="previous">Previous</button>
+        <button id="next">Next</button>
+      </div>
+    </div>
+    <div id="results"></div>
+  </section>
+</main>
+<footer><span>CC Pulse · Last collection {{ collected_at }}</span><span>Page generated {{ generated_at }}</span></footer>

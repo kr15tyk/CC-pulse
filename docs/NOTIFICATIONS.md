@@ -1,56 +1,32 @@
-# Notifications
+# How to read CC Pulse notifications
 
-CC Pulse separates source-content changes from operational failures.
+A change is an observation in a source listing. A priority alert is a change selected for attention. An announcement is a message sent to a channel. One announcement can cover several changes. A quiet Webex space can therefore coincide with a busy dashboard.
 
-## Public and team-facing outputs
+| Delivery | What to expect |
+|---|---|
+| Daily operator email | Recorded changes, priority matches, names and source links, delivery outcomes, upcoming reminders, collection warnings and recovered pages. |
+| Immediate email and Webex | Priority items, sorted by Cisco relevance, standards and other topics. Large batches are grouped in Webex with links into History. |
+| Dedicated Webex announcements | New NIAP Technical Decisions, new profiles, sunset changes and NIAP announcement, event and policy changes. These items are excluded from the same day's general Webex message. |
+| Cisco announcement and email | New NIAP NDcPP certifications, Cisco CSfC and NATO listings and EUCC certificates. Capture resets and renames do not trigger celebrations. |
+| Monday operator email | The previous Monday through Sunday in UTC, with an executive summary, missing days, source health, upcoming dates, Cisco, standards and industry activity. |
+| Monday team Webex | One recap with highlights and links to the reporting week and upcoming dates. Operational warnings stay in operator email. |
+| Optional webhook | Daily priority items and one weekly recap. |
 
-- **Dashboard:** current changes, history, source links, and keyword alerts.
-- **RSS:** content changes suitable for feed readers.
-- **Webex:** genuine content updates, keyword alerts, and configured certification notices.
-- **Weekly email:** deduplicated changes from the latest seven daily diffs.
+When set, **CC_OPERATOR_RECIPIENTS** receives the daily report, weekly digest, escalations and workflow failure email. The default is **CC_EMAIL_RECIPIENTS**. Review that list before enabling delivery. Team messages and public feeds omit private delivery information. GitHub history and artifacts inherit the repository's visibility.
 
-NIAP announcement, event, and policy notifications identify whether an item was added, revised, deactivated, reactivated, archived, or removed.
+## What changed
 
-## Cisco certification notices
+- **New** means a source added an item. **Updated** includes edits to a known ID, title, document, date or status. Check the previous and current values when available.
+- **Removed** means the listing disappeared from the monitored page. Check the issuer before inferring revocation. **Archived** requires a source status change.
+- A NIAP evaluation that becomes certified appears once. The Cisco subset contributes to the same NIAP total. When an archive also disappears from CC Portal, CC Pulse joins the two only if both the report VID and the normalized product title match.
+- A certification date may precede the day the change appears in History. Filter History by the detection date. Watchlist and Milestones show published dates.
+- The daily report includes reminders 90, 60, 30, 14, 7 and 0 days before explicit archive, sunset or expiration dates. It does not calculate expiration from certification age. The weekly recap shows up to three approaching dates and links to the full list.
+- A source warning on the third consecutive failed run or every seventh failure also triggers a separate operator escalation. See [Monitoring](MONITORING.md) for review holds.
 
-New Cisco certifications trigger a Webex celebration and a matching email. These are **source-aware**: the subject, header, and links name the actual registry (NIAP NDcPP PCL, CSfC Components List, NATO NIAPCL, or EUCC), and each product links directly to its own certification page — a NIAP product page, an ENISA certificate page, and so on. NATO NIAPCL entries are called listings, since the catalogue does not certify products. There is no registry-wide footer button; the per-product links and the dashboard link are the navigation.
+## Subscribe or share
 
-Notices are suppressed when the source diff is flagged as a baseline reset (see Monitoring) — a mass re-detection caused by a source format change is not a wave of new certifications.
+Open a source title to verify the record. Use **History → Copy link** to share an event or a filtered set. **Save as default** and seen alerts are local to that browser.
 
-## Alert tiers
+The RSS feeds cover 30 calendar days. Use [all changes](cc_pulse.rss), [Cisco](cc_pulse_cisco.rss), [standards](cc_pulse_standards.rss), [international](cc_pulse_international.rss) or [industry](cc_pulse_industry.rss). A record may belong to multiple feeds under the same GUID.
 
-Alert emails and Webex messages sort matches into three tiers:
-
-1. **Cisco-relevant** — a matched keyword names Cisco itself, NDcPP/PP-Modules, CSfC programmes, or FCS_* crypto SFRs. Broad standards identifiers (FIPS 140-3, FIPS 186-x, SP 800-131A) deliberately do *not* confer this tier: they appear in boilerplate (every CMVP MIP row contains "FIPS 140-3") and previously mislabeled other vendors' modules as Cisco-relevant.
-2. **Standards** — standards identifiers and transition keywords (FIPS 140-3/203/204/205, PQC terms).
-3. **General** — everything else that matched a watch keyword.
-
-## ND-iTC
-
-Every detected ND-iTC change alerts unconditionally at tier 1, under two sources: **ND-iTC NIT RFI** (new RFIs, status changes, revisions, active→archived moves) and **ND-iTC Allowed-With** (entry additions/removals, object version changes, list-document version bumps). The name "NIT RFI" is used everywhere instead of "Technical Decision" so ND-iTC decisions are never confused with NIAP TDs.
-
-## Internal operational outputs
-
-- Workflow logs record every source-health failure.
-- Daily status email reports degraded sources from the first failure.
-- Dedicated operational email escalates a persistent failure on run three and every seventh failed run afterward.
-
-Operational health warnings are intentionally excluded from the public dashboard and Webex.
-
-## Keyword alerts
-
-`WATCH_KEYWORDS` in `config.py` controls high-priority matching. Matching is performed against structured titles and descriptions where available. Keyword alerts can produce immediate Webex, webhook, and email notifications in addition to appearing in generated content outputs.
-
-## Webex operational scripts
-
-One-off Webex room maintenance is handled by plaintext scripts under `scripts/webex/`, each run from its own manually-dispatched workflow (checkout + setup-python + run):
-
-- `post_maintenance_notice.py` — post a "resolved, no action needed" notice after a benign failure alert.
-- `delete_failure_alerts.py` — scan the room and delete any messages matching the failure-alert marker. **Group-space limitation:** the Webex API forbids bots from listing group-space messages (HTTP 403), so this scan only works in a direct space; in a group space, find the message ID with a personal access token and use `delete_message_by_id.py`.
-- `delete_message_by_id.py` — delete one message by explicit ID (argument or `MESSAGE_ID`). Bots may always delete their own messages by ID.
-
-All three read `CC_WEBEX_BOT_TOKEN` / `CC_WEBEX_ROOM_ID` from the environment. They were previously base64-encoded inside their workflow YAML; keeping them as plaintext scripts makes them reviewable and scannable.
-
-## Dry run
-
-Set `CC_DRY_RUN=true` to suppress every outbound notification. Generated snapshots, diffs, dashboard files, RSS, and logs remain available for review.
+See the [Webex guide](webex.html) for the shared website tab and the [operations guide](OPERATIONS.md) for preview, delivery status, recovery and intentional resends. Provider acceptance is the last status CC Pulse can verify.

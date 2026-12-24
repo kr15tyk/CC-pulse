@@ -212,3 +212,6 @@ __marimo__/
 # Neither directory should ever be committed to `main`.
 snapshots/
 snapshot-store/
+
+# Local, private previews and replay results
+/preview/

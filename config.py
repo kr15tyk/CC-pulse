@@ -46,13 +46,22 @@ DASHBOARD_FILENAME = "cc_dashboard.html"
 # CC_SNAPSHOT_DIR / CC_DIFF_DIR allow the Actions workflow to redirect
 # snapshot storage to a separate git worktree (the `snapshots` orphan
 # branch) without touching the source-code history on `main`.
-# Defaults preserve backward-compatibility for local development.
-SNAPSHOT_DIR = os.environ.get("CC_SNAPSHOT_DIR", "snapshots")
-DIFF_DIR = os.environ.get("CC_DIFF_DIR", "snapshots/diffs")
+# Prefer the production worktree over older local fixture files.
+SNAPSHOT_DIR = os.environ.get("CC_SNAPSHOT_DIR", "snapshot-store" if os.path.isdir("snapshot-store") else "snapshots")
+DIFF_DIR = os.environ.get("CC_DIFF_DIR", os.path.join(SNAPSHOT_DIR, "diffs"))
 
 # -- Retry Settings ---------------------------------------------------------
 RETRY_ATTEMPTS = 4
 RETRY_BACKOFF_BASE = 2
+# Empty required pages often recover on a second request. Valid empty sources
+# (NIAP events, the ND-iTC archive) are handled separately.
+PAGE_RETRY_DELAYS = (15, 30)
+# Hold plausible but unexpected list changes for explicit review. Empty and
+# invalid responses cannot be released with a review token.
+MAX_COLLECTION_DROP = 0.30
+MAX_CSFC_DROP = 0.20
+MAX_COLLECTION_GROWTH = 0.50
+MAX_ID_REPLACEMENT = 0.40
 
 # -- Sanity Check Thresholds ------------------------------------------------
 SANITY_MIN_PCL = 50

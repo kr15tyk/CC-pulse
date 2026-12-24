@@ -18,6 +18,10 @@
     a, button { display:inline-block; border:0; border-radius:7px; padding:10px 14px; font:inherit; text-decoration:none; cursor:pointer; }
     a, button { background:var(--accent); color:#fff; }
     button:disabled { opacity:.65; cursor:default; }
+    button[hidden] { display:none; }
+    ol { padding-left:1.5rem; }
+    li { margin:.6rem 0; }
+    input { display:block; width:100%; margin:.5rem 0; padding:.6rem; font:inherit; border:1px solid var(--line); border-radius:6px; }
     .quiet { color:var(--muted); }
     #status { min-height:1.5em; }
   </style>
@@ -29,49 +33,59 @@
   </header>
   <main>
     <section class="card">
-      <h2>Open the dashboard in Webex</h2>
-      <p>Add CC Pulse as a tab in this space to keep the live dashboard alongside your messages.</p>
+      <h2>Add CC Pulse to a Webex space</h2>
+      <p>The dashboard opens in a tab alongside the space’s messages.</p>
+      <ol>
+        <li>Copy the dashboard address below.</li>
+        <li>In Webex, open your space and choose <strong>Apps + → Add a website</strong>.</li>
+        <li>Name the tab <strong>CC Pulse</strong>, paste the address and select <strong>Continue</strong>.</li>
+      </ol>
+      <label for="address">Dashboard address</label>
+      <input id="address" readonly value="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html">
+      <button id="copy" type="button">Copy dashboard address</button>
+      <p class="quiet">In moderated spaces, a moderator adds the tab. Your organization may also restrict website shortcuts.</p>
       <p><a id="open" href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html">Open CC Pulse dashboard</a></p>
-      <p><button id="add" type="button">Add dashboard to this space</button></p>
-      <p class="quiet" id="status" aria-live="polite">Preparing Webex integration…</p>
+      <p><button id="add" type="button" hidden>Prepare Webex tab</button></p>
+      <p class="quiet" id="status" aria-live="polite"></p>
     </section>
   </main>
   <script>
-    const dashboard = "https://kr15tyk.github.io/CC-pulse/cc_dashboard.html";
-    const status = document.getElementById("status");
+    const address = document.getElementById("address");
+    const dashboard = address.value;
     const addButton = document.getElementById("add");
-    const setStatus = (message) => { status.textContent = message; };
+    const setStatus = message => { document.getElementById("status").textContent = message; };
 
-    addButton.addEventListener("click", async function () {
-      if (!window.Webex || !window.Webex.Application) {
-        window.open(dashboard, "_blank", "noopener");
-        setStatus("Opened the dashboard in a new browser tab. Add-to-space is available inside Webex.");
-        return;
-      }
+    document.getElementById("copy").addEventListener("click", async () => {
       try {
-        const app = new window.Webex.Application();
-        await app.onReady();
-        await app.setShareUrl(dashboard, dashboard, "CC Pulse");
-        setStatus("Dashboard is ready. Choose Add to tab in this Webex space.");
-      } catch (error) {
-        setStatus("Webex could not prepare the tab. Use Open CC Pulse dashboard instead.");
+        await navigator.clipboard.writeText(dashboard);
+        setStatus("Address copied. Paste it into Add a website in Webex.");
+      } catch {
+        address.focus();
+        address.select();
+        setStatus("The address is selected. Use Copy on your device.");
       }
     });
 
+    // A browser can download the SDK too. Wait for the Webex host before
+    // exposing the embedded app workflow.
     window.addEventListener("load", async function () {
-      if (!window.Webex || !window.Webex.Application) {
-        setStatus("This page works as a shortcut in a browser. Open it in a Webex space to add the dashboard as a tab.");
-        return;
-      }
+      if (!window.Webex?.Application) return;
       try {
         const app = new window.Webex.Application();
         await app.onReady();
         if (app.theme === "DARK") document.body.classList.add("dark");
-        await app.setShareUrl(dashboard, dashboard, "CC Pulse");
-        setStatus("Dashboard is ready. Choose Add to tab in this Webex space.");
-      } catch (error) {
-        setStatus("The page loaded, but Webex tab setup did not complete. Open the dashboard link instead.");
-      }
+        addButton.hidden = false;
+        addButton.onclick = async () => {
+          addButton.disabled = true;
+          try {
+            await app.setShareUrl(dashboard, dashboard, "CC Pulse");
+            setStatus("Choose Add to tab in Webex to finish.");
+          } catch {
+            addButton.disabled = false;
+            setStatus("Webex could not prepare a tab. Use the website shortcut steps above.");
+          }
+        };
+      } catch { /* Website shortcut instructions are available without the host. */ }
     });
   </script>
 </body>

@@ -1,0 +1,50 @@
+name: CC Pulse — Delivery Watch
+
+on:
+  schedule:
+    - cron: "37 6 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Optional UTC date to inspect (YYYY-MM-DD). Manual checks never send an email."
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    name: Verify daily and Monday delivery
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Read the delivery records
+        run: git worktree add --detach snapshot-store origin/snapshots
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+      - name: Check overdue outputs without sending or modifying records
+        id: inspect
+        env:
+          REQUEST_DATE: ${{ inputs.date }}
+        run: |
+          args=()
+          if [ -n "$REQUEST_DATE" ]; then args+=(--date "$REQUEST_DATE"); fi
+          python scripts/check_delivery.py "${args[@]}"
+      - name: Email the operator only on scheduled checks
+        if: failure() && github.event_name == 'schedule' && steps.inspect.outputs.overdue != ''
+        env:
+          CC_EMAIL_PASSWORD: ${{ secrets.CC_EMAIL_PASSWORD }}
+          CC_EMAIL_USERNAME: ${{ secrets.CC_EMAIL_USERNAME }}
+          CC_EMAIL_RECIPIENTS: ${{ secrets.CC_EMAIL_RECIPIENTS }}
+          CC_OPERATOR_RECIPIENTS: ${{ secrets.CC_OPERATOR_RECIPIENTS }}
+          CC_EMAIL_FROM: ${{ secrets.CC_EMAIL_FROM || secrets.CC_EMAIL_USERNAME }}
+          CC_SMTP_PORT: ${{ secrets.CC_SMTP_PORT || '587' }}
+          CC_SMTP_HOST: ${{ secrets.CC_SMTP_HOST || 'smtp.gmail.com' }}
+          STAGES: ${{ steps.inspect.outputs.overdue }}
+        run: python -m scripts.notify_failure

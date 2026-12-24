@@ -11,6 +11,8 @@ import copy
 import json
 import logging
 import re
+from collections import Counter
+from urllib.parse import urljoin
 from typing import Any
 
 import config
@@ -63,6 +65,20 @@ def _record_fingerprint(record: dict) -> str:
     return json.dumps(clean, sort_keys=True, default=str, separators=(",", ":"))
 
 
+def _revision(old: dict, new: dict, fields=None) -> dict:
+    """Keep current fields where existing renderers expect them and include the before values."""
+    if fields is None:
+        fields = sorted((set(old) | set(new)) - {"old_values", "changed_fields"})
+    changes = [
+        key for key in fields if not key.startswith("_") and old.get(key) != new.get(key)
+    ]
+    return {
+        **copy.deepcopy(new),
+        "changed_fields": changes,
+        "old_values": {key: copy.deepcopy(old.get(key)) for key in changes},
+    }
+
+
 def _diff_revision_records(
     old_records: Records,
     new_records: Records,
@@ -92,15 +108,15 @@ def _diff_revision_records(
         old_active = old_item.get("active")
         new_active = new_item.get("active")
         if old_active is True and new_active is False:
-            changed = copy.deepcopy(new_item)
+            changed = _revision(old_item, new_item)
             changed["_old_active"] = True
             deactivated.append(changed)
         elif old_active is False and new_active is True:
-            changed = copy.deepcopy(new_item)
+            changed = _revision(old_item, new_item)
             changed["_old_active"] = False
             reactivated.append(changed)
         elif _record_fingerprint(old_item) != _record_fingerprint(new_item):
-            changed = copy.deepcopy(new_item)
+            changed = _revision(old_item, new_item)
             changed["_old_moddate"] = old_item.get("moddate", "")
             revised.append(changed)
     return {
@@ -164,9 +180,9 @@ def flag_alerts(diff: Snapshot) -> list[dict]:
         for item in items:
             title = (
                 item.get("title", "") or item.get("policy_title", "")
-                or item.get("name", "")
+                or item.get("name") or item.get("text") or item.get("pp_short_name") or ""
             )
-            detail = item.get("detail", "") or item.get("description", "")
+            detail = item.get("detail") or item.get("description") or ""
             url = (
                 item.get(url_key, "")
                 or item.get("url", "")
@@ -224,14 +240,16 @@ def flag_alerts(diff: Snapshot) -> list[dict]:
 
     # NIAP Technical Decisions
     _TD_BASE = "https://www.niap-ccevs.org/technical-decisions"
-    for td in diff.get("niap", {}).get("tds", {}).get("added", []):
-        title = td.get("title", "") or td.get("identifier", "")
-        detail = td.get("identifier", "")
-        url = f"{_TD_BASE}/{detail}" if detail else _TD_BASE
-        hits = _matches(title + " " + detail)
-        if hits:
-            _add(alerts, "NIAP TD", "new", title,
-                 url=url, detail=detail, keywords=hits, tab="us")
+    for bucket, kind in (("added", "new"), ("revised", "updated"),
+                         ("newly_archived", "archived"), ("removed", "removed")):
+        for td in diff.get("niap", {}).get("tds", {}).get(bucket, []):
+            title = td.get("title") or td.get("identifier") or ""
+            detail = td.get("identifier") or ""
+            url = f"{_TD_BASE}/{detail}" if detail else _TD_BASE
+            hits = _matches(title + " " + detail)
+            if hits:
+                _add(alerts, "NIAP TD", kind, title,
+                     url=url, detail=detail, keywords=hits, tab="us")
 
     # NIAP announcements and policy letters
     for kind in ("added", "revised", "reactivated"):
@@ -251,9 +269,18 @@ def flag_alerts(diff: Snapshot) -> list[dict]:
             tab="us",
         )
 
-    # CC Portal
-    _scan_items("CC Portal", diff.get("cc_portal", {}).get("news", {}).get("added", []), tab="intl")
-    _scan_items("CC Portal", diff.get("cc_portal", {}).get("pps", {}).get("added", []), tab="intl")
+    # CC Portal and CC Crypto both read the portal news page. Avoid a second
+    # alert when both parsers picked up the same news paragraph.
+    crypto_news = diff.get("cc_crypto", {}).get("pages", {}).get("news", {}).get("added", [])
+    crypto_texts = {re.sub(r"\s+", "", item.get("text") or "").casefold() for item in crypto_news}
+    for key in ("news", "pps", "products"):
+        page = diff.get("cc_portal", {}).get(key, {})
+        for bucket in ("added", "updated"):
+            rows = page.get(bucket, [])
+            if key == "news" and bucket == "added":
+                rows = [row for row in rows
+                        if re.sub(r"\s+", "", row.get("text") or "").casefold() not in crypto_texts]
+            _scan_items("CC Portal", rows, tab="intl")
 
     # CCTL Labs -- fix #22: diff_cctl_labs returns {lab_name: [items]}, not {"added": [...]}
     for lab_items in diff.get("cctl_labs", {}).values():
@@ -555,15 +582,21 @@ def diff_niap_pps(old_pps: Records, new_pps: Records) -> dict[str, Any]:
     for pid in old_ids & new_ids:
         old_s = old_map[pid].get("sunset_date")
         new_s = new_map[pid].get("sunset_date")
-        if old_s != new_s and new_s:
-            sunset_changes.append({**new_map[pid], "old_sunset": old_s, "new_sunset": new_s})
+        if (old_s or "") != (new_s or ""):
+            sunset_changes.append({
+                **_revision(old_map[pid], new_map[pid], ("sunset_date",)),
+                "old_sunset": old_s, "new_sunset": new_s or "",
+            })
 
     status_changes = []
     for pid in old_ids & new_ids:
         old_st = old_map[pid].get("status")
         new_st = new_map[pid].get("status")
         if old_st != new_st:
-            status_changes.append({**new_map[pid], "old_status": old_st, "new_status": new_st})
+            status_changes.append({
+                **_revision(old_map[pid], new_map[pid], ("status",)),
+                "old_status": old_st, "new_status": new_st,
+            })
 
     metadata_fields = (
         "pp_short_name", "pp_name", "pp_date", "pp_transition",
@@ -604,7 +637,9 @@ def diff_niap_pps(old_pps: Records, new_pps: Records) -> dict[str, Any]:
         ) or bool(old_filename and new_filename and old_filename != new_filename)
         if hash_changed or markers_changed or file_changed:
             content_changes.append({
-                **new_item,
+                **_revision(old_item, new_item, (
+                    "document_sha256", "cnsa_markers", "document_file_id", "document_filename",
+                )),
                 "old_document_sha256": old_hash,
                 "old_cnsa_markers": old_item.get("cnsa_markers") or [],
                 "hash_changed": hash_changed,
@@ -624,16 +659,47 @@ def diff_niap_pps(old_pps: Records, new_pps: Records) -> dict[str, Any]:
     }
 
 def diff_niap_tds(old_tds: Records, new_tds: Records) -> dict[str, Any]:
+    """NIAP can archive a TD without setting removed_on."""
     old_map = byid(old_tds, "td_id")
     new_map = byid(new_tds, "td_id")
-    old_ids = set(old_map)
-    new_ids = set(new_map)
-    added = [new_map[i] for i in new_ids - old_ids]
-    removed = []
-    for tid in old_ids & new_ids:
-        if not old_map[tid].get("removed_on") and new_map[tid].get("removed_on"):
-            removed.append({**new_map[tid]})
-    return {"added": added, "removed": removed}
+    result = {
+        "added": [row for key, row in new_map.items() if key not in old_map],
+        "removed": [row for key, row in old_map.items() if key not in new_map],
+        "newly_archived": [],
+        "revised": [],
+    }
+    for tid in sorted(old_map.keys() & new_map.keys()):
+        old, new = old_map[tid], new_map[tid]
+        # Nested profile records contain unrelated PP edits and large HTML fields.
+        fields = ("identifier", "title", "related_to", "publication_date", "removed_on", "status")
+        if all(old.get(f) == new.get(f) for f in fields):
+            continue
+        change = _revision(old, new, fields)
+        change.update(old_status=old.get("status", ""), new_status=new.get("status", ""))
+        if not old.get("removed_on") and new.get("removed_on"):
+            result["removed"].append(change)
+        elif old.get("status") != "Archived" and new.get("status") == "Archived":
+            result["newly_archived"].append(change)
+        else:
+            result["revised"].append(change)
+    return result
+
+
+_PRODUCT_FIELDS = (
+    "product_name", "vendor_id_name", "assigned_lab_name", "status_sort",
+    "certification_date", "sunset_date", "kicked_off_date", "active_maintenances",
+    "submitting_country_id_code", "v_id",
+)
+
+
+def _product_transition(old, new):
+    return {
+        **_revision(old, new, _PRODUCT_FIELDS),
+        "old_status": old.get("status_sort", ""),
+        "new_status": new.get("status_sort", ""),
+    }
+
+
 def diff_niap_pcl_cisco(old_pcl: Records, new_pcl: Records) -> dict[str, Any]:
     old_cisco = {str(p["product_id"]): p for p in old_pcl if is_cisco_ndcpp(p)}
     new_cisco = {str(p["product_id"]): p for p in new_pcl if is_cisco_ndcpp(p)}
@@ -642,14 +708,14 @@ def diff_niap_pcl_cisco(old_pcl: Records, new_pcl: Records) -> dict[str, Any]:
                  if new_cisco[i].get("status_sort") == "Certified"]
     # Was In Progress, now Certified (the most common transition)
     newly_certified = [
-        new_cisco[pid] for pid in set(old_cisco) & set(new_cisco)
+        _product_transition(old_cisco[pid], new_cisco[pid]) for pid in set(old_cisco) & set(new_cisco)
         if (old_cisco[pid].get("status_sort") in ("In Progress", "In Review")
             and new_cisco[pid].get("status_sort") == "Certified")
     ]
     added = brand_new + newly_certified
     removed = [old_cisco[i] for i in set(old_cisco) - set(new_cisco)]
     newly_archived = [
-        new_cisco[pid] for pid in set(old_cisco) & set(new_cisco)
+        _product_transition(old_cisco[pid], new_cisco[pid]) for pid in set(old_cisco) & set(new_cisco)
         if (old_cisco[pid].get("status_sort") == "Certified"
             and new_cisco[pid].get("status_sort") == "Archived")
     ]
@@ -674,7 +740,7 @@ def diff_niap_pcl_all(old_pcl: Records, new_pcl: Records) -> dict[str, Any]:
         if new_all[i].get("status_sort") == "Certified"
     ]
     newly_certified = [
-        new_all[pid] for pid in set(old_all) & set(new_all)
+        _product_transition(old_all[pid], new_all[pid]) for pid in set(old_all) & set(new_all)
         if (old_all[pid].get("status_sort") != "Certified"
             and new_all[pid].get("status_sort") == "Certified")
     ]
@@ -684,20 +750,38 @@ def diff_niap_pcl_all(old_pcl: Records, new_pcl: Records) -> dict[str, Any]:
         if old_all[i].get("status_sort") not in ("In Progress", "In Review")
     ]
     newly_archived = [
-        new_all[pid]
+        _product_transition(old_all[pid], new_all[pid])
         for pid in set(old_all) & set(new_all)
         if (old_all[pid].get("status_sort") == "Certified"
             and new_all[pid].get("status_sort") == "Archived")
     ]
-    return {"added": added, "removed": removed, "newly_archived": newly_archived}
+    transitioned = {str(p["product_id"]) for p in newly_certified + newly_archived}
+    updated = [
+        _product_transition(old_all[pid], new_all[pid])
+        for pid in sorted((old_all.keys() & new_all.keys()) - transitioned)
+        if any(old_all[pid].get(f) != new_all[pid].get(f) for f in _PRODUCT_FIELDS)
+    ]
+    return {"added": added, "removed": removed,
+            "newly_archived": newly_archived, "updated": updated}
+
 
 def diff_niap_in_evaluation(old_pcl: Records, new_pcl: Records) -> dict[str, Any]:
-    """Diff in-evaluation (In Progress) products from the NIAP PCL."""
-    old_ie = {str(p["product_id"]): p for p in old_pcl if p.get("status_sort") == "In Progress"}
-    new_ie = {str(p["product_id"]): p for p in new_pcl if p.get("status_sort") == "In Progress"}
-    added = [new_ie[i] for i in set(new_ie) - set(old_ie)]
-    removed = [old_ie[i] for i in set(old_ie) - set(new_ie)]
+    """Track entry and exit, including the destination status when known."""
+    old_map, new_map = byid(old_pcl, "product_id"), byid(new_pcl, "product_id")
+    def evaluating(rows):
+        return {k for k, row in rows.items() if row.get("status_sort") in ("In Progress", "In Review")}
+
+    old_ie, new_ie = evaluating(old_map), evaluating(new_map)
+    added = [
+        _product_transition(old_map[k], new_map[k]) if k in old_map else new_map[k]
+        for k in sorted(new_ie - old_ie)
+    ]
+    removed = [
+        _product_transition(old_map[k], new_map[k]) if k in new_map else old_map[k]
+        for k in sorted(old_ie - new_ie)
+    ]
     return {"added": added, "removed": removed, "current_count": len(new_ie)}
+
 
 def diff_niap_news(old_news: Records, new_news: Records) -> dict[str, Any]:
     result = _diff_revision_records(old_news, new_news, lambda item: item.get("id"))
@@ -745,7 +829,7 @@ def diff_niap_policies(old_policies: Records, new_policies: Records) -> dict[str
         if item.get("archived")
     }
     for number in set(removed_active) & set(added_archived):
-        archived.append(added_archived[number])
+        archived.append(_revision(removed_active[number], added_archived[number]))
         result["removed"].remove(removed_active[number])
         result["added"].remove(added_archived[number])
 
@@ -761,7 +845,7 @@ def diff_niap_policies(old_policies: Records, new_policies: Records) -> dict[str
         if item.get("archived")
     }
     for number in set(removed_active) & set(revised_archived):
-        archived.append(revised_archived[number])
+        archived.append(_revision(removed_active[number], revised_archived[number]))
         result["removed"].remove(removed_active[number])
         revised.remove(revised_archived[number])
 
@@ -774,7 +858,7 @@ def diff_niap_policies(old_policies: Records, new_policies: Records) -> dict[str
         if not item.get("archived")
     }
     for number in set(removed_archived) & set(added_active):
-        reactivated.append(added_active[number])
+        reactivated.append(_revision(removed_archived[number], added_active[number]))
         result["removed"].remove(removed_archived[number])
         result["added"].remove(added_active[number])
 
@@ -787,7 +871,7 @@ def diff_niap_policies(old_policies: Records, new_policies: Records) -> dict[str
         if not item.get("archived")
     }
     for number in set(removed_archived) & set(revised_active):
-        reactivated.append(revised_active[number])
+        reactivated.append(_revision(removed_archived[number], revised_active[number]))
         result["removed"].remove(removed_archived[number])
         revised.remove(revised_active[number])
     for kind, items in {
@@ -808,11 +892,12 @@ def diff_niap_policies(old_policies: Records, new_policies: Records) -> dict[str
     }
 # -- CC Portal diffs -----------------------------------------------------------
 def diff_cc_news(old_items: Records, new_items: Records) -> dict[str, Any]:
-    old_texts = {i["text"][:80] for i in old_items}
-    return {"added": [i for i in new_items if i["text"][:80] not in old_texts]}
+    changes = _diff_pages_with_updates({"news": old_items}, {"news": new_items}).get("news", {})
+    # News archives rotate. Leaving the visible window is not a withdrawal.
+    return {"added": changes.get("added", []), "updated": changes.get("updated", [])}
 
 def _diff_cc_portal_records(label: str, old_rows: Records, new_rows: Records) -> dict[str, Any]:
-    """Report CC Portal records whose certificate ID is new.
+    """Track additions, revisions and removals by certificate ID.
 
     Rows come from the portal's embedded ppList/productList and carry a
     stable certificate "id". Snapshots taken before that parser (an empty
@@ -826,10 +911,21 @@ def _diff_cc_portal_records(label: str, old_rows: Records, new_rows: Records) ->
             log.info("[CC Portal] %s: no prior IDs; baselining %d records without alerts.",
                      label, len(new_rows))
         return {"added": []}
-    return {"added": [
-        r for r in new_rows
-        if isinstance(r, dict) and r.get("id") and str(r["id"]) not in old_ids
-    ]}
+    old_map, new_map = byid(old_rows, "id"), byid(new_rows, "id")
+    result = {"added": [row for k, row in new_map.items() if k not in old_map]}
+    removed = [row for k, row in old_map.items() if k not in new_map]
+    updated = []
+    for key in sorted(old_map.keys() & new_map.keys()):
+        old, new = old_map[key], new_map[key]
+        if old != new:
+            change = _revision(old, new)
+            if change["changed_fields"]:
+                updated.append(change)
+    if removed:
+        result["removed"] = removed
+    if updated:
+        result["updated"] = updated
+    return result
 
 
 def diff_cc_pps(old_pps: Records, new_pps: Records) -> dict[str, Any]:
@@ -845,7 +941,9 @@ def diff_cctl_labs(
     new_labs: dict[str, Records],
 ) -> dict[str, Records]:
     result: dict[str, Records] = {}
-    for lab in set(old_labs) | set(new_labs):
+    for lab in sorted(set(old_labs) | set(new_labs)):
+        if lab.startswith("_"):
+            continue
         old_ids = {i.get("id", i.get("title", "")) for i in old_labs.get(lab, [])}
         added = [
             i for i in new_labs.get(lab, [])
@@ -898,65 +996,66 @@ def _diff_selection_links(old_links: dict, new_links: dict) -> dict:
 
 
 # -- Generic page text diff helper ---------------------------------------------
-def _diff_pages(old_pages: dict, new_pages: dict) -> dict:
-    """Diff two {page_key: [items]} dicts by text prefix."""
-    result = {}
-    for page_key in set(old_pages) | set(new_pages):
-        old_items = old_pages.get(page_key, [])
-        new_items = new_pages.get(page_key, [])
-        old_texts = {i["text"][:120] for i in old_items if i.get("text")}
-        new_texts = {i["text"][:120] for i in new_items if i.get("text")}
-        added = [i for i in new_items if i.get("text", "")[:120] not in old_texts]
-        removed = [i for i in old_items if i.get("text", "")[:120] not in new_texts]
-        if added or removed:
-            result[page_key] = {"added": added, "removed": removed}
-    return result
+def _page_url(item, page_key):
+    """Resolve legacy relative CC Portal links before matching a new absolute URL."""
+    href = item.get("href") or item.get("link") or ""
+    if not href or href.startswith("#"):
+        return ""
+    path = {"news": "news/", "communities": "communities/", "publications": "cc/"}.get(page_key, "")
+    return urljoin("https://www.commoncriteriaportal.org/" + path, href)
 
 
 def _diff_pages_with_updates(old_pages: dict, new_pages: dict) -> dict:
-    """Diff pages by stable text prefix and report same-record revisions.
+    """Match a unique link, then unchanged text, then a unique text prefix.
 
-    Full-content hashes are compared only when both snapshots contain them;
-    that makes adding the hash field backwards compatible during rollout.
+    Many navigation links repeat. A shared URL must never collapse unrelated
+    items, and only hashes present in both snapshots are comparable.
     """
     result = {}
-    for page_key in set(old_pages) | set(new_pages):
-        old_items = old_pages.get(page_key, [])
-        new_items = new_pages.get(page_key, [])
-        old_map = {
-            item.get("text", "")[:120]: item
-            for item in old_items if item.get("text")
-        }
-        new_map = {
-            item.get("text", "")[:120]: item
-            for item in new_items if item.get("text")
-        }
-        old_keys = set(old_map)
-        new_keys = set(new_map)
-        added = [new_map[key] for key in new_keys - old_keys]
-        removed = [old_map[key] for key in old_keys - new_keys]
+    for page_key in sorted(set(old_pages) | set(new_pages)):
+        old = {i: r for i, r in enumerate(old_pages.get(page_key, [])) if r.get("text")}
+        new = {i: r for i, r in enumerate(new_pages.get(page_key, [])) if r.get("text")}
         updated = []
-        for key in old_keys & new_keys:
-            old_item = old_map[key]
-            new_item = new_map[key]
-            old_hash = old_item.get("content_sha256") or ""
-            new_hash = new_item.get("content_sha256") or ""
-            hash_changed = bool(old_hash and new_hash and old_hash != new_hash)
-            text_changed = (old_item.get("text") or "") != (new_item.get("text") or "")
-            href_changed = (
-                (old_item.get("href") or old_item.get("link") or "")
-                != (new_item.get("href") or new_item.get("link") or "")
-            )
-            if hash_changed or text_changed or href_changed:
-                changed = copy.deepcopy(new_item)
-                changed["_old_text"] = old_item.get("text") or ""
-                changed["_old_content_sha256"] = old_hash
-                updated.append(changed)
-        if added or removed or updated:
-            result[page_key] = {"added": added, "removed": removed}
+        def page_url(record):
+            return _page_url(record, page_key)
+
+        for identity in (page_url, lambda r: r["text"], lambda r: r["text"][:120]):
+            old_ids = Counter(identity(item) for item in old.values())
+            new_ids = Counter(identity(item) for item in new.values())
+            unique = {identity(item): i for i, item in old.items() if old_ids[identity(item)] == 1}
+            for i, item in list(new.items()):
+                key = identity(item)
+                if not key or key not in unique or new_ids[key] != 1:
+                    continue
+                before = old.pop(unique[key])
+                new.pop(i)
+                old_hash = before.get("content_sha256") or ""
+                new_hash = item.get("content_sha256") or ""
+                if (before["text"] != item["text"] or page_url(before) != page_url(item)
+                        or (old_hash and new_hash and old_hash != new_hash)):
+                    changed = _revision(before, item)
+                    changed["_old_text"] = before["text"]
+                    changed["_old_content_sha256"] = old_hash
+                    updated.append(changed)
+        # Cancel identical repeats one for one instead of dropping them all.
+        repeats = {}
+        for i, item in old.items():
+            repeats.setdefault((page_url(item), item["text"]), []).append(i)
+        for i, item in list(new.items()):
+            matches = repeats.get((page_url(item), item["text"]))
+            if matches:
+                old.pop(matches.pop())
+                new.pop(i)
+        if old or new or updated:
+            result[page_key] = {"added": list(new.values()), "removed": list(old.values())}
             if updated:
                 result[page_key]["updated"] = updated
     return result
+
+
+def _diff_pages(old_pages: dict, new_pages: dict) -> dict:
+    """Also support consumers of the original page-diff helper."""
+    return _diff_pages_with_updates(old_pages, new_pages)
 
 
 def _diff_named_documents(old_docs: dict, new_docs: dict) -> dict:
@@ -979,7 +1078,7 @@ def _diff_named_documents(old_docs: dict, new_docs: dict) -> dict:
         if hash_changed or url_changed:
             updated.append({
                 "key": key,
-                **new_item,
+                **_revision(old_item, new_item, ("url", "sha256")),
                 "old_url": old_item.get("url", ""),
                 "old_sha256": old_hash,
                 "hash_changed": hash_changed,
@@ -1038,7 +1137,7 @@ def _diff_csfc_apl(old_items: list, new_items: list) -> dict:
         old_item = old_by_key[k]
         new_item = new_by_key[k]
         if (old_item.get("text") or "") != (new_item.get("text") or ""):
-            changed = copy.deepcopy(new_item)
+            changed = _revision(old_item, new_item)
             changed["_old_text"] = old_item.get("text") or ""
             updated.append(changed)
 
@@ -1064,7 +1163,7 @@ def _diff_csfc_apl(old_items: list, new_items: list) -> dict:
             still_removed.append(old_item)
             continue
         unmatched_added.remove(match)
-        changed = copy.deepcopy(match)
+        changed = _revision(old_item, match)
         changed["_old_text"] = old_item.get("text") or ""
         updated.append(changed)
 
@@ -1211,6 +1310,11 @@ def diff_nato(old_nato: Snapshot, new_nato: Snapshot) -> Snapshot:
     )
     cisco_added, cisco_removed, cisco_renamed = _split_nato_renames(
         cisco_added, cisco_removed)
+    previous_links = {p["link"].strip().casefold(): p for p in old_list if p.get("link")}
+    for current in new_list:
+        prior = previous_links.get((current.get("link") or "").strip().casefold())
+        if prior and _nato_key(prior) != _nato_key(current):
+            cisco_renamed.append({"old": prior, "new": current})
     if baseline_reset:
         log.warning(
             "[NATO Diff] %d of %d Cisco products re-detected as new — "
@@ -1264,6 +1368,7 @@ def _eucc_metadata_key(record: dict) -> str | None:
 def _diff_eucc_certificates(
     old_records: Records,
     new_records: Records,
+    updates: list | None = None,
 ) -> tuple[list[dict], list[dict]]:
     """Return EUCC additions/removals with URL and metadata reconciliation.
 
@@ -1275,19 +1380,24 @@ def _diff_eucc_certificates(
     unmatched_new = set(range(len(new_records)))
     new_by_url: dict[str, list[int]] = {}
     for index, record in enumerate(new_records):
-        url = (record.get("href") or "").strip()
+        url = (record.get("href") or record.get("text") or "").strip()
         if url:
             new_by_url.setdefault(url, []).append(index)
 
     # Preserve URL identity wherever it still exists.
     for old_index, record in enumerate(old_records):
-        url = (record.get("href") or "").strip()
+        url = (record.get("href") or record.get("text") or "").strip()
         if not url:
             continue
         for new_index in new_by_url.get(url, []):
             if new_index in unmatched_new:
                 unmatched_old.discard(old_index)
                 unmatched_new.discard(new_index)
+                if updates is not None:
+                    updated = _revision(record, new_records[new_index],
+                                        ("name", "cert_date", "description", "text"))
+                    if updated["changed_fields"]:
+                        updates.append(updated)
                 break
 
     old_by_metadata: dict[str, list[int]] = {}
@@ -1307,8 +1417,8 @@ def _diff_eucc_certificates(
             unmatched_old.discard(old_index)
             unmatched_new.discard(new_index)
 
-    added = [copy.deepcopy(new_records[index]) for index in unmatched_new]
-    removed = [copy.deepcopy(old_records[index]) for index in unmatched_old]
+    added = [copy.deepcopy(new_records[index]) for index in sorted(unmatched_new)]
+    removed = [copy.deepcopy(old_records[index]) for index in sorted(unmatched_old)]
     return added, removed
 
 
@@ -1334,7 +1444,16 @@ def diff_eucc(old_eucc: Snapshot, new_eucc: Snapshot) -> Snapshot:
     old_pages = old_eucc.get("pages", {})
     new_pages = new_eucc.get("pages", {})
 
-    pages = _diff_pages(old_pages, new_pages)
+    pages = _diff_pages(
+        {k: v for k, v in old_pages.items() if k != "certificates"},
+        {k: v for k, v in new_pages.items() if k != "certificates"},
+    )
+    updates = []
+    added, removed = _diff_eucc_certificates(
+        old_pages.get("certificates", []), new_pages.get("certificates", []), updates,
+    )
+    if added or removed or updates:
+        pages["certificates"] = {"added": added, "removed": removed, "updated": updates}
 
     # Diff Cisco-specific certificates by URL first, then product metadata/date
     # so ENISA URL migrations do not look like new certifications.
@@ -1425,20 +1544,20 @@ def diff_nd_itc(old_nd: Snapshot, new_nd: Snapshot) -> Snapshot:
         o, n = old_rfis[rid], new_rfis[rid]
         if (o.get("status") or "") != (n.get("status") or ""):
             status_changes.append({
-                **n,
+                **_revision(o, n),
                 "old_status": o.get("status", ""),
                 "new_status": n.get("status", ""),
             })
         elif any((o.get(f) or "") != (n.get(f) or "")
                  for f in ("title", "href", "reference", "impact",
                            "publication_date")):
-            revised.append(dict(n))
+            revised.append(_revision(o, n))
 
     # Active → archived transitions
-    old_arch_ids = {r.get("rfi_id") for r in old_nd.get("nit_rfis_archived", [])}
+    old_arch_ids = set(byid(old_nd.get("nit_rfis_archived", []), "rfi_id"))
     new_arch = byid(new_nd.get("nit_rfis_archived", []), "rfi_id")
     newly_archived = [
-        new_arch[k] for k in set(new_arch) - old_arch_ids if k in old_rfis
+        _revision(old_rfis[k], new_arch[k]) for k in set(new_arch) - old_arch_ids if k in old_rfis
     ]
 
     # Allowed-With entries keyed by list|section|object id; the tracked
@@ -1451,7 +1570,7 @@ def diff_nd_itc(old_nd: Snapshot, new_nd: Snapshot) -> Snapshot:
     awl_added = [new_awl[k] for k in set(new_awl) - set(old_awl)]
     awl_removed = [old_awl[k] for k in set(old_awl) - set(new_awl)]
     awl_version_changes = [
-        {**new_awl[k],
+        {**_revision(old_awl[k], new_awl[k]),
          "old_version": old_awl[k].get("object_version", ""),
          "new_version": new_awl[k].get("object_version", "")}
         for k in set(old_awl) & set(new_awl)
@@ -1462,7 +1581,7 @@ def diff_nd_itc(old_nd: Snapshot, new_nd: Snapshot) -> Snapshot:
     # Allowed-With list document version bumps (e.g. 4.0r1 → 4.0r2)
     old_meta = {m.get("list"): m for m in old_nd.get("awl_meta", [])}
     awl_list_updates = [
-        {**m, "old_awl_version": old_meta[m["list"]].get("awl_version", "")}
+        {**_revision(old_meta[m["list"]], m), "old_awl_version": old_meta[m["list"]].get("awl_version", "")}
         for m in new_nd.get("awl_meta", [])
         if m.get("list") in old_meta
         and (m.get("awl_version") or "")
@@ -1531,8 +1650,7 @@ def diff_ietf_cnsa(old_ietf: Snapshot, new_ietf: Snapshot) -> Snapshot:
                 changed_fields.append(field)
         if changed_fields:
             updated.append({
-                **copy.deepcopy(new_item),
-                "changed_fields": changed_fields,
+                **_revision(old_item, new_item, changed_fields),
                 "old_revision": old_item.get("revision", ""),
                 "old_workflow_state": old_item.get("workflow_state", ""),
                 "old_expires": old_item.get("expires", ""),
@@ -1580,8 +1698,7 @@ def diff_ieee_pqc(old_ieee: Snapshot, new_ieee: Snapshot) -> Snapshot:
                 changed_fields.append(field)
         if changed_fields:
             updated.append({
-                **copy.deepcopy(new_item),
-                "changed_fields": changed_fields,
+                **_revision(old_item, new_item, changed_fields),
                 "old_draft": old_item.get("draft", ""),
                 "old_status_text": old_item.get("status_text", ""),
             })
@@ -1651,38 +1768,22 @@ def compute_diff(old_snapshot: Snapshot, new_snapshot: Snapshot) -> Snapshot:
     return diff
 # -- Weekly merge --------------------------------------------------------------
 def merge_weekly_diffs(diffs: list[Snapshot]) -> Snapshot:
-    """Merge a list of daily diffs into one weekly summary.
+    """Merge every change bucket, including keys introduced partway through a week.
 
-    Fixes:
-    - #22: alert_key now reads matched_keywords (consistent with _add())
-    - #23: nato and eucc sections added to initializer and merge loop
+    Event arrays preserve distinct revisions. Health and counts reflect the latest
+    observed value. Baseline resets must not become weekly notifications.
     """
     if not diffs:
         return {}
 
-    def merge_lists(*lists, key_fn=None):
-        seen: set = set()
-        merged: list = []
-        for lst in lists:
-            for item in lst:
-                k = key_fn(item) if key_fn else str(item)[:120]
-                if k not in seen:
-                    seen.add(k)
-                    merged.append(item)
-        return merged
-
-    def alert_key(a: dict) -> str:
-        """Deduplicate alerts on source+title+keywords."""
-        return f"{a.get('source','')}|{a.get('title','')}|{','.join(sorted(a.get('matched_keywords', [])))}"
-
-    import copy
-    weekly = copy.deepcopy(diffs[0])
-
+    weekly = {}
     # Ensure all top-level domain keys exist on weekly -- fix #23: added nato, eucc
     for domain_key, default in [
         ("niap", {"pps": {"added":[], "removed":[], "sunset_changes":[], "status_changes":[],
                             "revised":[], "content_changes":[]},
-                  "tds": {"added":[], "removed":[]},
+                  "tds": {"added": [], "removed": [], "revised": [], "newly_archived": []},
+                  "pcl_all": {"added": [], "removed": [], "newly_archived": [], "updated": []},
+                  "in_evaluation": {"added": [], "removed": []},
                   "cisco_ndcpp": {"added":[], "removed":[], "newly_archived":[]},
                   "news": {"added":[], "revised":[], "deactivated":[], "reactivated":[], "removed":[]},
                   "events": {"added":[], "revised":[], "deactivated":[], "reactivated":[], "removed":[]},
@@ -1701,147 +1802,44 @@ def merge_weekly_diffs(diffs: list[Snapshot]) -> Snapshot:
     ]:
         if domain_key not in weekly:
             weekly[domain_key] = default
-    # Older daily diffs can have a NIAP section without the newer content
-    # subcollections. Seed nested defaults so mixed-version weekly windows are
-    # safe during rollout.
-    weekly.setdefault("niap", {})
-    for key, default in {
-        "pps": {"added": [], "removed": [], "sunset_changes": [], "status_changes": [],
-                "revised": [], "content_changes": []},
-        "news": {"added": [], "revised": [], "deactivated": [], "reactivated": [], "removed": []},
-        "events": {"added": [], "revised": [], "deactivated": [], "reactivated": [], "removed": []},
-        "policies": {"added": [], "revised": [], "archived": [], "reactivated": [], "removed": []},
-    }.items():
-        weekly["niap"].setdefault(key, copy.deepcopy(default))
-    for d in diffs[1:]:
-        # Health is point-in-time metadata; the latest day wins.
-        if "source_health" in d:
-            weekly["source_health"] = copy.deepcopy(d["source_health"])
-        # NIAP
-        for key in ("added", "removed", "sunset_changes", "status_changes", "revised", "content_changes"):
-            if key in weekly["niap"]["pps"] and key in d.get("niap", {}).get("pps", {}):
-                weekly["niap"]["pps"][key] = merge_lists(
-                    weekly["niap"]["pps"][key], d["niap"]["pps"][key])
-        for key in ("added", "removed"):
-            if key in weekly["niap"]["tds"] and key in d.get("niap", {}).get("tds", {}):
-                weekly["niap"]["tds"][key] = merge_lists(
-                    weekly["niap"]["tds"][key], d["niap"]["tds"][key])
-        for key in ("added", "removed", "newly_archived"):
-            weekly["niap"]["cisco_ndcpp"][key] = merge_lists(
-                weekly["niap"]["cisco_ndcpp"].get(key, []),
-                d.get("niap", {}).get("cisco_ndcpp", {}).get(key, []))
-        for key in ("added", "revised", "deactivated", "reactivated", "removed"):
-            weekly["niap"]["news"][key] = merge_lists(
-                weekly["niap"]["news"].get(key, []),
-                d.get("niap", {}).get("news", {}).get(key, []))
-            weekly["niap"]["events"][key] = merge_lists(
-                weekly["niap"]["events"].get(key, []),
-                d.get("niap", {}).get("events", {}).get(key, []))
-        for key in ("added", "revised", "archived", "reactivated", "removed"):
-            weekly["niap"]["policies"][key] = merge_lists(
-                weekly["niap"]["policies"].get(key, []),
-                d.get("niap", {}).get("policies", {}).get(key, []))
+    seen = {}
 
-        # CC Portal
-        weekly["cc_portal"]["news"]["added"] = merge_lists(
-            weekly["cc_portal"]["news"]["added"],
-            d.get("cc_portal", {}).get("news", {}).get("added", []))
-        weekly["cc_portal"]["pps"]["added"] = merge_lists(
-            weekly["cc_portal"]["pps"]["added"],
-            d.get("cc_portal", {}).get("pps", {}).get("added", []))
-
-        # CCTL Labs
-        for lab, items in d.get("cctl_labs", {}).items():
-            weekly["cctl_labs"][lab] = merge_lists(
-                weekly["cctl_labs"].get(lab, []), items)
-
-        # Alerts -- use source+title+keywords key to avoid duplicates
-        weekly["alerts"] = merge_lists(
-            weekly["alerts"], d.get("alerts", []), key_fn=alert_key)
-        # CSfC
-        for feed_name, items in d.get("csfc", {}).get("feeds", {}).items():
-            weekly["csfc"]["feeds"][feed_name] = merge_lists(
-                weekly["csfc"]["feeds"].get(feed_name, []), items)
-        for page_key, page_diff in d.get("csfc", {}).get("pages", {}).items():
-            if not isinstance(page_diff, dict):
+    def merge(target, incoming, path=()):
+        for key, value in incoming.items():
+            field = path + (key,)
+            if key == "period_start" and key in target:
                 continue
-            for kind in ("added", "removed", "updated"):
-                if kind not in page_diff:
+            if key == "source_health":
+                target[key] = copy.deepcopy(value)
+            elif path == ("csfc", "selection_links"):
+                first = target.get(key, {}).get("old_href", value.get("old_href", ""))
+                target[key] = {**copy.deepcopy(value), "old_href": first}
+            elif isinstance(value, list):
+                records = target.setdefault(key, [])
+                fingerprints = seen.setdefault(field, set())
+                for record in value:
+                    identity = record
+                    if key == "alerts" and isinstance(record, dict):
+                        identity = {**record, "matched_keywords": sorted(record.get("matched_keywords") or [])}
+                    fingerprint = json.dumps(identity, sort_keys=True, default=str, separators=(",", ":"))
+                    if fingerprint not in fingerprints:
+                        records.append(copy.deepcopy(record))
+                        fingerprints.add(fingerprint)
+            elif isinstance(value, dict):
+                if field in (("nato",), ("nd_itc",), ("eucc",)) and (
+                    value.get("baseline_reset") or value.get("collection_failure")
+                ):
+                    # Certificate baseline resets do not affect EUCC requirements.
+                    if key == "eucc":
+                        pages = {k: v for k, v in value.get("pages", {}).items() if k != "certificates"}
+                        merge(target[key], {"pages": pages}, field)
                     continue
-                weekly["csfc"]["pages"].setdefault(page_key, {})
-                weekly["csfc"]["pages"][page_key][kind] = merge_lists(
-                    weekly["csfc"]["pages"][page_key].get(kind, []),
-                    page_diff[kind],
-                )
-        for sel_name, sel_data in d.get("csfc", {}).get("selection_links", {}).items():
-            weekly["csfc"]["selection_links"][sel_name] = sel_data
-        weekly["csfc"].setdefault(
-            "documents", {"added": [], "removed": [], "updated": []}
-        )
-        for key in ("added", "removed", "updated"):
-            weekly["csfc"]["documents"][key] = merge_lists(
-                weekly["csfc"]["documents"].get(key, []),
-                d.get("csfc", {}).get("documents", {}).get(key, []),
-            )
+                merge(target.setdefault(key, {}), value, field)
+            else:
+                target[key] = value
 
-        # CC Crypto
-        for page_key, page_diff in d.get("cc_crypto", {}).get("pages", {}).items():
-            if isinstance(page_diff, dict) and "added" in page_diff:
-                if page_key not in weekly["cc_crypto"]["pages"]:
-                    weekly["cc_crypto"]["pages"][page_key] = {"added": []}
-                weekly["cc_crypto"]["pages"][page_key]["added"] = merge_lists(
-                    weekly["cc_crypto"]["pages"][page_key]["added"], page_diff["added"])
-
-        # NATO -- fix #23: merge nato pages and cisco_added/removed
-        for page_key, page_diff in d.get("nato", {}).get("pages", {}).items():
-            if isinstance(page_diff, dict) and "added" in page_diff:
-                if page_key not in weekly["nato"]["pages"]:
-                    weekly["nato"]["pages"][page_key] = {"added": []}
-                weekly["nato"]["pages"][page_key]["added"] = merge_lists(
-                    weekly["nato"]["pages"][page_key]["added"], page_diff["added"])
-        weekly["nato"]["cisco_added"] = merge_lists(
-            weekly["nato"].get("cisco_added", []),
-            d.get("nato", {}).get("cisco_added", []))
-        weekly["nato"]["cisco_removed"] = merge_lists(
-            weekly["nato"].get("cisco_removed", []),
-            d.get("nato", {}).get("cisco_removed", []))
-
-        # EUCC -- fix #23: merge eucc pages and cisco_added/removed
-        for page_key, page_diff in d.get("eucc", {}).get("pages", {}).items():
-            if isinstance(page_diff, dict) and "added" in page_diff:
-                if page_key not in weekly["eucc"]["pages"]:
-                    weekly["eucc"]["pages"][page_key] = {"added": []}
-                weekly["eucc"]["pages"][page_key]["added"] = merge_lists(
-                    weekly["eucc"]["pages"][page_key]["added"], page_diff["added"])
-        weekly["eucc"]["cisco_added"] = merge_lists(
-            weekly["eucc"].get("cisco_added", []),
-            d.get("eucc", {}).get("cisco_added", []))
-        weekly["eucc"]["cisco_removed"] = merge_lists(
-            weekly["eucc"].get("cisco_removed", []),
-            d.get("eucc", {}).get("cisco_removed", []))
-
-        # ND-iTC: merge NIT RFI and Allowed-With change lists
-        nd_daily = d.get("nd_itc", {})
-        for group, keys in (
-            ("nit_rfis", ("added", "status_changes", "revised", "newly_archived")),
-            ("awl", ("added", "removed", "version_changes", "list_updates")),
-        ):
-            for key in keys:
-                weekly["nd_itc"][group][key] = merge_lists(
-                    weekly["nd_itc"][group].get(key, []),
-                    nd_daily.get(group, {}).get(key, []))
-
-        for key in ("added", "removed", "updated", "rfc9846_adoption"):
-            weekly["ietf_cnsa"][key] = merge_lists(
-                weekly["ietf_cnsa"].get(key, []),
-                d.get("ietf_cnsa", {}).get(key, []),
-            )
-        for key in ("added", "removed", "updated"):
-            weekly["ieee_pqc"][key] = merge_lists(
-                weekly["ieee_pqc"].get(key, []),
-                d.get("ieee_pqc", {}).get(key, []),
-            )
-
+    for daily in diffs:
+        merge(weekly, daily)
     return weekly
 # -- CSfC diff -----------------------------------------------------------------
 def diff_csfc(old_csfc: Snapshot, new_csfc: Snapshot) -> Snapshot:

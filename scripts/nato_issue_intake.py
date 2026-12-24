@@ -29,6 +29,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import config
 import differ
 import emailer
+import pulse_events as pe
+from pathlib import Path
 
 DOMAIN_KEY = "nato"
 
@@ -223,7 +225,14 @@ def main() -> None:
         _clean(fields.get("Page 2 product text (if applicable)", "")),
     )))
     reported_total = _clean(fields.get("Total product count shown on site", ""))
-    captured_at = _capture_date(_clean(fields.get("Capture date", "")))
+    issue = os.environ.get("ISSUE_NUMBER", "")
+    capture = _clean(fields.get("Capture date", ""))
+    captured_at = _capture_date(capture)
+    if issue and not re.fullmatch(r"[1-9][0-9]*", issue):
+        raise SystemExit("Invalid capture issue number")
+    if (issue or capture) and (capture != captured_at or captured_at > datetime.now(timezone.utc).date().isoformat()):
+        _write_outputs(False, "Enter the actual capture date in YYYY-MM-DD format, up to today in UTC.")
+        return
 
     parsed = _parse_product_text(pasted)
 
@@ -234,28 +243,23 @@ def main() -> None:
     old_nato = full_snapshot.get(DOMAIN_KEY, {"pages": {}, "cisco_products": []})
     stored_count = len(old_nato.get("cisco_products", []))
 
-    # Refuse only captures that look truncated; a count that differs from
-    # the site's number is reported but doesn't block the update.
-    if not parsed or len(parsed) < stored_count // 2:
-        summary_lines.append(
-            f"That is fewer than half of the {stored_count} product(s) already stored, "
-            f"so the baseline was not updated. The paste may be missing a page; "
-            f"edit this issue with the full text to retry."
-        )
-        _write_outputs(applied=False, summary="\n\n".join(summary_lines))
+    if captured_at < (old_nato.get("captured_at") or "")[:10]:
+        _write_outputs(False, "A newer capture is already stored. The baseline was retained.")
         return
-    if reported_total:
-        try:
-            expected = int(reported_total)
-        except ValueError:
-            expected = None
-        if expected is not None and expected != len(parsed):
-            summary_lines.append(
-                f"Note: the site reported {expected} product(s); {len(parsed)} were "
-                f"parsed. The baseline was updated anyway; check whether a page "
-                f"was missed."
-            )
-
+    if not parsed or len(parsed) * 2 < stored_count:
+        _write_outputs(False, f"Parsed {len(parsed)} listings against {stored_count} stored. Check all pages.")
+        return
+    if (issue or reported_total) and reported_total != str(len(parsed)):
+        _write_outputs(False, f"Parsed {len(parsed)} distinct listings. Check the total and paste all result pages.")
+        return
+    if any(not re.search(r"\bcisco\b", item.get("manufacturer", ""), re.I) for item in parsed):
+        _write_outputs(False, "The listing must contain only Cisco results. Check the manufacturer filter.")
+        return
+    pasted_links = sum(bool(p.get("link")) for p in parsed)
+    if pasted_links != len({p["link"].casefold() for p in parsed if p.get("link")}):
+        _write_outputs(False, "Multiple products use the same catalogue URL. Check the pasted links.")
+        return
+    restored = _restore_links(parsed, snapshot_dir, [])
     # One list, stored once: the per-page copy kept for the old automated
     # scrape drifted from this list (30 vs 40 products) and would produce
     # false "new" items on the dashboard.
@@ -270,6 +274,14 @@ def main() -> None:
     cisco_removed = diff["cisco_removed"]
     cisco_renamed = diff["cisco_renamed"]
     baseline_reset = diff["baseline_reset"]
+    restored += _restore_links(parsed, snapshot_dir, cisco_renamed)
+    summary_lines.append(f"Stored count {stored_count} → {len(parsed)}. Capture {captured_at}. "
+                         f"New {len(cisco_added)}, removed {len(cisco_removed)}, renamed {len(cisco_renamed)}.")
+    if issue:
+        new_nato["issue"] = int(issue)
+        new_nato["reported_total"] = len(parsed)
+    accepted = []
+
 
     if cisco_added and baseline_reset:
         summary_lines.append(
@@ -279,11 +291,17 @@ def main() -> None:
         )
     elif cisco_added:
         if not config.DRY_RUN:
-            emailer.send_cisco_cert_celebration(cisco_added, source="nato")
-            emailer.send_cisco_cert_email(cisco_added, source="nato")
+            for channel, sender in (("Webex", emailer.send_cisco_cert_celebration),
+                                    ("email", emailer.send_cisco_cert_email)):
+                try:
+                    status = sender(cisco_added, source="nato")
+                    accepted.append(f"{channel} " + ("accepted" if status else "unconfirmed"))
+                except Exception:
+                    accepted.append(f"{channel} unconfirmed")
+        summary_lines.append(", ".join(accepted) or "No messages sent in dry run.")
         added_lines = [f"- {p.get('name')} ({p.get('category')})" for p in cisco_added]
         summary_lines.append(
-            "New Cisco NATO NIAPCL listing(s) detected -- celebration alert sent:\n"
+            "New Cisco NATO NIAPCL listings\n"
             + "\n".join(added_lines)
         )
 
@@ -307,8 +325,6 @@ def main() -> None:
         summary_lines.append("No changes from the current stored baseline.")
     summary_lines.append(f"Capture date recorded: {captured_at}.")
 
-    pasted_links = sum(1 for p in parsed if p.get("link"))
-    restored = _restore_links(parsed, snapshot_dir, cisco_renamed)
     if not pasted_links:
         summary_lines.append(
             f"Warning: the paste had no product URLs. {restored} of {len(parsed)} "
@@ -316,13 +332,19 @@ def main() -> None:
             f"reworded listing can only be matched by name."
         )
 
+    if issue:
+        ledger = Path(snapshot_dir) / "manual" / f"{captured_at}-{issue}.json"
+        if not ledger.exists():
+            pe.save(ledger, {"issue": issue, "captured_at": captured_at, "count": len(parsed),
+                             "previous": stored_count, "baseline_reset": baseline_reset,
+                             "delivery": accepted, "events": pe.events({"nato": diff}, captured_at)})
+        summary_lines.append(f"Catalogue URLs available for {pasted_links + restored} of {len(parsed)} listings.")
     full_snapshot[DOMAIN_KEY] = new_nato
     # Update the latest snapshot in place. Writing a new file dated today would
     # make that day's scheduled run see "today's snapshot already exists" and
     # skip all monitoring. The next run carries this baseline forward.
     out_path = snap_path
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(full_snapshot, f, indent=2, default=str)
+    pe.save(out_path, full_snapshot)
 
     summary_lines.append(
         f"Baseline updated: `{out_path}` now holds {len(parsed)} Cisco product(s)."

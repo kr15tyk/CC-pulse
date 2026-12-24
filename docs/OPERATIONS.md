@@ -1,54 +1,83 @@
-# Operations
+# Operating CC Pulse
 
-## Run modes
+## Start with a preview
+
+In [Daily & Weekly Run](https://github.com/kr15tyk/CC-pulse/actions/workflows/cc_pulse.yml), select **Run workflow** and choose the branch to review. Leave **mode** on `preview`.
+
+- Leave **date** blank to collect current data and compare it with production.
+- Enter a saved UTC date (`YYYY-MM-DD`) to replay that day. Check that the [snapshots branch](https://github.com/kr15tyk/CC-pulse/tree/snapshots) has that day's snapshot and either an earlier snapshot or the daily diff.
+- Download and unzip the `cc-pulse-preview` artifact from the run summary. Open `daily-summary.html` for the comparison with production, `cc_dashboard.html` for the dashboard and `webex-preview.html` for the team messages. Five RSS files are also included.
+
+The preview job reads production history, has read-only repository access and receives no delivery credentials. Its artifact expires after three days. Anyone with access to Actions artifacts can read it. Keep private diagnostics and recipient details out of the artifact. Selecting **dry_run** on any mode routes the request to this same preview.
+
+To preview locally in a checkout with Python dependencies installed, use a separate worktree for production data. Run the first two commands once, then refresh the worktree as needed.
 
 ```bash
-python main.py --bootstrap   # initial snapshot; no diff or alerts
-python main.py               # daily collection, diff, dashboard, and notifications
-python main.py --merge       # merge matrix collector outputs
-python main.py --weekly      # merge the latest seven daily diffs and send the digest
-python main.py --redash      # rebuild the dashboard from the latest stored diff
-python main.py --staging     # rebuild into docs/staging
+git fetch origin snapshots
+git worktree add --detach ../cc-pulse-data origin/snapshots
+export CC_SNAPSHOT_DIR=../cc-pulse-data
+export CC_DIFF_DIR=../cc-pulse-data/diffs
+python main.py --preview --output-dir preview
+python main.py --preview --date 2026-12-23 --output-dir preview
 ```
 
-Set `CC_DRY_RUN=true` to suppress Webex, webhook, and email sends while still exercising collection, diffing, persistence, and dashboard generation.
+Replace the example date with a retained date. Open `preview/index.html` locally to review the comparison, dashboard, Webex messages and email previews. The Actions artifact excludes the local index and private email previews. To refresh a clean detached data worktree, run `git fetch origin snapshots` followed by `git -C ../cc-pulse-data switch --detach origin/snapshots`. Use the preview command for isolated output. A local `CC_DRY_RUN=true` suppresses outbound notifications but callers of other commands can still write files.
+
+## Production schedule and status
+
+The daily collection is scheduled for 06:00 UTC. The Monday digest is scheduled for 07:00 UTC. GitHub can start a run late. CC Pulse selects the mode by the triggering schedule and uses UTC dates for stored files. Production operations require `main`. A shared writer queue serializes publication with NATO intake.
+
+Read the run summary and check the commit steps. The [snapshots branch](https://github.com/kr15tyk/CC-pulse/tree/snapshots) stores dated snapshots, daily changes in `diffs/`, historical events in `events/`, manual captures in `manual/` and stage receipts in `delivery/`. A receipt is named `YYYY-MM-DD-daily.json` or `YYYY-MM-DD-weekly.json`. Check `completed`, `stages`, `errors` and `run_id`. A provider accepting a message does not establish that it appeared in the recipient's inbox.
+
+The [Delivery Watch](https://github.com/kr15tyk/CC-pulse/actions/workflows/delivery_watch.yml) workflow is scheduled separately at 06:37 UTC. After the 06:00 UTC cutoff it checks the preceding date for a snapshot, daily diff and completed daily receipt. It also checks Monday's weekly receipt when Monday is due. It skips scheduled times before receipt monitoring was introduced. An overdue result fails the check and triggers an operator email. A manual date check only reports the result. Both workflows depend on GitHub Actions, so an Actions outage can also delay the warning.
+
+## Recover a run
+
+Use **Run workflow** on `main` and leave **dry_run** unchecked for these operations.
+
+| Symptom | Action |
+|---|---|
+| A receipt shows failed or missing stages | Choose `resume-daily` with the original UTC date or `resume-weekly` with that week's Monday. Check the updated receipt. Resume skips stages marked `accepted`, `complete` or `skipped`. |
+| A send shows `started` or `unconfirmed` | Review the receipt and the provider's records first. The message may already have arrived. Resume leaves these sends on hold to prevent duplicates. Only resend after confirming the message is missing. |
+| No run or no receipt | Inspect the original logs and the stored files before replaying. A missing receipt alone does not establish that a message failed. Use `daily` for a missed current collection, or `weekly` for the current digest. A historical preview cannot recreate data that was never collected. |
+| The stored data is correct but publication failed | Choose `redash` to rebuild the dashboard and feeds from the latest stored changes. Check the publishing step and the Pages deployment. |
+| An individual alert was missed | Preview the exact stored alert using the instructions below. A backfill intentionally resends it. |
+
+A scheduled workflow failure also triggers a separate operator email with job outcomes. If SMTP failed, check Actions directly. A successful snapshot can survive a later delivery error. Avoid deleting it to force a rerun.
+
+`bootstrap` is intended for the first snapshot in an empty store. It creates no diff or alerts. `readme` posts the introductory message to Webex.
+
+## Review a held change
+
+`healthy` means collection passed its checks. `stale` indicates retained data or a lapsed manual capture. `failed` indicates no usable fallback. The daily status reports degradation on the first failure. Persistent issues escalate on failure 3, 7, 14 and every seventh failure thereafter.
+
+Review the source and the held candidate. To approve a specific candidate, enter its token in **approved_sources** on a manual `daily` run. Separate multiple tokens with commas. Start the run on the next UTC day before the scheduled 06:00 collection. CC Pulse keeps one snapshot per day. A token only releases the corresponding previously held candidate when the next observation still matches and passes checks. A changed candidate needs fresh review. Empty or invalid data cannot be approved.
+
+## NATO manual captures
+
+The Friday reminder is scheduled at 12:00 UTC. Paste all pages into the [NATO capture form](https://github.com/kr15tyk/CC-pulse/issues/new?template=nato-cisco-update.yml), with the actual date and the total count displayed by the site. Correct a rejected submission by editing that open issue. Submissions from owners, members and collaborators are processed automatically. For other submissions, a maintainer can review the open, labelled issue and dispatch **NATO Cisco Issue Intake** with its number. Applied updates refresh the published dashboard and feeds.
+
+## Intentional backfills
+
+1. Start **Send Filtered Stored Alert** for one UTC date, exact source and title. For a NIAP announcement use `NIAP News ID` as the source and the numeric ID as the title. That path supports Webex only.
+2. For multiple days, **Repost Missed Webex Alerts** uses comma-separated dates and the saved keyword matches. The Webex option also includes new NIAP Technical Decisions.
+3. Select one destination and keep **dry_run** checked. Review the matching records in Actions. Missing dates and ambiguous exact matches stop the operation before sending.
+4. Only for the intended resend, repeat on `main` with **dry_run** unchecked. Messages carry their original date. Inspect each confirmation before retrying a partly successful backfill.
+
+**Delete Webex Message** defaults to a local format check of one message ID. It does not fetch the message. An actual deletion requires clearing **dry_run**.
 
 ## Configuration
 
 | Variable | Purpose |
 |---|---|
-| `CC_DRY_RUN` | Suppress outbound notifications |
+| `CC_DRY_RUN` | Suppress outbound notifications locally |
 | `CC_LOG_LEVEL` | `DEBUG`, `INFO`, `WARNING`, or `ERROR` |
-| `CC_SNAPSHOT_DIR` | Snapshot storage directory |
-| `CC_DIFF_DIR` | Daily-diff storage directory |
-| `CC_WEBEX_BOT_TOKEN` | Webex bot credential |
-| `CC_WEBEX_ROOM_ID` | Webex destination |
+| `CC_SNAPSHOT_DIR`, `CC_DIFF_DIR` | Snapshot and daily change directories. Actions uses `snapshot-store` and `snapshot-store/diffs` |
+| `CC_WEBEX_BOT_TOKEN`, `CC_WEBEX_ROOM_ID` | Bot credential and destination |
 | `CC_WEBHOOK_URL` | Optional generic webhook destination |
-| `CC_SMTP_HOST`, `CC_SMTP_PORT` | SMTP server |
+| `CC_SMTP_HOST`, `CC_SMTP_PORT` | SMTP server and port |
 | `CC_EMAIL_USERNAME`, `CC_EMAIL_PASSWORD` | SMTP credentials |
-| `CC_EMAIL_FROM`, `CC_EMAIL_RECIPIENTS` | Email sender and comma-separated recipients |
-
-## Source health
-
-Health states are:
-
-- `healthy`: current collection passed its checks.
-- `stale`: current collection failed and last-known-good data was retained.
-- `failed`: current collection failed without usable prior data.
-
-Degradation is visible in workflow logs and daily internal status email from the first failed run. A specific source or NIAP subcollection escalates by internal email on its third consecutive failure, then every seventh failed run. Health warnings are not placed on the public dashboard or in Webex.
-
-## Validation before rollout
-
-1. Run `python -m pytest -q` and require a fully green suite.
-2. Run `CC_DRY_RUN=true python main.py` against the live sources.
-3. Inspect the new snapshot, daily diff, generated dashboard, and RSS output.
-4. Confirm new sources were silently baselined and no mass additions/removals appeared.
-5. Confirm `source_health` accurately identifies any degraded collection.
-6. Enable notifications only after the dry run is clean.
-
-For deterministic validation, use fixture snapshots for added, revised, archived, removed, empty, partial, and recovered collection scenarios instead of waiting for a live source change.
-
-## Storage
-
-Daily snapshots default to `snapshots/`; daily diffs default to `snapshots/diffs/`. The dashboard and RSS files are generated under `docs/`. The scheduled workflow can redirect snapshot storage through `CC_SNAPSHOT_DIR` and `CC_DIFF_DIR`.
+| `CC_EMAIL_FROM`, `CC_EMAIL_RECIPIENTS` | Sender and comma-separated recipients |
+| `CC_OPERATOR_RECIPIENTS` | Optional operator addresses for internal reporting. Defaults to the configured email recipients |
+| `CC_NATO_REMINDER_RECIPIENT` | Optional replacement for the existing Friday reminder recipient |
+| `CC_APPROVED_SOURCES` | Reviewed candidate tokens for the manual daily run |

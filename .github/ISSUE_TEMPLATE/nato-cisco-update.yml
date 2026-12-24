@@ -11,7 +11,7 @@ body:
     id: capture_date
     attributes:
       label: Capture date
-      description: The date you visited the site (YYYY-MM-DD). Defaults to today if left in another format.
+      description: The actual date you captured the listing (YYYY-MM-DD). Invalid or future dates are rejected. Correct the date on this issue to retry.
       placeholder: "2026-12-04"
     validations:
       required: true
@@ -27,7 +27,7 @@ body:
     id: total_count
     attributes:
       label: Total product count shown on site
-      description: Optional. The "N product(s) registered for this manufacturer" number, used only as a cross-check.
+      description: Enter the number shown for this manufacturer. If it differs from the number of distinct products pasted, the capture is held until you correct the issue.
       placeholder: "40"
     validations:
-      required: false
+      required: true

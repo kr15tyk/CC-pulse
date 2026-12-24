@@ -16,6 +16,8 @@ permissions:
 jobs:
   send-reminder:
     name: Send NATO Capture Reminder Email
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -23,21 +25,21 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Set up Python
         # actions/setup-python v6.2.0
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.11"
-          cache: pip
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
 
       - name: Send reminder email
         env:
           CC_EMAIL_PASSWORD: ${{ secrets.CC_EMAIL_PASSWORD }}
           CC_EMAIL_USERNAME: ${{ secrets.CC_EMAIL_USERNAME }}
-          CC_SMTP_HOST: ${{ secrets.CC_SMTP_HOST }}
+          CC_NATO_REMINDER_RECIPIENT: ${{ secrets.CC_NATO_REMINDER_RECIPIENT }}
+          CC_EMAIL_FROM: ${{ secrets.CC_EMAIL_FROM || secrets.CC_EMAIL_USERNAME }}
+          CC_SMTP_PORT: ${{ secrets.CC_SMTP_PORT || '587' }}
+          CC_SMTP_HOST: ${{ secrets.CC_SMTP_HOST || 'smtp.gmail.com' }}
           CC_LOG_LEVEL: INFO
         run: python scripts/send_nato_capture_reminder.py

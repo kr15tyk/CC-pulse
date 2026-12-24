@@ -4,6 +4,12 @@ CC Pulse monitors public cybersecurity certification and standards sources, comp
 
 [Live dashboard](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html)
 
+## Using the dashboard
+
+Start with **All changes** for the latest run. **History** searches older events and identifies missing comparisons. **Cisco Watchlist** filters listings by product family, lab, version and profile. **Milestones** shows only dates published by the source. **Trends** compares activity across vendors. Use **Copy link** or **Export CSV** to share a view.
+
+[Team walkthrough](docs/cc-pulse-team-walkthrough.html) · [Webex setup](docs/webex.html) · [How to read the notifications](docs/NOTIFICATIONS.md)
+
 ## Coverage
 
 | Source | Monitored content |
@@ -14,7 +20,9 @@ CC Pulse monitors public cybersecurity certification and standards sources, comp
 | NATO NIAPCL | Cisco listings, maintained manually via the weekly capture reminder and GitHub issue intake (ia.nato.int blocks automated access) |
 | EUCC / ENISA | Scheme requirements and certificates |
 | ND-iTC | NIT RFIs (ND-iTC Technical Decisions, distinct from NIAP TDs) and Allowed-With lists |
-| CCTL labs | New laboratory posts |
+| CCTL labs | Lightship Security and atsec posts |
+| IETF and IEEE | CNSA profile documents and IEEE 802.11 post-quantum work |
+| CC Crypto | Publications, news and working group changes |
 
 The tool detects additions, revisions, status changes, removals, and document replacements. Suspiciously empty or incomplete collections retain their last-known-good data. Operational failures stay out of the public dashboard and Webex; persistent failures are escalated internally.
 
@@ -27,14 +35,13 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 
-python main.py --bootstrap       # establish the first snapshot
-CC_DRY_RUN=true python main.py   # collect and render without notifications
-python main.py                   # daily collection and diff
-python main.py --weekly          # seven-day digest
-python -m pytest -q              # test suite
+git fetch origin
+git worktree add --detach snapshot-store origin/snapshots
+latest=$(find snapshot-store -maxdepth 1 -name "????-??-??.json" | sort | tail -1)
+python main.py --preview --date "$(basename "$latest" .json)"
 ```
 
-Notification credentials and storage paths are configured with `CC_*` environment variables. See [Operations](docs/OPERATIONS.md) for the supported settings and deployment flow.
+Open [preview/index.html](preview/index.html) on this computer. Choose a stored UTC date for a historical replay or omit the date to preview a fresh collection. Preview writes only to the chosen preview folder and sends no messages. Production jobs run on GitHub Actions. See [Operations](docs/OPERATIONS.md) for storage paths, schedules and recovery.
 
 ## Documentation
 

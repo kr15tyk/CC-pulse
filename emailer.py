@@ -19,7 +19,8 @@ import json
 import logging
 import os
 import smtplib
-import requests
+import ssl
+import time
 import urllib.request
 import urllib.error
 from email.mime.multipart import MIMEMultipart
@@ -72,7 +73,7 @@ _TIER2_KEYWORDS = {
 def _is_cisco_relevant(alert: dict) -> bool:
     """Return True if any matched keyword overlaps with _CISCO_RELEVANT_KEYWORDS."""
     hits = {kw.lower() for kw in alert.get("matched_keywords", [])}
-    return bool(hits & _CISCO_RELEVANT_KEYWORDS)
+    return alert.get("reason") == "Cisco activity" or bool(hits & _CISCO_RELEVANT_KEYWORDS)
 
 
 def _alert_tier(alert: dict) -> int:
@@ -80,7 +81,7 @@ def _alert_tier(alert: dict) -> int:
     if _is_cisco_relevant(alert):
         return 1
     hits = {kw.lower() for kw in alert.get("matched_keywords", [])}
-    if hits & _TIER2_KEYWORDS:
+    if alert.get("reason") == "Standards update" or hits & _TIER2_KEYWORDS:
         return 2
     return 3
 
@@ -215,14 +216,16 @@ def _format_alert_lines(alerts: list[dict], max_items: int = 15) -> list[str]:
     - Kind label promoted to the front of each line (bold, uppercase).
     - CSfC Capability Package changes surface the direct PDF URL prominently.
     """
-    sorted_alerts = sorted(alerts, key=lambda a: (_alert_tier(a), alerts.index(a)))
+    sorted_alerts = sorted(alerts, key=_alert_tier)
 
     lines = []
     for a in sorted_alerts[:max_items]:
         kws    = ", ".join(a.get("matched_keywords", []))
         title  = a.get("title", "")
         detail = a.get("detail", "")
-        url    = a.get("url", "")
+        url    = a.get("url") or ""
+        if not url.startswith(("https://", "http://")):
+            url = ""
         kind   = a.get("kind", "")
         src    = a.get("source", "")
         tier   = _alert_tier(a)
@@ -230,10 +233,11 @@ def _format_alert_lines(alerts: list[dict], max_items: int = 15) -> list[str]:
         cisco_tag = "🔵 **CISCO RELEVANT** | " if tier == 1 else ""
         kind_str  = f"**[{_kind_label(kind)}]** " if kind else ""
 
-        desc = f"{cisco_tag}{kind_str}**[{src}]** {title}"
+        from reports import markdown
+        desc = f"{cisco_tag}{kind_str}**[{markdown(src)}]** {markdown(title)}"
 
         if detail:
-            desc += f"\n ↳ {detail}"
+            desc += f"\n ↳ {markdown(detail)}"
 
         if url:
             if src == "CSfC CP":
@@ -248,6 +252,8 @@ def _format_alert_lines(alerts: list[dict], max_items: int = 15) -> list[str]:
             "https://kr15tyk.github.io/CC-pulse/cc_dashboard.html"
             f"?tab={tab}#sec-alerts"
         )
+        if a.get("event_id"):
+            dashboard_area = "https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=history#event-" + a["event_id"]
         desc += f"\n 📊 [CC Pulse alert context]({dashboard_area})"
 
         blurb = _describe_change(kind, src)
@@ -267,23 +273,45 @@ def _format_alert_lines(alerts: list[dict], max_items: int = 15) -> list[str]:
 # Webex notification
 # ---------------------------------------------------------------------------
 
-def send_webex_alert(alerts: list[dict]) -> None:
-    """POST an actionable Webex message for high-priority keyword alerts.
+class UnconfirmedDelivery(Exception):
+    """A provider may have accepted a message. Automatic retransmission is unsafe."""
 
-    Message structure:
-      - Header with total count and tier breakdown summary
-      - Tier 1 (Cisco-relevant) alerts listed first
-      - Tier 2 (standards) next
-      - Tier 3 (general) last
-      - Dashboard link footer
-    """
-    token   = config.WEBEX_BOT_TOKEN
-    room_id = config.WEBEX_ROOM_ID
-    if not token or not room_id:
-        log.debug("[Webex] Bot token or Room ID not configured — skipping.")
-        return
+
+def send_message(markdown: str, webhook=False) -> bool | None:
+    if config.DRY_RUN is True or not markdown:
+        return None
+    headers = {"Content-Type": "application/json"}
+    if webhook:
+        if not config.WEBHOOK_URL:
+            return None
+        url, data = config.WEBHOOK_URL, {"text": markdown}
+    else:
+        if not config.WEBEX_BOT_TOKEN or not config.WEBEX_ROOM_ID:
+            return None
+        url = "https://webexapis.com/v1/messages"
+        headers["Authorization"] = f"Bearer {config.WEBEX_BOT_TOKEN}"
+        if len(markdown) > 6800:
+            markdown = markdown[:6550].rsplit("\n", 1)[0] + "\n\n[View all changes](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=history)"
+        data = {"roomId": config.WEBEX_ROOM_ID, "markdown": markdown}
+    request = urllib.request.Request(url, json.dumps(data).encode(), headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            return 200 <= response.status < 300
+    except urllib.error.HTTPError as exc:
+        log.warning("Notification rejected (HTTP %s).", exc.code)
+        return False
+    except urllib.error.URLError as exc:
+        if isinstance(exc.reason, TimeoutError):
+            raise UnconfirmedDelivery from exc
+        log.warning("Notification endpoint unavailable.")
+        return False
+    except (TimeoutError, ConnectionError) as exc:
+        raise UnconfirmedDelivery from exc
+
+
+def build_webex_alert(alerts: list[dict]) -> str:
     if not alerts:
-        return
+        return ""
 
     tier_counts = {1: 0, 2: 0, 3: 0}
     for a in alerts:
@@ -298,74 +326,62 @@ def send_webex_alert(alerts: list[dict]) -> None:
         tier_parts.append(f"📋 {tier_counts[3]} general")
 
     header = (
-        f"## ⚠️ CC Pulse — {len(alerts)} Keyword Alert{'s' if len(alerts) != 1 else ''}\n"
+        f"## ⚠️ CC Pulse — {len(alerts)} Priority Alert{'s' if len(alerts) != 1 else ''}\n"
         f"_{' · '.join(tier_parts)}_\n"
     )
-    body           = "\n\n---\n".join(_format_alert_lines(alerts))
+    if len(alerts) > 8:
+        from collections import defaultdict
+        from urllib.parse import urlencode
+        from pulse_events import DASHBOARD
+        from reports import markdown
+        groups = defaultdict(list)
+        for alert in sorted(alerts, key=_alert_tier):
+            groups[(alert["source"], alert["kind"])].append(alert)
+        lines = []
+        for (source, kind), rows in groups.items():
+            first = rows[0]
+            day = first.get("date")
+            if day and all(row.get("event_id") for row in rows):
+                values = dict(tab="history", period="custom", **{"from":day, "to":day}, kind=kind)
+                if source in ("NIAP PCL", "CC Portal Products"):
+                    values["source"] = source
+                if all("Cisco" in row.get("matched_keywords", []) for row in rows):
+                    values["tag"] = "cisco"
+                url = DASHBOARD + "?" + urlencode(values)
+                label = f"{len(rows)} {kind} · {markdown(source)}"
+                examples = " · ".join(markdown(r["title"])[:120] for r in rows[:2])
+                lines.append(f"**[{label}]({url})**\n{examples}")
+            else:
+                lines.extend(_format_alert_lines(rows, max_items=2))
+        body = "\n\n".join(lines)
+    else:
+        body = "\n\n---\n".join(_format_alert_lines(alerts))
     dashboard_link = "\n\n[View full dashboard](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html)"
 
-    payload = json.dumps({
-        "roomId":   room_id,
-        "markdown": header + body + dashboard_link,
-    }).encode("utf-8")
-
-    req = urllib.request.Request(
-        "https://webexapis.com/v1/messages",
-        data=payload,
-        headers={
-            "Content-Type":  "application/json",
-            "Authorization": f"Bearer {token}",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            log.info("[Webex] Alert sent (HTTP %d).", resp.status)
-    except urllib.error.URLError as exc:
-        log.warning("[Webex] Failed to send message: %s", exc)
+    return header + body + dashboard_link
 
 
-# ---------------------------------------------------------------------------
-# Generic Webhook / MS Teams notification
-# ---------------------------------------------------------------------------
+def send_webex_alert(alerts: list[dict]) -> bool | None:
+    return send_message(build_webex_alert(alerts), webhook=False)
 
-def send_webhook_alert(alerts: list[dict]) -> None:
-    """POST a compact notification to a generic webhook (e.g. MS Teams).
 
-    Uses the same tier-sorted, Cisco-tagged format as the Webex message.
-    Payload: {"text": "..."} compatible with MS Teams and Slack-style webhooks.
-    """
-    url = config.WEBHOOK_URL
-    if not url:
-        log.debug("[Webhook] WEBHOOK_URL not configured — skipping.")
-        return
+def build_webhook_alert(alerts: list[dict]) -> str:
     if not alerts:
-        return
+        return ""
 
-    header    = f"⚠️ CC Pulse — {len(alerts)} Keyword Alert{'s' if len(alerts) != 1 else ''}\n"
+    header    = f"⚠️ CC Pulse — {len(alerts)} Priority Alert{'s' if len(alerts) != 1 else ''}\n"
     body_text = (
         header
         + "\n\n---\n".join(_format_alert_lines(alerts))
         + "\n\nDashboard: https://kr15tyk.github.io/CC-pulse/cc_dashboard.html"
     )
 
-    payload = json.dumps({"text": body_text}).encode("utf-8")
-    req = urllib.request.Request(
-        url,
-        data=payload,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            log.info("[Webhook] Alert sent (HTTP %d).", resp.status)
-    except urllib.error.URLError as exc:
-        log.warning("[Webhook] Failed to send message: %s", exc)
+    return body_text
 
 
-# ---------------------------------------------------------------------------
-# Email HTML helpers
-# ---------------------------------------------------------------------------
+def send_webhook_alert(alerts: list[dict]) -> bool | None:
+    return send_message(build_webhook_alert(alerts), webhook=True)
+
 
 def _esc(s) -> str:
     """HTML-escape a scraped/vendor-controlled value for safe embedding in
@@ -426,7 +442,7 @@ def build_email_html(weekly_diff: dict) -> str:
     alerts = weekly_diff.get("alerts", [])
     if alerts:
         alert_rows = []
-        for a in sorted(alerts, key=lambda x: (_alert_tier(x), alerts.index(x))):
+        for a in sorted(alerts, key=_alert_tier):
             kws    = _esc(", ".join(a.get("matched_keywords", [])))
             title  = _esc(a.get("title", ""))
             detail = _esc(a.get("detail", ""))
@@ -666,53 +682,75 @@ def build_email_html(weekly_diff: dict) -> str:
 # Low-level email sender
 # ---------------------------------------------------------------------------
 
-def _send_email(subject: str, html: str) -> None:
-    """Authenticate and send one HTML email."""
+def _send_email(subject: str, html: str, recipients=None) -> bool | None:
+    """Retry transient setup/rejection failures only. A lost post-DATA reply is ambiguous."""
     password = os.environ.get("CC_EMAIL_PASSWORD", config.EMAIL_PASSWORD)
-    if not password:
-        log.warning("[Email] No password set — skipping email send.")
-        return
+    if config.DRY_RUN is True or not password:
+        return None
+    recipients = config.EMAIL_RECIPIENTS if recipients is None else recipients
+    if not recipients or recipients == ["you@example.com"]:
+        return False
     msg = MIMEMultipart("alternative")
-    msg["Subject"] = subject
-    msg["From"] = config.EMAIL_FROM
-    msg["To"] = ", ".join(config.EMAIL_RECIPIENTS)
-    msg.attach(MIMEText(html, "html"))
-    log.info("[Email] Sending '%s' to %s...", subject, config.EMAIL_RECIPIENTS)
-    try:
-        with smtplib.SMTP(config.EMAIL_SMTP_HOST, config.EMAIL_SMTP_PORT) as smtp:
-            smtp.ehlo()
-            smtp.starttls()
-            smtp.login(config.EMAIL_USERNAME, password)
-            smtp.sendmail(config.EMAIL_USERNAME, config.EMAIL_RECIPIENTS, msg.as_string())
-        log.info("[Email] Sent successfully.")
-    except Exception as exc:
-        log.error("[Email] Failed: %s", exc)
-        raise
+    msg["Subject"], msg["From"], msg["To"] = subject, config.EMAIL_FROM, ", ".join(recipients)
+    msg.attach(MIMEText(html, "html", "utf-8"))
+    for attempt, wait in enumerate((0, 15, 30)):
+        if wait:
+            time.sleep(wait)
+        submitted = accepted = False
+        try:
+            with smtplib.SMTP(config.EMAIL_SMTP_HOST, config.EMAIL_SMTP_PORT, timeout=30) as smtp:
+                smtp.ehlo()
+                smtp.starttls(context=ssl.create_default_context())
+                smtp.login(config.EMAIL_USERNAME, password)
+                submitted = True
+                rejected = smtp.sendmail(config.EMAIL_USERNAME, recipients, msg.as_string())
+                if rejected:
+                    raise UnconfirmedDelivery("Partial recipient acceptance")
+                accepted = True
+            return True
+        except (smtplib.SMTPException, OSError) as exc:
+            if accepted:
+                return True  # Closing the SMTP session failed after acceptance.
+            if isinstance(exc, smtplib.SMTPResponseException):
+                retry = 400 <= exc.smtp_code < 500
+            elif isinstance(exc, smtplib.SMTPRecipientsRefused):
+                retry = all(400 <= code < 500 for code, _ in exc.recipients.values())
+            elif submitted:
+                raise UnconfirmedDelivery from exc
+            else:
+                retry = isinstance(exc, (smtplib.SMTPServerDisconnected, TimeoutError, ConnectionError))
+            if not retry or attempt == 2:
+                raise RuntimeError(f"SMTP delivery failed ({type(exc).__name__})") from None
+            log.warning("Retrying transient SMTP failure (%s).", type(exc).__name__)
 
-# ---------------------------------------------------------------------------
-# Public send functions
-# ---------------------------------------------------------------------------
+
+def send_operator_email(subject, html):
+    recipients = [r.strip() for r in os.getenv("CC_OPERATOR_RECIPIENTS", "").split(",") if r.strip()]
+    if recipients:
+        return _send_email(subject, html, recipients=recipients)
+    return _send_email(subject, html)
+
 
 def send_weekly_email(weekly_diff: dict) -> None:
     """Build and send the weekly HTML email digest."""
     date_str = datetime.now(ET).strftime("%Y-%m-%d")
     subject = config.EMAIL_SUBJECT.format(date=date_str)
     html = build_email_html(weekly_diff)
-    _send_email(subject, html)
+    return _send_email(subject, html)
 
-def send_alert_email(alerts: list[dict]) -> None:
+def build_alert_email(alerts: list[dict]) -> tuple[str, str] | None:
     """Send an immediate alert email when keyword matches are found."""
     if not alerts:
         return
-    date_str = datetime.now(ET).strftime("%Y-%m-%d")
+    date_str = alerts[0].get("date") or datetime.now(ET).strftime("%Y-%m-%d")
     tier1_count = sum(1 for a in alerts if _alert_tier(a) == 1)
     subject = (
         f"CC Pulse ALERT — {tier1_count} Cisco-relevant + {len(alerts)-tier1_count} other match(es) on {date_str}"
         if tier1_count else
-        f"CC Pulse ALERT — {len(alerts)} keyword match(es) on {date_str}"
+        f"CC Pulse ALERT — {len(alerts)} priority match(es) on {date_str}"
     )
     rows = []
-    for a in sorted(alerts, key=lambda x: (_alert_tier(x), alerts.index(x))):
+    for a in sorted(alerts, key=_alert_tier):
         kws = _esc(", ".join(a.get("matched_keywords", [])))
         title = _esc(a.get("title", ""))
         detail = _esc(a.get("detail", ""))
@@ -738,6 +776,8 @@ def send_alert_email(alerts: list[dict]) -> None:
             f'<div style="font-size:11px;margin-top:3px;opacity:0.85">{detail}</div>'
             if detail else ""
         )
+        if a.get("event_id"):
+            title_html += ' · ' + _link("https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=history#event-" + a["event_id"], "History")
         kw_html = f'<div style="font-size:11px;margin-top:2px;opacity:0.75">\U0001f511 {kws}</div>'
         blurb = _describe_change(kind, src)
         blurb_html = (
@@ -790,7 +830,13 @@ def send_alert_email(alerts: list[dict]) -> None:
         f'CC Pulse automated monitoring — immediate alert<br>Generated {generated}</p>'
         '</div></body></html>'
     )
-    _send_email(subject, html)
+    return subject, html
+
+
+def send_alert_email(alerts: list[dict]) -> bool | None:
+    message = build_alert_email(alerts)
+    return _send_email(*message) if message else None
+
 
 # ---------------------------------------------------------------------------
 # Cisco NDcPP PCL certification celebration
@@ -948,27 +994,9 @@ def _format_cisco_cert_block(product: dict, source: str = "niap") -> str:
     )
 
 
-def send_cisco_cert_celebration(new_certs: list[dict], source: str = "niap") -> None:
-    """Post a celebration message to Webex for each new Cisco certification.
-
-    Fires once per daily run for each source with new Cisco entries (NIAP PCL,
-    CSfC Components List, NATO NIAPCL, EUCC). Each new cert gets:
-      - A header banner with confetti emoji naming the source registry
-      - A markdown table with the certificate details the source provides
-      - A random celebration meme image
-      - A direct link to the product's certification page
-
-    Args:
-        new_certs: List of source-shaped record dicts (see _normalize_cert_record).
-        source: One of CERT_SOURCES — "niap", "csfc", "nato", "eucc".
-    """
-    token   = config.WEBEX_BOT_TOKEN
-    room_id = config.WEBEX_ROOM_ID
-    if not token or not room_id:
-        log.debug("[Webex] Bot token or Room ID not configured — skipping celebration.")
-        return
+def build_cisco_cert_celebration(new_certs: list[dict], source: str = "niap") -> str:
     if not new_certs:
-        return
+        return ""
 
     meta      = CERT_SOURCES.get(source, CERT_SOURCES["niap"])
     count     = len(new_certs)
@@ -991,45 +1019,16 @@ def send_cisco_cert_celebration(new_certs: list[dict], source: str = "niap") -> 
         f"[Full dashboard](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html)"
     )
 
-    payload = json.dumps({
-        "roomId":   room_id,
-        "markdown": header + cert_blocks + footer,
-    }).encode("utf-8")
+    return header + cert_blocks + footer
 
-    req = urllib.request.Request(
-        "https://webexapis.com/v1/messages",
-        data=payload,
-        headers={
-            "Content-Type":  "application/json",
-            "Authorization": f"Bearer {token}",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            log.info(
-                "[Webex] Cisco cert celebration sent for %d product(s) (HTTP %d).",
-                count, resp.status,
-            )
-    except urllib.error.URLError as exc:
-        log.warning("[Webex] Failed to send celebration message: %s", exc)
 
-def send_new_tds_webex(new_tds: list[dict]) -> None:
-    """Post a Webex notification for every new NIAP Technical Decision.
+def send_cisco_cert_celebration(new_certs: list[dict], source: str = "niap") -> bool | None:
+    return send_message(build_cisco_cert_celebration(new_certs, source), webhook=False)
 
-    Fires unconditionally whenever new TDs are detected in the daily diff,
-    regardless of keyword matches.
 
-    Args:
-        new_tds: List of TD dicts from diff["niap"]["tds"]["added"].
-    """
-    token   = config.WEBEX_BOT_TOKEN
-    room_id = config.WEBEX_ROOM_ID
-    if not token or not room_id:
-        log.debug("[Webex] Bot token or Room ID not configured — skipping TD notification.")
-        return
+def build_new_tds_webex(new_tds: list[dict]) -> str:
     if not new_tds:
-        return
+        return ""
 
     count   = len(new_tds)
     td_word = "Decision" if count == 1 else "Decisions"
@@ -1055,45 +1054,16 @@ def send_new_tds_webex(new_tds: list[dict]) -> None:
     )
     footer = "\n\n[View full dashboard](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html)"
 
-    payload = json.dumps({
-        "roomId":   room_id,
-        "markdown": header + body + footer,
-    }).encode("utf-8")
-
-    req = urllib.request.Request(
-        "https://webexapis.com/v1/messages",
-        data=payload,
-        headers={
-            "Content-Type":  "application/json",
-            "Authorization": f"Bearer {token}",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            log.info("[Webex] New TDs notification sent for %d TD(s) (HTTP %d).", count, resp.status)
-    except urllib.error.URLError as exc:
-        log.warning("[Webex] Failed to send new TDs notification: %s", exc)
+    return header + body + footer
 
 
+def send_new_tds_webex(new_tds: list[dict]) -> bool | None:
+    return send_message(build_new_tds_webex(new_tds), webhook=False)
 
-def send_new_pps_webex(new_pps: list[dict], pp_sunsets: list[dict]) -> None:
-    """Post a Webex notification for new NIAP Protection Profiles and sunset changes.
 
-    Fires unconditionally whenever new PPs are added or PP sunset dates change
-    in the daily diff, regardless of keyword matches.
-
-    Args:
-        new_pps:    List of PP dicts from diff["niap"]["pps"]["added"].
-        pp_sunsets: List of PP dicts from diff["niap"]["pps"]["sunset_changes"].
-    """
-    token   = config.WEBEX_BOT_TOKEN
-    room_id = config.WEBEX_ROOM_ID
-    if not token or not room_id:
-        log.debug("[Webex] Bot token or Room ID not configured — skipping PP notification.")
-        return
+def build_new_pps_webex(new_pps: list[dict], pp_sunsets: list[dict]) -> str:
     if not new_pps and not pp_sunsets:
-        return
+        return ""
 
     lines = []
 
@@ -1129,47 +1099,16 @@ def send_new_pps_webex(new_pps: list[dict], pp_sunsets: list[dict]) -> None:
     footer = "\n\n[View NIAP PPs](https://www.niap-ccevs.org/Profile/) · [Full dashboard](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html)"
 
     body = "\n\n---\n".join(lines)
-    payload = json.dumps({
-        "roomId": room_id,
-        "markdown": header + body + footer,
-    }).encode("utf-8")
-
-    req = urllib.request.Request(
-        "https://webexapis.com/v1/messages",
-        data=payload,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {token}",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            log.info(
-                "[Webex] New PPs notification sent: %d new, %d sunsets (HTTP %d).",
-                len(new_pps), len(pp_sunsets), resp.status,
-            )
-    except urllib.error.URLError as exc:
-        log.warning("[Webex] Failed to send new PPs notification: %s", exc)
+    return header + body + footer
 
 
-def send_niap_news_webex(new_news: list[dict]) -> bool:
-    """Post a Webex notification for genuine NIAP content changes.
+def send_new_pps_webex(new_pps: list[dict], pp_sunsets: list[dict]) -> bool | None:
+    return send_message(build_new_pps_webex(new_pps, pp_sunsets), webhook=False)
 
-    Operational collection failures are intentionally excluded; those use the
-    internal source-health email path instead.
 
-    Args:
-        new_news: Announcement, event, or policy records annotated with
-            ``_change_kind`` and ``_content_type``.
-    """
-    token = config.WEBEX_BOT_TOKEN
-    room_id = config.WEBEX_ROOM_ID
-    if not token or not room_id:
-        log.debug("[Webex] Bot token or Room ID not configured — skipping NIAP news notification.")
-        return False
+def build_niap_news_webex(new_news: list[dict]) -> str:
     if not new_news:
-        return False
+        return ""
 
     count = len(new_news)
     item_word = "Item" if count == 1 else "Items"
@@ -1213,30 +1152,14 @@ def send_niap_news_webex(new_news: list[dict]) -> bool:
     )
 
     body = "\n\n---\n".join(lines)
-    payload = json.dumps({
-        "roomId": room_id,
-        "markdown": header + body + footer,
-    }).encode("utf-8")
-
-    req = urllib.request.Request(
-        "https://webexapis.com/v1/messages",
-        data=payload,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {token}",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            log.info("[Webex] NIAP content notification sent for %d item(s) (HTTP %d).", count, resp.status)
-            return True
-    except urllib.error.URLError as exc:
-        log.warning("[Webex] Failed to send NIAP news notification: %s", exc)
-        return False
+    return header + body + footer
 
 
-def send_cisco_cert_email(new_certs: list[dict], source: str = "niap") -> None:
+def send_niap_news_webex(new_news: list[dict]) -> bool:
+    return send_message(build_niap_news_webex(new_news), webhook=False)
+
+
+def build_cisco_cert_email(new_certs: list[dict], source: str = "niap", day: str = "") -> tuple[str, str] | None:
     """Send a dedicated celebration email for new Cisco certifications.
 
     Fires once per daily run alongside send_cisco_cert_celebration() (Webex),
@@ -1253,7 +1176,7 @@ def send_cisco_cert_email(new_certs: list[dict], source: str = "niap") -> None:
         return
 
     meta      = CERT_SOURCES.get(source, CERT_SOURCES["niap"])
-    date_str  = datetime.now(ET).strftime("%Y-%m-%d")
+    date_str  = day or datetime.now(ET).strftime("%Y-%m-%d")
     count     = len(new_certs)
     cert_word = meta.get("noun", "certification").title() + ("" if count == 1 else "s")
     subject   = (
@@ -1346,158 +1269,42 @@ def send_cisco_cert_email(new_certs: list[dict], source: str = "niap") -> None:
         '</body></html>'
     )
 
-    _send_email(subject, html)
+    return subject, html
+
+
+def send_cisco_cert_email(new_certs: list[dict], source: str = "niap") -> bool | None:
+    message = build_cisco_cert_email(new_certs, source)
+    return _send_email(*message) if message else None
+
 
 
 # ── README / Pinned message ────────────────────────────────────────────────
 
-def send_readme_message() -> None:
-    """Post the CC Pulse README to the Webex space as a pinnable info message.
-
-    Call via:  python main.py --readme
-    Then manually pin the resulting message in the Webex space.
-    """
-    token   = config.WEBEX_BOT_TOKEN
-    room_id = config.WEBEX_ROOM_ID
-    if not token or not room_id:
-        log.debug("[Webex] Bot token or Room ID not configured — skipping README post.")
-        return
-
-    msg = (
-        "## CC Pulse — What You're Seeing\n\n"
-        "**CC Pulse** is an automated monitor that watches government and international "
-        "cybersecurity certification portals so you don't have to. Every day it checks for "
-        "changes and pushes a summary to this Webex space and the live dashboard.\n\n"
-        "**Live dashboard:** https://kr15tyk.github.io/CC-pulse/cc_dashboard.html\n\n"
-        "---\n\n"
-        "## What Does It Watch?\n\n"
-        "| Source | What's tracked |\n"
-        "|---|---|\n"
-        "| **NIAP** | Certified products (PCL), Protection Profiles, Technical Decisions, CCTLs, news/events |\n"
-        "| **CSfC / NSA** | Components List and Component Selection documents |\n"
-        "| **NATO NIAPCL** | NATO Information Assurance Product Catalogue — certified products and components |\n"
-        "| **EUCC / ENISA** | EU Common Criteria certification scheme — requirements and issued certificates |\n"
-        "| **ND-iTC** | NIT RFIs (ND-iTC Technical Decisions — distinct from NIAP TDs) and Allowed-With lists |\n"
-        "| **CC Portal** | International CC news, Protection Profiles, and certified products |\n"
-        "| **CCTL Labs** | New posts from accredited Common Criteria evaluation labs |\n"
-                "Runs automatically every day at **06:00 UTC / 01:00 ET** (adjusts for EDT in summer) and posts here only when something relevant is found.\n\n"
-        "---\n\n"
-        "## Dashboard Navigation\n\n"
-        "The dashboard has three tabs:\n\n"
-        "- 🇺🇸 **US (NIAP / CSfC)** — All NIAP, CSfC, CC Portal, and CCTL cards\n"
-        "- 🌐 **NATO NIAPCL** — Changes to the NATO Information Assurance Product Catalogue\n"
-        "- 🇪🇺 **EU (EUCC)** — Changes to EUCC requirements and certificates from ENISA\n\n"
-        "---\n\n"
-        "## Cisco Celebration 🏆\n\n"
-        "When a new **Cisco product is certified** on NIAP PCL, CSfC, NATO NIAPCL, or EUCC, "
-        "the space gets a dedicated celebration message with product details and a rotating image. "
-        "A matching email goes to the distribution list at the same time.\n\n"
-        "---\n\n"
-        "## Questions?\n\n"
-        "Click any direct link in an alert — it goes straight to the source page "
-        "(NIAP, NSA, NATO, ENISA). No login required."
+def send_readme_message():
+    """Post the optional guide for manual pinning."""
+    return send_message(
+        "## CC Pulse · Using this space\n\n"
+        "This space receives selected certification and standards announcements, Cisco milestones "
+        "and a Monday recap of the previous Monday through Sunday. A quiet day can still have changes.\n\n"
+        "[Dashboard](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html) · "
+        "[Search all recorded changes](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=history) · "
+        "[Cisco Watchlist](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=watchlist)\n\n"
+        "Open a title to check the original source. NATO is updated by manual capture. "
+        "Collection and delivery diagnostics go to operators by email."
     )
 
-    payload = {"roomId": room_id, "markdown": msg}
-    resp = requests.post(
-        "https://webexapis.com/v1/messages",
-        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-        json=payload,
-        timeout=15,
-    )
-    if resp.ok:
-        log.info("[Webex] README posted successfully (id=%s). Pin it in the space.", resp.json().get("id"))
-    else:
-        log.error("[Webex] Failed to post README: %s %s", resp.status_code, resp.text)
 
-
-# ---------------------------------------------------------------------------
-# Workflow failure notification (issue #20)
-# ---------------------------------------------------------------------------
-
-def send_workflow_failure_alert(
-    run_id: str = "",
-    run_url: str = "",
-    workflow: str = "CC Pulse",
-    branch: str = "main",
-) -> None:
-    """Post a Webex alert when the GitHub Actions workflow itself fails.
-
-    Called from a dedicated ``notify_failure`` job in cc_pulse.yml that has
-    ``if: failure()`` so it only fires when an upstream job errored or was
-    cancelled. The message is intentionally minimal — just enough context
-    to let an engineer know a run was skipped and where to look.
-
-    Args:
-        run_id:   GitHub Actions run ID (used to build the run URL if
-                  ``run_url`` is not supplied).
-        run_url:  Direct URL to the failed Actions run. If blank, a URL is
-                  constructed from ``run_id`` and the hard-coded repo path.
-        workflow: Human-readable workflow name shown in the message header.
-        branch:   Branch the workflow ran on (for context).
-    """
-    token = config.WEBEX_BOT_TOKEN
-    room_id = config.WEBEX_ROOM_ID
-    if not token or not room_id:
-        log.debug("[Webex] Bot token or Room ID not configured — skipping failure alert.")
-        return
-
+def send_workflow_failure_alert(run_id="", run_url="", workflow="CC Pulse", branch="main", stages=""):
+    """Failure reports go to operators, even when Webex is disabled."""
     if not run_url and run_id:
-        run_url = (
-            f"https://github.com/kr15tyk/CC-pulse/actions/runs/{run_id}"
-        )
-
-    ts = datetime.now(ET).strftime("%Y-%m-%d %H:%M ET")
-    run_link = f"[View failed run]({run_url})" if run_url else "Check the Actions tab for details."
-
-    msg = (
-        f"## ⚠️ CC Pulse — Workflow Failure\n"
-        f"_{workflow} on `{branch}` failed at {ts}._\n\n"
-        f"Today’s snapshot and dashboard were **not** updated. "
-        f"No diff or alert emails were sent.\n\n"
-        f"{run_link}\n\n"
-        f"_This is an automated failure notification from CC Pulse (issue [#20]("
-        f"https://github.com/kr15tyk/CC-pulse/issues/20))._"
-    )
-
-    payload = json.dumps({"roomId": room_id, "markdown": msg}).encode("utf-8")
-    req = urllib.request.Request(
-        "https://webexapis.com/v1/messages",
-        data=payload,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {token}",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            log.info("[Webex] Workflow failure alert sent (HTTP %d).", resp.status)
-    except urllib.error.URLError as exc:
-        log.warning("[Webex] Failed to send workflow failure alert: %s", exc)
+        run_url = f"https://github.com/kr15tyk/CC-pulse/actions/runs/{run_id}"
+    body = (f"<h2>{_esc(workflow)} · {_esc(branch)}</h2>"
+            f"<p>{_esc(stages or 'Check the run for the last completed stage.')}</p>"
+            f"<p>{_link(run_url, 'Inspect run and delivery status')}</p>")
+    return send_operator_email("CC Pulse — incomplete run", body)
 
 
-    # -- Email failure alert -------------------------------------------------------
-    subject = f"⚠️ CC Pulse — Workflow Failure ({branch})"
-    ts_plain = datetime.now(ET).strftime("%Y-%m-%d %H:%M ET")
-    run_link_html = (
-        f'<a href="{run_url}">View failed run →</a>' if run_url
-        else "Check the Actions tab for details."
-    )
-    html = f"""
-<html><body style="font-family:sans-serif;color:#222;max-width:600px;margin:auto">
-<h2 style="color:#c0392b">⚠️ CC Pulse — Workflow Failure</h2>
-<p><strong>{workflow}</strong> on <code>{branch}</code> failed at {ts_plain}.</p>
-<p>Today's snapshot and dashboard were <strong>not</strong> updated.
-No diff or alert emails were sent.</p>
-<p>{run_link_html}</p>
-<hr style="border:none;border-top:1px solid #eee">
-<p style="font-size:11px;color:#999">Automated failure notification from CC Pulse.</p>
-</body></html>"""
-    _send_email(subject, html)
-
-
-def send_source_health_email(source_health: dict[str, dict]) -> None:
+def build_source_health_email(source_health: dict[str, dict]) -> tuple[str, str] | None:
     """Email newly failed or persistently stale source details to operators."""
     if not source_health:
         return
@@ -1510,8 +1317,8 @@ def send_source_health_email(source_health: dict[str, dict]) -> None:
         detail = health.get("detail", "collector returned unusable data")
         fallback = " Last-known-good data is being retained." if health.get("using_last_known_good") else ""
         html_rows.append(
-            f"<li><strong>{label}</strong> — {status} for {failures} run(s): "
-            f"{detail}.{fallback}</li>"
+            f"<li><strong>{_esc(label)}</strong> — {_esc(status)} for {failures} run(s): "
+            f"{_esc(detail)}.{fallback}</li>"
         )
 
     subject = f"⚠️ CC Pulse — {len(source_health)} source health issue(s)"
@@ -1524,126 +1331,16 @@ def send_source_health_email(source_health: dict[str, dict]) -> None:
 <hr style="border:none;border-top:1px solid #eee">
 <p style="font-size:11px;color:#999">Escalations fire on the third failed run, then every seventh run.</p>
 </body></html>"""
-    _send_email(subject, html)
+    return subject, html
 
 
-def send_daily_status_email(diff: dict, run_date: str = "") -> None:
-    """Send a brief daily status email summarising what CC Pulse found today.
+def send_source_health_email(source_health: dict[str, dict]) -> bool | None:
+    message = build_source_health_email(source_health)
+    return send_operator_email(*message) if message else None
 
-    Always fires after every successful scheduled merge run so you have a
-    heartbeat confirmation even on quiet days when no changes were detected.
-    Suppressed when DRY_RUN is set.
 
-    Args:
-        diff:      The computed diff dict from differ.compute_diff().
-        run_date:  ISO date string (YYYY-MM-DD) for the subject line.
-                   Defaults to today in ET if not supplied.
-    """
-    import config as _cfg
-    if _cfg.DRY_RUN:
-        log.info("[DRY RUN] Daily status email suppressed.")
-        return
 
-    today_str = run_date or datetime.now(ET).strftime("%Y-%m-%d")
-    ts_plain  = datetime.now(ET).strftime("%Y-%m-%d %H:%M ET")
-
-    alerts     = diff.get("alerts", [])
-    new_tds    = diff.get("niap", {}).get("tds", {}).get("added", [])
-    new_certs  = diff.get("niap", {}).get("cisco_ndcpp", {}).get("added", [])
-    nato_adds  = diff.get("nato", {}).get("cisco_added", [])
-    eucc_adds  = diff.get("eucc", {}).get("cisco_added", [])
-
-    cc_crypto_new = sum(
-        len(v.get("added", [])) for v in diff.get("cc_crypto", {}).get("pages", {}).values()
-        if isinstance(v, dict)
-    )
-    niap_pp_changes = len(diff.get("niap", {}).get("pps", {}).get("added", [])) + \
-                      len(diff.get("niap", {}).get("pps", {}).get("sunset_changes", []))
-    total_changes = len(alerts) + len(new_tds) + len(new_certs) + len(nato_adds) + len(eucc_adds) + cc_crypto_new + niap_pp_changes
-    unhealthy_sources = {
-        source: health for source, health in diff.get("source_health", {}).items()
-        if health.get("status") in ("stale", "failed")
-    }
-    # Individual news feeds report health separately from their domain.
-    for source, health in diff.get("source_health", {}).items():
-        for name, feed_health in health.get("feeds", {}).items():
-            if feed_health.get("status") in ("stale", "failed"):
-                unhealthy_sources[f"{source}.feed.{name}"] = {
-                    **feed_health,
-                    "label": f"{health.get('label', source)} feed: {name}",
-                }
-
-    if unhealthy_sources:
-        status_icon = "⚠️"
-        status_label = f"{len(unhealthy_sources)} source(s) degraded"
-        status_color = "#DC2626"
-        health_lines = []
-        for source, health in sorted(unhealthy_sources.items()):
-            label = health.get("label") or source.replace("_", " ").title()
-            fallback = " (last-known-good data retained)" if health.get("using_last_known_good") else ""
-            health_lines.append(
-                f"{label}: {health.get('status', 'failed')} — {health.get('detail', '')}{fallback}"
-            )
-        body_detail = (
-            "<p style='margin:0 0 12px;color:#94a3b8;font-size:14px;'>"
-            "The run completed, but monitoring coverage is degraded:<br><br>"
-            + "<br>".join("&bull; " + line for line in health_lines)
-            + "</p>"
-        )
-    elif total_changes == 0:
-        status_icon  = "✅"
-        status_label = "No changes detected"
-        status_color = "#16A34A"
-        body_detail  = ("<p style='margin:0 0 12px;color:#94a3b8;font-size:14px;'>"
-                        "CC Pulse ran successfully and found no new activity across all"
-                        " monitored sources. No alerts or digest updates were sent."
-                        "</p>")
-    else:
-        status_icon  = "⚠️"
-        status_label = f"{total_changes} change(s) detected — alerts sent"
-        status_color = "#F59E0B"
-        lines_detail = []
-        if alerts:    lines_detail.append(f"{len(alerts)} keyword alert(s)")
-        if new_tds:   lines_detail.append(f"{len(new_tds)} new NIAP TD(s)")
-        if new_certs: lines_detail.append(f"{len(new_certs)} new Cisco NDcPP cert(s)")
-        if nato_adds: lines_detail.append(f"{len(nato_adds)} new Cisco NATO listing(s)")
-        if eucc_adds: lines_detail.append(f"{len(eucc_adds)} new Cisco EUCC cert(s)")
-        if cc_crypto_new: lines_detail.append(f"{cc_crypto_new} CC Crypto publication(s)")
-        if niap_pp_changes: lines_detail.append(f"{niap_pp_changes} new/updated NIAP PP(s)")
-        body_detail  = ("<p style='margin:0 0 12px;color:#94a3b8;font-size:14px;'>"
-                        "CC Pulse detected new activity and sent the appropriate alerts:"
-                        "<br><br>" + "<br>".join("&bull; " + l for l in lines_detail)
-                        + "</p>")
-
-    subject = f"{status_icon} CC Pulse — {today_str} — {status_label}"
-
-    html = f"""
-<!DOCTYPE html>
-<html><head><meta charset="utf-8"></head>
-<body style="background:#0f0e1a;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif;">
-<table width="100%" cellpadding="0" cellspacing="0" style="background:#0f0e1a;">
-  <tr><td align="center" style="padding:32px 16px;">
-    <table width="600" cellpadding="0" cellspacing="0" style="background:#1a1830;border-radius:10px;overflow:hidden;max-width:600px;">
-      <tr><td style="background:#1e1b3a;padding:24px 32px;border-bottom:1px solid #2d2b50;">
-        <span style="font-size:22px;font-weight:700;color:#e2e8f0;">CC Pulse</span>
-        <span style="font-size:14px;color:#94a3b8;margin-left:12px;">Daily Status</span>
-      </td></tr>
-      <tr><td style="padding:28px 32px;">
-        <p style="margin:0 0 8px;font-size:26px;">{status_icon}</p>
-        <p style="margin:0 0 16px;font-size:20px;font-weight:600;color:{status_color};">{status_label}</p>
-        {body_detail}
-        <p style="margin:0;color:#64748b;font-size:12px;">Run completed at {ts_plain}</p>
-      </td></tr>
-      <tr><td style="background:#12102e;padding:16px 32px;border-top:1px solid #2d2b50;">
-        <p style="margin:0;color:#475569;font-size:11px;">
-          CC Pulse automated monitoring — 
-          <a href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" style="color:#22d3ee;text-decoration:none;">View Dashboard</a>
-        </p>
-      </td></tr>
-    </table>
-  </td></tr>
-</table>
-</body></html>
-"""
-
-    _send_email(subject, html)
+def send_daily_status_email(diff: dict, run_date: str = ""):
+    import reports
+    today = run_date or diff.get("period_end", "")[:10] or datetime.now(ET).strftime("%Y-%m-%d")
+    return send_operator_email(*reports.daily(diff, today, diff.get("_stages")))

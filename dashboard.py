@@ -22,7 +22,7 @@ from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 from xml.sax.saxutils import escape as xml_escape
 
-from jinja2 import Environment
+from jinja2 import Environment, FileSystemLoader
 
 import config
 
@@ -340,6 +340,74 @@ def _section_daily_counts(diffs: list, section_key: str) -> list:
     return counts
 
 
+# Only the public projection is embedded in the HTML. Never serialize the
+# whole diff, internal notification configuration, or health diagnostics.
+_PUBLIC_FIELDS = (
+    "id", "date", "source", "kind", "title", "detail", "url", "related_url", "vendor",
+    "product_id", "profile", "before", "after", "tags", "family", "status",
+    "version", "lab", "certified", "deadline", "deadline_type", "days",
+)
+
+
+def _explorer_data(view: dict, safe_url) -> dict:
+    def public_rows(rows):
+        for row in rows:
+            item = {key: row[key] for key in _PUBLIC_FIELDS if row.get(key) not in (None, "")}
+            for key in ("url", "related_url"):
+                if key in item:
+                    item[key] = safe_url(item[key])
+            yield item
+
+    data = {key: view.get(key, "") for key in ("as_of", "history_start", "nato_date")}
+    data["gaps"] = view.get("gaps", [])
+    data["freshness"] = view.get("freshness", {})
+    for key in ("events", "today", "inventory", "milestones"):
+        data[key] = list(public_rows(view.get(key, [])))
+    return data
+
+
+# Group only the already deduplicated events. Cisco is a filter on these
+# records, never another category to add into the source totals.
+_GROUPS = (
+    ("niap", "NIAP", "us", ("niap",)),
+    ("csfc", "CSfC", "us", ("csfc", "nsa", "cisa", "disa")),
+    ("standards", "CNSA / PQC", "us", ("ietf", "ieee", "rfc")),
+    ("cc-crypto", "CC Crypto", "us", ("cc crypto", "ccdb")),
+    ("cc-portal", "CC Portal", "intl", ("cc portal",)),
+    ("nato", "NATO NIAPCL", "intl", ("nato",)),
+    ("nd-itc", "ND-iTC", "intl", ("nd-itc", "nd itc", "nit rfi")),
+    ("cctl", "CCTL Labs", "intl", ("cctl", "atsec", "lightship")),
+    ("eucc", "EUCC / ENISA", "eu", ("eucc", "enisa")),
+)
+
+
+def _daily_groups(events):
+    groups = {
+        key: {"id": key, "label": label, "tab": tab, "rows": []}
+        for key, label, tab, _ in _GROUPS
+    }
+    for event in events:
+        source = event["source"].lower()
+        key = next((key for key, _, _, names in _GROUPS if source.startswith(names)), None)
+        if key is None:
+            key = "other"
+            groups.setdefault(key, {"id": key, "label": "Other sources", "tab": "intl", "rows": []})
+        groups[key]["rows"].append(event)
+    for group in groups.values():
+        group["count"] = len(group["rows"])
+    return list(groups.values())
+
+
+def _collected_at(timestamp: str) -> str:
+    try:
+        collected = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+        if collected.tzinfo is None:
+            collected = collected.replace(tzinfo=timezone.utc)
+        return collected.astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M ET")
+    except (ValueError, AttributeError):
+        return "Unavailable"
+
+
 # -- Dashboard HTML template --------------------------------------------------
 DASHBOARD_TEMPLATE = """
 <!DOCTYPE html>
@@ -350,6 +418,12 @@ DASHBOARD_TEMPLATE = """
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{ noindex_meta | safe }}
 <title>CC Pulse Dashboard</title>
+<link rel="alternate" type="application/rss+xml" title="CC Pulse" href="cc_pulse.rss">
+{% if explorer %}
+{% for category in ['cisco','standards','international','industry'] %}
+<link rel="alternate" type="application/rss+xml" title="CC Pulse · {{ category | title }}" href="cc_pulse_{{ category }}.rss">
+{% endfor %}
+{% endif %}
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
   :root {
@@ -514,6 +588,7 @@ DASHBOARD_TEMPLATE = """
 .tl-filter-btn{background:none;border:1px solid var(--border);color:var(--text-light);font-size:.72rem;padding:3px 10px;border-radius:12px;cursor:pointer;transition:all .15s}
 .tl-filter-btn:hover,.tl-filter-btn.active{border-color:var(--primary);color:var(--primary);background:rgba(4,159,217,.07)}
 .tl-empty{color:var(--muted);font-size:.82rem;padding:.5rem 0;font-style:italic}
+{% if explorer %}{% include "explorer.css" %}{% endif %}
 </style>
 </head>
 <body>
@@ -522,14 +597,20 @@ DASHBOARD_TEMPLATE = """
   <span class="nav-title">CC Pulse Dashboard</span>
   <span class="nav-spacer"></span>
   <div class="ham-wrap">
-    <span class="nav-meta">Last run: {{ generated_at }}</span>
+    <span class="nav-meta">Last collection · {{ collected_at }}</span>
     <button class="ham-btn" id="ham-btn" onclick="toggleHamMenu()" aria-expanded="false" aria-haspopup="true" title="Open menu">&#9776;</button>
     <div class="ham-menu" id="ham-menu" role="menu">
-      <a class="ham-item" href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" role="menuitem"><span class="ham-icon">&#127968;</span>Home</a>
+      <a class="ham-item" id="dashboard-home" href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" role="menuitem"><span class="ham-icon">&#127968;</span>Home</a>
       <a class="ham-item" href="https://kr15tyk.github.io/CC-pulse/webex.html" role="menuitem"><span class="ham-icon">&#128225;</span>Use in Webex</a>
       <button class="ham-item" id="ham-darkmode" onclick="toggleDarkMode()" role="menuitem"><span class="ham-icon" id="ham-dark-icon">&#127769;</span><span id="ham-dark-label">Dark Mode</span></button>
       <button class="ham-item" onclick="showSourcesModal()" role="menuitem"><span class="ham-icon">&#128203;</span>Source List</button>
-      <button class="ham-item ham-divider" onclick="copyFeedUrl()" role="menuitem"><span class="ham-icon">&#128225;</span>Copy RSS URL</button>
+      <a class="ham-item ham-divider" href="cc_pulse.rss" role="menuitem"><span class="ham-icon">&#128225;</span>RSS feed</a>
+      <button class="ham-item" id="copy-feed-btn" onclick="copyFeedUrl()" role="menuitem"><span class="ham-icon">&#128203;</span>Copy RSS URL</button>
+      {% if explorer %}
+      {% for category in ['cisco','standards','international','industry'] %}
+      <a class="ham-item" href="cc_pulse_{{ category }}.rss" role="menuitem">{{ category | title }} RSS</a>
+      {% endfor %}
+      {% endif %}
     </div>
   </div>
 </nav>
@@ -541,8 +622,16 @@ DASHBOARD_TEMPLATE = """
       <button class="sources-close" onclick="closeSourcesModal()" title="Close">&times;</button>
     </div>
     <div class="sources-modal-body">
+      {% if explorer and explorer.freshness %}
       <div class="sources-group">
-        <div class="sources-group-title">🇳🇮 NIAP (National Information Assurance Partnership)</div>
+        <div class="sources-group-title">Last confirmed collection</div>
+        {% for name, date in explorer.freshness.items() %}
+        <div class="sources-item"><span class="src-label">{{ name }}</span> {{ date or "Unavailable" }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="sources-group">
+        <div class="sources-group-title">🇺🇸 NIAP (National Information Assurance Partnership)</div>
         <div class="sources-item"><span class="src-label">Products (PCL):</span><a href="https://www.niap-ccevs.org/api/project/product/pcl_products_all/" target="_blank" rel="noopener">niap-ccevs.org &mdash; PCL Products API</a></div>
         <div class="sources-item"><span class="src-label">Protection Profiles:</span><a href="https://www.niap-ccevs.org/api/protection-profile/public_pps_all/" target="_blank" rel="noopener">niap-ccevs.org &mdash; Protection Profiles API</a></div>
         <div class="sources-item"><span class="src-label">Technical Decisions:</span><a href="https://www.niap-ccevs.org/api/technical-decision/frontend_tds/" target="_blank" rel="noopener">niap-ccevs.org &mdash; Technical Decisions API</a></div>
@@ -550,7 +639,7 @@ DASHBOARD_TEMPLATE = """
         <div class="sources-item"><span class="src-label">Policy Letters:</span><a href="https://www.niap-ccevs.org/policies" target="_blank" rel="noopener">niap-ccevs.org &mdash; Policies</a></div>
       </div>
       <div class="sources-group">
-        <div class="sources-group-title">🇳🇮 CSfC (Commercial Solutions for Classified)</div>
+        <div class="sources-group-title">🇺🇸 CSfC (Commercial Solutions for Classified)</div>
         <div class="sources-item"><span class="src-label">Main:</span><a href="https://www.nsa.gov/Resources/Commercial-Solutions-for-Classified-Program/" target="_blank" rel="noopener">nsa.gov &mdash; CSfC Home</a></div>
         <div class="sources-item"><span class="src-label">Components List:</span><a href="https://www.nsa.gov/Resources/Commercial-Solutions-for-Classified-Program/Components-List/" target="_blank" rel="noopener">nsa.gov &mdash; CSfC Components List</a></div>
         <div class="sources-item"><span class="src-label">Capability Packages:</span><a href="https://www.nsa.gov/Resources/Commercial-Solutions-for-Classified-Program/Capability-Packages/" target="_blank" rel="noopener">nsa.gov &mdash; Capability Packages</a></div>
@@ -563,7 +652,6 @@ DASHBOARD_TEMPLATE = """
         <div class="sources-item"><span class="src-label">Products:</span><a href="https://www.commoncriteriaportal.org/products/index.cfm" target="_blank" rel="noopener">commoncriteriaportal.org &mdash; Products</a></div>
         <div class="sources-item"><span class="src-label">Protection Profiles:</span><a href="https://www.commoncriteriaportal.org/pps/index.cfm" target="_blank" rel="noopener">commoncriteriaportal.org &mdash; PPs</a></div>
         <div class="sources-item"><span class="src-label">Publications (Crypto):</span><a href="https://www.commoncriteriaportal.org/cc/index.cfm" target="_blank" rel="noopener">commoncriteriaportal.org &mdash; CC Publications</a></div>
-        <div class="sources-item"><span class="src-label">PP RSS:</span><a href="https://www.commoncriteriaportal.org/rss/pps.xml" target="_blank" rel="noopener">commoncriteriaportal.org &mdash; PP RSS Feed (⚠️ abandoned, last updated 2018)</a></div>
       </div>
       <div class="sources-group">
         <div class="sources-group-title">🇪🇺 EUCC / ENISA</div>
@@ -571,7 +659,8 @@ DASHBOARD_TEMPLATE = """
         <div class="sources-item"><span class="src-label">Certified Products:</span><a href="https://certification.enisa.europa.eu/certificates_en" target="_blank" rel="noopener">certification.enisa.europa.eu &mdash; Certificates</a></div>
       </div>
       <div class="sources-group">
-        <div class="sources-group-title">🇳🇦 NATO NIAPCL</div>
+        <div class="sources-group-title">NATO NIAPCL</div>
+        {% if explorer %}<div class="sources-item">Last manual capture · {{ explorer.nato_date or "Unavailable" }}</div>{% endif %}
         <div class="sources-item"><span class="src-label">Product Catalogue:</span><a href="https://www.ia.nato.int/Search/NIAPC/AND/Category_/Manufacturer_10/Country_/SecurityGroup_" target="_blank" rel="noopener">ia.nato.int &mdash; NIAPCL Search</a></div>
       </div>
       <div class="sources-group">
@@ -604,6 +693,9 @@ DASHBOARD_TEMPLATE = """
   </div>
 </div>
 
+{% if explorer %}
+{% include "explorer.html" %}
+{% else %}
 <div class="sticky-top">
   <div class="trend-bar">
     <div class="stat"><a href="#sec-niap-pp" onclick="navigateTo('sec-niap-pp');return false;">
@@ -1290,7 +1382,7 @@ DASHBOARD_TEMPLATE = """
       <button class="tl-filter-btn" data-cat="nato_cisco" onclick="filterHistory(this)">🛡 NATO</button>
       <button class="tl-filter-btn" data-cat="eucc_cisco" onclick="filterHistory(this)">🇪🇺 EUCC</button>
       <button class="tl-filter-btn" data-cat="csfc_change" onclick="filterHistory(this)">🔒 CSfC</button>
-      div>
+    </div>
     <div class="timeline" id="history-timeline">
     {% if history_entries %}
       {% for entry in history_entries %}
@@ -1316,8 +1408,8 @@ DASHBOARD_TEMPLATE = """
 
 </div><!-- /main-content -->
 <footer>
-  <span>CC Pulse &middot; Auto-refreshes daily (01:00 EST) &middot; NIAP, CSfC, CC Portal, NATO NIAPCL, EUCC / ENISA</span>
-  <span>Last run: {{ generated_at }}</span>
+  <span>CC Pulse &middot; Page generated {{ generated_at }}</span>
+  <span>Last collection · {{ collected_at }}</span>
 </footer>
 
 <script>
@@ -1331,13 +1423,16 @@ function _reconcileGroupVisibility(){document.querySelectorAll('.section-group')
 function dismissAlert(btn){const r=btn.closest('.item-row');if(r)r.classList.add('alert-dismissed')}
 function initAlertDismiss(){const stored=JSON.parse(sessionStorage.getItem('dismissed')||'[]');stored.forEach(k=>{const el=document.querySelector('[data-alert-key="'+k+'"]');if(el)el.classList.add('alert-dismissed')});document.querySelectorAll('.dismiss-btn').forEach(btn=>{btn.addEventListener('click',()=>{const r=btn.closest('[data-alert-key]');if(!r)return;const d=JSON.parse(sessionStorage.getItem('dismissed')||'[]');d.push(r.dataset.alertKey);sessionStorage.setItem('dismissed',JSON.stringify(d))})})}
 let _activeKind='all';
+</script>
+{% endif %}
+<script>
 function toggleDarkMode() {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
   const btn = document.getElementById('dark-toggle');
   if (btn) btn.textContent = isDark ? '🌙 Dark' : '\u2600\uFE0F Light';
   updateHamDarkLabel(isDark);
-  localStorage.setItem('cc-pulse-theme', isDark ? 'light' : 'dark');
+  try { localStorage.setItem('cc-pulse-theme', isDark ? 'light' : 'dark'); } catch {}
 }
 
 function markAllAlertsSeen(evt) {
@@ -1353,14 +1448,15 @@ function markAllAlertsSeen(evt) {
   localStorage.setItem('cc-alerts-seen-' + new Date().toDateString(), '1');
 }
 
-function copyFeedUrl() {
+async function copyFeedUrl() {
   const url = 'https://kr15tyk.github.io/CC-pulse/cc_pulse.rss';
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(url).then(function() {
-      const btn = document.getElementById('copy-feed-btn');
-      if (btn) { const orig = btn.textContent; btn.textContent = '\u2713 Copied!'; setTimeout(function(){ btn.textContent = orig; }, 2000); }
-    });
-  }
+  try {
+    await navigator.clipboard.writeText(url);
+    const btn = document.getElementById('copy-feed-btn');
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(function(){ btn.textContent = orig; }, 2000);
+  } catch { window.prompt('Copy this RSS address', url); }
 }
 
 function toggleHamMenu() {
@@ -1389,10 +1485,13 @@ function showSourcesModal() {
   closeHamMenu();
   document.getElementById('sources-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
+  document.querySelector('.sources-close').focus();
 }
 function closeSourcesModal() {
+  if (!document.getElementById('sources-overlay').classList.contains('open')) return;
   document.getElementById('sources-overlay').classList.remove('open');
   document.body.style.overflow = '';
+  document.getElementById('ham-btn').focus();
 }
 function closeSourcesModalOutside(e) {
   if (e.target === document.getElementById('sources-overlay')) closeSourcesModal();
@@ -1400,6 +1499,9 @@ function closeSourcesModalOutside(e) {
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') { closeSourcesModal(); closeHamMenu(); }
 });
+{% if explorer %}
+{% include "explorer.js" %}
+{% else %}
 function initEnhancements() {
   // Dark mode restore
   const savedTheme = localStorage.getItem('cc-pulse-theme') || 'light';
@@ -1529,7 +1631,7 @@ document.addEventListener('DOMContentLoaded', function() {
   initEnhancements();
   const params = new URLSearchParams(window.location.search);
   const requestedTab = params.get('tab');
-  if (requestedTab) {
+  if (['us', 'intl', 'eu', 'history'].includes(requestedTab)) {
     const tabButton = document.querySelector('.tab-btn[data-tab="' + requestedTab + '"]');
     if (tabButton) switchTab(tabButton);
   }
@@ -1581,7 +1683,7 @@ function switchTab(btn) {
           if (btn) switchTab(btn);
         }
         // Expand the section's first collapsed card
-        const firstCard = section.querySelector('.card-header');
+        const firstCard = section.querySelector('.card-hdr');
         if (firstCard) {
           const body = firstCard.nextElementSibling;
           if (body && body.classList.contains('collapsed')) toggleCard(firstCard);
@@ -1598,6 +1700,7 @@ function filterHistory(btn) {
   btn.classList.add('active');
   applyHistoryFilters();
 }
+{% endif %}
 </script>
 </body>
 </html>
@@ -1883,11 +1986,12 @@ def render_dashboard(diff: dict, output_dir: str = "docs") -> None:
     )
     eucc_total = eucc_req_total + eucc_cert_total
 
-    history_entries = _build_history()
+    view = diff.get("_view")
+    history_entries = _build_history() if view is None else []
 
 
 
-    recent_diffs = _load_recent_diffs()
+    recent_diffs = _load_recent_diffs() if view is None else []
     # Last-active dates: find most recent diff where each section had changes
     def _last_active(section_key):
         for d in reversed(recent_diffs):
@@ -1904,7 +2008,11 @@ def render_dashboard(diff: dict, output_dir: str = "docs") -> None:
     # (product names, RSS titles, hrefs) can't inject markup into the public
     # dashboard. noindex_meta is the only trusted-HTML variable — marked | safe
     # at its use site.
-    env = Environment(autoescape=True)
+    template_dir = os.path.join(os.path.dirname(__file__), "dashboard_templates")
+    env = Environment(autoescape=True, loader=FileSystemLoader(template_dir))
+    # Keep the standalone history payload small without bypassing Jinja's
+    # script-safe escaping of angle brackets and other sensitive characters.
+    env.policies["json.dumps_kwargs"] = {"ensure_ascii": False, "separators": (",", ":")}
 
     def _safe_url(u):
         """Blank out hrefs that don't use a safe scheme. autoescape handles
@@ -1917,10 +2025,15 @@ def render_dashboard(diff: dict, output_dir: str = "docs") -> None:
         return ""
 
     env.filters["safe_url"] = _safe_url
+    explorer = _explorer_data(view, _safe_url) if view is not None else None
     tmpl = env.from_string(DASHBOARD_TEMPLATE)
     html = tmpl.render(
         diff            = diff,
         generated_at    = generated_at,
+        collected_at    = _collected_at(diff.get("period_end")),
+        explorer        = explorer,
+        client_data     = {k: v for k, v in (explorer or {}).items() if k not in ("today", "freshness")},
+        groups          = _daily_groups(explorer["today"]) if explorer else [],
         niap_pp_total   = niap_pp_total,
         niap_td_total   = niap_td_total,
         cisco_total     = cisco_total,
@@ -1947,7 +2060,7 @@ def render_dashboard(diff: dict, output_dir: str = "docs") -> None:
         period_end           = diff.get("period_end", ""),
         last_active          = last_active,
         watch_keywords       = config.WATCH_KEYWORDS,
-    history_entries      = history_entries,
+        history_entries      = history_entries,
         nato_total           = nato_total,
         eucc_total           = eucc_total,
         eucc_req_total       = eucc_req_total,
@@ -1966,6 +2079,9 @@ def render_dashboard(diff: dict, output_dir: str = "docs") -> None:
         fh.write(html)
     log.info("Dashboard written to %s", html_path)
 
+    # The production runner publishes the rolling feeds from the event store.
+    if view is not None:
+        return
     rss = _build_rss(diff, generated_at)
     rss_path = os.path.join(output_dir, "cc_pulse.rss")
     with open(rss_path, "w", encoding="utf-8") as fh:

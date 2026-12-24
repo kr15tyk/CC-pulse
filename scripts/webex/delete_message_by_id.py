@@ -13,27 +13,30 @@ import os
 import sys
 import urllib.request
 import urllib.error
-
-TOKEN = os.environ["CC_WEBEX_BOT_TOKEN"]
+from urllib.parse import quote
 
 
 def main() -> int:
     message_id = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("MESSAGE_ID", "")).strip()
-    if not message_id:
-        print("No message ID provided (pass as argument or set MESSAGE_ID).")
+    if not message_id or message_id in (".", "..") or any(c.isspace() for c in message_id):
+        print("Provide one valid message ID through the argument or MESSAGE_ID.")
         return 2
+    if os.environ.get("CC_DRY_RUN", "").lower() in ("1", "true", "yes"):
+        print(f"Would delete one message ending in {message_id[-6:]!r}. No request sent.")
+        return 0
+    token = os.environ["CC_WEBEX_BOT_TOKEN"]
 
     req = urllib.request.Request(
-        f"https://webexapis.com/v1/messages/{message_id}",
-        headers={"Authorization": f"Bearer {TOKEN}"},
+        f"https://webexapis.com/v1/messages/{quote(message_id, safe='')}",
+        headers={"Authorization": f"Bearer {token}"},
         method="DELETE",
     )
     try:
-        with urllib.request.urlopen(req) as r:
-            print(f"Deleted message {message_id} (HTTP {r.status})")
+        with urllib.request.urlopen(req, timeout=15) as r:
+            print(f"Deleted one message (HTTP {r.status})")
             return 0
     except urllib.error.HTTPError as e:
-        print(f"Failed to delete {message_id}: HTTP {e.code} {e.read().decode()[:200]}")
+        print(f"Failed to delete the message (HTTP {e.code})")
         return 1
 
 
