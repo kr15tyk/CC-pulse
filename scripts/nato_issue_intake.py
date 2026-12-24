@@ -1,24 +1,16 @@
-# One-off processor for the "NATO Cisco Baseline Update" GitHub Issue Form
-# (.github/ISSUE_TEMPLATE/nato-cisco-update.yml).
-#
-# Triggered by .github/workflows/nato_issue_intake.yml whenever a matching
-# issue is opened. Parses the manually-copied NATO NIAPCL Cisco product text
-# pasted by a human, diffs it against the currently-stored baseline using the
-# existing differ.diff_nato() logic, fires the normal Cisco-celebration
-# Webex/email alert for any genuinely new listings (reusing emailer.py
-# unchanged), updates the stored snapshot, and reports back on the issue.
-#
-# This script never contacts ia.nato.int itself -- all NATO-site data enters
-# the system only via a human manually pasting text they copied from their
-# own browser session, per the standing "no automated NATO access" rule.
+"""Validate a manually copied NATO NIAPCL capture and prepare its delivery record.
+
+No network calls are made here. The workflow publishes the snapshot and
+the delivery record together before running scripts.nato_delivery.
+"""
 from __future__ import annotations
 
-import glob
 import json
 import os
 import re
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
 # Running as `python scripts/nato_issue_intake.py` only puts this file's own
 # directory (scripts/) on sys.path, not the repo root -- add the root
@@ -28,9 +20,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import config
 import differ
-import emailer
+import emailer  # Retained for callers that replace the original intake senders.
 import pulse_events as pe
-from pathlib import Path
+from scripts import nato_links
 
 DOMAIN_KEY = "nato"
 
@@ -88,7 +80,7 @@ def _field(line: str):
 
 # Only NIAPCL product pages are accepted: the pasted text ends up as links in
 # Webex and email.
-_PRODUCT_URL = r"https://www\.ia\.nato\.int/niapc/Product/[^\s()<>]+"
+_PRODUCT_URL = nato_links.PRODUCT_URL
 _MARKDOWN_LINK_RE = re.compile(rf"^\[(.+)\]\(({_PRODUCT_URL})\)$", re.IGNORECASE)
 _URL_LINE_RE = re.compile(rf"^<?({_PRODUCT_URL})>?$", re.IGNORECASE)
 
@@ -111,34 +103,6 @@ def _extract_links(lines: list) -> tuple[list, dict]:
         else:
             kept.append(line)
     return kept, links
-
-
-def _name_key(product: dict) -> str:
-    return " ".join(str(product.get("name") or "").split()).casefold()
-
-
-def _restore_links(products: list, snapshot_dir: str, renamed: list) -> int:
-    """Fill missing links from stored snapshots; return how many were filled.
-
-    Pasted text usually has no URLs, so without this each capture would drop
-    the links already on record, along with the ability to match on them.
-    """
-    missing = {_name_key(p): p for p in products if not p.get("link")}
-    aliases = {_name_key(pair["old"]): _name_key(pair["new"]) for pair in renamed}
-    filled = 0
-    for path in sorted(glob.glob(os.path.join(snapshot_dir, "*.json")), reverse=True):
-        if not missing:
-            break
-        with open(path, encoding="utf-8") as f:
-            stored = json.load(f).get(DOMAIN_KEY, {}).get("cisco_products", [])
-        for item in stored:
-            key = _name_key(item)
-            product = missing.get(key) or missing.get(aliases.get(key, ""))
-            if item.get("link") and product:
-                product["link"] = item["link"]
-                del missing[_name_key(product)]
-                filled += 1
-    return filled
 
 
 def _parse_product_text(text: str) -> list:
@@ -181,7 +145,7 @@ def _parse_product_text(text: str) -> list:
     # The same product can be pasted twice when pages overlap.
     unique, seen = [], set()
     for product in products:
-        key = _name_key(product)
+        key = nato_links.name_key(product)
         if key not in seen:
             seen.add(key)
             unique.append(product)
@@ -197,7 +161,7 @@ def _capture_date(value: str) -> str:
 
 
 def _load_latest_snapshot(snapshot_dir: str):
-    files = sorted(glob.glob(os.path.join(snapshot_dir, "*.json")))
+    files = sorted(Path(snapshot_dir).glob("????-??-??.json"))
     if not files:
         raise SystemExit(f"No snapshot files found in {snapshot_dir}")
     path = files[-1]
@@ -213,6 +177,12 @@ def _write_outputs(applied: bool, summary: str) -> None:
             flag = "true" if applied else "false"
             f.write(f"applied={flag}\n")
     print(summary)
+
+def _remember_links(links, products):
+    for row in products:
+        if nato_links.valid_link(row.get("link")):
+            links[nato_links.name_key(row)] = row["link"]
+
 
 def main() -> None:
     issue_body = os.environ["ISSUE_BODY"]
@@ -234,6 +204,21 @@ def main() -> None:
         _write_outputs(False, "Enter the actual capture date in YYYY-MM-DD format, up to today in UTC.")
         return
 
+    # A committed capture is immutable. Resume its original messages even
+    # after a newer capture supersedes it or the source snapshot rotates out.
+    store = Path(config.SNAPSHOT_DIR)
+    fingerprint = pe.identifier(issue, issue_body.strip())
+    if issue:
+        prior = list((store / "manual").glob(f"????-??-??-{issue}.json"))
+        if prior:
+            saved = pe.read(prior[0])
+            if len(prior) != 1 or saved.get("submission") != fingerprint:
+                _write_outputs(False, "This issue already has a saved capture. Restore its original text to "
+                               "finish delivery, or use a new issue for a correction.")
+                return
+            _write_outputs(True, saved["summary"] + "\n\nResuming the saved capture.")
+            return
+
     parsed = _parse_product_text(pasted)
 
     summary_lines = [f"Parsed **{len(parsed)}** product(s) from the pasted text."]
@@ -246,7 +231,7 @@ def main() -> None:
     if captured_at < (old_nato.get("captured_at") or "")[:10]:
         _write_outputs(False, "A newer capture is already stored. The baseline was retained.")
         return
-    if not parsed or len(parsed) * 2 < stored_count:
+    if not parsed:
         _write_outputs(False, f"Parsed {len(parsed)} listings against {stored_count} stored. Check all pages.")
         return
     if (issue or reported_total) and reported_total != str(len(parsed)):
@@ -259,97 +244,85 @@ def main() -> None:
     if pasted_links != len({p["link"].casefold() for p in parsed if p.get("link")}):
         _write_outputs(False, "Multiple products use the same catalogue URL. Check the pasted links.")
         return
-    restored = _restore_links(parsed, snapshot_dir, [])
-    # One list, stored once: the per-page copy kept for the old automated
-    # scrape drifted from this list (30 vs 40 products) and would produce
-    # false "new" items on the dashboard.
+    links = nato_links.catalogue(store)
+    previous = old_nato.get("cisco_products", [])
+    _remember_links(links, previous)
+    nato_links.fill_missing(previous, links)
+    nato_links.fill_missing(parsed, links)
     new_nato = {
         "pages": {"cisco_products": parsed},
         "cisco_products": parsed,
         "captured_at": captured_at,
     }
-
     diff = differ.diff_nato(old_nato, new_nato)
-    cisco_added = diff["cisco_added"]
-    cisco_removed = diff["cisco_removed"]
-    cisco_renamed = diff["cisco_renamed"]
-    baseline_reset = diff["baseline_reset"]
-    restored += _restore_links(parsed, snapshot_dir, cisco_renamed)
+    added, removed = diff["cisco_added"], diff["cisco_removed"]
+    renamed, updated = diff["cisco_renamed"], diff.get("cisco_updated", [])
+    for pair in renamed:
+        if nato_links.valid_link(pair["old"].get("link")):
+            links[nato_links.name_key(pair["new"])] = pair["old"]["link"]
+    for row in updated:
+        prior_url = links.get(nato_links.name_key(row.get("old_values", {})))
+        if prior_url:
+            links[nato_links.name_key(row)] = prior_url
+    nato_links.fill_missing(parsed, links)
+    _remember_links(links, parsed)
+    nato_links.fill_missing(updated, links)
+    reset = bool(diff["baseline_reset"] or not stored_count)
     summary_lines.append(f"Stored count {stored_count} → {len(parsed)}. Capture {captured_at}. "
-                         f"New {len(cisco_added)}, removed {len(cisco_removed)}, renamed {len(cisco_renamed)}.")
-    if issue:
-        new_nato["issue"] = int(issue)
-        new_nato["reported_total"] = len(parsed)
-    accepted = []
-
-
-    if cisco_added and baseline_reset:
-        summary_lines.append(
-            f"{len(cisco_added)} product(s) looked new, but this matches the "
-            f"pattern of a baseline re-key rather than genuine new listings -- "
-            f"celebration alert suppressed."
-        )
-    elif cisco_added:
-        if not config.DRY_RUN:
-            for channel, sender in (("Webex", emailer.send_cisco_cert_celebration),
-                                    ("email", emailer.send_cisco_cert_email)):
-                try:
-                    status = sender(cisco_added, source="nato")
-                    accepted.append(f"{channel} " + ("accepted" if status else "unconfirmed"))
-                except Exception:
-                    accepted.append(f"{channel} unconfirmed")
-        summary_lines.append(", ".join(accepted) or "No messages sent in dry run.")
-        added_lines = [f"- {p.get('name')} ({p.get('category')})" for p in cisco_added]
-        summary_lines.append(
-            "New Cisco NATO NIAPCL listings\n"
-            + "\n".join(added_lines)
-        )
-
-    if cisco_removed:
-        removed_lines = [f"- {p.get('name')}" for p in cisco_removed]
-        summary_lines.append(
-            "Removed since last baseline:\n" + "\n".join(removed_lines)
-        )
-
-    if cisco_renamed:
-        renamed_lines = [
-            f"- {pair['old'].get('name')} → {pair['new'].get('name')}"
-            for pair in cisco_renamed
-        ]
-        summary_lines.append(
-            "Likely renames, not announced as new. If one is really a different "
-            "product, announce it by hand:\n" + "\n".join(renamed_lines)
-        )
-
-    if not cisco_added and not cisco_removed and not cisco_renamed:
+                         f"New {len(added)}, removed {len(removed)}, renamed {len(renamed)}, updated {len(updated)}.")
+    if reset:
+        summary_lines.append("This would set a new baseline. No new-listing alerts will be sent.")
+    for heading, rows in (("New Cisco NATO NIAPCL listings", added),
+                          ("Removed since last baseline", removed), ("Updated listings", updated)):
+        if rows:
+            summary_lines.append(heading + "\n" + "\n".join(
+                f"- {row.get('old_values', {}).get('name') + ' → ' if row.get('old_values', {}).get('name') else ''}"
+                f"{row['name']} ({row.get('category', '')})" for row in rows))
+    if renamed:
+        summary_lines.append("Likely renames, not announced as new.\n" + "\n".join(
+            f"- {pair['old']['name']} → {pair['new']['name']}" for pair in renamed))
+    if not (added or removed or renamed or updated):
         summary_lines.append("No changes from the current stored baseline.")
-    summary_lines.append(f"Capture date recorded: {captured_at}.")
-
+    total_links = sum(bool(row.get("link")) for row in parsed)
     if not pasted_links:
-        summary_lines.append(
-            f"Warning: the paste had no product URLs. {restored} of {len(parsed)} "
-            f"link(s) were carried over from earlier snapshots; without a link, a "
-            f"reworded listing can only be matched by name."
-        )
+        summary_lines.append(f"The paste had no product URLs. {total_links} of {len(parsed)} links "
+                             "were recovered from previous captures.")
+    else:
+        summary_lines.append(f"Catalogue URLs available for {total_links} of {len(parsed)} listings.")
 
+    # A self-reported total alone cannot distinguish a truncated paste from
+    # genuine removals. Require a separate review of this exact old/new pair.
+    large = len(removed) >= 10 or len(added) >= 10 or (
+        stored_count >= 5 and (5 * len(removed) >= stored_count or 2 * len(added) >= stored_count))
+    if reset or large:
+        token = pe.identifier("nato-review", fingerprint, previous, old_nato.get("captured_at"), parsed)
+        approved = (issue and os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
+                    and os.getenv("NATO_APPROVAL_TOKEN") == token)
+        if not approved:
+            summary_lines.append("**Review required.** The stored baseline was retained. Check all pages and "
+                                 "the count. If this change is genuine, a maintainer can run NATO Cisco Issue "
+                                 f"Intake with this issue number and approval_token `{token}`.")
+            _write_outputs(False, "\n\n".join(summary_lines))
+            return
+
+    summary = "\n\n".join(summary_lines)
     if issue:
-        ledger = Path(snapshot_dir) / "manual" / f"{captured_at}-{issue}.json"
-        if not ledger.exists():
-            pe.save(ledger, {"issue": issue, "captured_at": captured_at, "count": len(parsed),
-                             "previous": stored_count, "baseline_reset": baseline_reset,
-                             "delivery": accepted, "events": pe.events({"nato": diff}, captured_at)})
-        summary_lines.append(f"Catalogue URLs available for {pasted_links + restored} of {len(parsed)} listings.")
-    full_snapshot[DOMAIN_KEY] = new_nato
-    # Update the latest snapshot in place. Writing a new file dated today would
-    # make that day's scheduled run see "today's snapshot already exists" and
-    # skip all monitoring. The next run carries this baseline forward.
-    out_path = snap_path
-    pe.save(out_path, full_snapshot)
+        new_nato.update(issue=int(issue), reported_total=len(parsed))
+        alerts = [] if reset else added
+        delivery = {"webex": "pending", "email": "pending"} if alerts else {}
+        ledger = store / "manual" / f"{captured_at}-{issue}.json"
+        pe.save(ledger, {"issue": issue, "captured_at": captured_at, "count": len(parsed),
+                         "previous": stored_count, "baseline_reset": reset, "submission": fingerprint,
+                         "summary": summary, "delivery": delivery, "additions": alerts,
+                         "events": [] if reset else pe.events({"nato": diff}, captured_at)})
+        pe.save(store / nato_links.INDEX, links)
 
-    summary_lines.append(
-        f"Baseline updated: `{out_path}` now holds {len(parsed)} Cisco product(s)."
-    )
-    _write_outputs(applied=True, summary="\n\n".join(summary_lines))
+    # Update in place so a capture cannot suppress today's scheduled collection.
+    # The workflow publishes this baseline and the pending delivery before sending.
+    full_snapshot[DOMAIN_KEY] = new_nato
+    pe.save(snap_path, full_snapshot)
+    _write_outputs(True, summary)
+
 
 if __name__ == "__main__":
     main()

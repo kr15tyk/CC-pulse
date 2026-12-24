@@ -10,6 +10,14 @@ on:
         description: "Open NATO capture issue number reviewed by a maintainer"
         required: true
         type: string
+      approval_token:
+        description: "Only for a reviewed large change. Copy the exact token from the issue comment."
+        type: string
+      delivery_review:
+        description: "Only after checking a started or unconfirmed send. Selecting missing sends that channel again."
+        type: choice
+        default: none
+        options: [none, webex-confirmed, webex-missing, email-confirmed, email-missing]
 
 permissions:
   contents: read
@@ -66,9 +74,25 @@ jobs:
               raise SystemExit("A newer edit superseded this capture")
           Path("issue_body.txt").write_text(issue["body"] or "", encoding="utf-8")
           PY
-      - name: Process submission
+      - name: Validate the submission and prepare the capture without sending
         id: run
         env:
+          NATO_APPROVAL_TOKEN: ${{ inputs.approval_token }}
+          CC_DRY_RUN: "true"
+        run: |
+          ISSUE_BODY="$(cat issue_body.txt)"
+          export ISSUE_BODY
+          python scripts/nato_issue_intake.py
+      - name: Publish the baseline, links and pending deliveries before sending
+        id: baseline
+        if: steps.run.outputs.applied == 'true'
+        run: bash scripts/publish_pulse.sh snapshots
+      - name: Deliver the saved capture and checkpoint each channel
+        id: delivery
+        if: steps.baseline.outcome == 'success'
+        env:
+          # A rerun must not repeat a prior manual resend if its outcome was lost.
+          NATO_DELIVERY_REVIEW: ${{ github.run_attempt == 1 && inputs.delivery_review || 'none' }}
           CC_EMAIL_PASSWORD: ${{ secrets.CC_EMAIL_PASSWORD }}
           CC_WEBEX_BOT_TOKEN: ${{ secrets.CC_WEBEX_BOT_TOKEN }}
           CC_WEBEX_ROOM_ID: ${{ secrets.CC_WEBEX_ROOM_ID }}
@@ -78,19 +102,43 @@ jobs:
           CC_SMTP_PORT: ${{ secrets.CC_SMTP_PORT || '587' }}
           CC_SMTP_HOST: ${{ secrets.CC_SMTP_HOST || 'smtp.gmail.com' }}
           CC_DRY_RUN: "false"
+        run: python -m scripts.nato_delivery
+      - name: Refresh dashboard and feeds from the stored changes
+        id: dashboard
+        if: >-
+          !cancelled() && steps.baseline.outcome == 'success'
+        env:
+          CC_DRY_RUN: "true"
         run: |
-          ISSUE_BODY="$(cat issue_body.txt)"
-          export ISSUE_BODY
-          python scripts/nato_issue_intake.py
-      - name: Save baseline and manual events
-        if: steps.run.outputs.applied == 'true'
-        run: bash scripts/publish_pulse.sh snapshots
+          python main.py --redash
+          bash scripts/publish_pulse.sh dashboard
       - name: Comment on issue
+        if: >-
+          !cancelled() && steps.run.outcome == 'success'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file nato_issue_summary.txt
-      - name: Close an applied capture only if the body still matches
-        if: steps.run.outputs.applied == 'true'
+          BASELINE: ${{ steps.baseline.outcome }}
+          DELIVERY: ${{ steps.delivery.outcome }}
+          DASHBOARD: ${{ steps.dashboard.outcome }}
+        run: |
+          if [[ "$BASELINE" == failure ]]; then
+            echo "Saving the capture failed. Check the run before retrying. No messages were sent." >> nato_issue_summary.txt
+          elif [[ "$BASELINE" == success ]]; then
+            if [[ "$DELIVERY" != success ]]; then
+              echo "Delivery interrupted. Review the saved channel statuses before retrying." >> nato_issue_summary.txt
+            fi
+            if [[ "$DASHBOARD" != success ]]; then
+              echo "Dashboard publication failed. Rerun intake for this issue to refresh the page." >> nato_issue_summary.txt
+            fi
+          fi
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file nato_issue_summary.txt
+      - name: Keep an incomplete delivery open for recovery
+        if: steps.baseline.outcome == 'success' && steps.delivery.outputs.delivered != 'true'
+        run: |
+          echo "::error::Review outstanding NATO notifications on the capture issue"
+          exit 1
+      - name: Close a published and confirmed capture only if the body still matches
+        if: steps.dashboard.outcome == 'success' && steps.delivery.outputs.delivered == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -98,10 +146,3 @@ jobs:
           if jq -e --slurpfile original issue.json '.body == $original[0].body' latest.json >/dev/null; then
             gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY"
           fi
-      - name: Refresh dashboard and feeds from the stored changes
-        if: steps.run.outputs.applied == 'true'
-        env:
-          CC_DRY_RUN: "true"
-        run: |
-          python main.py --redash
-          bash scripts/publish_pulse.sh dashboard

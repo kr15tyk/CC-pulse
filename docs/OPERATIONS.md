@@ -55,7 +55,20 @@ Review the source and the held candidate. To approve a specific candidate, enter
 
 ## NATO manual captures
 
-The Friday reminder is scheduled at 12:00 UTC. Paste all pages into the [NATO capture form](https://github.com/kr15tyk/CC-pulse/issues/new?template=nato-cisco-update.yml), with the actual date and the total count displayed by the site. Correct a rejected submission by editing that open issue. Submissions from owners, members and collaborators are processed automatically. For other submissions, a maintainer can review the open, labelled issue and dispatch **NATO Cisco Issue Intake** with its number. Applied updates refresh the published dashboard and feeds.
+The Friday reminder is scheduled at 12:00 UTC. Paste all pages into the [NATO capture form](https://github.com/kr15tyk/CC-pulse/issues/new?template=nato-cisco-update.yml), with the actual date and the total count displayed by the site. Correct a rejected submission by editing that open issue. Submissions from owners, members and collaborators are processed automatically. For other submissions, a maintainer can review the open, labelled issue and dispatch **NATO Cisco Issue Intake** with its number. The issue form and the resulting records are public. Submit only the public catalogue text.
+
+If a large change or possible baseline reset is held, verify all pages, the total and the listed differences. Correct an incomplete paste on the open issue. When the change is genuine, a maintainer can run [NATO Cisco Issue Intake](https://github.com/kr15tyk/CC-pulse/actions/workflows/nato_issue_intake.yml) with the issue number and the exact `approval_token` printed in the comment. This token applies to the reviewed capture and prior baseline.
+
+The workflow saves the baseline, product links, changes and pending deliveries before contacting either provider. A capture can be saved even if delivery or dashboard publication fails. Keep the issue open until both the publication and all required sends are confirmed. Check the comment, the run and the matching `manual/YYYY-MM-DD-ISSUE.json` on the snapshots branch.
+
+| Channel state | Recovery |
+|---|---|
+| `accepted` | The provider accepted the message. A rerun skips it. |
+| `pending` or `failed` | Resolve configuration errors, then dispatch intake with the same open issue number. |
+| `started` or `unconfirmed` | Check the Webex space or email provider first. Select `webex-confirmed` or `email-confirmed` in `delivery_review` if it arrived. Only select `webex-missing` or `email-missing` when absence is confirmed. That choice sends again. |
+| No deliveries due | Check the publication step. Rerunning intake on the same issue can finish publishing. |
+
+Use one review decision per dispatch. Leave `delivery_review` at `none` for an ordinary retry. Preserve the original issue text after the baseline is saved and use a new issue for a later correction. Daily delivery recovery is independent of NATO intake.
 
 ## Intentional backfills
 

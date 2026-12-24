@@ -605,7 +605,7 @@ def _apply_source_health(
                 ).days
             except ValueError:
                 age_days = None
-            fresh = age_days is not None and age_days <= max_age
+            fresh = age_days is not None and 0 <= age_days <= max_age
             previous = prior_health.get(domain, {})
             previous_failures = (
                 previous.get("consecutive_failures", 0)
@@ -621,6 +621,7 @@ def _apply_source_health(
                 "mode": "manual",
                 "checks": [],
                 "captured_at": captured_at,
+                "capture_overdue": age_days is None or age_days > 7 or age_days < 0,
                 "consecutive_failures": 0 if fresh else previous_failures + 1,
                 "using_last_known_good": not fresh,
                 "detail": (
@@ -972,7 +973,7 @@ def _fire_alerts(diff: dict, emailer, delivery=None) -> None:
             if reached_threshold(feed_health):
                 health_escalations[f"{domain}.feed.{name}"] = {
                     **feed_health,
-                    "label": f"{health.get('label', domain)} feed: {name}",
+                    "label": feed_health.get("label") or f"{health.get('label', domain)} feed: {name}",
                 }
     if health_escalations:
         log.warning(
@@ -987,20 +988,25 @@ def _fire_alerts(diff: dict, emailer, delivery=None) -> None:
                       if item.get("status_sort", "Certified") == "Certified"]}
     certs["csfc"] = [a for a in alerts
                      if a.get("source") in ("CSfC Components List", "CSfC APL") and a.get("kind") in ("new", "new_cert")
-                     and any(k in a.get("title", "").lower() for k in config.CISCO_VENDOR_KEYWORDS)]
+                     and any(k in (a.get("vendor") or a.get("title") or "").lower()
+                             for k in config.CISCO_VENDOR_KEYWORDS)]
     for source in ("nato", "eucc"):
         group = diff.get(source, {})
         if not group.get("baseline_reset"):
             certs[source] = group.get("cisco_added", [])
+    # CSfC celebrations use the same records as the alerts. Exclude only
+    # those rows so that another role with the same name can still alert.
     celebrated = {item.get("product_name") or item.get("title") or item.get("name")
-                  for rows in certs.values() for item in rows}
+                  for source, rows in certs.items() if source != "csfc" for item in rows}
     dedicated = {row.get("title") or row.get("policy_title") or row.get("pp_short_name")
                  for section in ("tds", "pps", "news", "events", "policies")
                  for kind, rows in niap.get(section, {}).items()
                  if kind == "added" or (section == "pps" and kind == "sunset_changes")
                  or (section in ("news", "events", "policies") and isinstance(rows, list))
                  for row in rows}
-    generic = [a for a in alerts if a["title"] not in celebrated]
+    generic = [a for a in alerts
+               if (a not in certs["csfc"] if a.get("source") in ("CSfC Components List", "CSfC APL")
+                   else a["title"] not in celebrated)]
     webex = [a for a in generic if a["title"] not in dedicated]
     if webex:
         send("webex_alert", webex)

@@ -56,11 +56,14 @@
   }
   for (const row of data.inventory) row.family = family(row);
   const nato = data.inventory.filter(row => /^nato/i.test(row.source));
+  const natoAge = data.nato_age ? " · " + data.nato_age + " as of " + asOf : "";
+  const natoLinks = nato.filter(row => row.url && !row.catalogue_search).length;
 
   const views = {
     history: ["History", "Search by product, certificate ID or keyword. Dates show when CC Pulse recorded the change."],
-    watchlist: ["Cisco Watchlist", "Each row represents a source listing. A product may have several listings or versions."],
-    nato: ["Cisco NATO listings", "Last manual capture · " + (data.nato_date || "Unavailable") + ". Confirm current listing details in the NATO catalogue."],
+    watchlist: ["Cisco Watchlist", "Each row represents a source listing. A product can have several CSfC roles and can remain listed after NIAP archives its record."],
+    nato: ["Cisco NATO listings", "Last manual capture · " + (data.nato_date || "Unavailable") + natoAge +
+      ". Direct product links for " + natoLinks + " of " + nato.length + " listings. Confirm current details in the NATO catalogue."],
     milestones: ["Upcoming milestones", "Published archive, sunset and expiration dates as of " + asOf + ". Records without an explicit date are excluded."],
     trends: ["Trends & competitor activity", "Counts use the date CC Pulse detected each change. A single product may appear at several stages or in several registries."],
   };
@@ -107,7 +110,8 @@
       createFilter("to", "Through", "date");
       createFilter("vendor", "Vendor", "search", choices("vendor"));
       filterKeys.push("exact");
-      select("source", "Source");
+      const sources = [...new Set([...choices("scope"), ...choices("source")])];
+      createFilter("source", "Source", "select", [["","All"], ...sources.map(name => [name,name])]);
       select("kind", "Change");
       createFilter("tag", "Relevance", "select", [
         ["","All"], ["cisco","Cisco"], ["standards","Standards"],
@@ -125,6 +129,8 @@
       if (tab === "watchlist") {
         select("source", "Scheme or source");
         select("status", "Status");
+        select("role", "CSfC role");
+        select("niap_status", "NIAP status");
         createFilter("profile", "Protection profile", "search", choices("profile"));
         select("lab", "Lab");
       }
@@ -133,7 +139,8 @@
     for (const name of filterKeys) {
       const field = form.elements.namedItem(name);
       if (!params.has(name)) continue;
-      const value = params.get(name);
+      // Preserve links and preferences created before agency feeds were separated.
+      const value = name === "source" ? params.get(name).replace(/^CSfC Feed · /, "") : params.get(name);
       if (field.type === "checkbox") {
         field.checked = value === "1";
         continue;
@@ -172,7 +179,9 @@
     if (!searchIndex.has(row)) {
       const text = join([row.title, row.vendor, row.product_id, row.profile, row.source,
         row.kind, row.detail, row.version, row.status, row.family, row.lab, row.before,
-        row.after, row.deadline, row.deadline_type, row.certified]);
+        row.after, row.deadline, row.deadline_type, row.certified, row.scope, row.role,
+        row.vid, row.vid && "VID " + row.vid, row.niap_status, row.csfc_status, row.csfc_date,
+        row.compliance, row.notes]);
       searchIndex.set(row, text.toLowerCase());
     }
     return searchIndex.get(row);
@@ -181,7 +190,8 @@
     if (isHistory() && (row.date < start || row.date > end)) return false;
     if (filters.days && (row.days == null || row.days < 0 || row.days > Number(filters.days))) return false;
     if (filters.tag && !(filters.tag === "peers" ? isPeer(row) : row.tags?.includes(filters.tag))) return false;
-    for (const key of ["kind","source","family","lab","deadline_type","status"]) {
+    if (filters.source && row.source !== filters.source && !(isHistory() && row.scope === filters.source)) return false;
+    for (const key of ["kind","family","lab","deadline_type","status","role","niap_status"]) {
       if (filters[key] && row[key] !== filters[key]) return false;
     }
     if (filters.version && !contains(row.version || row.title, filters.version)) return false;
@@ -223,8 +233,8 @@
   }
   function download() {
     const fields = isHistory()
-      ? ["date","source","kind","title","vendor","product_id","profile","before","after","detail","url","related_url","tags","id"]
-      : ["source","title","family","version","status","vendor","product_id","lab","profile","certified","deadline_type","deadline","days","detail","url"];
+      ? ["date","source","scope","kind","title","vendor","product_id","vid","role","version","profile","before","after","detail","url","related_url","tags","id"]
+      : ["source","title","family","version","status","vendor","product_id","vid","niap_status","csfc_status","role","csfc_date","lab","compliance","notes","profile","certified","deadline_type","deadline","days","detail","url","csfc_url"];
     function quote(input) {
       let text = Array.isArray(input) ? input.join(" | ") : String(input ?? "");
       if (/^\s*[=+@\-]/.test(text)) text = "'" + text;
@@ -247,18 +257,27 @@
     const tone = /^(new|added|listed|certified|reactivated|evaluation)$/i.test(label) ? "new" :
       /^(removed|archived|deactivated)$/i.test(label) ? "removed" : "updated";
     article.append(node("span", String(label || "Listing").replaceAll("_"," "), "tl-badge " + tone), body);
-    body.append(node("small", join([row.source, row.vendor, row.product_id && "ID " + row.product_id])));
+    const component = row.source === "CSfC APL";
+    const source = component ? "CSfC Components List" : row.source;
+    body.append(node("small", join([source, row.vendor, row.vid && "VID " + row.vid,
+      row.product_id && row.product_id !== row.vid && "ID " + row.product_id])));
     if (row.url) {
-      const a = node("a", row.title);
+      if (row.catalogue_search) body.append(node("strong", row.title));
+      const a = node("a", row.catalogue_search ? "Search NATO catalogue" : row.title);
       a.href = row.url;
       a.target = "_blank";
       a.rel = "noopener";
       body.append(a);
     } else body.append(node("strong", row.title));
     if (!isHistory()) {
+      if (row.csfc_status) {
+        const text = join(["CSfC " + row.csfc_status, row.role, "NIAP " + (row.niap_status || "status unavailable")]);
+        body.append(node("p", text, "delta"));
+      }
       const info = join([
-        row.version && "Version " + row.version, row.lab && "Lab · " + row.lab,
-        row.profile, row.certified && "Certified " + row.certified,
+        row.version && (component ? "Software " : "Version ") + row.version, row.lab && "Lab · " + row.lab,
+        row.profile, row.csfc_date && "NIAP date on CSfC list " + row.csfc_date,
+        row.certified && row.certified !== row.csfc_date && "Certified " + row.certified,
         row.deadline && (row.deadline_type || "Due") + " " + row.deadline
       ]);
       if (info) body.append(node("p", info));
@@ -271,7 +290,15 @@
       body.append(report);
     }
     if (isHistory() && row.profile) body.append(node("p", "Profile · " + row.profile));
-    if (row.detail && (isHistory() || row.detail !== join([row.status,row.lab]))) body.append(node("p", row.detail));
+    if (row.detail && (isHistory() || (!component && row.detail !== join([row.status,row.lab])))) body.append(node("p", row.detail));
+    if (row.notes) body.append(node("p", "NSA notes · " + row.notes));
+    if (row.csfc_url && row.csfc_url !== row.url) {
+      const sourceLink = node("a", "NSA Components List");
+      sourceLink.href = row.csfc_url;
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noopener";
+      body.append(sourceLink);
+    }
     if (row.before || row.after) body.append(node("p", "Before · " + (row.before || "—") +
       "  →  After · " + (row.after || "—"), "delta"));
     if (isHistory()) {
@@ -369,6 +396,19 @@
       charts.append(bars("Status", counts(results, "status"), status => makeURL(tab, {...filters, status})),
         bars("Source", counts(results, "source"), source => makeURL(tab, {...filters, source})));
       box.append(charts);
+      const components = results.filter(row => row.source === "CSfC APL");
+      if (components.length) {
+        const ids = new Set(components.map(row => row.product_id).filter(Boolean));
+        const archived = components.filter(row => row.niap_status === "Archived").length;
+        const summary = node("p", "Matching CSfC entries · " + components.length +
+          " across " + ids.size + " linked NIAP records", "trend-actions");
+        if (archived) {
+          const link = node("a", archived + " entries with archived NIAP records");
+          link.href = makeURL(tab, {...filters, source:"CSfC APL", niap_status:"Archived"});
+          summary.append(" · ", link);
+        }
+        box.append(summary);
+      }
     }
   }
 

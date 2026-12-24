@@ -28,7 +28,7 @@ def app(tmp_path, monkeypatch):
         monkeypatch.setenv(key, value)
     monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
     mods = {key: importlib.import_module(key) for key in
-            ("config", "pulse_events", "emailer", "reports", "delivery", "main")}
+            ("config", "pulse_events", "emailer", "reports", "delivery", "differ", "main")}
     obj = SimpleNamespace(**mods, root=tmp_path / "data", pe=mods["pulse_events"])
     obj.config.DASHBOARD_DIR = str(tmp_path / "site")
     monkeypatch.setattr(obj.emailer.smtplib, "SMTP", Mock(side_effect=AssertionError("unexpected SMTP call")))
@@ -243,3 +243,121 @@ def test_weekly_resume_sends_only_failed_webex(app, monkeypatch):
     smtp.assert_called_once()
     assert [item.kwargs["webhook"] for item in webex.call_args_list] == [False, True, False]
     assert app.pe.read(app.root / "delivery/2026-12-21-weekly.json")["completed"]
+
+
+def _component(name, role, version="1.0", vendor="Cisco"):
+    link = "https://www.niap-ccevs.org/products/11999"
+    return dict(vendor=vendor, type=role, name=name, version=version, href=link,
+                text=" | ".join((role, vendor, name, version)))
+
+
+def _csfc_preview(app, **changes):
+    day = "2026-12-02"
+    diff = {"csfc": {"pages": {"apl": changes}}}
+    diff["alerts"] = app.differ.flag_alerts(diff)
+    events = app.pe.events(diff, day)
+    app.reports.prioritize(diff, events)
+    receipt = app.delivery.Delivery(day, "daily", preview=True)
+    app.main._fire_alerts(diff, app.emailer, receipt)
+    return events, diff["alerts"], receipt.messages
+
+
+def test_long_names_and_shared_niap_links_yield_one_priority_per_role(app):
+    product = "Adaptive Security Appliance " + " on Firepower" * 12
+    roles = ["IPsec VPN Gateway", "Traffic Filtering Firewall", "IPS"]
+    rows = [_component(product, role) for role in roles]
+    events, alerts, messages = _csfc_preview(app, removed=rows)
+    assert len(events) == len(alerts) == 3
+    assert {a["event_id"] for a in alerts} == {e["id"] for e in events}
+    assert {a["role"] for a in alerts} == set(roles)
+    assert "3 Priority Alerts" in messages["webex_alert"]
+    assert "3 Cisco-relevant" in messages["alert_email"][0]
+    assert "3 priority alerts" in messages["daily_status_email"][0]
+    assert not any("celebration" in key for key in messages)
+
+
+def test_component_and_vendor_identity_drive_announcements(app):
+    added = [_component("Router", "Firewall"), _component("Router", "Firewall", "2.0")]
+    events, alerts, messages = _csfc_preview(app, added=added, removed=[_component("Router", "VPN")])
+    assert len(events) == len(alerts) == 3
+    subject, body = messages["csfc_cisco_cert_email"]
+    msg = messages["csfc_cisco_cert_celebration_webex"]
+    assert "2 New Cisco CSfC Listings" in subject
+    assert "2 New Listings" in msg
+    assert "certification" not in (msg + body + subject).lower()
+    assert app.config.CSFC_PRODUCT_LIST_URL in msg and app.config.CSFC_PRODUCT_LIST_URL in body
+    assert "VPN" in messages["webex_alert"] and "VPN" not in msg
+    assert "alert_email" in messages
+    other = _component("Gateway interoperable with Cisco equipment", "IPsec", vendor="Example")
+    _, _, messages = _csfc_preview(app, added=[other])
+    assert not any("celebration" in key for key in messages)
+
+
+def test_repeat_roles_survive_reordering_or_removing_first_listing(app):
+    a, b = [_component(n, "Firewall") for n in ("Router A", "Router B")]
+    compare = app.differ._diff_csfc_apl
+    assert not any(compare([a, b], [b, a]).values())
+    assert compare([a, b], [b]) == {"added": [], "removed": [a], "updated": []}
+    revised = dict(b, text=b["text"] + " updated")
+    result = compare([a, b], [revised, a])
+    assert not result["removed"] and not result["added"]
+    assert result["updated"][0]["_old_text"] == b["text"]
+
+
+def test_selection_hashes_detect_in_place_updates_without_token_noise(app):
+    def collected(token, fingerprint):
+        url = "https://example.org/firewall.pdf?ver=" + token
+        return {"selection_links": {"Firewall": url},
+                "selection_documents": {"Firewall": {"url": url, "sha256": fingerprint}}}
+    compare = app.differ.diff_csfc
+    old = collected("1", "first")
+    assert not compare(old, collected("2", "first"))["selection_links"]
+    assert not compare(collected("1", ""), old)["selection_links"]
+    diff = {"csfc": compare(old, collected("1", "revised"))}
+    assert diff["csfc"]["selection_links"]["Firewall"]["hash_changed"]
+    assert len(app.differ.flag_alerts(diff)) == 1
+    assert len(app.pe.events(diff, "2026-12-24")) == 1
+
+
+def test_schedule_and_added_package_baseline_preserve_real_revisions(app):
+    compare = app.differ.diff_csfc
+    def project(name, eta):
+        return {"name": name, "phase": "Draft", "projected_release": eta,
+                "href": "https://example.org/schedule", "text": name + " " + eta}
+    def data(eta):
+        return {"component_schema": 2, "pages": {"schedule": [project("One", "TBD"), project("Two", eta)]},
+                "documents": {"campus_wlan": {"sha256": "changed"}, "data_at_rest": {"sha256": "first"}}}
+    old = {"documents": {"campus_wlan": {"sha256": "original"}}}
+    rollout = compare(old, data("TBD"))
+    assert "schedule" not in rollout["pages"] and not rollout["documents"]["added"]
+    assert rollout["documents"]["updated"][0]["key"] == "campus_wlan"
+    delta = compare(data("TBD"), data("2027 Q2"))
+    schedule = delta["pages"]["schedule"]
+    assert not schedule["added"] and not schedule["removed"]
+    assert schedule["updated"][0]["old_values"] == {"projected_release": "TBD"}
+    assert app.pe.events({"csfc": delta}, "2026-12-24")[0]["source"] == "CSfC Schedule"
+
+
+def test_nato_releases_and_lapsed_capture_stay_visible(app):
+    old = {"name": "Cisco 9300 (IOS-XE 17.15.2)", "link": "https://www.ia.nato.int/niapc/Product/X_1"}
+    new = dict(old, name="Cisco 9300 (IOS-XE 17.15.3)")
+    delta = app.differ.diff_nato({"cisco_products": [old]}, {"cisco_products": [new]})
+    assert not delta["cisco_added"] and not delta["cisco_renamed"]
+    events = app.pe.events({"nato": delta}, "2026-12-24")
+    assert len(events) == 1 and events[0]["kind"] == "updated"
+    assert "17.15.2" in events[0]["before"] and "17.15.3" in events[0]["after"]
+    health = {"nato": {"label": "NATO", "mode": "manual", "status": "healthy",
+                       "capture_overdue": True, "captured_at": "2026-12-15"}}
+    _, message = app.reports.daily({"source_health": health}, "2026-12-24")
+    assert "Weekly check overdue" in message and "2026-12-15" in message
+
+
+def test_partial_document_gap_is_not_reported_as_a_full_csfc_failure(app):
+    health = {"csfc": {"label": "CSfC", "status": "failed", "partial": True,
+                      "detail": "Selection PDF unavailable · VoIP Applications",
+                      "feeds": {"NSA News": {"label": "NSA News", "status": "stale", "detail": "previous items retained"}}}}
+    _, summary = app.reports.daily({"source_health": health}, "2026-12-24")
+    _, alert = app.emailer.build_source_health_email(health)
+    assert "CSfC — partial coverage" in summary and "VoIP Applications" in summary
+    assert "NSA News — stale" in summary and "CSfC feed" not in summary
+    assert "PARTIAL COVERAGE" in alert and "FAILED" not in alert

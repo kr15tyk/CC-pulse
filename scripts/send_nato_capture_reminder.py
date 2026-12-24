@@ -38,10 +38,12 @@ HTML_BODY = f"""
       <li>Open the intake issue form, enter the capture date and the total product
           count shown on the site, then paste all pages into the product box.<br>
           <a href="{ISSUE_TEMPLATE_URL}">{ISSUE_TEMPLATE_URL}</a></li>
-      <li>Submit the issue. Diffing, the baseline update and any new-Cisco-listing
-          celebration happen automatically, and the result is posted on the issue.</li>
+      <li>Submit the issue and check its comment. A large change needs maintainer review.
+          The issue closes after publication and confirmation of any new-listing notices.
+          For a delivery problem, retry the saved issue after reviewing the channel statuses.</li>
     </ol>
-    <p>Correct any date or count mismatch on the same issue. CC Pulse reports NATO as stale
+    <p>Correct a rejected date or count on the same issue. Start a new issue to correct an
+       already saved capture. CC Pulse reports NATO as stale
        once the last capture is more than {config.MANUAL_CAPTURE_MAX_AGE_DAYS} days old.</p>
     <p>Reminder: please do not use "View Page Source" for page 2+ -- it does not 
     reflect pagination. Select the visible rendered text instead.</p>

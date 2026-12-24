@@ -114,6 +114,7 @@ def _kind_label(kind: str) -> str:
 _CHANGE_DESCRIPTIONS: dict[tuple[str, str], str] = {
     # New certifications
     ("new_cert",       "NIAP"):  "A product has been newly certified on the NIAP Validated Products List.",
+    ("new",            "CSfC Components List"): "A new component listing appeared on the NSA CSfC Components List.",
     ("new_cert",       "CSfC"):  "A product has been added to the NSA Commercial Solutions for Classified (CSfC) Components List.",
     ("new_cert",       "NATO"):  "A product has received a new listing on the NATO Information Assurance Product Catalogue (NIAPCL).",
     ("new_cert",       "EUCC"):  "A product has received a new EU Common Criteria (EUCC) certificate from ENISA.",
@@ -884,11 +885,12 @@ CERT_SOURCES: dict[str, dict[str, str]] = {
         "link_label":     "View on NIAP PCL",
     },
     "csfc": {
-        "program":        "CSfC Components List",
+        "program":        "CSfC",
         "list_name":      "NSA CSfC Components List",
         "added_to":       "NSA Commercial Solutions for Classified (CSfC) Components List",
         "registry_url":   config.CSFC_PRODUCT_LIST_URL,
         "link_label":     "View on CSfC Components List",
+        "noun":           "listing",
     },
     "nato": {
         "program":        "NATO NIAPCL",
@@ -1013,6 +1015,8 @@ def build_cisco_cert_celebration(new_certs: list[dict], source: str = "niap") ->
         _format_cisco_cert_block(p, source) for p in new_certs
     )
 
+    if source == "csfc":
+        cert_blocks += f"\n\n[View the NSA Components List]({meta['registry_url']})"
     footer = (
         f"\n\n---\n\n"
         f"![]({meme_url})\n\n"
@@ -1232,6 +1236,8 @@ def build_cisco_cert_email(new_certs: list[dict], source: str = "niap", day: str
         )
 
     certs_html     = "\n".join(cert_blocks)
+    if source == "csfc":
+        certs_html += f'<p><a href="{_safe_url(meta["registry_url"])}">View the NSA Components List</a></p>'
     dashboard_link = (
         '<p style="margin-top:20px">'
         '<a href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" '
@@ -1312,7 +1318,7 @@ def build_source_health_email(source_health: dict[str, dict]) -> tuple[str, str]
     html_rows = []
     for source, health in sorted(source_health.items()):
         label = health.get("label") or source.replace("_", " ").title()
-        status = health.get("status", "failed").upper()
+        status = "PARTIAL COVERAGE" if health.get("partial") else health.get("status", "failed").upper()
         failures = health.get("consecutive_failures", 1)
         detail = health.get("detail", "collector returned unusable data")
         fallback = " Last-known-good data is being retained." if health.get("using_last_known_good") else ""
@@ -1325,7 +1331,7 @@ def build_source_health_email(source_health: dict[str, dict]) -> tuple[str, str]
     html = f"""
 <html><body style="font-family:sans-serif;color:#222;max-width:680px;margin:auto">
 <h2 style="color:#c0392b">⚠️ CC Pulse — Source Health Alert</h2>
-<p>The run completed, but these monitored sources returned unusable data:</p>
+<p>The run completed with gaps in source coverage. Review the details below.</p>
 <ul>{''.join(html_rows)}</ul>
 <p><a href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html">View dashboard →</a></p>
 <hr style="border:none;border-top:1px solid #eee">

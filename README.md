@@ -15,7 +15,8 @@ Start with **All changes** for the latest run. **History** searches older events
 | Source | Monitored content |
 |---|---|
 | NIAP | Products, Protection Profiles, Technical Decisions, announcements, events, and policy letters |
-| NSA CSfC | Components List, announcements, capability packages, and selection documents |
+| NSA CSfC | Components by role and version, announcements, selection documents, capability packages, annexes and the projected schedule |
+| NSA and CISA news | Government news, press releases and advisories, counted separately from CSfC products and program changes |
 | CC Portal | International news, Protection Profiles, and certified products |
 | NATO NIAPCL | Cisco listings, maintained manually via the weekly capture reminder and GitHub issue intake (ia.nato.int blocks automated access) |
 | EUCC / ENISA | Scheme requirements and certificates |

@@ -46,10 +46,17 @@ def health_lines(health):
     lines, degraded = [], 0
     for domain, h in sorted(health.items()):
         name = h.get("label", domain)
-        for label, obj in [(name, h)] + [(f"{name} feed: {k}", v) for k, v in h.get("feeds", {}).items()]:
+        if h.get("capture_overdue") and h.get("status") == "healthy":
+            lines.append(f'{name} · Weekly check overdue. Last manual capture {h["captured_at"]}. '
+                         'Submit the NATO Cisco Baseline Update form even if the list is unchanged.')
+        # Current feeds carry the agency's own label. Older receipts may
+        # have only the collector and the feed key.
+        feeds = [(v.get("label") or f"{name} feed: {k}", v) for k, v in h.get("feeds", {}).items()]
+        for label, obj in [(name, h)] + feeds:
             if obj.get("status") in ("stale", "failed", "pending"):
                 degraded += 1
-                lines.append(f'{label} — {obj["status"]} · {obj.get("detail", "")}')
+                status = "partial coverage" if obj.get("partial") else obj["status"]
+                lines.append(f'{label} — {status} · {obj.get("detail", "")}')
                 if obj.get("last_success_at"):
                     lines.append(f'Last successful check for {label} was {obj["last_success_at"][:10]}.')
         for r in h.get("recovered", []):
@@ -120,7 +127,7 @@ def daily(diff, day, stages=None):
         body += "<h2>Milestone reminders</h2>" + _deadlines(reminders)
     if health:
         body += "<h2>Source checks</h2>" + _lines([
-            f'{h.get("label", key)} · {h.get("status", "unknown")} · last confirmed '
+            f'{h.get("label", key)} · {"partial coverage" if h.get("partial") else h.get("status", "unknown")} · last confirmed '
             f'{(data.get("freshness", {}).get(h.get("label", key)) or "unknown")}'
             for key, h in health.items()])
     return title, page(title, body)
@@ -130,15 +137,24 @@ def prioritize(diff, entries):
     """Connect alerts to matching records without merging unrelated items on a shared landing page."""
     unique = {}
     by_title, by_url = {}, {}
+    by_id = {e["id"]: e for e in entries}
+    apl = diff.get("csfc", {}).get("pages", {}).get("apl", {})
     for e in entries:
         by_title.setdefault(e["title"].casefold(), []).append(e)
         if e["url"]:
             by_url.setdefault(e["url"], []).append(e)
     for raw in diff.get("alerts", []):
         a = dict(raw)
-        matches = by_title.get(pe.clean(a.get("title")).casefold(), []) or by_url.get(a.get("url"), [])
-        if not matches and a["source"] == "CSfC Components List":
-            matches = [e for e in entries if e["source"] == "CSfC APL" and e["title"] in a["title"]]
+        ref = a.pop("component_ref", None)
+        if ref and entries:
+            # Use exactly the same projection as History, before truncating a
+            # title or substituting a link shared by several roles.
+            bucket, index = ref
+            row = apl[bucket][index]
+            event_id = pe.record(entries[0]["date"], "CSfC APL", pe.KIND[bucket], row)["id"]
+            matches = [by_id[event_id]] if event_id in by_id else []
+        else:
+            matches = by_title.get(pe.clean(a.get("title")).casefold(), []) or by_url.get(a.get("url"), [])
         if len(matches) > 1:
             matches = [e for e in matches if e["source"] == a.get("source")]
         if len(matches) == 1:
@@ -149,8 +165,9 @@ def prioritize(diff, entries):
                 continue
             a.update(event_id=e["id"], url=e["url"] or a.get("url"), kind=e["kind"], date=e["date"])
             if e["source"] == "CSfC APL":
-                a["title"] = " · ".join(filter(None, (e["vendor"], e["title"])))
-            if e["before"] or e["after"]:
+                a.update(vendor=e["vendor"], role=e.get("role", ""))
+                a["title"] = " · ".join(filter(None, (e["vendor"], e["title"], e.get("role"))))
+            if e["before"] or e["after"] or e["source"] == "CSfC APL":
                 a["detail"] = pe.describe(e)
             a["reason"] = "Cisco activity" if "cisco" in e["tags"] else (
                 "Standards update" if "standards" in e["tags"] else "Matched watch terms")
@@ -164,6 +181,7 @@ def prioritize(diff, entries):
             if e["source"] == "NATO NIAPCL" and diff.get("nato", {}).get("baseline_reset"):
                 continue
             unique.setdefault(e["id"], dict(source=e["source"], kind=e["kind"], title=e["title"],
+                vendor=e["vendor"], role=e.get("role", ""),
                 detail=pe.describe(e), url=e["url"], date=e["date"], event_id=e["id"], matched_keywords=["Cisco"],
                 tab="history", reason="Cisco listing changed"))
     diff["alerts"] = sorted(unique.values(), key=lambda a: (

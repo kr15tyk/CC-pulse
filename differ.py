@@ -324,48 +324,26 @@ def flag_alerts(diff: Snapshot) -> list[dict]:
                 tab="us",
             )
 
-    # CSfC Components List page changes — new items on the Components List page
-    _csfc_page_urls = {
-        "apl":           config.CSFC_PRODUCT_LIST_URL,
-        "home":          config.CSFC_BASE + "/Resources/Commercial-Solutions-for-Classified-Program/",
-        "cap_packages":  config.CSFC_BASE + "/Resources/Commercial-Solutions-for-Classified-Program/Capability-Packages/",
-        "announcements": config.CSFC_BASE + "/Resources/Commercial-Solutions-for-Classified-Program/Announcements/",
-    }
+    # Keep a reference to the exact component row until reports.prioritize
+    # connects the alert with its event. Several roles can share a product URL,
+    # and the display text is deliberately truncated.
     for page_key, page_diff in diff.get("csfc", {}).get("pages", {}).items():
-        for item in page_diff.get("added", []):
-            vendor_keywords = config.CISCO_VENDOR_KEYWORDS if page_key == "apl" else []
-            _add_text(
-                "CSfC Components List" if page_key == "apl" else f"CSfC: {page_key}",
-                "new_cert" if page_key == "apl" else "new",
-                item.get("text", ""),
-                url=(_csfc_page_urls.get(page_key, config.CSFC_PRODUCT_LIST_URL) if page_key == "apl" else item.get("href") or item.get("link") or _csfc_page_urls.get(page_key, config.CSFC_PRODUCT_LIST_URL)),
-                detail=f"New item on CSfC {page_key.replace('_', ' ')} page",
-                tab="us",
-                additional_keywords=vendor_keywords,
-            )
-        for item in page_diff.get("removed", []):
-            vendor_keywords = config.CISCO_VENDOR_KEYWORDS if page_key == "apl" else []
-            _add_text(
-                "CSfC Components List" if page_key == "apl" else f"CSfC: {page_key}",
-                "removed",
-                item.get("text", ""),
-                url=(_csfc_page_urls.get(page_key, config.CSFC_PRODUCT_LIST_URL) if page_key == "apl" else item.get("href") or item.get("link") or _csfc_page_urls.get(page_key, config.CSFC_PRODUCT_LIST_URL)),
-                detail=f"Item removed from CSfC {page_key.replace('_', ' ')} page",
-                tab="us",
-                additional_keywords=vendor_keywords,
-            )
-
-        for item in page_diff.get("updated", []):
-            vendor_keywords = config.CISCO_VENDOR_KEYWORDS if page_key == "apl" else []
-            _add_text(
-                "CSfC Components List" if page_key == "apl" else f"CSfC: {page_key}",
-                "updated",
-                item.get("text", ""),
-                url=item.get("href") or item.get("link") or _csfc_page_urls.get(page_key, config.CSFC_PRODUCT_LIST_URL),
-                detail=f"Listing updated on CSfC {page_key.replace('_', ' ')} page",
-                tab="us",
-                additional_keywords=vendor_keywords,
-            )
+        component = page_key == "apl"
+        path = getattr(config, "CSFC_PAGES", {}).get(page_key, "")
+        fallback = config.CSFC_PRODUCT_LIST_URL if component or not path else config.CSFC_BASE + path
+        for bucket, kind in (("added", "new"), ("removed", "removed"), ("updated", "updated")):
+            for index, item in enumerate(page_diff.get(bucket, [])):
+                before = len(alerts)
+                _add_text(
+                    "CSfC Components List" if component else f"CSfC: {page_key}",
+                    "new_cert" if component and kind == "new" else kind,
+                    item.get("text") or item.get("name") or "",
+                    url=item.get("href") or item.get("link") or fallback,
+                    detail=f"{kind.capitalize()} item on CSfC {page_key.replace('_', ' ')} page",
+                    additional_keywords=config.CISCO_VENDOR_KEYWORDS if component else [],
+                )
+                if component and len(alerts) > before:
+                    alerts[-1]["component_ref"] = [bucket, index]
 
     # Government press releases and news (NSA, CISA) -- the collector tags
     # each item with cc_relevant from its article body; only those alert.
@@ -974,24 +952,30 @@ def _diff_doc_headers(old_docs: dict, new_docs: dict) -> dict:
             }
     return result
 
-def _diff_selection_links(old_links: dict, new_links: dict) -> dict:
+def _diff_selection_links(old_links: dict, new_links: dict, old_docs=None, new_docs=None) -> dict:
     """Diff two {category_heading: full_href} dicts.
 
-    Detects added entries, removed entries, and href changes (including DNN
-    ?ver= token changes which signal that the document was updated).
-    Returns a dict keyed by heading only when there is a change.
+    Compare verified content when available. Ignore cache-token rotation
+    for identical PDFs and retain the URL comparison for legacy snapshots.
     """
     result: dict = {}
     all_headings = set(old_links) | set(new_links)
     for heading in all_headings:
         old_href = old_links.get(heading, "")
         new_href = new_links.get(heading, "")
-        if old_href != new_href:
+        old_doc = (old_docs or {}).get(heading, {})
+        new_doc = (new_docs or {}).get(heading, {})
+        old_hash = old_doc.get("sha256") if old_doc.get("url", old_href) == old_href else None
+        new_hash = new_doc.get("sha256") if new_doc.get("url", new_href) == new_href else None
+        changed = old_hash != new_hash if old_hash and new_hash else old_href != new_href
+        if changed:
             result[heading] = {
                 "changed": True,
                 "old_href": old_href,
                 "new_href": new_href,
             }
+            if old_hash and new_hash:
+                result[heading]["hash_changed"] = True
     return result
 
 
@@ -1078,7 +1062,7 @@ def _diff_named_documents(old_docs: dict, new_docs: dict) -> dict:
             old_item.get("url") and new_item.get("url")
             and old_item.get("url") != new_item.get("url")
         )
-        if hash_changed or url_changed:
+        if hash_changed or (url_changed and not (old_hash and new_hash)):
             updated.append({
                 "key": key,
                 **_revision(old_item, new_item, ("url", "sha256")),
@@ -1091,58 +1075,48 @@ def _diff_named_documents(old_docs: dict, new_docs: dict) -> dict:
 
 
 # -- CSfC Components List diff helper (keyed by stable link, not text prefix) ------------
-def _csfc_apl_key_map(items: list) -> dict:
-    """Key CSfC Components List rows by NIAP link + component role.
-
-    One NIAP product is often listed under several roles (a firewall listed
-    as IPsec VPN Gateway, Traffic Filtering Firewall and IPS shares one NIAP
-    link). Keying on the link alone collapsed those rows into one, so a
-    product dropped from or added to a single role went unreported. The link
-    is case-folded because NSA's page mixes /products/ and /Products/ for the
-    same product. Repeat rows with the same link and role get a #n suffix.
-    """
-    keyed: dict = {}
-    occurrences: dict = {}
+def _csfc_apl_groups(items: list) -> dict:
+    """Group by NIAP product and role, retaining all models in each group."""
+    groups = {}
     for item in items:
-        href = (item.get("href") or "").strip().casefold()
-        if href:
-            role = re.sub(r"\s+", " ", str(item.get("type") or "")).strip().casefold()[:60]
-            base = f"{href}|{role}"
-        else:
-            base = (item.get("text") or "")[:80]
-        occurrences[base] = occurrences.get(base, 0) + 1
-        key = base if occurrences[base] == 1 else f"{base}#{occurrences[base]}"
-        keyed[key] = item
-    return keyed
+        href = (item.get("href") or item.get("link") or "").strip().casefold()
+        role = " ".join((item.get("type") or "").split()).casefold()
+        key = (href, role) if href else ("", (item.get("text") or "")[:80])
+        groups.setdefault(key, []).append(item)
+    return groups
 
 
 def _diff_csfc_apl(old_items: list, new_items: list) -> dict:
-    """Diff CSfC Components List entries, keyed by NIAP link + component role.
-
-    _diff_pages() keys purely on the first 120 chars of display text, so an
-    edit to an existing listing's wording (a cert-date tweak, a description
-    reformat) with the underlying product/VID unchanged shows up as a
-    spurious removed+added pair. APL records carry a stable href to the
-    underlying NIAP product page (collector._parse_csfc_apl_structured), so
-    key on that plus the row's component role (see _csfc_apl_key_map),
-    falling back to the text prefix for any record without a link, and report
-    same-key text changes as "updated".
-    """
-    old_by_key = _csfc_apl_key_map(old_items)
-    new_by_key = _csfc_apl_key_map(new_items)
-    old_keys = set(old_by_key)
-    new_keys = set(new_by_key)
-
-    added = [new_by_key[k] for k in sorted(new_keys - old_keys)]
-    removed = [old_by_key[k] for k in sorted(old_keys - new_keys)]
-    updated = []
-    for k in old_keys & new_keys:
-        old_item = old_by_key[k]
-        new_item = new_by_key[k]
-        if (old_item.get("text") or "") != (new_item.get("text") or ""):
-            changed = _revision(old_item, new_item)
-            changed["_old_text"] = old_item.get("text") or ""
-            updated.append(changed)
+    """Pair exact rows first so that sorting and removing a sibling cannot
+    change the identity of a model sharing the same NIAP product and role."""
+    old_groups = _csfc_apl_groups(old_items)
+    new_groups = _csfc_apl_groups(new_items)
+    added, removed, updated = [], [], []
+    for key in sorted(set(old_groups) | set(new_groups)):
+        before, after = old_groups.get(key, []), new_groups.get(key, [])
+        for fields in (("text",), ("name", "version"), ("name",), ()):
+            for old in before[:]:
+                if not after:
+                    break
+                if not fields and (len(before) != 1 or len(after) != 1):
+                    break
+                targets = [row for row in after if all(row.get(f) == old.get(f) for f in fields)]
+                if not targets:
+                    continue
+                if fields and fields != ("text",):
+                    if not old.get("name") or len(targets) != 1:
+                        continue
+                    if sum(all(row.get(f) == old.get(f) for f in fields) for row in before) != 1:
+                        continue
+                current = targets[0]
+                before.remove(old)
+                after.remove(current)
+                if (old.get("text") or "") != (current.get("text") or ""):
+                    changed = _revision(old, current)
+                    changed["_old_text"] = old.get("text") or ""
+                    updated.append(changed)
+        added.extend(after)
+        removed.extend(before)
 
     # A renamed role heading (NSA changed "Certification Authority" to
     # "Certificate Authority" on 2026-11-11) changes the key of every row
@@ -1217,7 +1191,7 @@ def _match_nato_products(old_items: list, new_items: list) -> tuple[list, list]:
   the old scrape recorded with links.
   """
   def link(p: dict) -> str:
-    return str(p.get("link") or "").strip()
+    return str(p.get("link") or "").strip().casefold()
 
   old_links = {link(p) for p in old_items if link(p)}
   new_links = {link(p) for p in new_items if link(p)}
@@ -1231,7 +1205,7 @@ def _match_nato_products(old_items: list, new_items: list) -> tuple[list, list]:
 
 
 _NATO_MODEL_RE = re.compile(r"[a-z]*\d{3,}[a-z]*")
-_NATO_VERSION_RE = re.compile(r"\d+\.\d+")
+_NATO_VERSION_RE = re.compile(r"\d+(?:\.\d+)+[a-z]?\b")
 
 
 def _nato_models_and_versions(product: dict) -> tuple[frozenset, frozenset]:
@@ -1318,6 +1292,18 @@ def diff_nato(old_nato: Snapshot, new_nato: Snapshot) -> Snapshot:
         prior = previous_links.get((current.get("link") or "").strip().casefold())
         if prior and _nato_key(prior) != _nato_key(current):
             cisco_renamed.append({"old": prior, "new": current})
+    # A name can retain an older version and add another release. Show
+    # this as an update, including changes to products with a stable link.
+    cisco_updated, renamed = [], []
+    for pair in cisco_renamed:
+        old, new = pair["old"], pair["new"]
+        old_versions = _nato_models_and_versions(old)[1]
+        new_versions = _nato_models_and_versions(new)[1]
+        if old_versions != new_versions:
+            cisco_updated.append(_revision(old, new, ("name",)))
+        else:
+            renamed.append(pair)
+    cisco_renamed = renamed
     if baseline_reset:
         log.warning(
             "[NATO Diff] %d of %d Cisco products re-detected as new — "
@@ -1327,14 +1313,15 @@ def diff_nato(old_nato: Snapshot, new_nato: Snapshot) -> Snapshot:
 
     page_changes = sum(len(v.get("added", [])) for v in pages.values())
     log.info("[NATO Diff] page-items-added:%d cisco-added:%d cisco-removed:%d "
-             "cisco-renamed:%d baseline-reset:%s",
+             "cisco-renamed:%d cisco-updated:%d baseline-reset:%s",
              page_changes, len(cisco_added), len(cisco_removed),
-             len(cisco_renamed), baseline_reset)
+             len(cisco_renamed), len(cisco_updated), baseline_reset)
     return {
         "pages": pages,
         "cisco_added": cisco_added,
         "cisco_removed": cisco_removed,
         "cisco_renamed": cisco_renamed,
+        "cisco_updated": cisco_updated,
         "baseline_reset": baseline_reset,
     }
 
@@ -1849,17 +1836,32 @@ def diff_csfc(old_csfc: Snapshot, new_csfc: Snapshot) -> Snapshot:
     """Diff two CSfC snapshots."""
     old_pages = old_csfc.get("pages", {})
     new_pages = new_csfc.get("pages", {})
-    non_apl_old = {k: v for k, v in old_pages.items() if k != "apl"}
-    non_apl_new = {k: v for k, v in new_pages.items() if k != "apl"}
+    non_apl_old = {k: v for k, v in old_pages.items() if k not in ("apl", "schedule")}
+    non_apl_new = {k: v for k, v in new_pages.items() if k not in ("apl", "schedule")}
     # Multiple dated bulletins can point at one guidance page. On CSfC only
     # component listings have stable product links that identify a record.
     pages = _diff_pages_with_updates(non_apl_old, non_apl_new, match_url=False)
+    if "schedule" in old_pages and "schedule" in new_pages:
+        # All planned milestones link to a single page. Match by project.
+        before = {r["name"]: r for r in old_pages["schedule"] if r.get("name")}
+        after = {r["name"]: r for r in new_pages["schedule"] if r.get("name")}
+        revisions = [_revision(before[k], after[k], ("version", "phase", "projected_release", "highlights"))
+                     for k in sorted(before.keys() & after.keys())]
+        schedule = {
+            "added": [after[k] for k in sorted(after.keys() - before.keys())],
+            "removed": [before[k] for k in sorted(before.keys() - after.keys())],
+            "updated": [r for r in revisions if r["changed_fields"]],
+        }
+        if any(schedule.values()):
+            pages["schedule"] = schedule
     apl_diff = _diff_csfc_apl(old_pages.get("apl", []), new_pages.get("apl", []))
     if apl_diff["added"] or apl_diff["removed"] or apl_diff["updated"]:
         pages["apl"] = apl_diff
     selection_links = _diff_selection_links(
         old_csfc.get("selection_links", {}),
         new_csfc.get("selection_links", {}),
+        old_csfc.get("selection_documents"),
+        new_csfc.get("selection_documents"),
     )
     feeds = _diff_feeds(
         old_csfc.get("feeds", {}),
@@ -1877,6 +1879,11 @@ def diff_csfc(old_csfc: Snapshot, new_csfc: Snapshot) -> Snapshot:
         if "documents" in old_csfc
         else {"added": [], "removed": [], "updated": []}
     )
+    # The expanded document inventory is first collected together with
+    # selection hashes. Do not announce newly monitored existing PDFs.
+    if old_csfc.get("component_schema") != 2 and new_csfc.get("component_schema") == 2:
+        original = getattr(config, "CSFC_PQC_DOCUMENT_LABELS", {})
+        documents["added"] = [d for d in documents["added"] if d["key"] in original]
     page_changes = sum(len(v.get("added", [])) for v in pages.values())
     sel_changes = len(selection_links)
     feed_new = sum(len(v) for v in feeds.values())

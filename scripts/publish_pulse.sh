@@ -18,7 +18,7 @@ case "$1" in
     # force-add a whole directory that may contain private diagnostics.
     day='[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
     for pattern in "$day.json" "diffs/${day}_diff.json" "delivery/$day-"{daily,weekly}.json \
-                   "events/$day.json" events/backfill.json "manual/$day-[0-9]*.json"; do
+                   "events/$day.json" events/backfill.json "manual/$day-[0-9]*.json" links/nato.json; do
       spec=":(top,glob)$pattern"
       matches=$(git ls-files --cached --others -- "$spec")
       if [[ -n "$matches" ]]; then git add -f -A -- "$spec"; fi

@@ -12,6 +12,8 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 import config
+from scripts.nato_links import with_product_links
+from source_health import component_rows
 
 DASHBOARD = "https://kr15tyk.github.io/CC-pulse/cc_dashboard.html"
 REMINDERS = (90, 60, 30, 14, 7, 0)
@@ -66,11 +68,22 @@ def identifier(*parts):
     return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()[:24]
 
 
+def _public_source(item):
+    """Relabel previously stored feed entries without changing their IDs or RSS GUIDs."""
+    source = item["source"].removeprefix("CSfC Feed · ")
+    if source.startswith(("NSA ", "CISA ", "DISA ")):
+        return dict(item, source=source, scope="NSA / CISA news")
+    if source.startswith("CSfC "):
+        return dict(item, scope="CSfC products" if source == "CSfC APL" else "CSfC program")
+    return item
+
+
 def _transition(row):
     before, after = [], []
     old = dict(row.get("old_values") or {})
     for field in ("status", "sunset", "sunset_date", "version", "revision", "workflow_state",
-                  "expires", "document_filename", "cnsa_markers", "text", "moddate", "href"):
+                  "expires", "document_filename", "cnsa_markers", "text", "moddate", "href",
+                  "phase", "projected_release", "highlights"):
         if (field == "status" and "status_sort" in old) or (field == "sunset" and "sunset_date" in old):
             continue
         for prefix in ("old_", "_old_"):
@@ -92,6 +105,15 @@ def _transition(row):
 
 def record(day, source, kind, row):
     """Whitelist fields. Never publish raw collector responses or diagnostic data."""
+    component = source == "CSfC APL"
+    if component:
+        # A product can be listed in multiple roles or software versions.
+        # Legacy saved rows had only text. Preserve those permalinks.
+        original_role = row.get("type")
+        original_version = pick(row, "version")
+        normalized = component_rows([row])
+        if normalized:
+            row = normalized[0]
     title = pick(row, "product_name", "policy_title", "pp_name", "name", "title", "object_name",
                  "question", "label", "key", "text", "subject", "identifier", "document_url", "href", "link")
     if source.startswith(("IETF", "IEEE")):
@@ -114,7 +136,8 @@ def record(day, source, kind, row):
     if source.startswith(("CC Portal", "EUCC", "NATO")):
         tags.append("international")
     if source.startswith(("ND iTC", "IETF", "IEEE", "CC Crypto", "NIAP TD", "NIAP Protection",
-                          "NIAP Policies", "CC Portal PPs", "EUCC Requirements", "CSfC Documents")):
+                          "NIAP Policies", "CC Portal PPs", "EUCC Requirements", "CSfC Documents",
+                          "CSfC Schedule", "CSfC Cap Packages")):
         tags.append("standards")
     if source.startswith(("CCTL", "NIAP PCL", "CC Portal Products", "CSfC APL", "EUCC Certificates",
                           "NIAP News", "CSfC Feed", "NIST")):
@@ -125,7 +148,21 @@ def record(day, source, kind, row):
     detail = [pick(row, "status_sort", "status", "workflow_state"), pick(row, "type", "category"),
               pick(row, "scheme"), pick(row, "assigned_lab_name")]
     date_value = iso(pick(row, "certified", "cert_date", "certification_date"))
-    if date_value and day:
+    extra = {}
+    if component:
+        version = pick(row, "version")
+        extra.update(role=pick(row, "type"), vid=pick(row, "v_id"), version=version,
+                     csfc_status="Removed" if kind == "removed" else "Listed",
+                     csfc_date=date_value, lab=pick(row, "lab"), notes=pick(row, "notes"),
+                     compliance=pick(row, "compliance"), csfc_url=config.CSFC_PRODUCT_LIST_URL)
+        if day:
+            detail.extend([version and "Software " + version, date_value and "NIAP date " + date_value])
+    elif source == "CSfC Schedule":
+        # NSA may report a quarter, "TBD" or "Released". These aren't deadlines.
+        release = pick(row, "projected_release")
+        detail.extend([pick(row, "version"), pick(row, "phase"),
+                       release and "Release · " + release, pick(row, "highlights")])
+    elif date_value and day:
         detail.append("Certified " + date_value)
     if kind == "removed" and source in ("CC Portal Products", "EUCC Certificates", "NIAP PCL"):
         detail.insert(0, "No longer on the monitored list")
@@ -140,14 +177,21 @@ def record(day, source, kind, row):
     key = pid or url or title
     if source == "ND iTC AWL":
         key = (pick(row, "list", "list_name"), pid or pick(row, "object_name") or title)
-    elif source == "CSfC APL":
-        key = (url or title, title, row.get("type"))
+    elif component:
+        key = (url or title, title, original_role)
+        if original_version:
+            key += (original_version,)
+    elif source == "CSfC Schedule":
+        key = title
     elif not pid and (not url or url == SOURCES.get(source) or source.startswith("NATO")):
         key = title.casefold()
-    return dict(id=identifier(day, source, key), date=day, source=source, kind=kind,
-                title=title or pid or source, detail=" · ".join(filter(None, detail)),
-                url=url or SOURCES.get(source, ""), vendor=vendor, product_id=pid,
-                profile=profile, before=before, after=after, tags=tags)
+    if source == "NATO NIAPCL":
+        extra["catalogue_search"] = not url or url == config.NATO_NIAPCL_URL
+    return _public_source(dict(
+        id=identifier(day, source, key), date=day, source=source, kind=kind,
+        title=title or pid or source, detail=" · ".join(filter(None, detail)),
+        url=url or SOURCES.get(source, ""), vendor=vendor, product_id=pid,
+        profile=profile, before=before, after=after, tags=tags, **extra))
 
 
 def _records(diff):
@@ -198,6 +242,9 @@ def _records(diff):
             continue
         for pair in obj.get("cisco_renamed", []):
             yield source, "renamed", {**pair["new"], "old_values": {"name": pair["old"].get("name")}}
+        if domain == "nato":
+            for row in obj.get("cisco_updated", []):
+                yield source, "updated", row
         if domain == "nato" or not obj.get("pages", {}).get("certificates"):
             groups.append((source, {"added": obj.get("cisco_added", []), "removed": obj.get("cisco_removed", [])}))
     for source, group in groups:
@@ -225,6 +272,9 @@ def events(diff, day):
                 continue
             articles.add(article)
         old = unique.get(item["id"])
+        if old and src == "CSfC APL" and item["version"] != old["version"]:
+            item["id"] = identifier(item["id"], item["version"])
+            old = unique.get(item["id"])
         if old:
             if {old["kind"], kind} == {"new", "removed"}:
                 prior, current = (old, item) if kind == "new" else (item, old)
@@ -264,12 +314,17 @@ def iso(value):
 def inventory(snapshot, day):
     current, milestones = {}, {}
     niap, portal = snapshot.get("niap", {}), snapshot.get("cc_portal", {})
+    pcl = {clean(row["product_id"]): row for row in niap.get("pcl", []) if row.get("product_id")}
+    csfc = snapshot.get("csfc", {})
+    components = component_rows(csfc.get("apl_structured") or csfc.get("pages", {}).get("apl", []))
+    listed = {clean(row["product_id"]) for row in components if row.get("product_id")}
+    nato = with_product_links(snapshot.get("nato", {}).get("cisco_products", []), config.SNAPSHOT_DIR)
     for source, rows, status in (
         ("NIAP PCL", niap.get("pcl", []), ""),
         ("CC Portal Products", portal.get("products", []), "Listed"),
-        ("CSfC APL", snapshot.get("csfc", {}).get("apl_structured", []), "Listed"),
+        ("CSfC APL", components, "Listed"),
         ("EUCC Certificates", snapshot.get("eucc", {}).get("cisco_certs", []), "Certified"),
-        ("NATO NIAPCL", snapshot.get("nato", {}).get("cisco_products", []), "Listed"),
+        ("NATO NIAPCL", nato, "Listed"),
         (NIAP["pps"], niap.get("pps", []), ""),
         ("CC Portal PPs", portal.get("pps", []), "Listed"),
     ):
@@ -285,13 +340,22 @@ def inventory(snapshot, day):
             if not version:
                 match = re.search(r"\b(?:v(?:ersion)?\.?\s*|release\s+|IOS[- ]XE\s+)(\d+\.\d+[\w.()/-]*)", item["title"], re.I)
                 version = match[1] if match else ""
-            if source == "CSfC APL":
-                parts = clean(row.get("text")).split(" | ")
-                if len(parts) >= 4:
-                    version = parts[3]
             item.update(status=pick(row, "status_sort", "status") or status, version=version,
                         lab=pick(row, "assigned_lab_name", "lab"), deadline="", deadline_type="",
                         certified=iso(pick(row, "certification_date", "certified", "cert_date")))
+            if source == "NIAP PCL":
+                item.update(niap_status=item["status"], vid=pick(row, "v_id"))
+                if item["product_id"] in listed:
+                    item.update(csfc_status="Listed", csfc_url=config.CSFC_PRODUCT_LIST_URL)
+            if source == "CSfC APL":
+                # The NIAP product URL identifies the record. Its ID may differ
+                # from the VID. A component can remain listed after NIAP archival.
+                linked = pcl.get(item["product_id"], {})
+                item.update(status="Listed", niap_status=pick(linked, "status_sort", "status"),
+                            vid=pick(linked, "v_id") or item["vid"],
+                            certified=iso(pick(linked, "certification_date")),
+                            profile=pick(linked, "protection_profiles") or item["profile"],
+                            lab=item["lab"] or pick(linked, "assigned_lab_name"))
             for field, label in (("archive_date", "Archive"), ("sunset_date", "Sunset"),
                                  ("expiration_date", "Expiration"), ("expires", "Expiration")):
                 due = iso(row.get(field))
@@ -424,11 +488,19 @@ def view(snapshot, as_of, diff=None, persist=False, archive=None):
             save(Path(config.SNAPSHOT_DIR) / "events" / f"{as_of}.json", daily[as_of])
     entries = {e["id"]: e for rows in daily.values() for e in rows}
     entries.update({e["id"]: e for e in manual if e["date"] <= as_of})
-    rows = sorted(entries.values(), key=lambda e: e["date"], reverse=True)
+    rows = sorted((_public_source(e) for e in entries.values()), key=lambda e: e["date"], reverse=True)
     start = min(daily, default=as_of)
     date0 = date.fromisoformat(start)
     dates = (str(date0 + timedelta(days=n)) for n in range((date.fromisoformat(as_of) - date0).days + 1))
     watch, deadlines = inventory(snapshot, as_of)
+    # Manual history may have been saved before the product URL was restored.
+    # Reuse a link only when the current listing has exactly the same name.
+    links = {item["title"].casefold(): item["url"] for item in watch
+             if item["source"] == "NATO NIAPCL" and not item["catalogue_search"]}
+    for index, item in enumerate(rows):
+        if item["source"] == "NATO NIAPCL" and item.get("url") in ("", config.NATO_NIAPCL_URL):
+            direct = links.get(item["title"].casefold())
+            rows[index] = dict(item, url=direct or config.NATO_NIAPCL_URL, catalogue_search=not direct)
     fresh = {}
     for key, health in snapshot.get("source_health", {}).items():
         value = health.get("last_success_at") or (health.get("checked_at") if health.get("status") == "healthy" else "")

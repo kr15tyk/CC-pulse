@@ -14,6 +14,13 @@ A change is an observation in a source listing. A priority alert is a change sel
 
 When set, **CC_OPERATOR_RECIPIENTS** receives the daily report, weekly digest, escalations and workflow failure email. The default is **CC_EMAIL_RECIPIENTS**. Review that list before enabling delivery. Team messages and public feeds omit private delivery information. GitHub history and artifacts inherit the repository's visibility.
 
+## Understanding Cisco listings
+
+- **CSfC products** counts changes to individual component listings. A product can have several roles under one NIAP record. The Cisco Watchlist shows the [NSA list](https://www.nsa.gov/Resources/Commercial-Solutions-for-Classified-Program/Components-List/) and NIAP statuses separately. A NIAP archive date alone does not establish a CSfC removal.
+- **CSfC program** covers guidance, selection documents, capability packages, announcements and projected schedule changes. A projected date may change before a publication appears.
+- **NSA / CISA news** covers feeds and advisories. Those stories do not increase the CSfC product count.
+- **NATO** reflects the most recent manual Cisco capture. A version added to an existing listing is an update. The issue and History include removals and likely renames. Only genuinely new listings trigger the new-listing announcement.
+
 ## What changed
 
 - **New** means a source added an item. **Updated** includes edits to a known ID, title, document, date or status. Check the previous and current values when available.

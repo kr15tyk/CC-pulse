@@ -10,12 +10,78 @@ import copy
 import hashlib
 import json
 import logging
+import re
+from datetime import date
 from collections import Counter
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin
 
 import config
 
 log = logging.getLogger(__name__)
+
+
+def selection_links(links):
+    """Recover the legacy compute-platform URL that overwrote File Encryption."""
+    fixed = dict(links)
+    url = fixed.get("File Encryption", "")
+    if "general purpose compute platform" in unquote(url).lower():
+        fixed.setdefault("General Purpose Compute Platform", fixed.pop("File Encryption"))
+    return fixed
+
+
+def component_rows(rows):
+    """Normalize current and saved NSA rows without changing the source snapshot.
+
+    The website uses zero-width characters, blank placeholder rows, and a note
+    styled as an h3 between the Hardware Full Drive Encryption title and table.
+    The NIAP product URL identifies the registry record. Its number can differ
+    from the VID printed in the model column.
+    """
+    normalized = []
+    for original in rows:
+        if not isinstance(original, dict):
+            continue
+        row = dict(original)
+        text = row.get("text") or row.get("raw_text") or ""
+        cells = [cell.strip() for cell in text.split("|")]
+        role = (row.get("type") or "").strip(" \t\n\u200b")
+        if role.lower().startswith("note: products that only fulfill"):
+            role = "Hardware Full Drive Encryption"
+            text = role + " |" + text.split("|", 1)[1] if "|" in text else text
+            row.update(type=role, raw_text=text, text=text,
+                       content_sha256=hashlib.sha256(text.encode("utf-8")).hexdigest())
+        href = row.get("href") or row.get("link") or ""
+        if len(cells) > 1 and not any(cells[1:]) and not (row.get("name") or row.get("vendor") or href):
+            continue
+        if not (text or row.get("name") or row.get("vendor") or href):
+            continue
+        if len(cells) >= 4:
+            row.setdefault("type", role or cells[0])
+            row.setdefault("vendor", cells[1])
+            row.setdefault("name", cells[2])
+            row.setdefault("version", cells[3])
+            if len(cells) >= 5:
+                row.setdefault("compliance", cells[4])
+                lab = re.search(r"\(at\s+([^()]+)(?:\)|$)", cells[4], re.I)
+                if lab:
+                    row.setdefault("lab", lab[1])
+            if len(cells) >= 6:
+                try:
+                    stamp = date.fromisoformat(cells[5].replace(".", "-"))
+                except ValueError:
+                    stamp = None
+                if stamp:
+                    row.setdefault("certification_date", stamp.isoformat())
+                notes = cells[6:] if stamp or len(cells) >= 7 else cells[5:]
+                row.setdefault("notes", " | ".join(notes))
+        product = re.fullmatch(r"https://www\.niap-ccevs\.org/products/(?:international-product/)?(\d+(?:\.\d+)?)/?(?:[?#].*)?", href, re.I)
+        if product:
+            row.setdefault("product_id", product[1])
+        vid = re.search(r"\bVID[\s#:]+(\d+(?:\.\d+)?)\b", row.get("name") or "", re.I)
+        if vid:
+            row["v_id"] = vid[1]
+        normalized.append(row)
+    return normalized
 
 
 def _setting(name, default):
@@ -145,6 +211,115 @@ def _page_specs(snapshot, prior):
             yield domain, path, name, _setting(threshold, 1) if threshold else 1, ""
 
 
+def _component_role_guards(current, before, rows, checks):
+    """Retain only missing or broken roles on a page that otherwise looks normal."""
+    old_roles, new_roles = {}, {}
+    for records, roles in ((before, old_roles), (rows, new_roles)):
+        for row in records:
+            if row.get("type"):
+                roles.setdefault(row["type"], []).append(row)
+    for role, prior in old_roles.items():
+        observed = new_roles.get(role, [])
+        # A missing NIAP reference is a parse failure, never an approvable
+        # removal. A complete-looking table with absent rows can be reviewed.
+        damaged = all(r.get("href") for r in prior) and any(not r.get("href") for r in observed)
+        if not damaged and all(r.get("product_id") for r in prior):
+            damaged = any(not r.get("product_id") for r in observed)
+        if not observed:
+            # Give the diff its usual opportunity to report a genuine role
+            # rename, without temporarily duplicating the same listings.
+            prior_models = Counter((r.get("href"), r.get("name")) for r in prior)
+            if all(href and name for href, name in prior_models) and any(
+                Counter((r.get("href"), r.get("name")) for r in new_roles[new_role]) == prior_models
+                for new_role in new_roles.keys() - old_roles.keys()
+            ):
+                continue
+        if damaged or not observed or (len(prior) >= 4 and 2 * len(observed) < len(prior)):
+            key = "component_role." + role
+            report = {"observed": len(observed), "previous": len(prior)}
+            if damaged:
+                report.update(status="stale", reason="missing NIAP product reference")
+            else:
+                report.update(status="pending", reason="component role lost most or all entries",
+                              candidate=observed)
+            checks[key] = report
+            rows = [r for r in rows if r.get("type") != role] + copy.deepcopy(prior)
+    for role, group in new_roles.items():
+        checks.setdefault("component_role." + role, {"status": "healthy", "observed": len(group)})
+    current["pages"]["apl"] = rows
+    if "apl_structured" in current:
+        current["apl_structured"] = rows
+
+
+def _protect_csfc_documents(current, previous, reports):
+    """Keep a PDF's last confirmed URL and hash together when a fetch fails."""
+    checks = reports.setdefault("csfc", {})
+    links = current.get("selection_links", {})
+    before = selection_links(previous.get("selection_links", {}))
+    old_docs = previous.get("selection_documents", {})
+    if before or links or current.get("component_schema") == 2:
+        report = {"status": "healthy", "observed": len(links)}
+        checks["selection_links"] = report
+        if not links:
+            report.update(status="stale" if before else "failed", previous=len(before),
+                          reason="missing selection links")
+        elif reason := _anomaly("csfc.selection_links", before, links):
+            report.update(status="pending", previous=len(before), reason=reason, candidate=links,
+                          related={"selection_documents": current.get("selection_documents", {})})
+        if report["status"] != "healthy":
+            current["selection_links"] = copy.deepcopy(before)
+            if "selection_documents" in current or old_docs:
+                current["selection_documents"] = copy.deepcopy(old_docs)
+        else:
+            for role in before.keys() - links.keys():
+                # A single missing URL barely affects the total count.
+                checks["selection_role." + role] = {
+                    "status": "pending", "previous": 1, "observed": 0,
+                    "candidate": {}, "reason": "selection link missing",
+                }
+                links[role] = before[role]
+                if role in old_docs:
+                    current.setdefault("selection_documents", {})[role] = copy.deepcopy(old_docs[role])
+
+    for field in ("documents", "selection_documents"):
+        docs = current.get(field, {})
+        prior = previous.get(field, {})
+        names = set(docs) | set(prior)
+        if field == "selection_documents":
+            if checks.get("selection_links", {}).get("status") != "healthy":
+                continue
+            if "selection_documents" in current:
+                names.update(links)
+        elif current.get("component_schema") == 2:
+            names.update(config.CSFC_PQC_DOCUMENT_LABELS)
+            names.update(config.CSFC_EXTRA_DOCUMENT_LABELS)
+        for name in sorted(names):
+            if field == "selection_documents" and "selection_role." + name in checks:
+                continue
+            old = prior.get(name, {})
+            key = field + "." + name
+            if docs.get(name, {}).get("sha256"):
+                checks[key] = {"status": "healthy", "observed": 1}
+                continue
+            has_prior = bool(old.get("sha256"))
+            checks[key] = {
+                "status": "stale" if has_prior else "failed", "observed": 0,
+                "previous": int(has_prior), "reason": "document unavailable",
+            }
+            if has_prior:
+                current.setdefault(field, {})[name] = copy.deepcopy(old)
+            else:
+                docs.pop(name, None)
+            if field == "selection_documents":
+                if name in before:
+                    links[name] = before[name]
+                else:
+                    links.pop(name, None)
+    if checks.get("selection_links", {}).get("status") == "healthy":
+        for role in links:
+            checks.setdefault("selection_role." + role, {"status": "healthy", "observed": 1})
+
+
 def retain_pages(new_snapshot, prior_snapshot, collection_errors=()):
     """Isolate failed pages before domain checks can freeze healthy siblings."""
     prior_snapshot = prior_snapshot or {}
@@ -165,6 +340,10 @@ def retain_pages(new_snapshot, prior_snapshot, collection_errors=()):
         if not current or (path and path not in current):
             continue
         rows, before = new.get(name, []), old.get(name, [])
+        if domain == "csfc" and name == "apl":
+            before = component_rows(before)
+            if isinstance(rows, list) and all(isinstance(r, dict) for r in rows):
+                rows = component_rows(rows)
         key = f"{path}.{name}" if path else name
         valid = isinstance(rows, list) and len(rows) >= minimum and all(
             isinstance(row, dict) and (not identifier or row.get(identifier) not in (None, ""))
@@ -204,6 +383,8 @@ def retain_pages(new_snapshot, prior_snapshot, collection_errors=()):
                 report.update(status="pending", reason=reason, previous=len(before),
                               candidate=rows)
                 new[name] = copy.deepcopy(before)
+        if report["status"] == "healthy" and domain == "csfc" and name == "apl":
+            _component_role_guards(current, before, rows, reports[domain])
         if report["status"] in ("stale", "pending", "failed"):
             if domain == "eucc" and name == "certificates":
                 # Derived Cisco lists and the pagination marker share this baseline.
@@ -213,7 +394,7 @@ def retain_pages(new_snapshot, prior_snapshot, collection_errors=()):
             elif domain == "csfc" and name == "apl":
                 if "apl_structured" in current or "apl_structured" in previous:
                     report["related"] = {"apl_structured": current.get("apl_structured", [])}
-                    current["apl_structured"] = copy.deepcopy(previous.get("apl_structured", []))
+                    current["apl_structured"] = copy.deepcopy(before)
 
     niap = new_snapshot.get("niap", {})
     if niap and "niap" not in collection_errors:
@@ -245,28 +426,7 @@ def retain_pages(new_snapshot, prior_snapshot, collection_errors=()):
     csfc = new_snapshot.get("csfc", {})
     prior_csfc = prior_snapshot.get("csfc", {})
     if csfc and "csfc" not in collection_errors:
-        before = prior_csfc.get("selection_links", {})
-        rows = csfc.get("selection_links", {})
-        if before or rows:
-            report = {"status": "healthy", "observed": len(rows)}
-            reports.setdefault("csfc", {})["selection_links"] = report
-            if not rows:
-                report.update(status="stale", previous=len(before), reason="missing selection links")
-            elif reason := _anomaly("csfc.selection_links", before, rows):
-                report.update(status="pending", previous=len(before), reason=reason, candidate=rows)
-            if report["status"] != "healthy":
-                csfc["selection_links"] = copy.deepcopy(before)
-
-        for name, doc in csfc.get("documents", {}).items():
-            if doc.get("sha256"):
-                reports.setdefault("csfc", {})["documents." + name] = {"status": "healthy", "observed": 1}
-        for name, doc in prior_csfc.get("documents", {}).items():
-            if doc.get("sha256") and not csfc.get("documents", {}).get(name, {}).get("sha256"):
-                csfc.setdefault("documents", {})[name] = copy.deepcopy(doc)
-                reports.setdefault("csfc", {})["documents." + name] = {
-                    "status": "stale", "observed": 0, "previous": 1,
-                    "reason": "capability document unavailable",
-                }
+        _protect_csfc_documents(csfc, prior_csfc, reports)
 
     ietf = new_snapshot.get("ietf_cnsa", {})
     if ietf and "ietf_cnsa" not in collection_errors:
@@ -348,6 +508,12 @@ def _replace_list(domain, name, rows, meta):
 
 
 def _accepted(current, key):
+    if key.startswith("component_role."):
+        role = key.split(".", 1)[1]
+        return [r for r in current["pages"]["apl"] if r.get("type") == role]
+    if key.startswith("selection_role."):
+        role = key.split(".", 1)[1]
+        return {role: current.get("selection_links", {}).get(role, "")}
     if key.startswith("awl_"):
         return [r for r in current.get("awl_entries", []) if r.get("list") == key]
     if key.startswith("pages."):
@@ -357,6 +523,23 @@ def _accepted(current, key):
 
 def baseline_recoveries(baseline, old_snapshot, new_snapshot):
     """Suppress only a page's initial backlog when it never had a valid baseline."""
+    csfc = new_snapshot.get("csfc", {})
+    if csfc.get("component_schema") == 2:
+        target = baseline.setdefault("csfc", {})
+        pages = target.setdefault("pages", {})
+        if "apl" in pages:
+            pages["apl"] = component_rows(pages["apl"])
+        if "apl_structured" in target:
+            target["apl_structured"] = component_rows(target["apl_structured"])
+        if target.get("component_schema") != 2:
+            links = selection_links(target.get("selection_links", {}))
+            for role in ("General Purpose Operating System", "General Purpose Compute Platform", "File Encryption"):
+                if role in csfc.get("selection_links", {}):
+                    links.setdefault(role, csfc["selection_links"][role])
+            target["selection_links"] = links
+            if "schedule" in csfc.get("pages", {}):
+                pages.setdefault("schedule", copy.deepcopy(csfc["pages"]["schedule"]))
+
     for domain, health in new_snapshot.get("source_health", {}).items():
         previous = old_snapshot.get("source_health", {}).get(domain, {}).get("pages", {})
         current = new_snapshot.get(domain, {})
@@ -365,7 +548,12 @@ def baseline_recoveries(baseline, old_snapshot, new_snapshot):
                 continue
             target = baseline.setdefault(domain, {})
             rows = _accepted(current, key)
-            if key.startswith("awl_"):
+            if domain == "csfc" and key.startswith(("documents.", "selection_documents.")):
+                field, name = key.split(".", 1)
+                target.setdefault(field, {})[name] = copy.deepcopy(current[field][name])
+                if field == "selection_documents" and name in current.get("selection_links", {}):
+                    target.setdefault("selection_links", {})[name] = current["selection_links"][name]
+            elif key.startswith("awl_"):
                 meta = [r for r in current.get("awl_meta", []) if r.get("list") == key]
                 _replace_list(target, key, rows, meta)
             elif key.startswith("pages."):
@@ -409,7 +597,16 @@ def protect(new_snapshot, prior_snapshot, source_health, approved=None, page_iss
                 token = _fingerprint(domain + "." + key, rows + meta)
                 prior_pending = next((p for p in old.get("pending", []) if p["token"] == token), {})
                 if token in tokens and prior_pending and available:
-                    if key.startswith("awl_"):
+                    if key.startswith("component_role."):
+                        role = key.split(".", 1)[1]
+                        remaining = [r for r in current["pages"]["apl"] if r.get("type") != role]
+                        current["pages"]["apl"] = remaining + candidate
+                        current["apl_structured"] = current["pages"]["apl"]
+                    elif key.startswith("selection_role."):
+                        role = key.split(".", 1)[1]
+                        current["selection_links"].pop(role, None)
+                        current.get("selection_documents", {}).pop(role, None)
+                    elif key.startswith("awl_"):
                         _replace_list(current, key, candidate, meta)
                     elif key.startswith("pages."):
                         current["pages"][key.split(".", 1)[1]] = candidate
@@ -443,7 +640,13 @@ def protect(new_snapshot, prior_snapshot, source_health, approved=None, page_iss
             report["consecutive_failures"] = previous.get("consecutive_failures", 0) + 1
             if available:
                 health["partial"] = True
-            detail = f"{key} {report['observed']}/{report['previous']} ({report['reason']})"
+            if domain == "csfc" and key.startswith(("selection_documents.", "documents.")):
+                group, name = key.split(".", 1)
+                title = "Selection PDF" if group == "selection_documents" else "Capability document"
+                action = "previous document fingerprint retained" if report["previous"] else "first content check pending"
+                detail = f"{title} unavailable · {name.replace('_', ' ')} · {action}"
+            else:
+                detail = f"{key} {report['observed']}/{report['previous']} ({report['reason']})"
             if health.get("status") == "healthy":
                 health["status"] = "stale" if report["previous"] else "failed"
                 health["consecutive_failures"] = old.get("consecutive_failures", 0) + 1

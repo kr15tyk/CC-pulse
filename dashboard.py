@@ -336,6 +336,8 @@ _PUBLIC_FIELDS = (
     "id", "date", "source", "kind", "title", "detail", "url", "related_url", "vendor",
     "product_id", "profile", "before", "after", "tags", "family", "status",
     "version", "lab", "certified", "deadline", "deadline_type", "days",
+    "scope", "role", "vid", "notes", "compliance", "niap_status", "csfc_status",
+    "csfc_date", "csfc_url", "catalogue_search",
 )
 
 
@@ -343,12 +345,24 @@ def _explorer_data(view: dict, safe_url) -> dict:
     def public_rows(rows):
         for row in rows:
             item = {key: row[key] for key in _PUBLIC_FIELDS if row.get(key) not in (None, "")}
-            for key in ("url", "related_url"):
+            for key in ("url", "related_url", "csfc_url"):
                 if key in item:
                     item[key] = safe_url(item[key])
             yield item
 
     data = {key: view.get(key, "") for key in ("as_of", "history_start", "nato_date")}
+    # Replay and preview pages describe the age at collection, not at page load.
+    data["nato_age"] = ""
+    data["nato_attention"] = False
+    try:
+        days = (datetime.fromisoformat(data["as_of"]) - datetime.fromisoformat(data["nato_date"])).days
+    except (TypeError, ValueError):
+        days = -1
+    if days >= 0:
+        data["nato_age"] = f"{days} day{'s' if days != 1 else ''} old"
+        if days > 7:
+            data["nato_attention"] = True
+            data["nato_age"] += " · Stale" if days > 14 else " · Overdue"
     data["gaps"] = view.get("gaps", [])
     data["freshness"] = view.get("freshness", {})
     for key in ("events", "today", "inventory", "milestones"):
@@ -360,7 +374,9 @@ def _explorer_data(view: dict, safe_url) -> dict:
 # records, never another category to add into the source totals.
 _GROUPS = (
     ("niap", "NIAP", "us", ("niap",)),
-    ("csfc", "CSfC", "us", ("csfc", "nsa", "cisa", "disa")),
+    ("csfc", "CSfC products", "us", ("csfc apl", "csfc components list")),
+    ("csfc-program", "CSfC program", "us", ("csfc",)),
+    ("agency-news", "NSA / CISA news", "us", ("nsa", "cisa", "disa")),
     ("standards", "CNSA / PQC", "us", ("ietf", "ieee", "rfc")),
     ("cc-crypto", "CC Crypto", "us", ("cc crypto", "ccdb")),
     ("cc-portal", "CC Portal", "intl", ("cc portal",)),
@@ -633,7 +649,13 @@ DASHBOARD_TEMPLATE = """
         <div class="sources-item"><span class="src-label">Main:</span><a href="https://www.nsa.gov/Resources/Commercial-Solutions-for-Classified-Program/" target="_blank" rel="noopener">nsa.gov &mdash; CSfC Home</a></div>
         <div class="sources-item"><span class="src-label">Components List:</span><a href="https://www.nsa.gov/Resources/Commercial-Solutions-for-Classified-Program/Components-List/" target="_blank" rel="noopener">nsa.gov &mdash; CSfC Components List</a></div>
         <div class="sources-item"><span class="src-label">Capability Packages:</span><a href="https://www.nsa.gov/Resources/Commercial-Solutions-for-Classified-Program/Capability-Packages/" target="_blank" rel="noopener">nsa.gov &mdash; Capability Packages</a></div>
-        <div class="sources-item"><span class="src-label">NSA Advisories (RSS):</span><a href="https://www.nsa.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&amp;Site=1282&amp;max=20" target="_blank" rel="noopener">nsa.gov &mdash; NSA News RSS</a></div>
+        {% if explorer and config_csfc_schedule_url %}<div class="sources-item"><a href="{{ config_csfc_schedule_url | safe_url }}" target="_blank" rel="noopener">Capability Package and Annex Schedule</a></div>{% endif %}
+      </div>
+      <div class="sources-group">
+        <div class="sources-group-title">NSA / CISA news</div>
+        <div class="sources-item"><span class="src-label">NSA News (RSS):</span><a href="https://www.nsa.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&amp;Site=1282&amp;max=20" target="_blank" rel="noopener">nsa.gov &mdash; NSA News RSS</a></div>
+        <div class="sources-item"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/" target="_blank" rel="noopener">NSA press releases</a></div>
+        <div class="sources-item"><a href="https://www.cisa.gov/news.xml" target="_blank" rel="noopener">CISA News RSS</a></div>
         <div class="sources-item"><span class="src-label">CISA Alerts (RSS):</span><a href="https://www.cisa.gov/cybersecurity-advisories/all.xml" target="_blank" rel="noopener">cisa.gov &mdash; All Advisories</a></div>
       </div>
       <div class="sources-group">
@@ -650,7 +672,7 @@ DASHBOARD_TEMPLATE = """
       </div>
       <div class="sources-group">
         <div class="sources-group-title">NATO NIAPCL</div>
-        {% if explorer %}<div class="sources-item">Last manual capture · {{ explorer.nato_date or "Unavailable" }}</div>{% endif %}
+        {% if explorer %}<div class="sources-item">Last manual capture · {{ explorer.nato_date or "Unavailable" }}{% if explorer.nato_age %} · {{ explorer.nato_age }} as of {{ explorer.as_of }}{% endif %}</div>{% endif %}
         <div class="sources-item"><span class="src-label">Product Catalogue:</span><a href="https://www.ia.nato.int/Search/NIAPC/AND/Category_/Manufacturer_10/Country_/SecurityGroup_" target="_blank" rel="noopener">ia.nato.int &mdash; NIAPCL Search</a></div>
       </div>
       <div class="sources-group">
@@ -2082,6 +2104,7 @@ def render_dashboard(diff: dict, output_dir: str = "docs") -> None:
         config_eucc_req_url  = config.EUCC_REQUIREMENTS_URL,
         config_eucc_cert_url = config.EUCC_CERTIFICATES_URL,
         config_csfc_components_url = config.CSFC_PRODUCT_LIST_URL,
+        config_csfc_schedule_url = config.CSFC_BASE + config.CSFC_PAGES["schedule"] if config.CSFC_PAGES.get("schedule") else "",
         config_csfc_announcements_url = config.CSFC_BASE + config.CSFC_PAGES["announcements"],
         config_csfc_cap_packages_url = config.CSFC_BASE + config.CSFC_PAGES.get("cap_packages", "/Resources/Commercial-Solutions-for-Classified-Program/Capability-Packages/"),
         noindex_meta         = '<meta name="robots" content="noindex, nofollow">' if config.STAGING_DIR in output_dir else '',

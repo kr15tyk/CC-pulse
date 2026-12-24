@@ -245,7 +245,11 @@ def test_nato_december_2026_capture_splits_renames_from_new_listings():
         "Catalyst 8000V Edge (C8000V) running IOS-XE 17.15",
     ]
     assert d["cisco_removed"] == []
-    assert len(d["cisco_renamed"]) == 2
+    assert len(d["cisco_renamed"]) == 1
+    assert "C8000" in d["cisco_renamed"][0]["old"]["name"]
+    assert len(d["cisco_updated"]) == 1
+    assert d["cisco_updated"][0]["old_values"]["name"].endswith("(IOS-XE17.15)")
+    assert d["cisco_updated"][0]["name"].endswith("(IOS-XE17.15/ 17.18)")
     assert len(d["pages"]["cisco_products"]["added"]) == 3
 
 

@@ -1857,41 +1857,66 @@ def _scrape_csfc_announcements(soup) -> list:
     return items
 
 
+def _component_heading(tag):
+    """Skip note headings and product-specific headings nested inside tables."""
+    heading = tag.find_previous(["h2", "h3", "h4"])
+    while heading:
+        value = heading.get_text(" ", strip=True).strip(" \t\n\u200b")
+        if value and not value.casefold().startswith("note:") and (
+            getattr(heading.find_parent("table"), "name", None) != "table"
+        ):
+            return value
+        heading = heading.find_previous(["h2", "h3", "h4"])
+    return ""
+
+
 def _scrape_csfc_selection_links(soup) -> dict:
-    """Walk the NSA CSfC Components List page and return a mapping of
-    {category_heading: full_href} for every Component Selections PDF link.
-
-    Each link has text "Click for Selections" or "Click for Selection" and
-    is preceded by an <h2> or <h3> heading with the category name.
-    The href is preserved in full, including the DNN ?ver= cache-busting
-    token — changes in that token signal that the document was updated.
-
-    Returns {} if soup is None or no links are found.
-    """
+    """Bind each PDF to its own role, including roles named inline in a paragraph."""
     if not soup:
         return {}
-    results: dict = {}
-    for a_tag in soup.find_all("a", href=True):
-        href = a_tag["href"]
-        text = a_tag.get_text(strip=True).lower()
-        # Only process Selection PDF links
-        if "click for selection" not in text:
+    results = {}
+    for link in soup.find_all("a", href=True):
+        text = link.get_text(" ", strip=True)
+        if not re.search(r"click for selections?\b", text, re.I):
             continue
-        if "/portals/" not in href.lower() and ".pdf" not in href.lower():
+        href = urljoin(config.CSFC_BASE, link["href"])
+        url = urlsplit(href)
+        if (url.scheme != "https" or url.hostname not in {"www.nsa.gov", "media.defense.gov"}
+                or not url.path.casefold().endswith(".pdf")):
             continue
-        # Walk up to find the nearest preceding <h2> or <h3> heading
-        heading = ""
-        for sibling in a_tag.find_all_previous(["h2", "h3"]):
-            heading = sibling.get_text(strip=True)
-            break
-        if not heading:
-            heading = a_tag.get_text(strip=True)
-        # Build absolute URL if needed
-        if href.startswith("/"):
-            href = config.CSFC_BASE + href
-        results[heading] = quote(href, safe=":/?=&%")
-    log.debug("[CSfC Selections] Scraped %d selection links from Components List page.", len(results))
+        paragraph = link.find_parent("p")
+        inline = paragraph.get_text(" ", strip=True).partition(text)[0] if paragraph else ""
+        role = inline.strip(" \t\n:\u200b") or _component_heading(link)
+        href = quote(href, safe=":/?=&%")
+        if not role or (role in results and results[role] != href):
+            log.warning("[CSfC] Ambiguous selection role %r, declining partial list", role)
+            return {}
+        results[role] = href
     return results
+
+
+def _scrape_csfc_schedule(soup, url):
+    """Read NSA's projections as published. A forecast is not a release date."""
+    if not soup:
+        return []
+    items = []
+    for table in soup.find_all("table"):
+        rows = table.find_all("tr")
+        if not rows or "projected final release" not in rows[0].get_text(" ", strip=True).casefold():
+            continue
+        for tr in rows[1:]:
+            cells = [" ".join(td.get_text(" ", strip=True).split()) for td in tr.find_all("td")]
+            if not any(cells):
+                continue
+            if len(cells) != 6 or not cells[1]:
+                return []
+            _, name, version, phase, projected, highlights = cells
+            text = f"{name} | Version {version} | Phase {phase} | Projected {projected} | {highlights}"
+            items.append({"name": name, "version": version, "phase": phase,
+                          "projected_release": projected, "highlights": highlights,
+                          "text": text, "href": url})
+    return items
+
 
 def _scrape_csfc_page(path: str) -> list:
     """Scrape a single NSA CSfC page and return a list of text/link items."""
@@ -1903,85 +1928,36 @@ def _scrape_csfc_page(path: str) -> list:
 
 
 def _parse_csfc_apl_structured(soup) -> list:
-    """Parse the NSA CSfC APL page into structured component records.
-    Each record: {name, type, vendor, link, raw_text}
-    The APL page lists components in a table or as dl/li rows.
-    Falls back to flat text items if no table is found (fix #18).
-    """
+    """Read the NSA role tables. Navigation and fallback prose are never products."""
+    from source_health import component_rows
+
     if not soup:
         return []
     items = []
-    # The Components List has one table per component category.
     for table in soup.find_all("table"):
-        headers = [th.get_text(strip=True).lower() for th in table.find_all("th")]
-        for tr in table.find_all("tr")[1:]:
-            cells = [td.get_text(separator=" ", strip=True) for td in tr.find_all("td")]
-            if not cells:
-                continue
-            link_tag = tr.find("a")
-            href = link_tag["href"] if link_tag and link_tag.get("href") else ""
-            if href:
-                href = urljoin(config.CSFC_BASE, href)
-            heading_tag = table.find_previous(["h2", "h3"])
-            category = heading_tag.get_text(" ", strip=True) if heading_tag else ""
-            raw_text = " | ".join(([category] if category else []) + cells)
-            record: dict = {
-                "name": cells[1] if len(cells) > 1 else cells[0],
-                "type": category,
-                "vendor": cells[0],
-                "link": href,
-                "href": href,
-                "raw_text": raw_text,
-                "text": raw_text,
-                "content_sha256": hashlib.sha256(raw_text.encode("utf-8")).hexdigest(),
-            }
-            for i, h in enumerate(headers):
-                if i >= len(cells):
-                    break
-                if "product" in h or "component" in h or "name" in h:
-                    record["name"] = cells[i]
-                elif "type" in h or "categor" in h or "technolog" in h:
-                    record["type"] = cells[i]
-                elif "vendor" in h or "manufactur" in h or "company" in h:
-                    record["vendor"] = cells[i]
-            if record["name"] or record["raw_text"]:
-                items.append(record)
-    if items:
-        return items
-    # Fallback: use existing _scrape_csfc_page-style text items, augmented with type detection
-    content = (
-        soup.find("div", {"id": "ContentPane"})
-        or soup.find("main")
-        or soup.find("div", class_="field-items")
-        or soup
-    )
-    for tag in content.find_all(["p", "li", "h2", "h3", "h4"]):
-        raw = tag.get_text(separator=" ", strip=True)
-        link_tag = tag.find("a")
-        href = link_tag["href"] if link_tag and link_tag.get("href") else ""
-        if len(raw) < 10:
+        category = _component_heading(table)
+        if not category:
             continue
-        # Categorise by keyword
-        comp_type = "unknown"
-        raw_lower = raw.lower()
-        for cat, kws in config.CSFC_APL_COMPONENT_KEYWORDS.items():
-            if any(kw in raw_lower for kw in kws):
-                comp_type = cat
-                break
-        items.append({
-            "name": raw[:200], "type": comp_type, "vendor": "", "link": href,
-            "href": href, "raw_text": raw[:400], "text": raw[:1000],
-            "content_sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
-        })
-    # Deduplicate
-    seen: set = set()
-    unique: list = []
-    for item in items:
-        key = item["name"][:80] or item["raw_text"][:80]
-        if key not in seen:
-            seen.add(key)
-            unique.append(item)
-    return unique
+        rows = table.find_all("tr")
+        if not rows:
+            continue
+        headings = table.find_all("th") or rows[0].find_all("td")
+        labels = [h.get_text(" ", strip=True).casefold() for h in headings]
+        if not labels or not any("vendor" in h or "manufactur" in h for h in labels):
+            continue
+        for tr in rows[1:]:
+            cells = [td.get_text(separator=" ", strip=True) for td in tr.find_all("td")]
+            if len(cells) < 2 or not any(cells[:2]):
+                continue
+            link = tr.find("a", href=re.compile(r"/products/(?:international-product/)?\d+", re.I))
+            href = urljoin(config.CSFC_BASE, link["href"]) if link else ""
+            raw = " | ".join([category, *cells])
+            items.append({
+                "type": category, "vendor": cells[0], "name": cells[1],
+                "link": href, "href": href, "text": raw, "raw_text": raw,
+                "content_sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
+            })
+    return component_rows(items)
 
 
 def _find_csfc_capability_documents(soup) -> dict:
@@ -1997,21 +1973,33 @@ def _find_csfc_capability_documents(soup) -> dict:
         parent_text = anchor.parent.get_text(" ", strip=True) if anchor.parent else ""
         text = anchor_text or parent_text
         lowered = anchor_text.lower()
-        if any(excluded in lowered for excluded in ("mapped to", "mapping", "cnssi")):
+        if any(excluded in lowered for excluded in ("mapped to", "mapping", "cnssi", "comment matrix")):
             continue
         anchors.append((text, href))
 
     documents = {}
-    for key, label in config.CSFC_PQC_DOCUMENT_LABELS.items():
-        normalize = lambda value: value.lower().replace("capability package", "cp")
-        label_lower = normalize(label)
-        candidates = [entry for entry in anchors if label_lower in normalize(entry[0])]
+    labels = {**config.CSFC_PQC_DOCUMENT_LABELS, **config.CSFC_EXTRA_DOCUMENT_LABELS}
+    aliases = {
+        "data_at_rest": ("dar cp", "data at rest cp", "data-at-rest cp"),
+        "wids_wips": ("wireless intrusion detection system/wireless intrusion", "wids/wips"),
+        "eud_composition_draft": ("eud composition guidance addendum",),
+    }
+    for key, label in labels.items():
+        def matches(text):
+            name = text.casefold().replace("capability package", "cp")
+            patterns = aliases.get(key, (label.casefold().replace("capability package", "cp"),))
+            return any(term in name for term in patterns)
+
+        candidates = [entry for entry in anchors if matches(entry[0])]
+        if key == "eud_composition_draft":
+            candidates = [entry for entry in candidates if "draft" in entry[0].casefold()]
         if key == "key_management_requirements":
             candidates = [entry for entry in candidates if "symmetric" not in entry[0].lower()]
         if not candidates:
             continue
         candidates.sort(key=lambda entry: (len(entry[0]), entry[1]))
-        documents[key] = {"label": label, "url": quote(candidates[0][1], safe=":/?=&%")}
+        documents[key] = {"label": label, "url": quote(candidates[0][1], safe=":/?=&%"),
+                          "title": candidates[0][0]}
     return documents
 
 
@@ -2020,34 +2008,38 @@ def _fingerprint_csfc_documents(documents: dict) -> dict:
     if not documents:
         return {}
     output = copy.deepcopy(documents)
+    # Hardware and software full drive encryption can share one NSA PDF.
+    by_url = {}
+    for key, document in documents.items():
+        by_url.setdefault(document["url"], []).append(key)
     with ThreadPoolExecutor(
-        max_workers=min(5, len(documents)), thread_name_prefix="csfc_doc"
+        max_workers=min(5, len(by_url)), thread_name_prefix="csfc_doc"
     ) as executor:
         futures = {
             executor.submit(
                 copy_context().run, _fetch_fixed_source,
-                document["url"],
+                url,
                 allowed_hosts={"www.nsa.gov", "media.defense.gov"},
                 max_bytes=config.CSFC_DOCUMENT_MAX_BYTES,
                 browser_fallback=True,
-            ): key
-            for key, document in documents.items()
+            ): keys
+            for url, keys in by_url.items()
         }
         for future in as_completed(futures):
-            key = futures[future]
+            keys = futures[future]
             try:
                 fetched = future.result()
             except Exception as exc:
-                log.warning("[CSfC] Capability document fingerprint failed for %s: %s", key, exc)
+                log.warning("[CSfC] Document read failed for %s: %s", keys, exc)
                 continue
             if fetched:
-                output[key].update({
-                    "url": fetched["url"],
-                    "sha256": fetched["sha256"],
-                    "size": fetched["size"],
-                    "etag": fetched["etag"],
-                    "last_modified": fetched["last_modified"],
-                })
+                for key in keys:
+                    output[key].update({
+                        "sha256": fetched["sha256"],
+                        "size": fetched["size"],
+                        "etag": fetched["etag"],
+                        "last_modified": fetched["last_modified"],
+                    })
     return output
 
 
@@ -2060,8 +2052,10 @@ def collect_csfc() -> dict:
     log.info("[CSfC] Collecting...")
     data: dict = {
         "pages": {},
-        "apl_structured": [],           # structured APL records (fix #18)
+        "apl_structured": [],
+        "component_schema": 2,
         "selection_links": {},
+        "selection_documents": {},
         "documents": {},
         "feeds": {},
     }
@@ -2094,7 +2088,15 @@ def collect_csfc() -> dict:
                       len(data["pages"][page_key]), len(data["apl_structured"]))
             # Scrape Component Selection links from the already-fetched APL soup (fix #25)
             data["selection_links"] = selections
+            data["selection_documents"] = _fingerprint_csfc_documents({
+                role: {"label": role, "url": url} for role, url in selections.items()
+            })
             log.debug(" -> %d selection links", len(data["selection_links"]))
+        elif page_key == "schedule":
+            url = config.CSFC_BASE + path
+            data["pages"][page_key] = _read_page(
+                "CSfC projected schedule", lambda: _scrape_csfc_schedule(get_html(url), url)
+            ) or []
         elif page_key == "announcements":
             data["pages"][page_key] = _read_page(
                 "CSfC announcements", lambda: _scrape_csfc_announcements(get_html(config.CSFC_BASE + path))

@@ -23,7 +23,7 @@ html { scroll-padding-top:4rem }
 #pulse button:enabled:hover, #pulse button[aria-pressed="true"] { background:var(--panel); border-color:var(--primary) }
 #pulse .link-btn { background:none; padding:0; color:var(--primary-dark); border:none; min-height:0 }
 #pulse .help { font-size:.8rem; color:var(--text-light); max-width:25rem }
-#pulse .trend-bar { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:.45rem }
+#pulse .trend-bar { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:.45rem }
 #pulse .stat { padding:.6rem; min-width:0; overflow-wrap:anywhere; text-decoration:none }
 #pulse .stat span { display:block }
 #pulse .stat-lbl { letter-spacing:.02em; font-size:.7rem; line-height:1.32; padding-top:.35rem; color:var(--text-light) }
@@ -71,8 +71,8 @@ html { scroll-padding-top:4rem }
 #pulse #coverage { margin:.6rem 0; overflow-wrap:anywhere; font-size:.85rem; color:var(--text-light) }
 .sources-modal-body { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)) }
 .sources-item { flex-wrap:wrap; overflow-wrap:anywhere }
-@media (max-width:1050px) {
-  #pulse .trend-bar { grid-template-columns:repeat(5,minmax(0,1fr)) }
+@media (max-width:1160px) {
+  #pulse .trend-bar { grid-template-columns:repeat(6,minmax(0,1fr)) }
   #pulse .stat-num { font-size:1.4rem }
 }
 @media (max-width:690px) {

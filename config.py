@@ -223,6 +223,7 @@ CSFC_PAGES = {
     "home": "/Resources/Commercial-Solutions-for-Classified-Program/",
     "apl": "/Resources/Commercial-Solutions-for-Classified-Program/Components-List/",
     "cap_packages": "/Resources/Commercial-Solutions-for-Classified-Program/Capability-Packages/",
+    "schedule": "/Resources/Commercial-Solutions-for-Classified-Program/Capability-Package-Annex-Schedule/",
     "faq": "/Resources/Commercial-Solutions-for-Classified-Program/faq/",
     "registration": "/Resources/Commercial-Solutions-for-Classified-Program/Solution-Registration/",
     "kmr": "/Resources/Commercial-Solutions-for-Classified-Program/Customer-Handbook/",
@@ -268,6 +269,15 @@ CSFC_PQC_DOCUMENT_LABELS = {
     "multi_site_connectivity": "Multi-Site Connectivity Capability Package",
     "key_management_requirements": "Key Management Requirements Annex",
     "symmetric_key_management_requirements": "Symmetric Key Management Requirements Annex",
+}
+# These additional sources have independent health. A draft can disappear or
+# become an approved release without invalidating the core package collection.
+CSFC_EXTRA_DOCUMENT_LABELS = {
+    "data_at_rest": "Data at Rest Capability Package",
+    "enterprise_gray": "Enterprise Gray Implementation Requirements Annex",
+    "wids_wips": "Wireless Intrusion Detection and Prevention Systems Annex",
+    "continuous_monitoring": "Continuous Monitoring Annex",
+    "eud_composition_draft": "EUD Composition Guidance Addendum (draft)",
 }
 CSFC_DOCUMENT_MAX_BYTES = 30 * 1024 * 1024
 SANITY_MIN_CSFC_PQC_DOCUMENTS = len(CSFC_PQC_DOCUMENT_LABELS)
