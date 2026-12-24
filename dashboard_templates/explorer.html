@@ -94,13 +94,14 @@
     <form id="filters" class="card" role="search">
       <div id="fields"></div>
       <div class="actions">
+        <label id="exact-vendor"><input name="exact" type="checkbox" value="1"> Exact vendor name</label>
         <button type="reset">Reset filters</button>
         <button type="button" id="save-filters">Save as default</button>
         <button type="button" id="share" class="end">Copy link</button>
         <button type="button" id="export">Export CSV</button>
       </div>
     </form>
-    <p id="coverage" class="note" hidden></p>
+    <div id="coverage" class="note" hidden></div>
     <div id="overview"></div>
     <div class="heading">
       <h3 id="results-heading" tabindex="-1" aria-live="polite"></h3>

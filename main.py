@@ -1068,6 +1068,11 @@ def _prepare_diff(old, snapshot, day):
     import pulse_events as pe
     import reports
     baseline = _diff_baseline_with_recoveries(old, snapshot) if old else snapshot
+    # The issue intake owns manual notifications and writes a separate event
+    # record. Its in-place snapshot edit must not trigger a second celebration
+    # when a daily comparison is rebuilt from saved snapshots.
+    if old and snapshot.get("nato", {}).get("captured_at") and "nato" in config.MANUAL_DOMAINS:
+        baseline = {**baseline, "nato": snapshot["nato"]}
     diff = differ.compute_diff(baseline, snapshot)
     if not old:
         # Baseline every domain, including manually maintained data.

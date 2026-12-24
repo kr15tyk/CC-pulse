@@ -1,18 +1,8 @@
-"""
-dashboard.py -- Renders the daily HTML dashboard and RSS feed.
+"""Render CC Pulse's standalone HTML dashboard.
 
-Features:
-  - Keyword alert banner (red, top of page)
-  - Trend summary stats panel with anchor links (NIAP + CSfC + CC Crypto)
-  - Collapsible cards (empty sections auto-collapsed)
-  - Color-coded section headers (green=new, amber=updated, red=removed/alert)
-  - Clickable source links on all items
-  - CSfC CP entries show content-length change when dates are unavailable
-  - 7-day activity sparkline per section
-  - Responsive mobile layout
-  - CCTL Lab Intel: compact per-lab counts that expand to show each lab's items
-  - RSS feed (cc_pulse.rss) with items from all domains
-  - Structured logging
+The shared event view supplies the daily cards, searchable history, Cisco
+listings, milestones and trends. The production runner publishes RSS from the
+same view. Legacy callers without a view still receive a daily page and feed.
 """
 import glob
 import json
@@ -593,13 +583,13 @@ DASHBOARD_TEMPLATE = """
 </head>
 <body>
 
-<nav class="site-nav">
+<nav class="site-nav" aria-label="Dashboard tools">
   <span class="nav-title">CC Pulse Dashboard</span>
   <span class="nav-spacer"></span>
   <div class="ham-wrap">
     <span class="nav-meta">Last collection · {{ collected_at }}</span>
-    <button class="ham-btn" id="ham-btn" onclick="toggleHamMenu()" aria-expanded="false" aria-haspopup="true" title="Open menu">&#9776;</button>
-    <div class="ham-menu" id="ham-menu" role="menu">
+    <button class="ham-btn" id="ham-btn" onclick="toggleHamMenu()" aria-label="Dashboard menu" aria-controls="ham-menu" aria-expanded="false" aria-haspopup="menu" title="Open menu">&#9776;</button>
+    <div class="ham-menu" id="ham-menu" role="menu" aria-labelledby="ham-btn">
       <a class="ham-item" id="dashboard-home" href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" role="menuitem"><span class="ham-icon">&#127968;</span>Home</a>
       <a class="ham-item" href="https://kr15tyk.github.io/CC-pulse/webex.html" role="menuitem"><span class="ham-icon">&#128225;</span>Use in Webex</a>
       <button class="ham-item" id="ham-darkmode" onclick="toggleDarkMode()" role="menuitem"><span class="ham-icon" id="ham-dark-icon">&#127769;</span><span id="ham-dark-label">Dark Mode</span></button>
@@ -619,7 +609,7 @@ DASHBOARD_TEMPLATE = """
   <div class="sources-modal" role="dialog" aria-modal="true" aria-labelledby="sources-title">
     <div class="sources-modal-hdr">
       <h2 id="sources-title">📋 Monitored Sources</h2>
-      <button class="sources-close" onclick="closeSourcesModal()" title="Close">&times;</button>
+      <button class="sources-close" onclick="closeSourcesModal()" aria-label="Close monitored sources" title="Close">&times;</button>
     </div>
     <div class="sources-modal-body">
       {% if explorer and explorer.freshness %}
@@ -1481,7 +1471,27 @@ document.addEventListener('click', function(e) {
   var wrap = document.querySelector('.ham-wrap');
   if (wrap && !wrap.contains(e.target)) closeHamMenu();
 });
+const menuButton = document.getElementById('ham-btn');
+const menuWrap = menuButton.closest('.ham-wrap');
+menuWrap.addEventListener('focusout', function(e) {
+  if (e.relatedTarget && !menuWrap.contains(e.relatedTarget)) closeHamMenu();
+});
+menuWrap.addEventListener('keydown', function(e) {
+  const keys = ['ArrowDown', 'ArrowUp', 'Home', 'End'];
+  if (!keys.includes(e.key)) return;
+  e.preventDefault();
+  if (menuButton.getAttribute('aria-expanded') !== 'true') toggleHamMenu();
+  const items = Array.from(menuWrap.querySelectorAll('[role="menuitem"]'));
+  const index = items.indexOf(e.target);
+  const last = items.length - 1;
+  if (e.key === 'Home') items[0].focus();
+  if (e.key === 'End') items[last].focus();
+  if (e.key === 'ArrowDown') items[index === last ? 0 : index + 1].focus();
+  if (e.key === 'ArrowUp') items[index <= 0 ? last : index - 1].focus();
+});
+let sourceTrigger;
 function showSourcesModal() {
+  sourceTrigger = menuWrap.contains(document.activeElement) ? menuButton : document.activeElement;
   closeHamMenu();
   document.getElementById('sources-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -1491,13 +1501,16 @@ function closeSourcesModal() {
   if (!document.getElementById('sources-overlay').classList.contains('open')) return;
   document.getElementById('sources-overlay').classList.remove('open');
   document.body.style.overflow = '';
-  document.getElementById('ham-btn').focus();
+  sourceTrigger?.focus();
 }
 function closeSourcesModalOutside(e) {
   if (e.target === document.getElementById('sources-overlay')) closeSourcesModal();
 }
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') { closeSourcesModal(); closeHamMenu(); }
+  if (e.key !== 'Escape') return;
+  if (menuButton.getAttribute('aria-expanded') === 'true') menuButton.focus();
+  closeSourcesModal();
+  closeHamMenu();
 });
 {% if explorer %}
 {% include "explorer.js" %}
@@ -1877,7 +1890,7 @@ def _build_rss(diff: dict, generated_at: str) -> str:
 
 # -- Main render entry point --------------------------------------------------
 def render_dashboard(diff: dict, output_dir: str = "docs") -> None:
-    """Render the HTML dashboard and RSS feed from a diff dict."""
+    """Write the standalone dashboard and, for legacy callers, the daily RSS feed."""
     os.makedirs(output_dir, exist_ok=True)
     ET = ZoneInfo("America/New_York")
     generated_at = datetime.now(ET).strftime("%Y-%m-%d %H:%M ET")
@@ -2076,7 +2089,7 @@ def render_dashboard(diff: dict, output_dir: str = "docs") -> None:
 
     html_path = os.path.join(output_dir, "cc_dashboard.html")
     with open(html_path, "w", encoding="utf-8") as fh:
-        fh.write(html)
+        fh.write("\n".join(line.rstrip() for line in html.splitlines()) + "\n")
     log.info("Dashboard written to %s", html_path)
 
     # The production runner publishes the rolling feeds from the event store.

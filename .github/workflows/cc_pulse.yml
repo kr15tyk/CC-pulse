@@ -64,7 +64,16 @@ jobs:
               *) echo "::error::Unknown mode"; exit 1 ;;
             esac
             if [ -n "$REQUEST_DATE" ]; then
-              python -c 'import datetime, os; d = os.environ["REQUEST_DATE"]; datetime.datetime.strptime(d, "%Y-%m-%d")'
+              python - <<'PY'
+          from datetime import date
+          import os
+          requested = os.environ["REQUEST_DATE"]
+          try:
+              if date.fromisoformat(requested).isoformat() != requested:
+                  raise ValueError
+          except ValueError:
+              raise SystemExit("::error::Enter a valid UTC date in YYYY-MM-DD format.")
+          PY
             fi
             if [ -n "$APPROVALS" ] && [ "$mode" != daily ]; then
               echo "::error::Approval tokens apply only to a manual daily run"; exit 1
@@ -72,11 +81,15 @@ jobs:
             if [ "$mode" != preview ] && [ "${GITHUB_REF:-refs/heads/main}" != refs/heads/main ]; then
               echo "::error::Production operations run from main only"; exit 1
             fi
-          elif [ "$EVENT_SCHEDULE" = "0 7 * * 1" ]; then
+          elif [ "$EVENT_NAME" = schedule ]; then
             # Scheduled workflows can start hours late. Match the triggering cron.
-            mode=weekly
+            case "$EVENT_SCHEDULE" in
+              "0 6 * * *") mode=daily ;;
+              "0 7 * * 1") mode=weekly ;;
+              *) echo "::error::Unexpected CC Pulse schedule"; exit 1 ;;
+            esac
           else
-            mode=daily
+            echo "::error::Unexpected CC Pulse trigger"; exit 1
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
 
@@ -230,6 +243,8 @@ jobs:
         run: bash scripts/publish_pulse.sh snapshots
       - name: Publish dashboard and RSS
         id: dashboard
+        env:
+          PROCESSING_OUTCOME: ${{ steps.run.outcome }}
         if: >-
           !cancelled() && steps.snapshots.outcome == 'success' &&
           (env.MODE == 'redash' && steps.run.outcome == 'success' ||

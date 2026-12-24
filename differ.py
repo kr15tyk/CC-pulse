@@ -1005,7 +1005,7 @@ def _page_url(item, page_key):
     return urljoin("https://www.commoncriteriaportal.org/" + path, href)
 
 
-def _diff_pages_with_updates(old_pages: dict, new_pages: dict) -> dict:
+def _diff_pages_with_updates(old_pages: dict, new_pages: dict, *, match_url=True) -> dict:
     """Match a unique link, then unchanged text, then a unique text prefix.
 
     Many navigation links repeat. A shared URL must never collapse unrelated
@@ -1019,7 +1019,10 @@ def _diff_pages_with_updates(old_pages: dict, new_pages: dict) -> dict:
         def page_url(record):
             return _page_url(record, page_key)
 
-        for identity in (page_url, lambda r: r["text"], lambda r: r["text"][:120]):
+        identities = [lambda r: r["text"], lambda r: r["text"][:120]]
+        if match_url:
+            identities.insert(0, page_url)
+        for identity in identities:
             old_ids = Counter(identity(item) for item in old.values())
             new_ids = Counter(identity(item) for item in new.values())
             unique = {identity(item): i for i, item in old.items() if old_ids[identity(item)] == 1}
@@ -1848,7 +1851,9 @@ def diff_csfc(old_csfc: Snapshot, new_csfc: Snapshot) -> Snapshot:
     new_pages = new_csfc.get("pages", {})
     non_apl_old = {k: v for k, v in old_pages.items() if k != "apl"}
     non_apl_new = {k: v for k, v in new_pages.items() if k != "apl"}
-    pages = _diff_pages_with_updates(non_apl_old, non_apl_new)
+    # Multiple dated bulletins can point at one guidance page. On CSfC only
+    # component listings have stable product links that identify a record.
+    pages = _diff_pages_with_updates(non_apl_old, non_apl_new, match_url=False)
     apl_diff = _diff_csfc_apl(old_pages.get("apl", []), new_pages.get("apl", []))
     if apl_diff["added"] or apl_diff["removed"] or apl_diff["updated"]:
         pages["apl"] = apl_diff

@@ -92,6 +92,8 @@
   function createFilters(params) {
     el("fields").replaceChildren();
     filterKeys = [];
+    el("exact-vendor").hidden = !isHistory();
+    form.elements.exact.checked = false;
     const choices = key => [...new Set(rows.map(row => row[key]).filter(Boolean))].sort();
     const select = (name, label) => createFilter(name, label, "select",
       [["", "All"], ...choices(name).map(value => [value, value])]);
@@ -104,6 +106,7 @@
       createFilter("from", "From", "date");
       createFilter("to", "Through", "date");
       createFilter("vendor", "Vendor", "search", choices("vendor"));
+      filterKeys.push("exact");
       select("source", "Source");
       select("kind", "Change");
       createFilter("tag", "Relevance", "select", [
@@ -131,6 +134,10 @@
       const field = form.elements.namedItem(name);
       if (!params.has(name)) continue;
       const value = params.get(name);
+      if (field.type === "checkbox") {
+        field.checked = value === "1";
+        continue;
+      }
       // Keep shared filters meaningful even if the value has aged out.
       if (field.tagName === "SELECT" && !Array.from(field.options).some(opt => opt.value === value)) {
         if (["days", "period", "tag"].includes(name)) continue;
@@ -145,6 +152,7 @@
     const filters = {};
     for (const name of filterKeys) {
       const field = form.elements.namedItem(name);
+      if (field.type === "checkbox" && !field.checked) continue;
       if (name === "from" || name === "to") {
         field.parentElement.hidden = filters.period !== "custom";
         if (field.parentElement.hidden) continue;
@@ -177,9 +185,8 @@
       if (filters[key] && row[key] !== filters[key]) return false;
     }
     if (filters.version && !contains(row.version || row.title, filters.version)) return false;
-    for (const key of ["vendor","profile"]) {
-      if (filters[key] && !contains(row[key], filters[key])) return false;
-    }
+    if (filters.profile && !contains(row.profile, filters.profile)) return false;
+    if (filters.vendor && (filters.exact ? row.vendor !== filters.vendor : !contains(row.vendor, filters.vendor))) return false;
     if (terms.length) {
       const haystack = searchable(row);
       if (!terms.every(word => haystack.includes(word))) return false;
@@ -345,7 +352,7 @@
         bars("Most active sources", counts(results, "source").slice(0,8),
           name => makeURL("history", {...filters, source:name})),
         bars("Other vendors by activity", counts(peers, "vendor").slice(0,8),
-          name => makeURL("history", {...filters, vendor:name}))
+          name => makeURL("history", {...filters, vendor:name, exact:"1"}))
       );
       const drill = node("a", "Browse " + peers.length + " changes from other vendors →");
       drill.href = makeURL("history", {...filters, tag:"peers"});
@@ -404,8 +411,13 @@
     if (isHistory()) {
       const gaps = data.gaps.filter(day => day >= start && day <= end);
       out.textContent = start > end ? "Choose a start date on or before the end date." :
-        "Available history · " + firstDate + " through " + asOf +
-        (gaps.length ? " · * No saved report for " + gaps.join(", ") : "");
+        "Available history · " + firstDate + " through " + asOf;
+      if (gaps.length) {
+        const missing = node("details");
+        missing.append(node("summary", "* No saved report for " + gaps.length +
+          (gaps.length === 1 ? " date" : " dates") + " in this range"), node("p", gaps.join(", ")));
+        out.append(missing);
+      }
     }
     const terms = filters.q ? filters.q.toLowerCase().split(/\s+/) : [];
     results = rows.filter(row => matches(row, filters, start, end, terms));

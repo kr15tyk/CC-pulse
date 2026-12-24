@@ -79,7 +79,8 @@ jobs:
           CC_SMTP_HOST: ${{ secrets.CC_SMTP_HOST || 'smtp.gmail.com' }}
           CC_DRY_RUN: "false"
         run: |
-          export ISSUE_BODY="$(cat issue_body.txt)"
+          ISSUE_BODY="$(cat issue_body.txt)"
+          export ISSUE_BODY
           python scripts/nato_issue_intake.py
       - name: Save baseline and manual events
         if: steps.run.outputs.applied == 'true'

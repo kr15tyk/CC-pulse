@@ -31,8 +31,15 @@ def inspect_run(store: Path, day: date, mode: str) -> list[str]:
     if not isinstance(receipt, dict) or not isinstance(receipt.get("stages"), dict):
         issues.append("invalid delivery receipt")
         return issues
-    outcomes = receipt["stages"].values()
-    if not receipt["stages"] or receipt.get("completed") is not True or receipt.get("errors"):
+    if receipt.get("date") != str(day) or receipt.get("mode") != mode:
+        issues.append("receipt date or mode mismatch")
+    stages = receipt["stages"]
+    required = ({"snapshot": "complete", "comparison": "complete", "render": "complete",
+                 "daily_status_email": "accepted"} if mode == "daily" else {"weekly_email": "accepted"})
+    outcomes = stages.values()
+    if (receipt.get("completed") is not True or receipt.get("errors")
+            or any(stages.get(key) != expected for key, expected in required.items())
+            or any(state not in ("accepted", "skipped", "complete") for state in outcomes)):
         issues.append("incomplete delivery")
     if any(state in ("unconfirmed", "started") for state in outcomes):
         issues.append("check the receipt and provider before retrying unconfirmed sends")

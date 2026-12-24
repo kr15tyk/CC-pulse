@@ -14,19 +14,36 @@ case "$1" in
     if [[ "${ISSUE_NUMBER:-}" =~ ^[1-9][0-9]*$ ]]; then
       message="NATO Cisco baseline update via issue #$ISSUE_NUMBER"
     fi
-    # Keep old fixture trees and any local diagnostics out of the commit.
-    git add -f -A -- ':(top,glob)????-??-??.json'
-    for directory in diffs delivery events manual; do
-      if [[ -d "$directory" ]]; then git add -f -A -- "$directory"; fi
+    # Include tracked deletions from rotation and ignored new records. Never
+    # force-add a whole directory that may contain private diagnostics.
+    day='[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+    for pattern in "$day.json" "diffs/${day}_diff.json" "delivery/$day-"{daily,weekly}.json \
+                   "events/$day.json" events/backfill.json "manual/$day-[0-9]*.json"; do
+      spec=":(top,glob)$pattern"
+      matches=$(git ls-files --cached --others -- "$spec")
+      if [[ -n "$matches" ]]; then git add -f -A -- "$spec"; fi
     done
     ;;
   dashboard)
     branch=main
     message="CC Pulse dashboard update"
-    # A render interrupted while writing either file must not replace the site.
+    # A failed email may follow a successful render. If rendering itself
+    # failed, otherwise valid files from the checkout can mask a partial write.
     python - <<'PY'
+import json
+import os
 from pathlib import Path
 from xml.etree import ElementTree
+
+if os.getenv("PROCESSING_OUTCOME") == "failure":
+    receipts = Path("snapshot-store/delivery").glob("*-daily.json")
+    completed = any(
+        record.get("run_id") == os.environ["GITHUB_RUN_ID"]
+        and record.get("stages", {}).get("render") == "complete"
+        for record in (json.loads(path.read_text(encoding="utf-8")) for path in receipts)
+    )
+    if not completed:
+        raise SystemExit("Current run did not confirm rendering. Previous dashboard retained.")
 
 html = Path("docs/cc_dashboard.html").read_text(encoding="utf-8")
 if not html.rstrip().endswith("</html>"):

@@ -37,7 +37,7 @@ jobs:
           if [ -n "$REQUEST_DATE" ]; then args+=(--date "$REQUEST_DATE"); fi
           python scripts/check_delivery.py "${args[@]}"
       - name: Email the operator only on scheduled checks
-        if: failure() && github.event_name == 'schedule' && steps.inspect.outputs.overdue != ''
+        if: failure() && github.event_name == 'schedule'
         env:
           CC_EMAIL_PASSWORD: ${{ secrets.CC_EMAIL_PASSWORD }}
           CC_EMAIL_USERNAME: ${{ secrets.CC_EMAIL_USERNAME }}
@@ -46,5 +46,5 @@ jobs:
           CC_EMAIL_FROM: ${{ secrets.CC_EMAIL_FROM || secrets.CC_EMAIL_USERNAME }}
           CC_SMTP_PORT: ${{ secrets.CC_SMTP_PORT || '587' }}
           CC_SMTP_HOST: ${{ secrets.CC_SMTP_HOST || 'smtp.gmail.com' }}
-          STAGES: ${{ steps.inspect.outputs.overdue }}
+          STAGES: ${{ steps.inspect.outputs.overdue || 'Delivery Watch could not verify the stored receipts. Check the run logs.' }}
         run: python -m scripts.notify_failure

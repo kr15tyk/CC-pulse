@@ -54,6 +54,8 @@ html { scroll-padding-top:4rem }
 #pulse #fields label { font-size:.78rem; display:flex; flex-direction:column; gap:.2rem; min-width:0; font-weight:600 }
 #pulse #fields input, #pulse #fields select { min-width:0; width:100%; font-weight:400; font-size:.86rem }
 #pulse #filters .actions { margin:1rem 0 0 }
+#pulse #exact-vendor { display:flex; gap:.4rem; align-items:center; cursor:pointer }
+#pulse #exact-vendor input { min-height:0; width:1rem; height:1rem; cursor:pointer }
 #pulse .group-heading { font-weight:600; font-size:.87rem; padding:.6rem 1rem; background:var(--panel) }
 #pulse #results .card { margin-bottom:1rem }
 #pulse #results article { padding:.8rem 1rem }
@@ -66,7 +68,7 @@ html { scroll-padding-top:4rem }
 #pulse .bar { height:.6rem; background:var(--primary) }
 #pulse .bar-row a { color:var(--primary-dark) }
 #pulse .trend-actions { margin-top:.65rem }
-#pulse #coverage { margin:.6rem 0; overflow-wrap:anywhere }
+#pulse #coverage { margin:.6rem 0; overflow-wrap:anywhere; font-size:.85rem; color:var(--text-light) }
 .sources-modal-body { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)) }
 .sources-item { flex-wrap:wrap; overflow-wrap:anywhere }
 @media (max-width:1050px) {

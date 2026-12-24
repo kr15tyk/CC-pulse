@@ -26,6 +26,8 @@ import requests
 from curl_cffi import requests as curl_requests
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin, quote, urlsplit
+from io import BytesIO
+from zipfile import BadZipFile, ZipFile
 from datetime import datetime, timezone
 
 import config
@@ -489,7 +491,7 @@ def _policy_record(record: dict, archived: bool) -> dict:
 
 
 def _hash_policy_document(url: str) -> str:
-    """Download a NIAP policy PDF and return its full SHA-256 digest."""
+    """Fingerprint the complete policy file, including spreadsheet addenda."""
     def _fetch(target: str) -> str:
         response = curl_requests.get(
             target,
@@ -505,7 +507,16 @@ def _hash_policy_document(url: str) -> str:
             )
             return ""
         response.raise_for_status()
-        if b"%PDF-" not in response.content[:1024]:
+        if urlsplit(target).path.lower().endswith(".xlsx"):
+            # Policy 32 Addendum 1 is a workbook. Inspect the directory only,
+            # without extracting or executing any embedded content.
+            try:
+                with ZipFile(BytesIO(response.content)) as workbook:
+                    if not {"[Content_Types].xml", "xl/workbook.xml"}.issubset(workbook.namelist()):
+                        raise ValueError("missing policy workbook contents")
+            except BadZipFile as exc:
+                raise ValueError("unexpected policy workbook format") from exc
+        elif b"%PDF-" not in response.content[:1024]:
             raise ValueError("unexpected policy document format")
         return hashlib.sha256(response.content).hexdigest()
 
@@ -513,7 +524,7 @@ def _hash_policy_document(url: str) -> str:
 
 
 def _attach_policy_document_hashes(policies: list[dict]) -> dict:
-    """Attach full PDF hashes to policy and addendum records in parallel."""
+    """Attach full document hashes to policy and addendum records in parallel."""
     targets: dict[str, list[dict]] = {}
     for policy in policies:
         if policy.get("url"):

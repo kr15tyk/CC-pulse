@@ -211,6 +211,11 @@ def _records(diff):
 
 
 def events(diff, day):
+    # Legacy bootstrap files had no preceding observation. The complete
+    # starting inventory must not be presented as newly detected changes.
+    # Manual captures do not have a period_start field.
+    if "period_start" in diff and not diff["period_start"]:
+        return []
     unique, articles = {}, set()
     for src, kind, row in _records(diff):
         item = record(day, src, kind, row)
@@ -412,7 +417,7 @@ def history(as_of, persist=False):
 
 def view(snapshot, as_of, diff=None, persist=False, archive=None):
     daily, manual = archive if archive is not None else history(as_of, persist)
-    daily = dict(daily)
+    daily = {day: items for day, items in daily.items() if day <= as_of}
     if diff is not None:
         daily[as_of] = events(diff, as_of)
         if persist:
