@@ -31,6 +31,7 @@ from zipfile import BadZipFile, ZipFile
 from datetime import datetime, timezone
 
 import config
+import csfc_http
 from priority_terms import matches as match_terms
 
 log = logging.getLogger(__name__)
@@ -54,6 +55,7 @@ SESSION.headers.update(HEADERS)
 
 # ── Retry helper ──────────────────────────────────────────────────────────────
 _retry_log = ContextVar("cc_retry_log", default=None)
+_nsa_reads = ContextVar("cc_nsa_reads", default=None)
 
 
 def _collect_with_report(fn):
@@ -70,32 +72,53 @@ def _collect_with_report(fn):
     return data
 
 
-def _record_attempts(label, attempts, recovered):
+def _record_attempts(label, attempts, recovered, **detail):
     entries = _retry_log.get()
     if entries is not None:
-        entries.append({"source": label, "attempts": attempts, "recovered": recovered})
+        entries.append({"source": label, "attempts": attempts, "recovered": recovered, **detail})
     if recovered:
-        log.info("[Retry] %s recovered on attempt %d", label, attempts)
+        log.info("[Retry] %s recovered on attempt %d", detail.get("resource", label), attempts)
 
 
 def _fetch_with_retry(fn, url, *, source_label=None, **kwargs):
     """Retry network errors and invalid responses without sleeping after the last try."""
-    label = source_label or urlsplit(url).hostname or "upstream"
+    host = urlsplit(url).hostname
+    label = source_label or host or "upstream"
+    reads = _nsa_reads.get() if host in csfc_http.DOCUMENT_HOSTS else None
+    detail = {}
     for attempt in range(1, config.RETRY_ATTEMPTS + 1):
+        if reads and not reads.ready(host):
+            detail.update(resource=reads.resource, reason="deferred by cooldown or time limit")
+            _record_attempts(label, attempt - 1, False, **detail)
+            log.warning("[CSfC] %s deferred by cooldown or time limit", reads.resource)
+            return None
         try:
             value = fn(url, **kwargs)
         except Exception as exc:
+            if reads:
+                response = getattr(exc, "response", None)
+                status = getattr(response, "status_code", None)
+                detail = {"resource": reads.resource, "reason": type(exc).__name__}
+                if isinstance(status, int) and status >= 400:
+                    detail.update(http_status=status, reason=f"HTTP {status}")
+                    response.close()
+                if status in (403, 429) or (status == 503 and csfc_http.retry_after(response)):
+                    delay = reads.cool_down(host, response)
+                    _record_attempts(label, attempt, False, **detail)
+                    log.warning("[CSfC] %s HTTP %d, pausing %s for %.0fs. No further retries.",
+                                reads.resource, status, host, delay)
+                    return None
             if attempt == config.RETRY_ATTEMPTS:
-                _record_attempts(label, attempt, False)
-                log.error("All %d attempts failed for %s: %s", attempt, label, exc)
+                _record_attempts(label, attempt, False, **detail)
+                log.error("All %d attempts failed for %s: %s", attempt, detail.get("resource", label), exc)
                 return None
             delay = config.RETRY_BACKOFF_BASE ** (attempt - 1)
             log.warning("Attempt %d/%d failed for %s: %s — retrying in %ss",
-                        attempt, config.RETRY_ATTEMPTS, label, exc, delay)
+                        attempt, config.RETRY_ATTEMPTS, detail.get("resource", label), exc, delay)
             time.sleep(delay)
         else:
             if attempt > 1:
-                _record_attempts(label, attempt, True)
+                _record_attempts(label, attempt, True, **detail)
             return value
 
 
@@ -124,7 +147,7 @@ def _read_page(label, read, valid=bool):
             # The request already logged its full retry count.
             return None
         if attempt > len(delays):
-            _record_attempts(label, attempt, False)
+            _record_attempts(label, attempt, False, reason=reason)
             log.warning("[Retry] %s unavailable (%s)", label, reason)
             return None
         delay = delays[attempt - 1]
@@ -147,7 +170,7 @@ def _do_get_html(url, timeout=30):
             url,
         )
         csfc_base = str(getattr(config, "CSFC_BASE", "")).lower()
-        if csfc_base and url.lower().startswith(csfc_base):
+        if csfc_base and url.lower().startswith(csfc_base) and not csfc_http.retry_after(r):
             log.info("Retrying WAF-protected page with a Chrome-compatible TLS fingerprint...")
             browser_response = curl_requests.get(
                 url,
@@ -222,6 +245,7 @@ def _fetch_fixed_source(
     timeout: int = 30,
     accept: str = "*/*",
     browser_fallback: bool = False,
+    prior: dict | None = None,
 ) -> dict:
     """Fetch one fixed public source with HTTPS/host and size enforcement.
 
@@ -275,8 +299,11 @@ def _fetch_fixed_source(
             "content_type": response.headers.get("Content-Type", ""),
         }
 
+    conditions = csfc_http.validators(prior, url, max_bytes)
+
     def _fetch(target: str) -> dict:
         request_headers = {"Accept": accept, "Accept-Encoding": "identity"}
+        request_headers.update(conditions)
         response = SESSION.get(
             target,
             timeout=timeout,
@@ -286,7 +313,7 @@ def _fetch_fixed_source(
             # decoding differences across runner environments.
             headers=request_headers,
         )
-        if response.status_code == 403 and browser_fallback:
+        if response.status_code == 403 and browser_fallback and not csfc_http.retry_after(response):
             response.close()
             response = curl_requests.get(
                 target,
@@ -296,6 +323,13 @@ def _fetch_fixed_source(
                 stream=True,
                 headers=request_headers,
             )
+        if response.status_code == 304:
+            response.close()
+            if not conditions or not csfc_http.same_url(str(response.url), target):
+                conditions.clear()
+                raise ValueError("304 without a matching verified document")
+            log.info("[CSfC] HTTP 304, unchanged document: %s", target.split("?")[0])
+            return {**prior, "etag": prior.get("etag", ""), "last_modified": prior.get("last_modified", "")}
         response.raise_for_status()
         return _consume(response)
 
@@ -2067,47 +2101,47 @@ def _find_csfc_capability_documents(soup) -> dict:
     return documents
 
 
-def _fingerprint_csfc_documents(documents: dict) -> dict:
-    """Attach bounded full-document SHA-256 fingerprints to CSfC PDFs."""
-    if not documents:
-        return {}
+def _fingerprint_csfc_documents(documents: dict, prior=None, label="Capability PDF") -> dict:
+    """Check each unique PDF once, serially, after pages and feeds."""
     output = copy.deepcopy(documents)
-    # Hardware and software full drive encryption can share one NSA PDF.
     by_url = {}
     for key, document in documents.items():
         by_url.setdefault(document["url"], []).append(key)
-    with ThreadPoolExecutor(
-        max_workers=min(5, len(by_url)), thread_name_prefix="csfc_doc"
-    ) as executor:
-        futures = {
-            executor.submit(
-                copy_context().run, _fetch_fixed_source,
-                url,
-                allowed_hosts={"www.nsa.gov", "media.defense.gov"},
+
+    reads = _nsa_reads.get()
+    for url, keys in by_url.items():
+        if reads:
+            reads.resource = f"{label} · {', '.join(keys)}"
+        try:
+            fetched = _fetch_fixed_source(
+                url, allowed_hosts=csfc_http.DOCUMENT_HOSTS,
                 max_bytes=config.CSFC_DOCUMENT_MAX_BYTES,
-                browser_fallback=True,
-            ): keys
-            for url, keys in by_url.items()
-        }
-        for future in as_completed(futures):
-            keys = futures[future]
-            try:
-                fetched = future.result()
-            except Exception as exc:
-                log.warning("[CSfC] Document read failed for %s: %s", keys, exc)
-                continue
-            if fetched:
-                for key in keys:
-                    output[key].update({
-                        "sha256": fetched["sha256"],
-                        "size": fetched["size"],
-                        "etag": fetched["etag"],
-                        "last_modified": fetched["last_modified"],
-                    })
+                browser_fallback=True, prior=(prior or {}).get(url),
+            )
+        except (ValueError, TypeError) as exc:
+            log.warning("[CSfC] Invalid document for %s: %s", keys, exc)
+            continue
+        if fetched:
+            for key in keys:
+                output[key].update({name: fetched[name] for name in
+                                    ("sha256", "size", "etag", "last_modified")})
+                if not csfc_http.same_url(fetched.get("url", url), url):
+                    output[key]["final_url"] = fetched["url"]
     return output
 
 
 def collect_csfc() -> dict:
+    """Share a cooldown within this collection only, including direct calls."""
+    token = _nsa_reads.set(csfc_http.Reads())
+    try:
+        if _retry_log.get() is None:
+            return _collect_with_report(_collect_csfc)
+        return _collect_csfc()
+    finally:
+        _nsa_reads.reset(token)
+
+
+def _collect_csfc() -> dict:
     """Collect all CSfC monitoring data:
     - NSA CSfC page snapshots (home, APL, components list, FAQ, etc.)
     - Component Selection PDF links and version tokens
@@ -2124,16 +2158,14 @@ def collect_csfc() -> dict:
         "feeds": {},
     }
 
-    # Warm up the session on the NSA base domain to pick up any required
-    # cookies before hitting deep CSfC sub-pages (helps bypass WAF/bot filters).
-    log.info("[CSfC] Warming up session on NSA base domain...")
-    try:
-        SESSION.get("https://www.nsa.gov/", timeout=15)
-    except Exception as exc:
-        log.warning("[CSfC] Session warm-up failed: %s", exc)
-
-    # 1. Scrape CSfC pages; for the APL, also parse structured records (fix #18)
+    reads = _nsa_reads.get()
+    documents = {}
+    # Obtain the lists and news before spending any time on PDF downloads.
     for page_key, path in config.CSFC_PAGES.items():
+        reads.resource = {
+            "apl": "CSfC Components List", "cap_packages": "CSfC capability packages",
+            "kmr": "CSfC customer handbook", "faq": "CSfC FAQ",
+        }.get(page_key, "CSfC " + page_key)
         log.debug("  [CSfC] Scraping page: %s (%s)...", page_key, path)
         if page_key == "apl":
             # fix #24: fetch APL page once; reuse soup for both parsers to avoid
@@ -2152,9 +2184,6 @@ def collect_csfc() -> dict:
                       len(data["pages"][page_key]), len(data["apl_structured"]))
             # Scrape Component Selection links from the already-fetched APL soup (fix #25)
             data["selection_links"] = selections
-            data["selection_documents"] = _fingerprint_csfc_documents({
-                role: {"label": role, "url": url} for role, url in selections.items()
-            })
             log.debug(" -> %d selection links", len(data["selection_links"]))
         elif page_key == "schedule":
             url = config.CSFC_BASE + path
@@ -2174,10 +2203,9 @@ def collect_csfc() -> dict:
             data["pages"][page_key], documents = _read_page(
                 "CSfC capability packages", read_packages, lambda pair: bool(pair[0] and pair[1]),
             ) or ([], {})
-            data["documents"] = _fingerprint_csfc_documents(documents)
             log.debug(
                 "    -> %d page items, %d capability documents",
-                len(data["pages"][page_key]), len(data["documents"]),
+                len(data["pages"][page_key]), len(documents),
             )
         else:
             if page_key == "home":
@@ -2192,13 +2220,14 @@ def collect_csfc() -> dict:
             log.debug("    -> %d items", len(data["pages"][page_key]))
 
 
-    # 3. RSS / news feeds
+    # RSS / news feeds
     # Each feed records whether its fetch succeeded so main.py can report
     # per-feed health and keep last-known-good items for a feed that fails,
     # without marking the whole CSfC domain unhealthy.
     feed_health = {}
     for feed in config.CSFC_FEEDS:
         name = feed["name"]
+        reads.resource = name
         log.debug("  [CSfC] Feed: %s...", name)
         detail = ""
         if feed.get("rss"):
@@ -2221,6 +2250,13 @@ def collect_csfc() -> dict:
         data["feeds"][name] = items or []
         log.debug("    -> %d items", len(data["feeds"][name]))
     data["_feed_health"] = feed_health
+
+    reads.documents = True
+    prior = csfc_http.prior_documents(config.SNAPSHOT_DIR) if documents or data["selection_links"] else {}
+    data["documents"] = _fingerprint_csfc_documents(documents, prior)
+    data["selection_documents"] = _fingerprint_csfc_documents({
+        role: {"label": role, "url": url} for role, url in data["selection_links"].items()
+    }, prior, "Selection PDF")
 
     apl_count = len(data["pages"].get("apl", []))
     sel_count = len(data["selection_links"])
@@ -2265,8 +2301,10 @@ def _tag_cc_relevance(feed_name: str, items: list, body_selector: str) -> list |
     """
     items = items[:config.CC_RELEVANCE_MAX_ITEMS]
     tagged = []
-    for item in items:
+    for index, item in enumerate(items, 1):
         link = item.get("link", "")
+        if reads := _nsa_reads.get():
+            reads.resource = f"{feed_name} article {index}"
         soup = get_html(link) if link else None
         body = soup.select_one(body_selector) if soup and body_selector else None
         if body is None:

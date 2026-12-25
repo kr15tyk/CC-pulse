@@ -21,6 +21,16 @@ For example, **Lightship Security 0/10** means this read found zero usable entri
 
 An incomplete **delivery** is a separate issue. Check the [run receipt](OPERATIONS.md#recover-a-run) before retrying a message. A day can have a saved comparison even when a notification failed.
 
+### When NSA coverage is incomplete
+
+The operator email groups the CSfC program, NSA News and NSA Press Releases into one warning. CISA coverage is independent. A current Components List can coexist with a missing announcement page or an unverified PDF. When the Capability Packages index fails, CC Pulse cannot discover the current documents on that page. The document totals show how many checks were affected by that one failure.
+
+1. Use **View run diagnostics** to open the **Collect (csfc)** job. Look for the affected resource and the final outcome. An initial HTTP 403 can be followed by a successful read. A final HTTP 403 means access was denied. The response alone does not establish why.
+2. Check the dated snapshot under `source_health.csfc`. The `pages` and `feeds` sections distinguish retained data from a first check that has never succeeded. The `retries` section identifies the resource, attempts, recovery, and HTTP status when available. Zero attempts means the read was deferred.
+3. On the next scheduled daily run, check the previously missing sections, product roles and selection links. A changed file at an existing role is compared with the last known link even if the original PDF was unavailable. A first successful read with no previous link or content establishes a baseline quietly.
+
+For independent notification of program updates, see [NSA's CSfC Questions and Site Updates](https://www.nsa.gov/Resources/Commercial-Solutions-for-Classified-Program/Overview/). You can request inclusion by emailing [csfc@nsa.gov](mailto:csfc@nsa.gov). This is optional. CC Pulse does not enroll recipients, read their mail or use an email as proof that a collection succeeded.
+
 ### Reading listing dates
 
 **Activity** uses the UTC date of the saved comparison. For a manual NATO listing it uses the capture date. Publication, certification and planned archive dates come from the issuer and can differ from the date CC Pulse detected the change.
@@ -43,6 +53,8 @@ The workflow passes the input as `CC_APPROVED_SOURCES`. The comparison includes 
 ## What the collector checks
 
 - Requests use bounded timeouts and up to four network attempts with waits of 1, 2 and 4 seconds. Required feeds retry when they return no usable entries. Selected page parsers also retry empty or incomplete results after 15 and 30 seconds. A request that exhausts its network attempts stops the page retry loop.
+- CSfC pages and feeds run before PDF checks. The collector checks one PDF at a time, with starts at least two seconds apart per host. A final 403 or 429 ends retries for that resource and pauses the host for at least 15 seconds. Longer server waits are respected, including a 503 with a Retry-After header. If the wait exceeds a minute or the 20-minute NSA collection budget would be exceeded, the affected check is deferred. Other sources can continue.
+- The collector uses the previous verified PDF's ETag or modification date at the exact same address. A valid HTTP 304 confirms the saved content. A changed document is downloaded and hashed. Missing metadata triggers normal downloads. Unverified content never replaces a known good copy.
 - NIAP product, profile and technical decision records require distinct identifiers. Announcements, policy letters and events have separate pagination checks. A successful events query can be empty. Some public profile PDFs expose only file identifiers and names. CC Pulse compares hashes when both reads have them.
 - CC Portal products and profiles each have a minimum count and must retain their certificate IDs. News, communities, publications, profile RSS and the CC Crypto page collections have separate coverage checks.
 - The two ND-iTC Allowed-With lists keep their own entries and version metadata. If the firewall list fails, the network-device list can still advance. The active and archived decision pages are checked separately.

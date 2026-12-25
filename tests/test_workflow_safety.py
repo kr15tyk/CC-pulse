@@ -37,6 +37,20 @@ def test_only_production_writers_share_a_queue_and_can_modify_branches():
     assert writers == {("cc_pulse", "merge-and-notify"), ("nato_issue_intake", "process")}
 
 
+def test_csfc_prior_is_optional_read_only_and_outside_the_artifact():
+    steps = PULSE["collect"]["steps"]
+    prior = next(step for step in steps if "GH_TOKEN" in step.get("env", {}))
+    collect = next(step for step in steps if step.get("name") == "Collect domain")
+    assert steps.index(prior) < steps.index(collect)
+    assert prior["if"] == "matrix.domain == 'csfc'" and prior["continue-on-error"] is True
+    assert prior["env"] == {"GH_TOKEN": "${{ github.token }}"}
+    assert "git/trees/snapshots" in prior["run"] and "?ref=snapshots" in prior["run"]
+    assert '"$RUNNER_TEMP/csfc-prior.json"' in prior["run"]
+    assert collect["env"] == {"CC_CSFC_PRIOR": "${{ runner.temp }}/csfc-prior.json"}
+    assert steps[-1]["with"]["path"] == "snapshots/partial/${{ matrix.domain }}.json"
+    assert PULSE["collect"]["if"] == "needs.resolve-mode.outputs.mode == 'daily'"
+
+
 def test_previews_and_collectors_cannot_deliver_or_publish():
     inputs = WORKFLOWS["cc_pulse"][True]["workflow_dispatch"]["inputs"]
     assert inputs["mode"]["default"] == "preview"

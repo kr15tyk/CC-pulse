@@ -169,6 +169,91 @@ def test_failed_optional_documents_keep_hash_and_allow_healthy_changes(app):
     assert not diff["documents"]["removed"] and not diff["selection_links"]
 
 
+@pytest.mark.parametrize("filename, changed", [
+    ("IPS.pdf?ver=old", False),
+    ("IPS.pdf?ver=new", False),
+    ("IPS.pdf?doc=2&ver=new", True),
+    ("IPS-2026-12-03.pdf?ver=new", True),
+])
+def test_first_verified_selection_preserves_existing_link_comparison(app, filename, changed):
+    prior = _snapshot(app)
+    prior["csfc"].pop("component_schema")
+    prior["csfc"].pop("selection_documents")
+    old_url = "https://www.nsa.gov/IPS.pdf?ver=old"
+    prior["csfc"]["selection_links"]["IPS"] = old_url
+    old = app.main._apply_source_health(prior)
+    key = "selection_documents.IPS"
+    url = "https://www.nsa.gov/" + filename
+    raw = _snapshot(app)
+    raw["csfc"]["selection_links"]["IPS"] = url
+    raw["csfc"]["selection_documents"]["IPS"] = {"url": url}
+    for day in (2, 3):
+        raw["collected_at"] = f"2026-12-0{day}T06:00:00Z"
+        failed = app.main._apply_source_health(copy.deepcopy(raw), old)
+        check = failed["source_health"]["csfc"]["pages"][key]
+        assert check["status"] == "failed" and not check["last_success_at"]
+        assert check["consecutive_failures"] == day - 1
+        assert failed["csfc"]["selection_links"]["IPS"] == old_url
+        assert not app.d.diff_csfc(old["csfc"], failed["csfc"])["selection_links"]
+        # A stored report from the old code may have a spurious date.
+        check["last_success_at"] = prior["collected_at"]
+        old = failed
+
+    raw["collected_at"] = "2026-12-04T06:00:00Z"
+    raw["csfc"]["selection_documents"]["IPS"]["sha256"] = "verified"
+    recovered = app.main._apply_source_health(copy.deepcopy(raw), old)
+    check = recovered["source_health"]["csfc"]["pages"][key]
+    assert check["last_success_at"] == raw["collected_at"] and not check["consecutive_failures"]
+    baseline = app.main._diff_baseline_with_recoveries(old, recovered)
+    delta = app.d.diff_csfc(baseline["csfc"], recovered["csfc"])["selection_links"]
+    expected = {"IPS": {"changed": True, "old_href": old_url, "new_href": url}}
+    assert delta == (expected if changed else {})
+    assert old["csfc"]["selection_links"]["IPS"] == old_url
+    again = app.main._apply_source_health(raw, recovered)
+    baseline = app.main._diff_baseline_with_recoveries(recovered, again)
+    assert not app.d.diff_csfc(baseline["csfc"], again["csfc"])["selection_links"]
+
+
+def test_first_recovery_without_links_or_hashes_is_quiet(app):
+    old = _snapshot(app)
+    old["csfc"]["selection_links"].pop("IPS")
+    old["csfc"]["selection_documents"].pop("IPS")
+    old["csfc"]["documents"].pop("data_at_rest")
+    old["csfc"].pop("component_schema")
+    old = app.main._apply_source_health(old)
+    raw = _snapshot(app)
+    raw["csfc"]["selection_documents"]["IPS"].pop("sha256")
+    raw["csfc"]["documents"].pop("data_at_rest")
+    raw["csfc"]["documents"].pop("mobile_access")
+    failed = app.main._apply_source_health(raw, old)
+    checks = failed["source_health"]["csfc"]["pages"]
+    assert not checks["documents.data_at_rest"]["last_success_at"]
+    assert checks["documents.mobile_access"]["last_success_at"] == old["collected_at"]
+    recovered = app.main._apply_source_health(_snapshot(app), failed)
+    baseline = app.main._diff_baseline_with_recoveries(failed, recovered)
+    diff = app.d.diff_csfc(baseline["csfc"], recovered["csfc"])
+    assert not diff["selection_links"] and not any(diff["documents"].values())
+
+
+def test_selection_token_rotation_does_not_hold_verified_documents(app):
+    def snapshot(token):
+        raw = _snapshot(app)
+        for i in range(16):
+            role = f"Role {i}"
+            url = f"https://www.nsa.gov/{i}.pdf?ver={token}"
+            raw["csfc"]["selection_links"][role] = url
+            raw["csfc"]["selection_documents"][role] = {"url": url, "sha256": str(i)}
+        return raw
+
+    old = app.main._apply_source_health(snapshot("old"))
+    raw = snapshot("new")
+    raw["csfc"]["selection_documents"]["Role 1"]["sha256"] = "revised"
+    new = app.main._apply_source_health(raw, old)
+    assert not new["source_health"]["csfc"].get("pending")
+    delta = app.d.diff_csfc(old["csfc"], new["csfc"])["selection_links"]
+    assert list(delta) == ["Role 1"] and delta["Role 1"]["hash_changed"]
+
+
 def test_legacy_normalization_does_not_publish_repairs_as_changes(app):
     old = _snapshot(app)
     prior = old["csfc"]

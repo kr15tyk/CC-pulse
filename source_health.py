@@ -29,6 +29,13 @@ def selection_links(links):
     return fixed
 
 
+def selection_path(href):
+    """Identify a static selection PDF independently of NSA's cache token."""
+    path, _, query = (href or "").partition("?")
+    fields = [p for p in query.split("&") if p and p.partition("=")[0].casefold() != "ver"]
+    return path + ("?" + "&".join(fields) if fields else "")
+
+
 def niap_product_id(url):
     """Keep the exact registry ID across NIAP's domestic and international routes."""
     match = re.fullmatch(
@@ -133,6 +140,8 @@ def _identities(key, rows):
 def _content(key, rows):
     """Ignore transient fetch metadata, nested profiles and parser-only fields."""
     if isinstance(rows, dict):
+        if key == "csfc.selection_links":
+            return Counter((role, selection_path(url)) for role, url in rows.items())
         return Counter(rows.items())
     fields = ("title", "name", "product_name", "text", "status", "status_sort",
               "cert_date", "certified", "archive_date", "sunset_date", "version",
@@ -567,6 +576,10 @@ def baseline_recoveries(baseline, old_snapshot, new_snapshot):
             rows = _accepted(current, key)
             if domain == "csfc" and key.startswith(("documents.", "selection_documents.")):
                 field, name = key.split(".", 1)
+                # A legacy URL is still a valid comparison even if the first
+                # attempt to verify its contents failed. Only baseline new roles.
+                if field == "selection_documents" and target.get("selection_links", {}).get(name):
+                    continue
                 target.setdefault(field, {})[name] = copy.deepcopy(current[field][name])
                 if field == "selection_documents" and name in current.get("selection_links", {}):
                     target.setdefault("selection_links", {})[name] = current["selection_links"][name]
@@ -601,7 +614,8 @@ def protect(new_snapshot, prior_snapshot, source_health, approved=None, page_iss
         recovered = []
         if retries:
             health["retries"] = retries
-            recovered.extend(f"{r['source']} on attempt {r['attempts']}" for r in retries if r["recovered"])
+            recovered.extend(f"{r.get('resource', r['source'])} on attempt {r['attempts']}"
+                             for r in retries if r["recovered"])
         available = health.get("status") == "healthy"
         previous_checks = old.get("pages", {})
         for key, report in checks.items():
@@ -648,10 +662,14 @@ def protect(new_snapshot, prior_snapshot, source_health, approved=None, page_iss
                 if previous.get("status") in ("failed", "stale", "pending"):
                     recovered.append(key)
                 continue
-            report["last_success_at"] = (
-                previous.get("last_success_at") or old.get("last_success_at")
-                or (old.get("checked_at", "") if old.get("status") == "healthy" else "")
-            )
+            # No baseline means no verified success, even if a previous
+            # report mistakenly inherited the parent source's timestamp.
+            report["last_success_at"] = ""
+            if report.get("previous"):
+                report["last_success_at"] = (
+                    previous.get("last_success_at") or old.get("last_success_at")
+                    or (old.get("checked_at", "") if old.get("status") == "healthy" else "")
+                )
             if report["status"] == "empty":
                 continue
             report["consecutive_failures"] = previous.get("consecutive_failures", 0) + 1

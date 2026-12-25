@@ -17,7 +17,7 @@ from typing import Any
 
 import config
 from priority_terms import matches as match_terms
-from source_health import component_link_key
+from source_health import component_link_key, selection_path
 
 log = logging.getLogger(__name__)
 
@@ -1019,7 +1019,14 @@ def _diff_selection_links(old_links: dict, new_links: dict, old_docs=None, new_d
         new_doc = (new_docs or {}).get(heading, {})
         old_hash = old_doc.get("sha256") if old_doc.get("url", old_href) == old_href else None
         new_hash = new_doc.get("sha256") if new_doc.get("url", new_href) == new_href else None
-        changed = old_hash != new_hash if old_hash and new_hash else old_href != new_href
+        if old_hash and new_hash:
+            changed = old_hash != new_hash
+        elif new_hash:
+            # First content check. A replacement file is meaningful even when
+            # no prior hash exists, but a rotated cache token alone isn't.
+            changed = selection_path(old_href) != selection_path(new_href)
+        else:
+            changed = old_href != new_href
         if changed:
             result[heading] = {
                 "changed": True,

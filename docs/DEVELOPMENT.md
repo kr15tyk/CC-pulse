@@ -40,6 +40,7 @@ Follow the [browser check instructions](OPERATIONS.md#dashboard-checks) to run b
 ## Architecture
 
 - `collector.py` retrieves and normalizes source data.
+- `csfc_http.py` handles NSA pacing and PDF validators. Only the daily CSfC job reads the latest dated snapshot from the snapshots branch into a temporary file (`CC_CSFC_PRIOR`). The read is optional and uses the job's read-only GitHub token. The collector gets no token. Local collections use the latest dated file in `CC_SNAPSHOT_DIR` by default. Weekly reports use stored comparisons.
 - `main.py` applies health policy, stores snapshots, orchestrates diffs, and routes notifications.
 - `differ.py` computes structured changes and candidate alerts. `priority_terms.py` handles spelling variants shared with the government news collector.
 - `reports.prioritize` links alerts to Activity records and combines matches. `alert_rules.py` classifies alerts and groups versioned CSfC changes. `alert_routing.py` checks which records already have a dedicated message.

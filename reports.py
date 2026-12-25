@@ -43,6 +43,72 @@ def _event_list(items, dates=False):
     return "".join(out) or "<p>No recorded changes in this group.</p>"
 
 
+_DEGRADED = {"stale", "failed", "pending"}
+_NSA_FEEDS = {"NSA News", "NSA Press Releases"}
+_NSA_HOSTS = {"www.nsa.gov", "media.defense.gov"}
+_CSFC_UPDATES = "https://www.nsa.gov/Resources/Commercial-Solutions-for-Classified-Program/Overview/"
+
+
+def _nsa_resource(source):
+    # Network retries name a host. Parse retries name the page or feed.
+    return source in _NSA_HOSTS or source in _NSA_FEEDS or source.startswith("CSfC ")
+
+
+def _nsa_coverage(h):
+    """One coverage note for the program and its NSA feeds. CISA is independent."""
+    feeds = {key: feed for key, feed in h.get("feeds", {}).items()
+             if key in _NSA_FEEDS and feed.get("status") in _DEGRADED}
+    program_gap = h.get("status") in _DEGRADED
+    if not program_gap and not feeds:
+        return ""
+    status = h["status"] if program_gap and not h.get("partial") else "partial coverage"
+    title = f"CSfC — {status}"
+    codes = sorted({str(r["http_status"]) for r in h.get("retries", [])
+                    if not r.get("recovered") and _nsa_resource(r["source"]) and r.get("http_status")})
+    if codes:
+        labels = {"403": "Access denied (HTTP 403)", "429": "Too many requests (HTTP 429)"}
+        title += " · " + ", ".join(labels.get(code, "HTTP " + code) for code in codes)
+    lines = [title]
+    pages = h.get("pages", {})
+    gaps = {key for key, obj in pages.items() if obj.get("status") in _DEGRADED}
+    apl = pages.get("pages.apl", {})
+    if (status == "partial coverage" and apl.get("status") == "healthy" and apl.get("observed")
+            and not any(key.startswith("component_role.") for key in gaps)):
+        lines.append(f'{apl["observed"]} current product listings.')
+
+    # Old snapshots can lack per-page results. Preserve their original explanation.
+    if program_gap and not gaps:
+        if h.get("detail"):
+            lines.append(h["detail"])
+    elif program_gap:
+        labels = {"pages.apl": "Components List", "pages.cap_packages": "Capability Packages index",
+                  "pages.kmr": "Customer Handbook", "pages.faq": "FAQ"}
+        for key in sorted(gaps):
+            if key.startswith(("documents.", "selection_documents.")):
+                continue
+            item = pages[key]
+            label = labels.get(key, key.removeprefix("pages.").replace("_", " ").replace(".", " · "))
+            state = "previous data retained" if item.get("previous") else "unavailable"
+            lines.append(f"{label[:1].upper() + label[1:]} — {state}.")
+        for prefix, name in (("documents.", "Capability documents"), ("selection_documents.", "Selection PDFs")):
+            docs = [v for k, v in pages.items() if k.startswith(prefix)]
+            retained = sum(v.get("status") == "stale" for v in docs)
+            first = sum(v.get("status") == "failed" for v in docs)
+            if retained or first:
+                current = sum(v.get("status") == "healthy" for v in docs)
+                counts = [f"{current}/{len(docs)} verified"]
+                if retained:
+                    counts.append(f"{retained} prior result{'s' if retained != 1 else ''} retained")
+                if first:
+                    counts.append(f"{first} awaiting first verification")
+                lines.append(f"{name} · " + ", ".join(counts) + ".")
+    if feeds:
+        lines.append(" · ".join(f'{name} — {obj["status"]}' for name, obj in feeds.items()))
+    if program_gap and h.get("last_success_at"):
+        lines.append(f'Last successful CSfC program check · {h["last_success_at"][:10]}.')
+    return "\n".join(lines)
+
+
 def health_lines(health):
     lines, degraded = [], 0
     for domain, h in sorted(health.items()):
@@ -52,19 +118,35 @@ def health_lines(health):
                          'Submit the NATO Cisco Baseline Update form even if the list is unchanged.')
         # Current feeds carry the agency's own label. Older receipts may
         # have only the collector and the feed key.
-        feeds = [(v.get("label") or f"{name} feed: {k}", v) for k, v in h.get("feeds", {}).items()]
-        for label, obj in [(name, h)] + feeds:
-            if obj.get("status") in ("stale", "failed", "pending"):
+        nsa = _nsa_coverage(h) if domain == "csfc" else ""
+        if nsa:
+            degraded += 1
+            lines.append(nsa)
+        checks = [] if nsa else [(name, h)]
+        checks.extend((v.get("label") or f"{name} feed: {k}", v)
+                      for k, v in h.get("feeds", {}).items() if not nsa or k not in _NSA_FEEDS)
+        for label, obj in checks:
+            if obj.get("status") in _DEGRADED:
                 degraded += 1
                 status = "partial coverage" if obj.get("partial") else obj["status"]
                 lines.append(f'{label} — {status} · {obj.get("detail", "")}')
                 if obj.get("last_success_at"):
                     lines.append(f'Last successful check for {label} was {obj["last_success_at"][:10]}.')
-        for r in h.get("recovered", []):
+        recovered = h.get("recovered", [])
+        if domain == "csfc":
+            # Document checks can recover together after one index page is restored.
+            docs = [r for r in recovered if r.startswith(("documents.", "selection_documents."))]
+            recovered = [r for r in recovered if r not in docs
+                         and not (nsa and " on attempt " in r and _nsa_resource(r.partition(" on attempt ")[0]))]
+            if docs:
+                recovered.append(f"{len(docs)} document check{'s' if len(docs) != 1 else ''}")
+        for r in recovered:
             lines.append(f"{name} recovered · {r}")
         for r in h.get("released", []):
             lines.append(f"{name} review approved · {r}")
         for r in h.get("retries", []):
+            if nsa and _nsa_resource(r["source"]):
+                continue
             if not r.get("recovered"):
                 lines.append(f'{name} · {r["source"]} still unavailable after {r["attempts"]} attempts')
         for r in h.get("pending", []):
@@ -79,7 +161,8 @@ def health_lines(health):
 
 
 def _lines(lines):
-    return "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in lines) + "</ul>" if lines else ""
+    items = ("<li>" + esc(x).replace("\n", "<br>") + "</li>" for x in lines)
+    return "<ul>" + "".join(items) + "</ul>" if lines else ""
 
 
 def _deadlines(items):
@@ -102,8 +185,10 @@ def daily(diff, day, stages=None, warnings=()):
     title = f"CC Pulse · {day} · {summary}"
     links = link(pe.DASHBOARD, "View dashboard")
     run = os.getenv("GITHUB_RUN_ID")
+    csfc_gap = health.get("csfc", {}).get("status") in _DEGRADED
     if run:
-        links += " · " + link(f"https://github.com/kr15tyk/CC-pulse/actions/runs/{run}", "View run")
+        links += " · " + link(f"https://github.com/kr15tyk/CC-pulse/actions/runs/{run}",
+                              "View run diagnostics" if csfc_gap else "View run")
     body = f"<p>{links}</p>"
     if catalog_unavailable:
         body += ("<p><strong>Competitor catalog unavailable.</strong> Recorded changes remain available. "
@@ -113,6 +198,8 @@ def daily(diff, day, stages=None, warnings=()):
         body += f"<p>There was no saved comparison on {day_before}. Check History for coverage gaps.</p>"
     if notes:
         body += "<h2>Collection and recovery</h2>" + _lines(notes)
+        if csfc_gap:
+            body += "<p>" + link(_CSFC_UPDATES, "How to receive CSfC updates directly from NSA") + "</p>"
     elif health:
         body += f"<p>All {len(health)} monitored sources passed their checks.</p>"
     body += "<h2>Recorded changes</h2>"

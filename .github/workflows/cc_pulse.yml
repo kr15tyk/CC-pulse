@@ -158,7 +158,24 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: python -m pip install -r requirements.txt
+      - name: Read previous CSfC document metadata
+        if: matrix.domain == 'csfc'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # One dated file, never executed or included in the uploaded partial.
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/snapshots" \
+            --jq '[.tree[] | select(.type == "blob") | .path | select(test("^[0-9]{4}-[0-9]{2}-[0-9]{2}\\.json$"))] | max // empty')
+          if [[ -n "$previous" ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/contents/$previous?ref=snapshots" \
+              -H 'Accept: application/vnd.github.raw+json' > "$RUNNER_TEMP/csfc-prior.tmp"
+            mv "$RUNNER_TEMP/csfc-prior.tmp" "$RUNNER_TEMP/csfc-prior.json"
+          fi
       - name: Collect domain
+        env:
+          CC_CSFC_PRIOR: ${{ runner.temp }}/csfc-prior.json
         run: python collector.py --domain ${{ matrix.domain }} --out-dir snapshots/partial
       - name: Upload partial snapshot
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
