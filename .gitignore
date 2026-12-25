@@ -215,3 +215,6 @@ snapshot-store/
 
 # Local, private previews and replay results
 /preview/
+
+# Browser tests
+/node_modules/

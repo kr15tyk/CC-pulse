@@ -342,8 +342,6 @@ _PUBLIC_FIELDS = (
 
 
 def _explorer_data(view: dict, safe_url) -> dict:
-    from competitor_data import public_catalog
-
     def public_rows(rows):
         for row in rows:
             item = {key: row[key] for key in _PUBLIC_FIELDS if row.get(key) not in (None, "")}
@@ -357,7 +355,8 @@ def _explorer_data(view: dict, safe_url) -> dict:
     data["nato_age"] = ""
     data["nato_attention"] = False
     try:
-        days = (datetime.fromisoformat(data["as_of"]) - datetime.fromisoformat(data["nato_date"])).days
+        days = (datetime.fromisoformat(data["as_of"]).date() -
+                datetime.fromisoformat(data["nato_date"]).date()).days
     except (TypeError, ValueError):
         days = -1
     if days >= 0:
@@ -365,9 +364,23 @@ def _explorer_data(view: dict, safe_url) -> dict:
         if days > 7:
             data["nato_attention"] = True
             data["nato_age"] += " · Stale" if days > 14 else " · Overdue"
+    else:
+        data.update(nato_attention=True, nato_date="", nato_age="Capture age unknown")
     data["gaps"] = view.get("gaps", [])
-    data["freshness"] = view.get("freshness", {})
-    data["catalog"] = public_catalog(view.get("catalog"), safe_url)
+    data["freshness"] = {name: data["nato_date"] if name.startswith("NATO") else stamp
+                         for name, stamp in view.get("freshness", {}).items()}
+    # Keep the public allowlist inside the same failure boundary as the
+    # optional import. Never substitute raw catalog rows if it fails.
+    data["catalog"] = {"products": [], "pp": {}}
+    if "catalog" in view and not view.get("catalog_unavailable"):
+        try:
+            from competitor_data import public_catalog
+            catalog = public_catalog(view["catalog"], safe_url)
+            if catalog["products"]:
+                data["catalog"] = catalog
+        except Exception:
+            log.warning("Unable to prepare the public vendor comparison catalog")
+    data["catalog_unavailable"] = not data["catalog"]["products"]
     for key in ("events", "today", "inventory", "milestones"):
         data[key] = list(public_rows(view.get(key, [])))
     return data
@@ -1927,8 +1940,8 @@ def _build_rss(diff: dict, generated_at: str) -> str:
 
 
 # -- Main render entry point --------------------------------------------------
-def render_dashboard(diff: dict, output_dir: str = "docs") -> None:
-    """Write the standalone dashboard and, for legacy callers, the daily RSS feed."""
+def render_dashboard(diff: dict, output_dir: str = "docs") -> tuple[str, ...]:
+    """Write the standalone page and return non-fatal dashboard warning codes."""
     os.makedirs(output_dir, exist_ok=True)
     ET = ZoneInfo("America/New_York")
     generated_at = datetime.now(ET).strftime("%Y-%m-%d %H:%M ET")
@@ -2088,12 +2101,17 @@ def render_dashboard(diff: dict, output_dir: str = "docs") -> None:
         health = diff.get("source_health") or {}
         states = {v.get("label", k): v.get("status") for k, v in health.items()
                   if isinstance(v, dict)} if isinstance(health, dict) else {}
-        explorer["health"] = {
-            name: ("Manual" if name.startswith("NATO") else "Unavailable" if not date
-                   else "Retained" if states.get(name) not in (None, "healthy") or date < explorer["as_of"]
-                   else "Current")
-            for name, date in explorer["freshness"].items()
-        }
+
+        def public_status(name, stamp):
+            if name.startswith("NATO"):
+                return "Manual" if stamp else "Capture age unknown"
+            if not stamp:
+                return "Unavailable"
+            if states.get(name) not in (None, "healthy") or stamp < explorer["as_of"]:
+                return "Retained"
+            return "Current"
+
+        explorer["health"] = {name: public_status(name, stamp) for name, stamp in explorer["freshness"].items()}
     tmpl = env.from_string(DASHBOARD_TEMPLATE)
     html = tmpl.render(
         diff            = diff,
@@ -2150,9 +2168,10 @@ def render_dashboard(diff: dict, output_dir: str = "docs") -> None:
 
     # The production runner publishes the rolling feeds from the event store.
     if view is not None:
-        return
+        return ("competitor_catalog_unavailable",) if explorer["catalog_unavailable"] else ()
     rss = _build_rss(diff, generated_at)
     rss_path = os.path.join(output_dir, "cc_pulse.rss")
     with open(rss_path, "w", encoding="utf-8") as fh:
         fh.write(rss)
     log.info("RSS feed written to %s", rss_path)
+    return ()

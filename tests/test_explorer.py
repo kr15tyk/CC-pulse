@@ -116,3 +116,15 @@ def test_source_summary_exposes_only_public_dates_and_states(render):
     assert data["health"] == {"CCTL Labs": "Retained", "NIAP": "Current",
                               "NATO NIAPCL": "Manual", "CC Portal": "Unavailable"}
     assert "Partial coverage" in html and "private lab diagnostic" not in html
+
+
+@pytest.mark.parametrize("stamp", ["", None, "invalid", "2026-12-25"])
+def test_unconfirmed_nato_capture_never_looks_current_or_overdue(render, stamp):
+    html, data = render(dict(as_of="2026-12-24", nato_date=stamp, freshness={"NATO NIAPCL": stamp}))
+    assert data["nato_attention"] and data["nato_age"] == "Capture age unknown"
+    assert data["nato_date"] == "" and data["health"]["NATO NIAPCL"] == "Capture age unknown"
+    notice = re.search(r'<p id="nato-warning"[^>]*>(.*?)</p>', html, re.S)[1]
+    assert "Capture age unknown" in notice
+    assert "Overdue" not in notice and "Stale" not in notice
+    if stamp:
+        assert stamp not in notice

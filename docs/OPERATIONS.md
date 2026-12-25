@@ -31,6 +31,21 @@ Read the run summary and check the commit steps. The [snapshots branch](https://
 
 The [Delivery Watch](https://github.com/kr15tyk/CC-pulse/actions/workflows/delivery_watch.yml) workflow is scheduled separately at 06:37 UTC. After the 06:00 UTC cutoff it checks the preceding date for a snapshot, daily diff and completed daily receipt. It also checks Monday's weekly receipt when Monday is due. It skips scheduled times before receipt monitoring was introduced. An overdue result fails the check and triggers an operator email. A manual date check only reports the result. Both workflows depend on GitHub Actions, so an Actions outage can also delay the warning.
 
+### Dashboard checks
+
+If the vendor catalog fails, the operator email, run summary and daily receipt flag `competitor_catalog_unavailable`. Check the dashboard render logs and the input registries. After fixing the problem, use `redash` to refresh the page without resending messages. A warning alone does not require a delivery retry.
+
+The Tests workflow checks both the committed page and fresh synthetic dashboards in Chromium. To reproduce these checks locally with the Python dependencies installed, run the following commands from the project root.
+
+```bash
+npm ci --ignore-scripts
+./node_modules/.bin/playwright install --only-shell chromium
+fixture=$(mktemp -d)
+python -m tests.render_browser_fixture "$fixture"
+node tests/dashboard_browser.cjs "$fixture/cc_dashboard.html" --fixture
+node tests/dashboard_browser.cjs docs/cc_dashboard.html
+```
+
 ## Recover a run
 
 Use **Run workflow** on `main` and leave **dry_run** unchecked for these operations.

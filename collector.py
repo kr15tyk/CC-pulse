@@ -900,6 +900,10 @@ def parsecc_pps(html: str) -> list:
             "archive_date": str(r.get("Archived") or "").strip(),
             "link": f"{base}/pps/index.cfm?expand#{pp_id}",
             "pdf": f"{base}/nfs/ccpfiles/files/ppfiles/{quote(pdf)}" if pdf else "",
+            # Supplemental links are display metadata. The differ ignores
+            # underscore fields, including on the first collection after rollout.
+            "_pp_certificate": r.get("PDF_Cert"),
+            "_supporting_document": r.get("PDF_SD"),
         })
     return rows
 
@@ -927,6 +931,7 @@ def parsecc_products(html: str) -> list:
             "certified": str(r.get("certified") or "").strip(),
             "archive_date": str(r.get("archived") or "").strip(),
             "link": f"{base}/nfs/ccpfiles/files/epfiles/{quote(report)}" if report else "",
+            "_security_target": r.get("pdf_st"),
         })
     return rows
 
@@ -1154,22 +1159,44 @@ def _parse_eucc_cards(content) -> list:
     return items
 
 
-def _eucc_has_page_link(soup, page: int) -> bool:
-    """True if the pager links to ?page=<page> (zero-based)."""
+def _eucc_last_linked_page(soup) -> int:
+    """Keep evidence of later pages even if an intermediate pager disappears."""
     pager = soup.select_one("nav.ecl-pagination, .ecl-pagination") or soup
+    last = 0
     for a in pager.find_all("a", href=True):
-        match = re.search(r"[?&]page=(\d+)", a["href"])
-        if match and int(match.group(1)) == page:
-            return True
-    return False
+        match = re.search(r"[?&]page=(\d+)(?:[&#]|$)", a["href"])
+        if match:
+            last = max(last, int(match.group(1)))
+    return last
+
+
+def _eucc_result_count(content):
+    """Read a listing's explicit result count when provided by Drupal."""
+    # ENISA labels the grid "EU Cybersecurity Certificates <span>(172)</span>".
+    # Other headings and the per-page "Showing results 150 to 172" are not totals.
+    for header in content.find_all(["h1", "h2"]):
+        match = re.fullmatch(r"EU Cybersecurity Certificates\s*\(\s*([0-9,]+)\s*\)",
+                             header.get_text(" ", strip=True), re.I)
+        if match:
+            return int(match[1].replace(",", ""))
+    for header in content.select(".view-header, .ecl-search-result__count, .ecl-pagination"):
+        text = header.get_text(" ", strip=True)
+        match = re.search(r"\b(?:showing|results?)\b.*?\bof\s+([0-9][0-9,]*)\b", text, re.I)
+        if not match:
+            match = re.search(r"\b([0-9][0-9,]*)\s+(?:results?|certificates?)\b", text, re.I)
+        if not match:
+            match = re.search(r"\b(?:results?|certificates?)\s*[:(]\s*([0-9][0-9,]*)\b", text, re.I)
+        if match:
+            return int(match[1].replace(",", ""))
+    return None
 
 
 def _scrape_eucc_certificate_pages(url: str, first_soup) -> list:
     """Read every page of ENISA's certificate list.
 
-    Returns [] if any page fails or comes back without certificates, so the
-    sanity floor and last-known-good logic handle it rather than a partial
-    list being diffed as removals.
+    Never accept a prefix as a complete list. A full 50-card page with no
+    next link needs either an explicit total or a check of the next page.
+    Only a positive empty-results marker can end that check without cards.
     """
     max_pages = getattr(config, "EUCC_MAX_CERT_PAGES", 30)
     if not isinstance(max_pages, int):
@@ -1178,19 +1205,55 @@ def _scrape_eucc_certificate_pages(url: str, first_soup) -> list:
     certs: list = []
     seen: set = set()
     page = 0
+    last_linked = 0
+    total = None
+    probe = False
     while True:
         content = soup.find("main") or soup
+        current = soup.select_one(".ecl-pagination__item--current .ecl-pagination__text--summary")
+        if current and current.get_text(strip=True).isdigit() and int(current.get_text(strip=True)) != page + 1:
+            log.warning("[EUCC] Unexpected current-page indicator on page %d", page)
+            return []
+        count = _eucc_result_count(content)
         cards = _parse_eucc_cards(content)
+        if len(cards) != len(content.find_all("article", class_="ecl-card")):
+            log.warning("[EUCC] Certificates page %d had unreadable cards", page)
+            return []
         if not cards:
+            if probe and (count == 0 or (count is None and content.select_one(".view-empty, .views-empty"))):
+                break
             log.warning("[EUCC] Certificates page %d had no certificate cards", page)
             return []
+        if count is not None:
+            if total is not None and count != total:
+                log.warning("[EUCC] Result count changed during pagination (%d to %d)", total, count)
+                return []
+            total = count
+        before = len(seen)
         for card in cards:
             key = card.get("href") or card.get("text", "")[:120]
             if key not in seen:
                 seen.add(key)
                 certs.append(card)
-        if not _eucc_has_page_link(soup, page + 1):
-            break
+        if len(seen) == before:
+            log.warning("[EUCC] Certificates page %d repeated earlier results", page)
+            return []
+        last_linked = max(last_linked, _eucc_last_linked_page(soup))
+        probe = False
+        if total is not None and len(certs) > total:
+            log.warning("[EUCC] Found more certificates than the reported total of %d", total)
+            return []
+        if page >= last_linked:
+            if total is not None:
+                if len(certs) == total:
+                    break
+                if len(cards) < 50:
+                    log.warning("[EUCC] Only %d of %d listed certificates read", len(certs), total)
+                    return []
+            elif len(cards) < 50:
+                break
+            else:
+                probe = True
         page += 1
         if page >= max_pages:
             log.warning("[EUCC] Stopped at %d certificate pages (EUCC_MAX_CERT_PAGES)", page)

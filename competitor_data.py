@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 from datetime import date
+from urllib.parse import unquote
 
 import config
 from source_health import component_rows
@@ -61,6 +62,32 @@ def _link(source, pid, url):
     ):
         return url
     return ""
+
+
+def _pdf(value):
+    """Only a local filename. The dashboard supplies the registry host and directory."""
+    if not isinstance(value, str):
+        return ""
+    name = value.strip()
+    if len(name) > 512 or not re.fullmatch(r'[^/\\:?#%<>\x00-\x1f\ud800-\udfff]+\.pdf', name, re.I):
+        return ""
+    return name
+
+
+def _profile_files(rows):
+    files = {}
+    prefix = "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/ppfiles/"
+    for row in _rows(rows):
+        key = _number(row.get("id"))
+        if not key:
+            continue
+        pdf = _text(row.get("pdf"))
+        files[key] = {
+            "profile": unquote(pdf[len(prefix):]) if pdf.startswith(prefix) else "",
+            "certificate": row.get("_pp_certificate"),
+            "support": row.get("_supporting_document"),
+        }
+    return files
 
 
 def _profiles(row, names):
@@ -129,7 +156,7 @@ def build_catalog(snapshot):
             status="Listed", scheme=scheme, detail=f"Scheme · {scheme}" if scheme else "",
             profile=", ".join(filter(None, map(_number, _list(row.get("pps"))))),
             deadline=row.get("archive_date"), deadline_type="Archive",
-            certified=row.get("certified"), url=row.get("link"),
+            certified=row.get("certified"), url=row.get("link"), target=row.get("_security_target"),
         ))
     for row in _components(_mapping(snapshot.get("csfc"))):
         pid = _number(row.get("product_id"))
@@ -141,7 +168,8 @@ def build_catalog(snapshot):
             vid=row.get("v_id") or linked.get("v_id"), certified=linked.get("certification_date"),
             **_profiles(linked, names),
         ))
-    return public_catalog({"products": products, "pp": names})
+    return public_catalog({"products": products, "pp": names,
+                           "portal_profiles": _profile_files(_mapping(snapshot.get("cc_portal")).get("pps"))})
 
 
 def public_catalog(catalog, safe_url=None):
@@ -169,7 +197,10 @@ def public_catalog(catalog, safe_url=None):
                 item[field] = stamp
         if "deadline" not in item:
             item.pop("deadline_type", None)
-        if source != PORTAL:
+        if source == PORTAL:
+            if target := _pdf(row.get("target")):
+                item["target"] = target
+        else:
             ids = [key for key in map(_number, _list(row.get("pps"))) if key]
             if ids:
                 item["pps"] = ids
@@ -183,4 +214,16 @@ def public_catalog(catalog, safe_url=None):
         if link:
             item["url"] = link
         products.append(item)
-    return {"products": products, "pp": pp}
+    # Portal profile IDs are independent of NIAP profile IDs. Store each
+    # profile's documents once, even if many products reference the same ID.
+    result = {"products": products, "pp": pp}
+    documents = {}
+    for key, row in _mapping(catalog.get("portal_profiles")).items():
+        if pid := _number(key):
+            files = {k: name for k in ("profile", "certificate", "support")
+                     if (name := _pdf(_mapping(row).get(k)))}
+            if files:
+                documents[pid] = files
+    if documents:
+        result["portal_profiles"] = documents
+    return result

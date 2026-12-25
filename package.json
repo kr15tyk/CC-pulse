@@ -1,0 +1,10 @@
+{
+  "name": "cc-pulse-browser-tests",
+  "private": true,
+  "scripts": {
+    "test": "node tests/dashboard_browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

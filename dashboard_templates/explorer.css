@@ -43,6 +43,9 @@ html { scroll-padding-top:4rem }
 #pulse .record > div > a { color:var(--primary-dark) }
 #pulse .record > div > a:hover { text-decoration:underline }
 #pulse .record p { margin-top:.2rem }
+#pulse .portal-documents { margin-top:.35rem; font-size:.85rem; overflow-wrap:anywhere }
+#pulse .portal-documents > summary { cursor:pointer; font-weight:600 }
+#pulse .portal-documents a { text-decoration:underline }
 #pulse .record .delta, #pulse .notice { background:var(--panel); padding:.45rem .65rem; border-radius:5px; margin:.4rem 0 }
 #pulse .delta span { margin:0 .4rem }
 #pulse .tl-badge { font-size:.72rem; padding:.18rem .46rem; justify-self:start; margin-top:.1rem }

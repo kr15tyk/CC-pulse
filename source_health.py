@@ -29,6 +29,24 @@ def selection_links(links):
     return fixed
 
 
+def niap_product_id(url):
+    """Keep the exact registry ID across NIAP's domestic and international routes."""
+    match = re.fullmatch(
+        r"https://(?:www\.)?niap-ccevs\.org/products/(?:international-product/)?"
+        r"([0-9]+(?:\.[0-9]+)?)/?(?:[?#].*)?", str(url or "").strip(), re.I,
+    )
+    return match[1] if match else ""
+
+
+def component_link_key(row):
+    """Only recognized NIAP product URLs can share a registry identifier."""
+    link = str(row.get("href") or row.get("link") or "").strip().casefold()
+    if not link:
+        return ""
+    pid = niap_product_id(link)
+    return "niap:" + pid if pid else "url:" + link
+
+
 def component_rows(rows):
     """Normalize current and saved NSA rows without changing the source snapshot.
 
@@ -74,9 +92,8 @@ def component_rows(rows):
                     row.setdefault("certification_date", stamp.isoformat())
                 notes = cells[6:] if stamp or len(cells) >= 7 else cells[5:]
                 row.setdefault("notes", " | ".join(notes))
-        product = re.fullmatch(r"https://www\.niap-ccevs\.org/products/(?:international-product/)?(\d+(?:\.\d+)?)/?(?:[?#].*)?", href, re.I)
-        if product:
-            row.setdefault("product_id", product[1])
+        if product := niap_product_id(href):
+            row["product_id"] = product
         vid = re.search(r"\bVID[\s#:]+(\d+(?:\.\d+)?)\b", row.get("name") or "", re.I)
         if vid:
             row["v_id"] = vid[1]
@@ -228,9 +245,9 @@ def _component_role_guards(current, before, rows, checks):
         if not observed:
             # Give the diff its usual opportunity to report a genuine role
             # rename, without temporarily duplicating the same listings.
-            prior_models = Counter((r.get("href"), r.get("name")) for r in prior)
+            prior_models = Counter((component_link_key(r), r.get("name")) for r in prior)
             if all(href and name for href, name in prior_models) and any(
-                Counter((r.get("href"), r.get("name")) for r in new_roles[new_role]) == prior_models
+                Counter((component_link_key(r), r.get("name")) for r in new_roles[new_role]) == prior_models
                 for new_role in new_roles.keys() - old_roles.keys()
             ):
                 continue

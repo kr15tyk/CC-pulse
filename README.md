@@ -15,6 +15,12 @@ CC Pulse monitors public cybersecurity certification and standards sources, comp
 
 In Competitors, changes count individual observations. IDs count distinct records within each registry. A product can have multiple CSfC roles and can appear in both NIAP and the Portal. New listings and new certifications are reported separately. NATO tracks Cisco alone, and EUCC records without a vendor are available through Activity.
 
+**In evaluation** groups NIAP products with a source status of **In Progress** or **In Review**. An evaluation entry in Changes means the product joined this group. Current products shows the individual status. A product that leaves evaluation is only marked certified when NIAP reports certification.
+
+Expand **Current CC Portal documents** on a matching record to open the Security Target, Protection Profile, PP certificate or supporting document. These links point to current PDFs, including when you open a historical change.
+
+If competitor comparisons are unavailable, **Changes** remains usable. A warning explains which current listings are missing. **Capture age unknown** means the NATO capture date needs verification.
+
 [Team walkthrough](docs/cc-pulse-team-walkthrough.html) · [Webex setup](docs/webex.html) · [How to read the notifications](docs/NOTIFICATIONS.md)
 
 ## Coverage

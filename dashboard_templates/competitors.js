@@ -5,8 +5,11 @@ const competitors = (() => {
   const views = ["Changes", "Current products", "Protection Profiles", "Upcoming dates"];
   const kinds = ["All changes", "In evaluation", "Certified", "New listings", "Updates", "Removed or archived"];
   const initial = ["Fortinet", "Juniper", "HPE Aruba", "Palo Alto Networks"];
-  const products = data.catalog?.products || [];
-  const profiles = data.catalog?.pp || {};
+  const catalogUnavailable = data.catalog_unavailable || !data.catalog?.products?.length;
+  const products = catalogUnavailable ? [] : data.catalog.products;
+  const profiles = catalogUnavailable ? {} : data.catalog.pp || {};
+  // Missing registry data is different from zero matches for a vendor.
+  const missingSources = registries.filter(name => !products.some(r => r.source === name));
   const current = products.filter(r => r.source === niap && r.status !== "Archived");
   const shared = data.events.filter(r => registries.includes(r.source));
   const profileName = id => profiles[id]?.[0] || String(id);
@@ -70,6 +73,10 @@ const competitors = (() => {
     const choices = state.scope === "Following" ? state.follow : peers;
     state.focus = choices.includes(saved.focus) ? saved.focus : "";
     state.ppVendor = saved.ppVendor === "Cisco" || choices.includes(saved.ppVendor) ? saved.ppVendor : "";
+    // A saved product search should not hide changes during a catalog outage.
+    if (catalogUnavailable && state.view !== views[0]) {
+      Object.assign(state, reset, {view:views[0]});
+    }
   }
   restore(read(storageKey, null));
   function persist() {
@@ -244,6 +251,7 @@ const competitors = (() => {
     detail("Before",r.before);
     detail("After",r.after);
     detail("Notes",r.notes);
+    portalDocuments(more,r);
     if (!event) {
       const matches = recentById.get(r.source+"|"+r.product_id+"|"+(r.role||"")) || [];
       detail("Last 30 days", matches.length ? matches.map(e=>dateLabel(e.date)+" · "+changeLabel(e)).join(" / ") :
@@ -435,8 +443,10 @@ const competitors = (() => {
     const filters = add(main,"div","pc-filter");
     const registryLabel = add(filters,"label","pc-sub","Registry");
     select(registryLabel,"reg","Product registry",
-      registries.map(name=>[name,name+" ("+group.filter(r=>r.source===name).length+")"]),
+      registries.map(name=>[name,name+" ("+(missingSources.includes(name) ? "unavailable" :
+        group.filter(r=>r.source===name).length)+")"]),
       {productFilter:"All",pQuery:""});
+    if (missingSources.includes(state.reg)) return;
     const source = group.filter(r=>r.source===state.reg);
     const category = r => state.reg===csfc ? r.role : r.status;
     const choices = [...new Set(source.map(category).filter(Boolean))].sort();
@@ -503,6 +513,7 @@ const competitors = (() => {
     select(bar,"reg","Deadline registry",[
       ["All","Both registries"],[portal,"CC Portal archives"],[niap,"NIAP sunsets"]
     ],{horizon:"All",pQuery:""});
+    if (missingSources.includes(state.reg) || [niap,portal].every(name=>missingSources.includes(name))) return;
     const rows = products.filter(r => (r.source===portal || r.source===niap) && selected(r) && focused(r)
       && r.deadline && r.deadline>=asOf && (state.reg==="All" || state.reg===r.source))
       .sort((a,b)=>a.deadline.localeCompare(b.deadline));
@@ -528,11 +539,23 @@ const competitors = (() => {
     add(title,"h2","","Competitor dashboard");
     hint(title,state.view===views[0] ? "Changes in shared registries" : "Current listings as of "+dateLabel(asOf,true));
     if (state.view===views[0]) options(head,"period",[["7","7 days"],["30","30 days"]],{kind:0,pQuery:""});
+    if (missingSources.length) {
+      const note = catalogUnavailable ?
+        "Competitor catalog unavailable. Recorded changes are still available. Current products, Protection Profiles and upcoming dates cannot be shown." :
+        "Current listings unavailable for " + missingSources.join(", ") + ". Recorded changes are still available.";
+      const warning = add(main,"p","notice",note);
+      warning.id = "competitor-warning";
+      warning.setAttribute("role","status");
+    }
     manage();
     const bar = add(main,"div","pc-tabs");
     for (const view of views) {
-      button(bar,view,{view,kind:0,pQuery:"",ppVendor:"",reg:view===views[1] ? niap : "All",
+      const tab = button(bar,view,{view,kind:0,pQuery:"",ppVendor:"",reg:view===views[1] ? niap : "All",
         productFilter:"All",horizon:"All"},state.view===view);
+      if (catalogUnavailable && view !== views[0]) {
+        tab.disabled = true;
+        tab.setAttribute("aria-describedby","competitor-warning");
+      }
     }
     [changes,currentProducts,profileComparison,dates][views.indexOf(state.view)]();
   }

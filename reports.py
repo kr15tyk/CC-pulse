@@ -86,7 +86,7 @@ def _deadlines(items):
                    f'{link(i["url"], i["title"])} · {esc(i["source"])}</p>' for i in items)
 
 
-def daily(diff, day, stages=None):
+def daily(diff, day, stages=None, warnings=()):
     data = diff.get("_view", {})
     changes = data["today"] if "today" in data else pe.events(diff, day)
     alerts = diff.get("alerts", [])
@@ -95,12 +95,19 @@ def daily(diff, day, stages=None):
     summary = f"{len(changes)} recorded change{'s' if len(changes) != 1 else ''} · {len(alerts)} priority alert{'s' if len(alerts) != 1 else ''}"
     if count:
         summary += f" · {count} source(s) degraded"
+    catalog_unavailable = data.get("catalog_unavailable") or "competitor_catalog_unavailable" in warnings
+    if catalog_unavailable:
+        summary += " · Competitor catalog unavailable"
     title = f"CC Pulse · {day} · {summary}"
     links = link(pe.DASHBOARD, "View dashboard")
     run = os.getenv("GITHUB_RUN_ID")
     if run:
         links += " · " + link(f"https://github.com/kr15tyk/CC-pulse/actions/runs/{run}", "View run")
     body = f"<p>{links}</p>"
+    if catalog_unavailable:
+        body += ("<p><strong>Competitor catalog unavailable.</strong> Recorded changes remain available. "
+                 "Current products, Protection Profiles and upcoming dates are unavailable in Competitors. "
+                 "Check the dashboard render in Actions and rebuild the page after resolving the issue.</p>")
     if data.get("gaps") and (day_before := str(date.fromisoformat(day) - timedelta(days=1))) in data["gaps"]:
         body += f"<p>There was no saved comparison on {day_before}. Check History for coverage gaps.</p>"
     if notes:

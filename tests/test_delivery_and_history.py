@@ -1,5 +1,5 @@
 """Exercise daily/weekly delivery and recorded history without network access."""
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 import importlib
 from pathlib import Path
 import smtplib
@@ -226,7 +226,72 @@ def test_daily_resume_after_smtp_failure_skips_accepted_webex(app, monkeypatch):
     app.main.run_resume(day, "daily")
     webex.assert_called_once()
     assert smtp.call_count == 2 and app.pe.read(rec.path)["completed"]
+    assert all("Competitor catalog unavailable" in call.args[0] for call in smtp.call_args_list)
     assert (Path(app.config.DASHBOARD_DIR) / "cc_dashboard.html").is_file()
+
+
+@pytest.mark.parametrize("failure", ["build", "presentation", "empty"])
+def test_optional_catalog_warning_keeps_daily_delivery_complete(app, monkeypatch, tmp_path, caplog, failure):
+    from scripts.check_delivery import inspect_run
+
+    day = date(2026, 12, 24)
+    diff = _change("Change still recorded")
+    catalog = importlib.import_module("competitor_data")
+    snapshot = {"niap": {"pcl": [{"product_id": 41, "status_sort": "Certified",
+                                   "vendor_id_name": "Vendor", "product_name": "Router"}]}}
+    if failure == "build":
+        monkeypatch.setattr(catalog, "build_catalog", Mock(side_effect=ValueError("private-diagnostic")))
+    elif failure == "presentation":
+        original = catalog.public_catalog
+        def project(rows, safe_url=None):
+            if safe_url is not None:
+                raise ValueError("private-diagnostic")
+            return original(rows)
+        monkeypatch.setattr(catalog, "public_catalog", project)
+    else:
+        snapshot = {}
+    summary = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    operator, team = Mock(return_value=True), Mock()
+    monkeypatch.setattr(app.emailer, "send_operator_email", operator)
+    monkeypatch.setattr(app.emailer, "send_message", team)
+    receipt = app.delivery.Delivery(day, "daily")
+    receipt.step("snapshot", lambda: app.pe.save(app.root / f"{day}.json", snapshot), local=True)
+    receipt.step("comparison", lambda: app.pe.save(app.root / "diffs" / f"{day}_diff.json", diff), local=True)
+    app.main._publish_daily(day, snapshot, diff, receipt)
+    saved = app.pe.read(receipt.path)
+    assert saved["warnings"] == ["competitor_catalog_unavailable"]
+    assert saved["completed"] and not saved["errors"] and not inspect_run(app.root, day, "daily")
+    assert set(saved["stages"]) == {"snapshot", "comparison", "render", "daily_status_email"}
+    team.assert_not_called()
+    operator.assert_called_once()
+    subject, body = operator.call_args.args
+    assert "Competitor catalog unavailable" in subject and "Competitor catalog unavailable" in body
+    assert "Competitor catalog unavailable" in summary.read_text()
+    site = Path(app.config.DASHBOARD_DIR)
+    html = (site / "cc_dashboard.html").read_text()
+    assert 'id="catalog-warning"' in html and "Change still recorded" in html and "Change still recorded" in body
+    assert len(list(site.glob("*.rss"))) == 5 and "Change still recorded" in (site / "cc_pulse.rss").read_text()
+    assert "private-diagnostic" not in caplog.text + str(saved) + subject + body + html + summary.read_text()
+
+
+@pytest.mark.parametrize("capture", [None, "invalid", "2025-10-03junk", "future", "later", "earlier"])
+def test_redash_uses_only_confirmed_manual_dates(app, monkeypatch, capture):
+    today = datetime.now(timezone.utc).date()
+    day = today - timedelta(days=3)
+    captured = {"future": str(today + timedelta(days=7)), "later": str(today - timedelta(days=1)),
+                "earlier": str(today - timedelta(days=5))}.get(capture, capture)
+    snapshot = {"nato": {"captured_at": captured},
+                "source_health": {"nato": {"label": "NATO NIAPCL", "status": "healthy", "checked_at": str(day)}}}
+    app.pe.save(app.root / f"{day}.json", snapshot)
+    app.pe.save(app.root / "diffs" / f"{day}_diff.json", {})
+    render = Mock(return_value=())
+    monkeypatch.setattr(app.main, "_render", render)
+    app.main.run_redash()
+    view = render.call_args.args[0]["_view"]
+    assert view["as_of"] == (captured if capture == "later" else str(day))
+    assert view["nato_date"] == view["freshness"]["NATO NIAPCL"]
+    assert view["nato_date"] == (captured if capture in ("later", "earlier") else "")
 
 
 def test_weekly_resume_sends_only_failed_webex(app, monkeypatch):

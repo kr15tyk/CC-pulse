@@ -479,6 +479,15 @@ def history(as_of, persist=False):
     return daily, [e for rows in manual.values() for e in rows]
 
 
+def nato_capture(snapshot, as_of):
+    """Return a confirmed manual capture day, never a future or malformed timestamp."""
+    try:
+        stamp = datetime.fromisoformat(snapshot.get("nato", {}).get("captured_at")).date().isoformat()
+    except (TypeError, ValueError):
+        return ""
+    return stamp if stamp <= as_of else ""
+
+
 def view(snapshot, as_of, diff=None, persist=False, archive=None, *, include_catalog=False):
     daily, manual = archive if archive is not None else history(as_of, persist)
     daily = {day: items for day, items in daily.items() if day <= as_of}
@@ -501,11 +510,12 @@ def view(snapshot, as_of, diff=None, persist=False, archive=None, *, include_cat
         if item["source"] == "NATO NIAPCL" and item.get("url") in ("", config.NATO_NIAPCL_URL):
             direct = links.get(item["title"].casefold())
             rows[index] = dict(item, url=direct or config.NATO_NIAPCL_URL, catalogue_search=not direct)
+    nato_date = nato_capture(snapshot, as_of)
     fresh = {}
     for key, health in snapshot.get("source_health", {}).items():
         value = health.get("last_success_at") or (health.get("checked_at") if health.get("status") == "healthy" else "")
         if key == "nato":
-            value = snapshot.get("nato", {}).get("captured_at")
+            value = nato_date
         elif not value and not health.get("last_success_at"):
             for path in sorted(Path(config.DIFF_DIR).glob("????-??-??_diff.json"), reverse=True):
                 if path.name[:10] >= as_of:
@@ -517,17 +527,20 @@ def view(snapshot, as_of, diff=None, persist=False, archive=None, *, include_cat
         fresh[health.get("label", key)] = iso(value)
     result = dict(events=rows, today=[e for e in rows if e["date"] == as_of], inventory=watch,
                   milestones=deadlines, freshness=fresh, gaps=[d for d in dates if d not in daily],
-                  nato_date=iso(snapshot.get("nato", {}).get("captured_at")), as_of=as_of, history_start=start)
+                  nato_date=nato_date, as_of=as_of, history_start=start)
     if include_catalog:
         try:
             from competitor_data import build_catalog
-            result["catalog"] = build_catalog(snapshot)
+            catalog = build_catalog(snapshot)
+            if not catalog["products"]:
+                raise ValueError("No usable competitor listings")
+            result["catalog"] = catalog
         except Exception:
-            # A vendor comparison is optional. Preserve all other dashboard
-            # sections and the daily report if its projection fails.
+            # No raw exception messages or source data in the public job log.
             import logging
-            logging.getLogger(__name__).exception("Unable to build the vendor comparison catalog")
+            logging.getLogger(__name__).warning("Unable to build the vendor comparison catalog")
             result["catalog"] = {"products": [], "pp": {}}
+            result["catalog_unavailable"] = True
     return result
 
 

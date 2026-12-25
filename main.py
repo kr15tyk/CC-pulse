@@ -1060,7 +1060,8 @@ def _fire_alerts(diff: dict, emailer, delivery=None) -> None:
         emailer.send_daily_status_email(diff)
     else:
         import reports
-        delivery.send("daily_status_email", reports.daily(diff, delivery.data["date"], delivery.stages), "operator")
+        status = reports.daily(diff, delivery.data["date"], delivery.stages, delivery.data.get("warnings", ()))
+        delivery.send("daily_status_email", status, "operator")
         delivery.finish()
 
 # ── Run modes ─────────────────────────────────────────────────────────────────────────────────────
@@ -1099,22 +1100,29 @@ def _render(diff, dest):
     import dashboard
     import pulse_events as pe
     Path(dest).mkdir(parents=True, exist_ok=True)
-    dashboard.render_dashboard(diff, output_dir=str(dest))
+    warnings = dashboard.render_dashboard(diff, output_dir=str(dest))
     pe.write_feeds(diff["_view"], dest)
+    return warnings
 
 
 def _publish_daily(day, snapshot, diff, receipt, output_dir=None):
     import emailer
     import pulse_events as pe
-    diff["_view"] = pe.view(snapshot, str(day), diff, persist=True, include_catalog=True)
-    _rotate_old_files()
     latest = _prior(date.max)
     dest = output_dir or config.DASHBOARD_DIR
-    if latest and latest.stem > str(day):
-        # Resuming a past notification must never rewind the public dashboard.
-        receipt.step("render", lambda: run_redash(dest), local=True)
-    else:
-        receipt.step("render", lambda: _render(diff, dest), local=True)
+    redraw_latest = latest is not None and latest.stem > str(day)
+    diff["_view"] = pe.view(snapshot, str(day), diff, persist=True,
+                            include_catalog=not redraw_latest and receipt.stages.get("render") != "complete")
+    _rotate_old_files()
+
+    def render():
+        # A past notification must never rewind the dashboard. Save warnings
+        # with the render result so an email retry describes that same page.
+        warnings = run_redash(dest) if redraw_latest else _render(diff, dest)
+        if warnings:
+            receipt.data["warnings"] = list(warnings)
+
+    receipt.step("render", render, local=True)
     _fire_alerts(diff, emailer, receipt)
 
 
@@ -1315,8 +1323,10 @@ def run_preview(requested=None, output_dir="preview"):
     archive = pe.history(str(day))
     data = pe.view(snapshot, str(day), diff, archive=archive, include_catalog=True)
     diff["_view"] = data
-    _render(diff, dest)
+    warnings = _render(diff, dest)
     daily, weekly = (Delivery(day, mode, preview=True) for mode in ("daily", "weekly"))
+    if warnings:
+        daily.data["warnings"] = list(warnings)
     _fire_alerts(diff, emailer, daily)
     _weekly_messages(day, snapshot, weekly, archive)
     files = []
@@ -1387,7 +1397,7 @@ def run_bootstrap() -> None:
     log.info("Bootstrap complete. Snapshot at %s", path)
     log.info("Run the daily job tomorrow to get your first diff.")
 
-def run_redash(output_dir: str = None) -> None:
+def run_redash(output_dir: str = None) -> tuple[str, ...]:
     """Re-render the dashboard and rolling feeds without delivery."""
     import pulse_events as pe
     import glob as _glob
@@ -1403,10 +1413,13 @@ def run_redash(output_dir: str = None) -> None:
     diff = _load_json(latest)
     day = Path(latest).name[:10]
     snapshot = pe.read(Path(config.SNAPSHOT_DIR) / f"{day}.json")
-    as_of = max(day, snapshot.get("nato", {}).get("captured_at") or day)
+    # A manual capture may postdate the last scheduled comparison. Never
+    # advance the dashboard clock to a malformed or future capture date.
+    as_of = max(day, pe.nato_capture(snapshot, str(datetime.now(timezone.utc).date())))
     diff["_view"] = pe.view(snapshot, as_of, include_catalog=True)
-    _render(diff, dest)
+    warnings = _render(diff, dest)
     log.info("[Redash] Dashboard re-rendered to %s from %s", dest, latest)
+    return warnings
 
 def main() -> None:
     parser = argparse.ArgumentParser(

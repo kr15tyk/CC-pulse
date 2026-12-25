@@ -17,6 +17,47 @@
     return n;
   }
 
+  // Match only current CC Portal IDs, never a similar NIAP ID or product name.
+  // Keep the product-to-profile mapping out of the historical change counts.
+  const portalProducts = new Map((data.catalog?.products || [])
+    .filter(r => r.source === "CC Portal Products").map(r => [r.product_id, r]));
+  function portalDocuments(parent, row) {
+    const product = row.source === "CC Portal Products" && portalProducts.get(row.product_id);
+    if (!product && row.source !== "CC Portal PPs") return;
+    const panel = node("details", null, "portal-documents");
+    panel.append(node("summary", "Current CC Portal documents"));
+    function pdf(line, title, directory, file) {
+      if (typeof file !== "string" || !/^[^/\\:?#%<>\x00-\x1f]+\.pdf$/i.test(file)) return;
+      const a = node("a", title + " ↗");
+      a.href = "https://www.commoncriteriaportal.org/nfs/ccpfiles/files/" + directory + "/" + encodeURIComponent(file);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      if (line.querySelector("a")) line.append(" · ");
+      line.append(a);
+    }
+    if (product?.target) {
+      const line = node("p");
+      pdf(line, "Security Target", "epfiles", product.target);
+      if (line.childElementCount) panel.append(line);
+    }
+    const ids = product ? (product.profile || "").split(", ") : [row.product_id];
+    for (const id of new Set(ids)) {
+      const files = data.catalog?.portal_profiles?.[id];
+      if (!files) continue;
+      const line = node("p", "PP " + id + " · ");
+      pdf(line, "Protection Profile", "ppfiles", files.profile);
+      pdf(line, "PP certificate", "ppfiles", files.certificate);
+      pdf(line, "Supporting document", "ppfiles", files.support);
+      if (line.childElementCount) panel.append(line);
+    }
+    if (panel.childElementCount > 1) parent.append(panel);
+  }
+  const todayRecords = new Map(data.events.filter(r => r.date === asOf).map(r => [r.id, r]));
+  for (const item of el("latest").querySelectorAll("[data-event]")) {
+    const row = todayRecords.get(item.dataset.event);
+    if (row) portalDocuments(item.querySelector("div"), row);
+  }
+
   // Browser storage may be disabled in embedded views.
   function read(key, fallback) {
     try { return JSON.parse(localStorage.getItem("cc-view-" + key)) ?? fallback; }
@@ -352,6 +393,7 @@
     if (isHistory() && row.profile) body.append(node("p", "Profile · " + row.profile));
     if (row.detail && (isHistory() || (!component && row.detail !== join([row.status,row.lab])))) body.append(node("p", row.detail));
     if (row.notes) body.append(node("p", "NSA notes · " + row.notes));
+    portalDocuments(body, row);
     if (row.csfc_url && row.csfc_url !== row.url) {
       const sourceLink = node("a", "NSA Components List");
       sourceLink.href = row.csfc_url;

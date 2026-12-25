@@ -16,6 +16,7 @@ from urllib.parse import urljoin
 from typing import Any
 
 import config
+from source_health import component_link_key
 
 log = logging.getLogger(__name__)
 
@@ -1079,11 +1080,25 @@ def _csfc_apl_groups(items: list) -> dict:
     """Group by NIAP product and role, retaining all models in each group."""
     groups = {}
     for item in items:
-        href = (item.get("href") or item.get("link") or "").strip().casefold()
+        link = component_link_key(item)
         role = " ".join((item.get("type") or "").split()).casefold()
-        key = (href, role) if href else ("", (item.get("text") or "")[:80])
+        key = (link or "text:" + (item.get("text") or "")[:80], role)
         groups.setdefault(key, []).append(item)
     return groups
+
+
+def _component_model(item: dict) -> str:
+    # NSA sometimes adds or removes this explanatory suffix on an existing model.
+    name = " ".join((item.get("name") or "").split()).casefold()
+    return re.sub(r",? as detailed in vid [0-9]+(?:\.[0-9]+)?\.?$", "", name)
+
+
+def _component_revision(old, current):
+    # A route change alone is neither a removal nor a substantive edit.
+    fields = sorted((old.keys() | current.keys()) - {"href", "link", "changed_fields", "old_values"})
+    changed = _revision(old, current, fields)
+    changed["_old_text"] = old.get("text") or ""
+    return changed
 
 
 def _diff_csfc_apl(old_items: list, new_items: list) -> dict:
@@ -1098,8 +1113,16 @@ def _diff_csfc_apl(old_items: list, new_items: list) -> dict:
             for old in before[:]:
                 if not after:
                     break
-                if not fields and (len(before) != 1 or len(after) != 1):
-                    break
+                if fields == ("text",) and not old.get("text"):
+                    continue
+                if not fields:
+                    if len(before) != 1 or len(after) != 1:
+                        break
+                    # The last two unmatched siblings may be different models
+                    # covered by a shared certificate. Do not invent a rename.
+                    if (old.get("name") and after[0].get("name")
+                            and _component_model(old) != _component_model(after[0])):
+                        continue
                 targets = [row for row in after if all(row.get(f) == old.get(f) for f in fields)]
                 if not targets:
                     continue
@@ -1111,38 +1134,37 @@ def _diff_csfc_apl(old_items: list, new_items: list) -> dict:
                 current = targets[0]
                 before.remove(old)
                 after.remove(current)
-                if (old.get("text") or "") != (current.get("text") or ""):
-                    changed = _revision(old, current)
-                    changed["_old_text"] = old.get("text") or ""
-                    updated.append(changed)
+                # Older rows lack some derived fields even for identical text.
+                if old.get("text") != current.get("text") or any(
+                    f in old and f in current and old[f] != current[f] for f in ("name", "version", "vendor")
+                ):
+                    updated.append(_component_revision(old, current))
         added.extend(after)
         removed.extend(before)
 
     # A renamed role heading (NSA changed "Certification Authority" to
     # "Certificate Authority" on 2026-11-11) changes the key of every row
-    # under it. Pair a removed and an added row with the same link and
-    # product name and report them as one "updated" row instead.
+    # under it. Only consider vanished and newly introduced headings here.
+    # Moving a model between two existing roles changes both listings.
+    old_roles = {item.get("type") for item in old_items}
+    new_roles = {item.get("type") for item in new_items}
+
     def _identity(item: dict) -> tuple:
-        return (
-            (item.get("href") or "").strip().casefold(),
-            re.sub(r"\s+", " ", str(item.get("name") or "")).strip().casefold(),
-        )
+        return (component_link_key(item), _component_model(item), item.get("version") or "")
 
     unmatched_added = list(added)
     still_removed = []
     for old_item in removed:
         identity = _identity(old_item)
-        match = next(
-            (a for a in unmatched_added if identity[0] and _identity(a) == identity),
-            None,
-        )
+        match = None
+        if identity[0] and identity[1] and old_item.get("type") not in new_roles:
+            match = next((a for a in unmatched_added
+                          if a.get("type") not in old_roles and _identity(a) == identity), None)
         if match is None:
             still_removed.append(old_item)
             continue
         unmatched_added.remove(match)
-        changed = _revision(old_item, match)
-        changed["_old_text"] = old_item.get("text") or ""
-        updated.append(changed)
+        updated.append(_component_revision(old_item, match))
 
     return {"added": unmatched_added, "removed": still_removed, "updated": updated}
 

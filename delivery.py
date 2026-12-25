@@ -95,5 +95,7 @@ class Delivery:
                 out.write("## CC Pulse stages\n\n")
                 for key, status in self.stages.items():
                     out.write(f"- {key} — {status}\n")
+                if "competitor_catalog_unavailable" in self.data.get("warnings", ()):
+                    out.write("\n**Warning** · Competitor catalog unavailable. Recorded changes remain available.\n")
         if self.data["errors"]:
             raise RuntimeError("Incomplete stages: " + ", ".join(self.data["errors"]))

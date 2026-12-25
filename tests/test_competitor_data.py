@@ -129,17 +129,19 @@ def test_dashboard_rechecks_fields_links_and_profile_names(app, tmp_path):
     view["catalog"]["pp"].update({"482": ["Example", {"token": "private-note"}],
                                   "unused": ["private-note", "unused"]})
     view["catalog"]["source_health"] = {"token": "private-note"}
-    app.dashboard.render_dashboard({"_view": view}, str(tmp_path))
+    # Only NIAP is represented. The rest of the catalog remains usable.
+    assert app.dashboard.render_dashboard({"_view": view}, str(tmp_path)) == ()
     html = (tmp_path / "cc_dashboard.html").read_text(encoding="utf-8")
     assert "private-note" not in html and "<script>attack()" not in html
     data = json.loads(re.search(r'id="pulse-data">(.*?)</script>', html, re.S)[1])
+    assert not data["catalog_unavailable"] and 'id="catalog-warning"' not in html
     assert data["catalog"]["pp"] == {"482": ["Example", ""]}
     assert data["catalog"]["products"][0]["url"] == "https://www.niap-ccevs.org/products/1"
 
 
 def test_optional_catalog_failure_does_not_interrupt_changes(app, monkeypatch, caplog):
     def fail(snapshot):
-        raise ValueError("unavailable")
+        raise ValueError("private-diagnostic")
 
     monkeypatch.setattr(app.cd, "build_catalog", fail)
     diff = {"niap": {"pcl_all": {"added": [pcl(17, "Certified")]}}}
@@ -147,5 +149,28 @@ def test_optional_catalog_failure_does_not_interrupt_changes(app, monkeypatch, c
     assert "catalog" not in regular and not caplog.records
     dashboard = app.pe.view({}, DAY, diff, archive=({}, []), include_catalog=True)
     assert dashboard.pop("catalog") == {"products": [], "pp": {}}
+    assert dashboard.pop("catalog_unavailable") is True
     assert dashboard == regular and dashboard["today"][0]["product_id"] == "17"
-    assert "Unable to build" in caplog.text
+    assert "Unable to build" in caplog.text and "private-diagnostic" not in caplog.text
+
+
+@pytest.mark.parametrize("failure", ["missing_import", "projection", "empty"])
+def test_optional_public_projection_fails_closed(app, failure, monkeypatch, caplog, tmp_path):
+    snapshot = {"niap": {"pcl": [pcl(17, "Certified")]}}
+    view = app.pe.view(snapshot, DAY, archive=({}, []), include_catalog=True)
+    view["catalog"]["products"][0]["internal"] = "private-diagnostic"
+    if failure == "missing_import":
+        monkeypatch.setitem(sys.modules, "competitor_data", None)
+    elif failure == "projection":
+        def fail(*args):
+            raise ValueError("private-diagnostic")
+        monkeypatch.setattr(app.cd, "public_catalog", fail)
+    else:
+        view["catalog"]["products"][0]["vendor"] = ""
+    warnings = app.dashboard.render_dashboard({"_view": view}, str(tmp_path))
+    html = (tmp_path / "cc_dashboard.html").read_text(encoding="utf-8")
+    data = json.loads(re.search(r'id="pulse-data">(.*?)</script>', html, re.S)[1])
+    assert warnings == ("competitor_catalog_unavailable",)
+    assert data["catalog_unavailable"] is True and data["catalog"] == {"products": [], "pp": {}}
+    assert 'id="catalog-warning"' in html
+    assert "private-diagnostic" not in html + caplog.text

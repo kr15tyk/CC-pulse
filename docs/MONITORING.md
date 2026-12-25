@@ -51,9 +51,9 @@ For a monitored collection with at least eight prior rows, the default review tr
 | --- | --- |
 | NIAP technical decisions | `td_id` links revisions and archives even if the source leaves `removed_on` blank. |
 | NIAP products | `product_id` links evaluation, certification, metadata updates and archival. `old_status` and `new_status` expose the transition when both sides exist. |
-| CC Portal products and profiles | Certificate `id` distinguishes additions, updates and removals. |
-| EUCC certificates | Detail URL matches revisions. Matching product name and certificate date reconcile migrated URLs. |
-| CSfC components | Product link and role distinguish listings of the same product in multiple categories. |
+| CC Portal products and profiles | Certificate `id` distinguishes additions, updates and removals. Supplemental document filenames enrich the dashboard without generating change alerts. |
+| EUCC certificates | The collector checks unique records against ENISA's reported total and follows evidence of later pages. An incomplete read retains the previous valid list. Detail URL, product name and certificate date help reconcile URL changes. |
+| CSfC components | The NIAP ID and component role group matching listings even when the NIAP URL changes. Other links retain their URL identity. Models under the same certificate remain distinct. |
 | ND-iTC | RFIs use `rfi_id`. Allowed-With entries use list, section and object ID. |
 
 Revised records include `changed_fields` and `old_values` where available. Current values remain on the record. A missing date on the new record may mean that the source cleared the date. The weekly merge preserves distinct revisions and uses the latest source health and counts. Identical daily records are counted once per change category.

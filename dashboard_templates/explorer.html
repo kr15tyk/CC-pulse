@@ -7,7 +7,7 @@
   </nav>
   <p class="notice" id="message" role="status" hidden></p>
   {% if explorer.nato_attention %}
-  <p class="notice"><a href="?tab=nato">NATO manual capture</a> · {{ explorer.nato_date }} · {{ explorer.nato_age }} as of {{ explorer.as_of }}</p>
+  <p id="nato-warning" class="notice"><a href="?tab=nato">NATO manual capture</a>{% if explorer.nato_date %} · {{ explorer.nato_date }}{% endif %} · {{ explorer.nato_age }}{% if explorer.as_of %} as of {{ explorer.as_of }}{% endif %}</p>
   {% endif %}
   <section id="latest" aria-label="Latest collection">
     <div class="heading">
@@ -24,6 +24,9 @@
         </details>
       </div>
     </div>
+    {% if explorer.catalog_unavailable %}
+    <p class="notice" id="catalog-warning" role="status">Competitor catalog unavailable. <a href="?tab=competitors">Review recorded changes →</a></p>
+    {% endif %}
     {% if explorer.health %}
     {% set issues = explorer.health.values() | reject('in', ['Current', 'Manual']) | list %}
     <details id="health" class="pc-box pc-slim {{ 'pc-flag' if issues }}">
