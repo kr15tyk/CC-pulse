@@ -23,7 +23,6 @@ html { scroll-padding-top:4rem }
 #pulse button:enabled:hover, #pulse button[aria-pressed="true"] { background:var(--panel); border-color:var(--primary) }
 #pulse .link-btn { background:none; padding:0; color:var(--primary-dark); border:none; min-height:0 }
 #pulse .help { font-size:.8rem; color:var(--text-light); max-width:25rem }
-#pulse .trend-bar { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr)); gap:.45rem }
 #pulse .stat { padding:.6rem; min-width:0; overflow-wrap:anywhere; text-decoration:none }
 #pulse .stat span { display:block }
 #pulse .stat-lbl { letter-spacing:.02em; font-size:.7rem; line-height:1.32; padding-top:.35rem; color:var(--text-light) }
@@ -82,7 +81,6 @@ html { scroll-padding-top:4rem }
   .nav-title { font-size:1rem }
   .nav-meta { display:none }
   #pulse { padding:.5rem .75rem }
-  #pulse .trend-bar { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem }
   #pulse .stat { padding:.55rem }
   #pulse .actions .end { margin-left:0 }
   #pulse .record { display:flex; flex-direction:column; gap:.35rem }
@@ -116,12 +114,37 @@ html { scroll-padding-top:4rem }
   background:var(--pc-bluebg); border-color:var(--primary); color:var(--pc-link); font-weight:650
 }
 #pulse #latest { font-size:.9rem }
-#pulse #latest .stat { padding:.65rem .8rem; border-radius:9px }
-#pulse #latest .stat-num { font-size:1.5rem; margin:0 }
-#pulse #latest .stat-lbl { font-size:.78rem; text-transform:none; padding-top:.2rem }
-#pulse .trend-bar { margin:.8rem 0 }
-#pulse #health { font-size:.82rem; line-height:1.6; color:var(--text-light) }
-#pulse #health strong { color:var(--text) }
+#pulse .trend-bar { display:flex;gap:6px;margin:.8rem 0 .35rem }
+#pulse #latest .stat { flex:1 0 0;min-width:max-content;display:grid;place-content:center;gap:4px;padding:8px 4px;min-height:60px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums }
+#pulse #latest .stat-num { font-size:22px;line-height:1.08;margin:0;color:var(--pc-link) }
+#pulse #latest .no-data .stat-num { color:var(--pc-sub);font-weight:550 }
+#pulse #latest .stat-num.alert-num { color:var(--alert-color) }
+#pulse #latest .stat-lbl { font-size:12px;line-height:1.2;font-weight:620;letter-spacing:-.12px;text-transform:none;padding:0;color:var(--pc-ink) }
+#pulse #latest .stat-short { display:none }
+#pulse #latest .stat[aria-current] { box-shadow:inset 0 -3px var(--pc-sky) }
+#pulse #latest .stat[aria-current] .stat-lbl { color:var(--pc-link) }
+#pulse #latest .stat.partial { border-left:3px solid var(--pc-amber) }
+#pulse #latest .source-context { justify-content:space-between;min-height:24px;margin:0 0 .7rem }
+#pulse #daily-kinds { font-size:13px }
+#pulse #daily-scope { scroll-margin-top:70px }
+@container cc (min-width:1100px) {
+  #pulse #latest .stat-lbl { font-size:13px }
+}
+@container cc (max-width:900px) {
+  #pulse .trend-bar { gap:4px }
+  #pulse #latest .stat { padding:7px 3px;min-height:55px }
+  #pulse #latest .stat-lbl { font-size:11px }
+  #pulse #latest .stat-num { font-size:20px }
+  #pulse #latest .stat-long { display:none }
+  #pulse #latest .stat-short { display:block }
+}
+@container cc (max-width:654px) {
+  #pulse .trend-bar { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px }
+  #pulse #latest .stat { min-width:0 }
+  #pulse #latest .stat-lbl { font-size:12px }
+}
+@container cc (max-width:474px) { #pulse .trend-bar { grid-template-columns:repeat(4,minmax(0,1fr)) } }
+@container cc (max-width:318px) { #pulse .trend-bar { grid-template-columns:repeat(3,minmax(0,1fr)) } }
 #pulse #next-dates { margin-top:.7rem }
 #pulse #next-dates > div { min-width:0; overflow-wrap:anywhere }
 #pulse #daily-highlights a { margin-top:auto }

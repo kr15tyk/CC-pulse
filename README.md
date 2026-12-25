@@ -4,12 +4,16 @@ CC Pulse monitors public cybersecurity certification and standards sources, comp
 
 [Live dashboard](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html)
 
+GitHub Actions schedules collection every day at **06:17 UTC** and the weekly digest on Mondays at **07:00 UTC**. Actual start times can vary.
+
 ## Using the dashboard
 
-- [Today](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html) shows the latest changes, priority alerts, source dates, Cisco and followed vendors. Open a source or show quiet sources for the full breakdown.
+- [Today](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html) shows **All changes**, ten source categories and **Priority alerts**. Select a box to open its details. Hover or use the Tab key for a breakdown. CSfC opens both products and program updates. Priority alerts can overlap changes.
 - [Cisco Watchlist](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=watchlist) opens on current records. Select NATO, CSfC, archived records or Cisco dates. A listed CSfC role can link to an archived NIAP record.
 - [Competitors](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=competitors) compares changes in the NIAP PCL, CC Portal products and CSfC Components List. Use **Edit watchlist** to choose vendors in this browser. These choices affect the dashboard only. Select **Current products**, **Protection Profiles** or **Upcoming dates** to inspect the latest records.
 - [Activity](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=history) combines history and trends. Filter by date range, source or vendor and use **Copy link** or **Export CSV**. **Upcoming dates** includes both Cisco products and Protection Profiles.
+
+**0** means no changes were recorded. A **dash (—)** means the check was incomplete and no changes could be confirmed. A marked box with a count shows the changes that could be verified. **Hide quiet sources** keeps these boxes visible. Select **Source dates** to see when each collection was last confirmed.
 
 **International** includes the CC Portal, NATO, ND-iTC, CCTL labs and EUCC. **EUCC / ENISA** isolates that feed. These filters describe where an event was observed. A certificate can appear in multiple registries.
 

@@ -235,6 +235,7 @@ const competitors = (() => {
       r.vid && r.vid!==r.product_id && "VID "+r.vid,r.role,
       r.source===csfc && r.niap_status && "NIAP "+r.niap_status);
     add(body,"span","pc-sub",meta);
+    if (!event && r.past_sunset) add(body,"span","pc-sub",sunsetNote(r));
     const more = add(shell,"div","pc-more");
     function detail(name,value) {
       if (!value) return;
@@ -247,7 +248,7 @@ const competitors = (() => {
     detail("Lab",r.lab);
     detail("Profile",r.profile);
     detail("Certified",r.certified);
-    detail(r.deadline_type,r.deadline);
+    if (!r.past_sunset) detail(r.deadline_type,r.deadline);
     detail("Before",r.before);
     detail("After",r.after);
     detail("Notes",r.notes);
@@ -287,7 +288,7 @@ const competitors = (() => {
       const words = state.pQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
       const matches = words.length ? rows.filter(r => {
         const text = join(r.title,r.vendor,brand(r),r.lab,r.version,r.role,r.detail,r.source,r.profile,
-          r.product_id,r.vid,r.niap_status,r.status,r.scheme,r.deadline,r.notes,r.before,r.after).toLowerCase();
+          r.product_id,r.vid,r.niap_status,r.status,r.scheme,r.deadline,r.notes,r.before,r.after,sunsetNote(r)).toLowerCase();
         return words.every(word => text.includes(word));
       }) : rows;
       results.replaceChildren();

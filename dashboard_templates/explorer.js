@@ -88,6 +88,11 @@
     return String(value || "").toLowerCase().includes(text.toLowerCase());
   }
   function join(values) { return values.filter(Boolean).join(" · "); }
+  function sunsetNote(row) {
+    if (!row.past_sunset || !row.sunset_date) return "";
+    return join(["Listed sunset passed " + row.sunset_date,
+      row.maintenance_count && "Maintenance on file"]);
+  }
   function family(record) {
     if (record.family) return record.family;
     const name = (record.title || "").replace(/^Cisco(?: Systems)?\s+/i, "");
@@ -167,7 +172,8 @@
     form.elements.exact.checked = false;
     const choices = key => [...new Set(rows.map(row => row[key]).filter(Boolean))].sort();
     const select = (name, label) => createFilter(name, label, "select",
-      [["", "All"], ...choices(name).map(value => [value, value])]);
+      [["", "All"], ...choices(name).map(value =>
+        [value, name === "kind" && value === "evaluation" ? "In evaluation" : value])]);
     createFilter("q", "Search", "search");
     if (isHistory()) {
       createFilter("period", "Date range", "select", [
@@ -264,7 +270,7 @@
         row.kind, row.detail, row.version, row.status, row.family, row.lab, row.before,
         row.after, row.deadline, row.deadline_type, row.certified, row.scope, row.role,
         row.vid, row.vid && "VID " + row.vid, row.niap_status, row.csfc_status, row.csfc_date,
-        row.compliance, row.notes]);
+        row.compliance, row.notes, sunsetNote(row)]);
       searchIndex.set(row, text.toLowerCase());
     }
     return searchIndex.get(row);
@@ -334,8 +340,8 @@
   }
   function download() {
     const fields = isHistory()
-      ? ["date","source","scope","kind","title","vendor","product_id","vid","role","version","profile","before","after","detail","url","related_url","tags","id"]
-      : ["source","title","family","version","status","vendor","product_id","vid","niap_status","csfc_status","role","csfc_date","lab","compliance","notes","profile","certified","deadline_type","deadline","days","detail","url","csfc_url"];
+      ? ["date","source","scope","kind","title","vendor","product_id","vid","role","version","profile","before","after","detail","url","related_url","tags","id","archive_date","archive_timing","sunset_date","past_sunset","maintenance_count"]
+      : ["source","title","family","version","status","vendor","product_id","vid","niap_status","csfc_status","role","csfc_date","lab","compliance","notes","profile","certified","deadline_type","deadline","days","detail","url","csfc_url","sunset_date","past_sunset","maintenance_count"];
     function quote(input) {
       let text = Array.isArray(input) ? input.join(" | ") : String(input ?? "");
       if (/^\s*[=+@\-]/.test(text)) text = "'" + text;
@@ -357,7 +363,8 @@
     const label = isHistory() ? row.kind : isDates() ? row.deadline_type : row.status;
     const tone = /^(new|added|listed|certified|reactivated|evaluation)$/i.test(label) ? "new" :
       /^(removed|archived|deactivated)$/i.test(label) ? "removed" : "updated";
-    article.append(node("span", String(label || "Listing").replaceAll("_"," "), "tl-badge " + tone), body);
+    const displayLabel = label === "evaluation" ? "In evaluation" : String(label || "Listing").replaceAll("_"," ");
+    article.append(node("span", displayLabel, "tl-badge " + tone), body);
     const component = row.source === "CSfC APL";
     const source = component ? "CSfC Components List" : row.source;
     body.append(node("small", join([source, row.vendor, row.vid && "VID " + row.vid,
@@ -379,7 +386,7 @@
         row.version && (component ? "Software " : "Version ") + row.version, row.lab && "Lab · " + row.lab,
         row.profile, row.csfc_date && "NIAP date on CSfC list " + row.csfc_date,
         row.certified && row.certified !== row.csfc_date && "Certified " + row.certified,
-        row.deadline && (row.deadline_type || "Due") + " " + row.deadline
+        sunsetNote(row) || (row.deadline && (row.deadline_type || "Due") + " " + row.deadline)
       ]);
       if (info) body.append(node("p", info));
     }
@@ -688,7 +695,6 @@
     const kinds = list => counts(list, "kind").map(([kind,n]) =>
       n + " " + (kind === "evaluation" ? "in evaluation" : kind.replaceAll("_"," "))).join(" · ");
     el("cisco-total").textContent = qty(today.filter(isCisco).length,"Cisco change") + " · ";
-    el("daily-kinds").textContent = kinds(today);
     el("cisco-week").textContent = qty(pastWeek.length,"change") + " in the last 7 days";
     el("cisco-summary").textContent = join([kinds(pastWeek),inventories.current.length + " current records",
       inventories.archived.length + " archived"]);
@@ -707,32 +713,54 @@
     el("daily-highlights").hidden = false;
   }
 
+  function describeTile(tile) {
+    const line = el("daily-kinds");
+    const source = tile || sourceBar.querySelector('[data-source="all"]');
+    line.textContent = join([source.dataset.source !== "all" && source.dataset.label,
+      source.querySelector(".stat-note").textContent.trim()]);
+  }
+  const sourceBar = document.querySelector("#latest .trend-bar");
+  for (const tile of sourceBar.querySelectorAll(".stat")) {
+    tile.addEventListener("mouseenter", () => describeTile(tile));
+    tile.addEventListener("focus", () => describeTile(tile));
+    tile.addEventListener("mouseleave", () => describeTile(sourceBar.querySelector(".stat:focus-visible") || sourceBar.querySelector(".stat[aria-current]")));
+    tile.addEventListener("blur", () => describeTile(sourceBar.querySelector(".stat[aria-current]")));
+  }
+
   function showDaily(target) {
     const group = new URLSearchParams(location.search).get("group");
-    const selected = daily.find(card => card.id === "sec-" + group);
+    const combined = group === "csfc-all";
+    const selected = daily.filter(card => combined ? ["sec-csfc","sec-csfc-program"].includes(card.id) : card.id === "sec-" + group);
+    const scope = combined || ["csfc","csfc-program"].includes(group) ? "csfc-all" : group;
     let visible = 0;
     for (const card of daily) {
-      const outside = selected ? card !== selected : !inArea(card.dataset.area,tab);
-      card.hidden = card !== target && card !== selected && (outside || (hideEmpty && !Number(card.dataset.count)));
-      if (card === selected) card.open = true;
+      const match = selected.includes(card);
+      const outside = selected.length ? !match : !inArea(card.dataset.area,tab);
+      card.hidden = card !== target && !match && (outside || (hideEmpty && !Number(card.dataset.count)));
+      if (match) card.open = true;
       if (!card.hidden && card.dataset.area) visible += Number(card.dataset.count);
     }
     for (const tile of document.querySelectorAll(".stat[data-source]")) {
-      const active = selected ? selected.id === "sec-" + tile.dataset.source : tab === "today" && tile.dataset.source === "all";
-      tile.hidden = hideEmpty && tile.classList.contains("no-data") && !active;
+      const active = selected.length ? scope === tile.dataset.source : tab === "today" && tile.dataset.source === "all";
+      tile.hidden = hideEmpty && tile.matches(".no-data:not(.partial)") && !active &&
+        !["all","alerts"].includes(tile.dataset.source);
       if (active) tile.setAttribute("aria-current", "true");
       else tile.removeAttribute("aria-current");
     }
     for (const link of el("daily-areas").children) {
-      if (!selected && link.dataset.area === tab) link.setAttribute("aria-current", "true");
+      if (!selected.length && link.dataset.area === tab) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     }
-    el("daily-empty").hidden = visible > 0 || !hideEmpty || Boolean(selected);
-    el("daily-scope").textContent = join([visible + (visible === 1 ? " change" : " changes"),
-      selected?.querySelector("summary")?.firstChild.textContent.trim() || scopeText[tab] ||
-      "All sources. International includes EUCC / ENISA."]);
+    el("daily-empty").hidden = visible > 0 || !hideEmpty || Boolean(selected.length);
+    const current = document.querySelector(".stat[aria-current]");
+    describeTile(current);
+    const scopeLabel = combined ? "CSfC products and program" : selected[0]?.querySelector("summary")?.firstChild.textContent.trim();
+    const count = group === "alerts" ? Number(el("sec-alerts").dataset.count) : visible;
+    el("daily-scope").textContent = group === "alerts" ? count + (count === 1 ? " priority alert" : " priority alerts") :
+      join([!count && current?.matches(".partial") ? "Changes unconfirmed" : count + (count === 1 ? " change" : " changes"),scopeLabel || scopeText[tab] ||
+      "All sources. International includes EUCC / ENISA.",current?.matches(".partial") ? current.querySelector(".stat-note").textContent.trim() : ""]);
     el("hide-empty").textContent = hideEmpty ? "Show quiet sources" : "Hide quiet sources";
-    el("hide-empty").setAttribute("aria-pressed", String(!hideEmpty));
+    el("hide-empty").setAttribute("aria-pressed", String(hideEmpty));
   }
   const aliases = {
     "sec-cisco":"niap", "sec-ietf-cnsa":"standards", "sec-ieee-pqc":"standards",
@@ -775,10 +803,11 @@
       showDaily(target);
       if (target) target.open = true;
     }
-    const focus = eventId ? el("event-" + eventId) : target?.querySelector("summary");
+    const selected = section === "today" && params.has("group") && daily.find(card => !card.hidden);
+    const focus = eventId ? el("event-" + eventId) : (target || selected || null)?.querySelector("summary");
     if (focus) {
       focus.focus({preventScroll:true});
-      focus.scrollIntoView({block:"start"});
+      (selected && !target ? el("daily-scope") : focus).scrollIntoView({block:"start"});
     }
   }
 
@@ -825,10 +854,10 @@
   }
   el("expand").onclick = () => expand(true);
   el("collapse").onclick = () => expand(false);
-  hideEmpty = read("hide-empty", true);
+  hideEmpty = read("hide-quiet-categories", false);
   el("hide-empty").onclick = () => {
     hideEmpty = !hideEmpty;
-    save("hide-empty", hideEmpty);
+    save("hide-quiet-categories", hideEmpty);
     showDaily();
   };
 
@@ -897,7 +926,7 @@
     if (url.origin !== location.origin || url.pathname !== location.pathname) return;
     e.preventDefault();
     if (url.hash.startsWith("#event-")) url.search = "?tab=history";
-    if (navigate(url) && !url.hash) el("region-tabs").scrollIntoView({block:"nearest"});
+    if (navigate(url) && !url.hash && !url.searchParams.has("group")) el("region-tabs").scrollIntoView({block:"nearest"});
   });
   window.addEventListener("popstate", route);
   window.addEventListener("hashchange", route);

@@ -6,6 +6,7 @@ from datetime import date
 from urllib.parse import unquote
 
 import config
+from pulse_events import niap_sunset_context
 from source_health import component_rows
 
 
@@ -124,9 +125,11 @@ def _components(csfc):
     return component_rows(filtered)
 
 
-def build_catalog(snapshot):
+def build_catalog(snapshot, *, as_of=None):
     """Keep registries separate. An archived PCL product can remain on the APL."""
     snapshot = _mapping(snapshot)
+    if as_of is None:
+        as_of = snapshot.get("collected_at")
     niap = _mapping(snapshot.get("niap"))
     pcl = {pid: row for row in _rows(niap.get("pcl")) if (pid := _number(row.get("product_id")))}
     portal_rows = _mapping(snapshot.get("cc_portal")).get("products")
@@ -147,6 +150,7 @@ def build_catalog(snapshot):
             status=status, lab=row.get("assigned_lab_name"), certified=row.get("certification_date"),
             deadline=row.get("sunset_date"), deadline_type="Sunset", detail=detail,
             from_cc_portal=imported, vid=row.get("v_id"), **_profiles(row, names),
+            **niap_sunset_context(row, as_of),
         ))
     for pid, row in portal.items():
         scheme = _text(row.get("scheme"))
@@ -197,6 +201,12 @@ def public_catalog(catalog, safe_url=None):
                 item[field] = stamp
         if "deadline" not in item:
             item.pop("deadline_type", None)
+        if (source == NIAP and item.get("status") == "Certified" and row.get("past_sunset") is True
+                and item.get("deadline_type") == "Sunset" and item.get("deadline")):
+            item.update(past_sunset=True, sunset_date=item["deadline"])
+            count = row.get("maintenance_count")
+            if type(count) is int and count > 0:
+                item["maintenance_count"] = count
         if source == PORTAL:
             if target := _pdf(row.get("target")):
                 item["target"] = target

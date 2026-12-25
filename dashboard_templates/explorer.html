@@ -27,39 +27,25 @@
     {% if explorer.catalog_unavailable %}
     <p class="notice" id="catalog-warning" role="status">Competitor catalog unavailable. <a href="?tab=competitors">Review recorded changes →</a></p>
     {% endif %}
-    {% if explorer.health %}
-    {% set issues = explorer.health.values() | reject('in', ['Current', 'Manual']) | list %}
-    <details id="health" class="pc-box pc-slim {{ 'pc-flag' if issues }}">
-      <summary>
-        <strong>{{ 'Partial coverage' if issues else 'Source health' }}</strong>
-        {% for name, state in explorer.health.items() if state not in ['Current','Manual'] %}
-        · {{ name }} {{ state | lower }}{% if explorer.freshness[name] %} {{ explorer.freshness[name] }} data{% endif %}
-        {% endfor %}
-        · {{ explorer.health.values() | select('equalto', 'Current') | list | length }} current
-        · NATO manual capture {{ explorer.nato_date or 'unavailable' }}
-      </summary>
-      <div class="pc-health">
-        {% for name, state in explorer.health.items() %}
-        <div class="pc-flex pc-apart"><strong>{{ name }}</strong><span>{{ state }} · {{ explorer.freshness[name] or 'No confirmed date' }}</span></div>
-        {% endfor %}
-      </div>
-    </details>
-    {% endif %}
-    <div class="trend-bar" aria-label="Changes by source">
-      <a class="stat has-data" data-source="all" href="?tab=today"><span class="stat-num active-num">{{ explorer.today | length }}</span><span class="stat-lbl">All sources</span></a>
-      {% for group in groups | sort(attribute='count', reverse=true) %}
-      <a class="stat {{ 'has-data' if group.rows else 'no-data' }}" data-source="{{ group.id }}" href="?tab=today&amp;group={{ group.id }}">
-        <span class="stat-num {{ 'active-num' if group.rows }}">{{ group.rows | length }}</span>
-        <span class="stat-lbl">{{ group.label }}</span>
+    <div class="trend-bar" role="group" aria-label="Changes by source">
+      {% for tile in tiles %}
+      {% set key, n = tile.key, tile.count %}
+      {% set unknown = tile.issue and not n %}
+      <a class="stat {{ 'has-alert' if key == 'alerts' and n else 'has-data' if n else 'no-data' }} {{ 'partial' if tile.issue }}"
+         data-source="{{ key }}" data-label="{{ tile.name }}"
+         aria-label="{{ tile.name }} · {% if unknown %}Changes unconfirmed{% else %}{{ n }} {{ 'alert' if key == 'alerts' else 'change' }}{{ 's' if n != 1 }}{% endif %}"
+         aria-describedby="note-{{ key }}"
+         href="?tab=today{% if key != 'all' %}&amp;group={{ key }}{% endif %}">
+        <span class="stat-num {{ 'alert-num' if key == 'alerts' and n else 'active-num' if n }}">{{ '—' if unknown else n }}</span>
+        <span class="stat-lbl {{ 'stat-long' if tile.short }}">{{ tile.label }}</span>
+        {% if tile.short %}<span class="stat-lbl stat-short">{{ tile.short }}</span>{% endif %}
+        <span class="stat-note" id="note-{{ key }}" hidden>{{ tile.note }}</span>
       </a>
       {% endfor %}
-      {% if alert_total %}
-      <a class="stat has-alert" href="#sec-alerts"><span class="stat-num alert-num">{{ alert_total }}</span><span class="stat-lbl">Priority alerts</span></a>
-      {% endif %}
     </div>
-    <div class="actions">
+    <div class="actions source-context">
+      <p id="daily-kinds"></p>
       <button id="hide-empty" class="link-btn" aria-pressed="false">Hide quiet sources</button>
-      <p class="end" id="daily-kinds"></p>
     </div>
     <div class="pc-panels" id="daily-highlights" hidden>
       <section class="pc-box">
@@ -125,16 +111,17 @@
     <details id="sec-{{ group.id }}" class="card {{ 'card-new' if group.rows }}" data-area="{{ group.tab }}"
       data-count="{{ group.rows | length }}" {% if group.rows %}open{% endif %}>
       <summary>{{ group.label }}
-        <span class="card-count">{{ group.rows | length }} change{{ "" if group.rows | length == 1 else "s" }}</span>
+        <span class="card-count">{% if group.id in incomplete and not group.rows %}Changes unconfirmed{% else %}{{ group.rows | length }} change{{ "" if group.rows | length == 1 else "s" }}{% endif %}</span>
       </summary>
       <div class="card-body">
-        {% if group.id == 'nato' %}<p>Last manual capture · {{ explorer.nato_date or 'Unavailable' }}{% if explorer.nato_age %} · {{ explorer.nato_age }} as of {{ explorer.as_of }}{% endif %} · <a href="?tab=nato">Browse Cisco listings</a></p>{% endif %}
+        {% if group.id == 'nato' %}<p>Last manual capture · {{ explorer.nato_date or 'Unavailable' }}{% if explorer.nato_age %} · {{ explorer.nato_age }} as of {{ explorer.as_of }}{% endif %} · <a href="?tab=nato">Browse Cisco listings</a></p>
+        {% elif group.id in incomplete %}<p>{{ incomplete[group.id] }}. The latest check was incomplete. Some changes may be missing.</p>{% endif %}
         {% if group.id == 'csfc' %}<p><a href="?tab=watchlist&amp;source=CSfC%20APL">Cisco components</a> · <a href="?tab=history&amp;source=CSfC%20APL&amp;period=30">Components List changes over 30 days</a></p>{% endif %}
         {% if group.id == 'csfc-program' %}<p><a href="?tab=history&amp;source=CSfC%20program&amp;period=30">Program changes over 30 days</a>{% if config_csfc_schedule_url %} · <a href="{{ config_csfc_schedule_url | safe_url }}" target="_blank" rel="noopener">NSA release schedule</a>{% endif %}</p>{% endif %}
         {% if group.id == 'agency-news' %}<p><a href="?tab=history&amp;source=NSA%20%2F%20CISA%20news&amp;period=30">News and advisories over 30 days</a></p>{% endif %}
         {% for event in group.rows %}
         <article class="record" data-event="{{ event.id }}">
-          <span class="tl-badge {{ 'new' if event.kind in ['new', 'listed', 'certified', 'reactivated', 'evaluation'] else 'removed' if event.kind in ['removed','archived','deactivated'] else 'updated' }}">{{ event.kind | replace('_', ' ') }}</span>
+          <span class="tl-badge {{ 'new' if event.kind in ['new', 'listed', 'certified', 'reactivated', 'evaluation'] else 'removed' if event.kind in ['removed','archived','deactivated'] else 'updated' }}">{{ 'In evaluation' if event.kind == 'evaluation' else event.kind | replace('_', ' ') }}</span>
           <div>
             <small>{{ event.source }}{% if event.vendor %} · {{ event.vendor }}{% elif 'cisco' in event.tags %} · Cisco{% endif %}{% if event.vid %} · VID {{ event.vid }}{% elif event.product_id %} · {{ event.product_id }}{% endif %}</small>
             {% if event.catalogue_search %}<strong>{{ event.title }}</strong><a href="{{ event.url }}" target="_blank" rel="noopener">Search NATO catalogue</a>
@@ -148,7 +135,7 @@
           </div>
           <a class="permalink" href="#event-{{ event.id }}">History ↗</a>
         </article>
-        {% else %}<p>No changes recorded for this collection.</p>{% endfor %}
+        {% else %}{% if group.id not in incomplete %}<p>No changes recorded for this collection.</p>{% endif %}{% endfor %}
       </div>
     </details>
     {% endfor %}

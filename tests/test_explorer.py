@@ -115,7 +115,43 @@ def test_source_summary_exposes_only_public_dates_and_states(render):
                                    "detail": "private lab diagnostic"}})
     assert data["health"] == {"CCTL Labs": "Retained", "NIAP": "Current",
                               "NATO NIAPCL": "Manual", "CC Portal": "Unavailable"}
-    assert "Partial coverage" in html and "private lab diagnostic" not in html
+    assert "Partial coverage" not in html and "private lab diagnostic" not in html
+    assert 'aria-label="CCTL Labs · Changes unconfirmed"' in html
+    assert 'aria-label="CC Portal · Changes unconfirmed"' in html
+    assert 'aria-label="NIAP · 0 changes"' in html
+    assert 'Last confirmed 2026-12-23 · Check incomplete' in html
+    assert 'id="health"' not in html
+
+
+def test_agency_news_has_its_own_health_and_does_not_display_internal_ids(render):
+    article = dict(id="kept", source="CISA Alerts", kind="new", product_id="/node/26007",
+                   title="Bulletin", url="https://www.cisa.gov/example")
+    product = dict(id="device", source="NIAP PCL", kind="evaluation", product_id="26007")
+    records = [article, product]
+    html, data = render(dict(as_of="2026-12-24", freshness={"CSfC":"2026-12-24"},
+                             today=records, events=records), source_health={
+        "csfc": {"label":"CSfC", "status":"healthy", "feeds":{
+            "NSA News": {"status":"failed", "detail":"private diagnostic"},
+        }},
+    })
+    assert "private diagnostic" not in html and "/node/26007" not in html
+    assert data["events"][0]["id"] == "kept" and article["product_id"] == "/node/26007"
+    assert data["events"][1]["product_id"] == "26007"
+    assert "Some agency feeds could not be verified" in html
+    assert 'aria-label="NSA / CISA news · 1 change"' in html
+    assert 'aria-label="CSfC · 0 changes"' in html
+    assert '>In evaluation</span>' in html
+
+
+def test_portal_timing_breakdown_keeps_removal_total_and_handles_unknown_date(render):
+    rows = [dict(id=str(i), source="CC Portal Products", title="Example", kind="removed", **extra)
+            for i, extra in enumerate([{"archive_timing":"before", "archive_date":"2028-03-05"},
+                                       {"archive_timing":"on_or_after", "archive_date":"2026-12-20"}, {}])]
+    html, data = render(dict(today=rows, events=rows))
+    assert 'id="note-all" hidden>3 removed</span>' in html
+    assert '1 removed before listed archive date' in html
+    assert '1 removed on or after listed archive date' in html
+    assert data["events"] == rows
 
 
 @pytest.mark.parametrize("stamp", ["", None, "invalid", "2026-12-25"])

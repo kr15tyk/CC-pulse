@@ -42,6 +42,32 @@ def _change(title):
     ]}}, "alerts": []}
 
 
+def test_feed_publication_and_removal_context_keep_ids_and_delivery_selection(app, tmp_path):
+    article = {"id": "/node/26007", "title": "Agency bulletin",
+               "published": "Wed, 23 Dec 26 12:00:00 +0000"}
+    day = "2026-12-24"
+    diff = {"csfc": {"feeds": {"CISA Alerts": [article]}},
+            "cc_portal": {"products": {"removed": [
+                {"id": "2024.01", "name": "Router", "archive_date": "2027-05-01"},
+                {"id": "2024.02", "name": "Gateway", "archive_date": day}]}}}
+    view = app.pe.view({}, day, diff, archive=({}, []))
+    news, = [r for r in view["today"] if r["source"] == "CISA Alerts"]
+    assert news["detail"] == "Published 2026-12-23" and news["date"] == day
+    article["published"] = "unknown"
+    retry = app.pe.events(diff, day)
+    assert {r["id"] for r in retry} == {r["id"] for r in view["today"]}
+    assert not any("Published" in r["detail"] for r in retry)
+    app.reports.prioritize(diff, view["today"])
+    assert diff["alerts"] == []
+    _, email = app.reports.daily(dict(diff, _view=view), day)
+    app.pe.write_feeds(view, tmp_path)
+    items = ElementTree.parse(tmp_path / "cc_pulse.rss").findall(".//item")
+    assert len(items) == 3
+    for when in ("before", "on or after"):
+        label = f"Removed {when} listed archive date"
+        assert label in email and any(label in item.findtext("title") for item in items)
+
+
 def test_legacy_baseline_and_manual_capture(app):
     assert not app.pe.events(dict(_change("Initial listing"), period_start=""), "2026-03-28")
     manual = {"nato": {"cisco_added": [{"name": "Router", "manufacturer": "Cisco"}]}}

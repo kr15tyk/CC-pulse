@@ -25,6 +25,9 @@ When set, **CC_OPERATOR_RECIPIENTS** receives the daily report, weekly digest, e
 
 - **New** means a source added an item. **Updated** includes edits to a known ID, title, document, date or status. Check the previous and current values when available.
 - **Removed** means the listing disappeared from the monitored page. Check the issuer before inferring revocation. **Archived** requires a source status change.
+- **CC Portal** compares the day CC Pulse first observed a removal with the last listed archive date. The result is **before** or **on or after** that date. When no reliable archive date is available, the change stays **Removed**.
+- **NIAP** can still show **Certified** after the listed sunset date. CC Pulse keeps that official status and shows any active maintenance records. Check the NIAP listing for the effective dates.
+- **CISA** articles show the publication date when available. The Activity date is when CC Pulse detected the article.
 - A NIAP evaluation that becomes certified appears once. The Cisco subset contributes to the same NIAP total. When an archive also disappears from CC Portal, CC Pulse joins the two only if both the report VID and the normalized product title match.
 - A certification date may precede the day the change appears in History. Filter History by the detection date. Watchlist and Milestones show published dates.
 - The daily report includes reminders 90, 60, 30, 14, 7 and 0 days before explicit archive, sunset or expiration dates. It does not calculate expiration from certification age. The weekly recap shows up to three approaching dates and links to the full list.

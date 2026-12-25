@@ -6,7 +6,7 @@ import json
 import re
 import subprocess
 from datetime import date, datetime, timedelta, timezone
-from email.utils import format_datetime
+from email.utils import format_datetime, parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
@@ -103,6 +103,40 @@ def _transition(row):
     return " · ".join(before), " · ".join(after)
 
 
+def _listed_date(value):
+    """Only classify real dates or ISO timestamps from a registry or comparison."""
+    if isinstance(value, str):
+        try:
+            return datetime.fromisoformat(value.strip()).date().isoformat()
+        except ValueError:
+            pass
+    return ""
+
+
+def niap_sunset_context(row, day):
+    """A past listed date does not change NIAP's status or establish an extension."""
+    if (row.get("status_sort") or row.get("status")) != "Certified":
+        return {}
+    sunset, observed = _listed_date(row.get("sunset_date")), _listed_date(day)
+    if not sunset or not observed or sunset >= observed:
+        return {}
+    result = {"sunset_date": sunset, "past_sunset": True}
+    maintenance = row.get("active_maintenances")
+    if isinstance(maintenance, list):
+        count = sum(1 for item in maintenance if isinstance(item, dict)
+                    and (item.get("maintenance_id") or item.get("title") or item.get("completion_date")))
+        if count:
+            result["maintenance_count"] = count
+    return result
+
+
+def _portal_archive_note(item):
+    if not item.get("archive_timing"):
+        return ""
+    when = "before" if item["archive_timing"] == "before" else "on or after"
+    return f'Detected {when} listed archive date {item["archive_date"]}'
+
+
 def record(day, source, kind, row):
     """Whitelist fields. Never publish raw collector responses or diagnostic data."""
     component = source == "CSfC APL"
@@ -164,8 +198,31 @@ def record(day, source, kind, row):
                        release and "Release · " + release, pick(row, "highlights")])
     elif date_value and day:
         detail.append("Certified " + date_value)
+    if source.removeprefix("CSfC Feed · ").startswith("CISA ") and row.get("published"):
+        # The feed can arrive a day after publication. Keep the observation date
+        # and original node ID for identity even when the timestamp is unusable.
+        published = pick(row, "published")
+        try:
+            stamp = parsedate_to_datetime(published).date().isoformat()
+        except (ValueError, TypeError, OverflowError):
+            stamp = _listed_date(published)
+        if stamp:
+            detail.append("Published " + stamp)
     if kind == "removed" and source in ("CC Portal Products", "EUCC Certificates", "NIAP PCL"):
         detail.insert(0, "No longer on the monitored list")
+    if source == "CC Portal Products" and kind == "removed":
+        # This is when the absence was observed, not an effective withdrawal date.
+        archive, observed = _listed_date(row.get("archive_date")), _listed_date(day)
+        if archive and observed:
+            extra.update(archive_date=archive,
+                         archive_timing="before" if observed < archive else "on_or_after")
+            detail.insert(1, _portal_archive_note(extra))
+    if source == "NIAP PCL" and kind not in ("removed", "archived"):
+        extra.update(niap_sunset_context(row, day))
+        if extra.get("past_sunset"):
+            detail.append(f'Listed sunset {extra["sunset_date"]} passed')
+            if extra.get("maintenance_count"):
+                detail.append("Maintenance on file")
     fields = [f.replace("status_sort", "status").replace("_", " ") for f in row.get("changed_fields", []) if "sha256" not in f]
     if fields:
         detail.append("Changed " + ", ".join(fields))
@@ -299,6 +356,9 @@ def events(diff, day):
                 and archive["title"].casefold() == item["title"].casefold()):
             archive["related_url"] = item["url"]
             archive["detail"] += " · Also left CC Portal (" + item["product_id"] + ")"
+            if note := _portal_archive_note(item):
+                archive["detail"] += " · " + note
+                archive.update(archive_date=item["archive_date"], archive_timing=item["archive_timing"])
             archive["tags"].append("international")
             del unique[key]
     return sorted(unique.values(), key=lambda e: ("cisco" not in e["tags"], e["source"], e["title"], e["id"]))
@@ -345,6 +405,7 @@ def inventory(snapshot, day):
                         certified=iso(pick(row, "certification_date", "certified", "cert_date")))
             if source == "NIAP PCL":
                 item.update(niap_status=item["status"], vid=pick(row, "v_id"))
+                item.update(niap_sunset_context(row, day))
                 if item["product_id"] in listed:
                     item.update(csfc_status="Listed", csfc_url=config.CSFC_PRODUCT_LIST_URL)
             if source == "CSfC APL":
@@ -388,11 +449,16 @@ def _git(store, *args):
     return subprocess.check_output(["git", "-C", str(store), *args])
 
 
-def _recover(store, daily, manual, as_of, persist):
+BACKFILL_VERSION = 2
+
+
+def _recover(store, daily, manual, as_of, persist, *, previous_backfill=None):
     """Read only dated JSON from the checked-out snapshot branch, never execute historical code."""
     if not (store / ".git").exists():
         return
-    log = _git(store, "log", "--format=%H", "--diff-filter=AM", "--name-only", "--",
+    # Rotation can delete an old file and add an identical (often quiet)
+    # comparison. A detected rename would disappear from the AM filter.
+    log = _git(store, "log", "--format=%H", "--no-renames", "--diff-filter=AM", "--name-only", "--",
                "diffs/*_diff.json", "snapshots/diffs/*_diff.json").decode()
     for line in log.splitlines():
         if re.fullmatch(r"[0-9a-f]{40,64}", line):
@@ -404,6 +470,14 @@ def _recover(store, daily, manual, as_of, persist):
                 daily[day] = events(data, day)
                 if persist:
                     save(store / "events" / f"{day}.json", daily[day])
+    if previous_backfill is None:
+        _recover_manual(store, manual, as_of, persist)
+    # An older replay cannot certify recovery through a newer date.
+    if persist and (not previous_backfill or as_of >= _listed_date(previous_backfill.get("through"))):
+        save(store / "events" / "backfill.json", {"version": BACKFILL_VERSION, "through": as_of})
+
+
+def _recover_manual(store, manual, as_of, persist):
     # Older manual intake commits changed a snapshot in place without writing a diff.
     log = _git(store, "log", "--format=%H %s", "--grep=NATO Cisco baseline update via issue",
                "--name-only", "--", "*.json").decode()
@@ -421,8 +495,6 @@ def _recover(store, daily, manual, as_of, persist):
             manual[issue] = entries
             if persist:
                 save(store / "manual" / f"{day}-{issue}.json", {"issue": issue, "events": entries})
-    if persist:
-        save(store / "events" / "backfill.json", {"through": as_of})
 
 
 def _enrich_recent(diff, old, new):
@@ -453,6 +525,16 @@ def _enrich_recent(diff, old, new):
 
 def history(as_of, persist=False):
     store = Path(config.SNAPSHOT_DIR)
+    marker = store / "events" / "backfill.json"
+    backfill = None
+    if marker.is_file():
+        # The marker is a cache, never the source of truth. An interrupted or
+        # malformed legacy marker can be repaired without rewriting saved days.
+        try:
+            cached = read(marker)
+        except ValueError:
+            cached = {}
+        backfill = cached if isinstance(cached, dict) else {}
     daily, manual = {}, {}
     for p in sorted((store / "events").glob("????-??-??.json")):
         if p.stem <= as_of:
@@ -467,15 +549,18 @@ def history(as_of, persist=False):
         if day <= as_of and day not in daily:
             saved = read(p)
             snapshot_path = store / f"{day}.json"
-            if not (store / "events" / "backfill.json").exists() and snapshot_path.is_file():
+            if backfill is None and snapshot_path.is_file():
                 current = read(snapshot_path)
                 _enrich_recent(saved, previous, current)
                 previous = current
             daily[day] = events(saved, day)
             if persist:
                 save(store / "events" / f"{day}.json", daily[day])
-    if not (store / "events" / "backfill.json").exists():
-        _recover(store, daily, manual, as_of, persist)
+    # Unversioned markers completed the original import. Repair only missing
+    # comparison dates, keeping enriched events and manual captures intact.
+    version = (backfill or {}).get("version")
+    if not isinstance(version, int) or version < BACKFILL_VERSION:
+        _recover(store, daily, manual, as_of, persist, previous_backfill=backfill)
     return daily, [e for rows in manual.values() for e in rows]
 
 
@@ -531,7 +616,7 @@ def view(snapshot, as_of, diff=None, persist=False, archive=None, *, include_cat
     if include_catalog:
         try:
             from competitor_data import build_catalog
-            catalog = build_catalog(snapshot)
+            catalog = build_catalog(snapshot, as_of=as_of)
             if not catalog["products"]:
                 raise ValueError("No usable competitor listings")
             result["catalog"] = catalog
@@ -546,6 +631,19 @@ def view(snapshot, as_of, diff=None, persist=False, archive=None, *, include_cat
 
 def permalink(item):
     return f"{DASHBOARD}?tab=history#event-{item['id']}"
+
+
+def change_label(item):
+    """Explain observed removals without inferring a reason or changing filter keys."""
+    kind = item.get("kind") or "change"
+    if kind == "evaluation":
+        return "In evaluation"
+    if kind == "removed" and item.get("source") == "CC Portal Products":
+        if item.get("archive_timing") == "before":
+            return "Removed before listed archive date"
+        if item.get("archive_timing") == "on_or_after":
+            return "Removed on or after listed archive date"
+    return kind.replace("_", " ").capitalize()
 
 
 def describe(item):
@@ -567,7 +665,7 @@ def write_feeds(data, output_dir):
                 continue
             entry = ET.SubElement(channel, "item")
             ET.SubElement(entry, "guid", isPermaLink="false").text = "cc-pulse:" + e["id"]
-            ET.SubElement(entry, "title").text = f'{e["kind"].capitalize()} · {e["source"]} · {e["title"]}'
+            ET.SubElement(entry, "title").text = f'{change_label(e)} · {e["source"]} · {e["title"]}'
             ET.SubElement(entry, "link").text = permalink(e)
             ET.SubElement(entry, "description").text = " ".join(filter(None, (describe(e), e["url"])))
             stamp = datetime.fromisoformat(e["date"]).replace(tzinfo=timezone.utc)

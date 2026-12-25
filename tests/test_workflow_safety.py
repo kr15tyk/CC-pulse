@@ -1,5 +1,5 @@
 """Exercise the real workflow commands using only synthetic files and local Git indexes."""
-from datetime import date
+from datetime import date, datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -7,9 +7,11 @@ import re
 import shutil
 import subprocess
 import sys
+from unittest.mock import Mock
 
 import pytest
 
+from scripts import check_delivery
 from scripts.check_delivery import inspect_run
 
 yaml = pytest.importorskip("yaml")
@@ -78,6 +80,28 @@ def test_resolve_dispatch(tmp_path, mode, kwargs, expected):
         assert result.returncode != 0 and not output.exists()
     else:
         assert result.returncode == 0 and output.read_text().strip() == f"mode={expected}"
+
+
+@pytest.mark.parametrize(("time", "due", "modes"), [
+    ("06:16:59", "2026-12-27", ["daily"]),
+    ("06:17:00", "2026-12-28", ["daily", "weekly"]),
+    ("06:37:00", "2026-12-28", ["daily", "weekly"]),
+])
+def test_watch_waits_a_full_day_after_daily_cron(monkeypatch, time, due, modes):
+    assert WORKFLOWS["delivery_watch"][True]["schedule"] == [{"cron": "37 6 * * *"}]
+    clock = Mock(wraps=datetime)
+    clock.now.return_value = datetime.fromisoformat(f"2026-12-29T{time}+00:00")
+    monkeypatch.setattr(check_delivery, "datetime", clock)
+    monkeypatch.setattr(sys, "argv", ["check_delivery.py"])
+    for key in ("GITHUB_STEP_SUMMARY", "GITHUB_OUTPUT"):
+        monkeypatch.delenv(key, raising=False)
+    # Monitoring began before both dates. No Git checkout or receipts are needed.
+    monkeypatch.setattr(check_delivery.subprocess, "check_output", lambda *args, **kwargs: "1")
+    inspect = Mock(return_value=[])
+    monkeypatch.setattr(check_delivery, "inspect_run", inspect)
+    check_delivery.main()
+    clock.now.assert_called_once_with(timezone.utc)
+    assert [call.args[1:] for call in inspect.call_args_list] == [(date.fromisoformat(due), mode) for mode in modes]
 
 
 def test_watch_requires_matching_complete_receipts_and_handles_uncertainty(tmp_path):

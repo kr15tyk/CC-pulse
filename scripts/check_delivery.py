@@ -9,6 +9,11 @@ from pathlib import Path
 import subprocess
 
 
+# Offsets from UTC midnight used by the production schedules.
+DAILY = timedelta(hours=6, minutes=17)
+WEEKLY = timedelta(hours=7)
+
+
 def inspect_run(store: Path, day: date, mode: str) -> list[str]:
     issues = []
     if mode == "daily":
@@ -52,10 +57,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--date", type=date.fromisoformat)
     args = parser.parse_args()
-    # At 06:00 UTC the previous UTC date has had a full day since daily cron.
+    # At 06:17 UTC the previous UTC date has had a full day since daily cron.
     # If the watcher itself is delayed past midnight, still check the date due.
     now = datetime.now(timezone.utc)
-    day = args.date or (now - timedelta(hours=30)).date()
+    day = args.date or (now - DAILY - timedelta(days=1)).date()
     store = Path(os.environ.get("CC_SNAPSHOT_DIR", "snapshot-store"))
     # A merge into the default branch starts coverage. Old runs had no receipts.
     introduced = subprocess.check_output([
@@ -68,10 +73,11 @@ def main() -> None:
 
     report = []
     problems = []
-    for mode, hour in (("daily", 6), ("weekly", 7)):
+    midnight = datetime(day.year, day.month, day.day, tzinfo=timezone.utc)
+    for mode, offset in (("daily", DAILY), ("weekly", WEEKLY)):
         if mode == "weekly" and day.weekday() != 0:
             continue
-        scheduled = datetime(day.year, day.month, day.day, hour, tzinfo=timezone.utc)
+        scheduled = midnight + offset
         if scheduled < start:
             report.append(f"{day} {mode} predates receipt monitoring.")
             continue

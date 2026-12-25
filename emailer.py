@@ -90,7 +90,8 @@ def _kind_label(kind: str) -> str:
     """Map kind value to a short uppercase label for the front of the alert line."""
     return {
         "new_cert":       "NEW CERT",
-        "new_evaluation": "IN EVAL",
+        "new_evaluation": "IN EVALUATION",
+        "evaluation":     "IN EVALUATION",
         "archived":       "ARCHIVED",
         "removed":        "REMOVED",
         "sunset":         "SUNSET",

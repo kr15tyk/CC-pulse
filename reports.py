@@ -30,7 +30,7 @@ def page(title, body):
 def _event_list(items, dates=False):
     out = []
     for e in items:
-        label = ((e["date"] + " · ") if dates else "") + e["kind"].capitalize() + " · " + e["source"]
+        label = ((e["date"] + " · ") if dates else "") + pe.change_label(e) + " · " + e["source"]
         title = link(e["url"] or pe.permalink(e), e["title"])
         more = esc(pe.describe(e))
         if e.get("related_url"):
@@ -174,7 +174,7 @@ def prioritize(diff, entries):
             if e["source"] == "CSfC APL":
                 a.update(vendor=e["vendor"], role=e.get("role", ""))
                 a["title"] = " · ".join(filter(None, (e["vendor"], e["title"], e.get("role"))))
-            if e["before"] or e["after"] or e["source"] == "CSfC APL":
+            if e["before"] or e["after"] or e["source"] == "CSfC APL" or e.get("archive_timing"):
                 a["detail"] = pe.describe(e)
             a["reason"] = "Cisco activity" if "cisco" in e["tags"] else (
                 "Standards update" if "standards" in e["tags"] else "Matched watch terms")
@@ -236,7 +236,7 @@ def weekly(as_of, snapshot, archive=None):
     for name, items in groups.items():
         if items:
             first = items[0]
-            message.append(f'**{name}** · {first["kind"].capitalize()} · [{markdown(first["title"])[:220]}]({pe.permalink(first)})')
+            message.append(f'**{name}** · {pe.change_label(first)} · [{markdown(first["title"])[:220]}]({pe.permalink(first)})')
     for r in upcoming[:3]:
         message.append(f'{r["deadline"]} · {r["deadline_type"]} · {markdown(r["title"])[:175]}')
     message.append(f"[All changes]({history_url}) · [Upcoming dates]({pe.DASHBOARD}?tab=milestones)")

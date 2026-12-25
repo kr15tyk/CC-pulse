@@ -25,13 +25,15 @@ Replace the example date with a retained date. Open `preview/index.html` locally
 
 ## Production schedule and status
 
-The daily collection is scheduled for 06:00 UTC. The Monday digest is scheduled for 07:00 UTC. GitHub can start a run late. CC Pulse selects the mode by the triggering schedule and uses UTC dates for stored files. Production operations require `main`. A shared writer queue serializes publication with NATO intake.
+The daily collection is scheduled for 06:17 UTC. The Monday digest is scheduled for 07:00 UTC. GitHub can start a run late. CC Pulse selects the mode by the triggering schedule and uses UTC dates for stored files. Production operations require `main`. A shared writer queue serializes publication with NATO intake.
 
 Read the run summary and check the commit steps. The [snapshots branch](https://github.com/kr15tyk/CC-pulse/tree/snapshots) stores dated snapshots, daily changes in `diffs/`, historical events in `events/`, manual captures in `manual/` and stage receipts in `delivery/`. A receipt is named `YYYY-MM-DD-daily.json` or `YYYY-MM-DD-weekly.json`. Check `completed`, `stages`, `errors` and `run_id`. A provider accepting a message does not establish that it appeared in the recipient's inbox.
 
-The [Delivery Watch](https://github.com/kr15tyk/CC-pulse/actions/workflows/delivery_watch.yml) workflow is scheduled separately at 06:37 UTC. After the 06:00 UTC cutoff it checks the preceding date for a snapshot, daily diff and completed daily receipt. It also checks Monday's weekly receipt when Monday is due. It skips scheduled times before receipt monitoring was introduced. An overdue result fails the check and triggers an operator email. A manual date check only reports the result. Both workflows depend on GitHub Actions, so an Actions outage can also delay the warning.
+The [Delivery Watch](https://github.com/kr15tyk/CC-pulse/actions/workflows/delivery_watch.yml) workflow is scheduled separately at 06:37 UTC. After the 06:17 UTC cutoff it checks the preceding date for a snapshot, daily diff and completed daily receipt. It also checks Monday's weekly receipt when Monday is due. It skips scheduled times before receipt monitoring was introduced. An overdue result fails the check and triggers an operator email. A manual date check only reports the result. Both workflows depend on GitHub Actions, so an Actions outage can also delay the warning.
 
 ### Dashboard checks
+
+The dashboard rebuild reads missing dated comparisons from the full Git history of the snapshots branch. It treats each rotated file as a separate comparison, including days with zero changes. The next daily run saves recovered dates and writes version 2 of `events/backfill.json`. Earlier markers are upgraded automatically. This import preserves saved events and manual captures and does not queue historical notifications. Dates without a recorded comparison remain gaps.
 
 If the vendor catalog fails, the operator email, run summary and daily receipt flag `competitor_catalog_unavailable`. Check the dashboard render logs and the input registries. After fixing the problem, use `redash` to refresh the page without resending messages. A warning alone does not require a delivery retry.
 
@@ -66,7 +68,7 @@ A scheduled workflow failure also triggers a separate operator email with job ou
 
 `healthy` means collection passed its checks. `stale` indicates retained data or a lapsed manual capture. `failed` indicates no usable fallback. The daily status reports degradation on the first failure. Persistent issues escalate on failure 3, 7, 14 and every seventh failure thereafter.
 
-Review the source and the held candidate. To approve a specific candidate, enter its token in **approved_sources** on a manual `daily` run. Separate multiple tokens with commas. Start the run on the next UTC day before the scheduled 06:00 collection. CC Pulse keeps one snapshot per day. A token only releases the corresponding previously held candidate when the next observation still matches and passes checks. A changed candidate needs fresh review. Empty or invalid data cannot be approved.
+Review the source and the held candidate. To approve a specific candidate, enter its token in **approved_sources** on a manual `daily` run. Separate multiple tokens with commas. Start the run on the next UTC day before the scheduled 06:17 UTC collection. CC Pulse keeps one snapshot per day. A token only releases the corresponding previously held candidate when the next observation still matches and passes checks. A changed candidate needs fresh review. Empty or invalid data cannot be approved.
 
 ## NATO manual captures
 

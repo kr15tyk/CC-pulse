@@ -8,6 +8,8 @@ import glob
 import json
 import logging
 import os
+import re
+from collections import Counter
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 from xml.sax.saxutils import escape as xml_escape
@@ -338,6 +340,7 @@ _PUBLIC_FIELDS = (
     "version", "lab", "certified", "deadline", "deadline_type", "days",
     "scope", "role", "vid", "notes", "compliance", "niap_status", "csfc_status",
     "csfc_date", "csfc_url", "catalogue_search",
+    "archive_date", "archive_timing", "sunset_date", "past_sunset", "maintenance_count",
 )
 
 
@@ -345,6 +348,10 @@ def _explorer_data(view: dict, safe_url) -> dict:
     def public_rows(rows):
         for row in rows:
             item = {key: row[key] for key in _PUBLIC_FIELDS if row.get(key) not in (None, "")}
+            # Feed node paths identify articles internally. They aren't product IDs.
+            if (item.get("source", "").startswith("CISA ")
+                    and re.fullmatch(r"/node/\d+/?", str(item.get("product_id", "")))):
+                del item["product_id"]
             for key in ("url", "related_url", "csfc_url"):
                 if key in item:
                     item[key] = safe_url(item[key])
@@ -421,6 +428,77 @@ def _daily_groups(events):
     for group in groups.values():
         group["count"] = len(group["rows"])
     return list(groups.values())
+
+
+# Summary order is fixed even when the detailed sections move by activity.
+# Each entry has a key, full name, desktop label, narrow label and source checks.
+_DAILY_TILES = (
+    ("all", "All changes", "", "All", ()),
+    ("niap", "NIAP", "", "", ("NIAP",)),
+    ("csfc-all", "CSfC", "", "", ("CSfC",)),
+    ("agency-news", "NSA / CISA news", "NSA/CISA", "", ("CSfC",)),
+    ("cc-portal", "CC Portal", "", "", ("CC Portal",)),
+    ("eucc", "EUCC / ENISA", "EUCC/ENISA", "EUCC", ("EUCC / ENISA",)),
+    ("nato", "NATO", "", "", ("NATO NIAPCL",)),
+    ("nd-itc", "ND-iTC", "", "", ("ND-iTC",)),
+    ("standards", "CNSA / PQC", "CNSA/PQC", "", ("IETF CNSA 2.0", "IEEE 802.11bt")),
+    ("cctl", "CCTL Labs", "", "CCTL", ("CCTL Labs",)),
+    ("cc-crypto", "CC Crypto", "", "Crypto", ("CC Crypto",)),
+    ("alerts", "Priority alerts", "", "Alerts", ()),
+)
+
+
+def _source_issue(key, checks, explorer, health):
+    if key == "nato" and explorer["nato_attention"]:
+        return explorer["nato_age"]
+    # Agency feeds have separate checks even when the parent CSfC collector
+    # succeeded. Display only public status, never collector diagnostics.
+    if key == "agency-news" and isinstance(health.get("csfc"), dict):
+        feeds = health["csfc"].get("feeds") or {}
+        if isinstance(feeds, dict) and feeds:
+            if any(not isinstance(feed, dict) or feed.get("status") != "healthy" for feed in feeds.values()):
+                return "Some agency feeds could not be verified"
+            if health["csfc"].get("partial"):
+                return ""
+    issues = []
+    for source in checks:
+        if explorer["health"].get(source) in ("Retained", "Unavailable", "Capture age unknown"):
+            stamp = explorer["freshness"].get(source)
+            prefix = source + " · " if len(checks) > 1 else ""
+            issues.append(prefix + ("Last confirmed " + stamp if stamp else "No confirmed date"))
+    return " · ".join(issues)
+
+
+def _daily_tiles(explorer, groups, alerts, health):
+    from pulse_events import change_label
+
+    by_id = {group["id"]: group for group in groups}
+    tiles, incomplete = [], {}
+    for key, name, label, short, checks in _DAILY_TILES:
+        ids = ("csfc", "csfc-program") if key == "csfc-all" else (key,)
+        rows = explorer["today"] if key == "all" else [
+            row for group in ids if group in by_id for row in by_id[group]["rows"]
+        ]
+        count = alerts if key == "alerts" else len(rows)
+        issue = _source_issue(key, checks, explorer, health)
+        if issue:
+            incomplete.update(dict.fromkeys(ids, issue))
+        # Keep the all-sources total short. Show the two removal timings
+        # separately when the user inspects the Portal.
+        kinds = Counter("removed" if key == "all" and row.get("kind") == "removed"
+                        else change_label(row).lower() for row in rows)
+        notes = [f"{n} {kind}" for kind, n in kinds.most_common()]
+        if key == "alerts":
+            notes = ["Review matches" if count else "No priority matches"]
+        elif key == "nato":
+            notes.append(issue or "Manual capture · " + explorer["nato_date"])
+        elif issue:
+            notes.extend([issue, "Check incomplete"])
+        elif not count:
+            notes.append("No product or program changes" if key == "csfc-all" else "No changes")
+        tiles.append(dict(key=key, name=name, label=label or name, short=short,
+                          count=count, issue=issue, note=" · ".join(notes)))
+    return tiles, incomplete
 
 
 def _collected_at(timestamp: str) -> str:
@@ -655,7 +733,7 @@ DASHBOARD_TEMPLATE = """
       <div class="sources-group">
         <div class="sources-group-title">Last confirmed collection</div>
         {% for name, date in explorer.freshness.items() %}
-        <div class="sources-item"><span class="src-label">{{ name }}</span> {{ date or "Unavailable" }}</div>
+        <div class="sources-item"><span class="src-label">{{ name }}</span> {{ date or "Unavailable" }}{% if explorer.health.get(name) in ["Retained","Manual"] %} · {{ explorer.health[name] }}{% endif %}</div>
         {% endfor %}
       </div>
       {% endif %}
@@ -2090,6 +2168,7 @@ def render_dashboard(diff: dict, output_dir: str = "docs") -> tuple[str, ...]:
 
     env.filters["safe_url"] = _safe_url
     explorer = _explorer_data(view, _safe_url) if view is not None else None
+    groups, tiles, incomplete = [], [], {}
     if explorer:
         # Use the same source grouping for Today, Activity, and milestones.
         # Relevance tags also describe cross-listings and serve the RSS feeds.
@@ -2112,6 +2191,8 @@ def render_dashboard(diff: dict, output_dir: str = "docs") -> tuple[str, ...]:
             return "Current"
 
         explorer["health"] = {name: public_status(name, stamp) for name, stamp in explorer["freshness"].items()}
+        groups = _daily_groups(explorer["today"])
+        tiles, incomplete = _daily_tiles(explorer, groups, alert_total, health)
     tmpl = env.from_string(DASHBOARD_TEMPLATE)
     html = tmpl.render(
         diff            = diff,
@@ -2119,7 +2200,9 @@ def render_dashboard(diff: dict, output_dir: str = "docs") -> tuple[str, ...]:
         collected_at    = _collected_at(diff.get("period_end")),
         explorer        = explorer,
         client_data     = {k: v for k, v in (explorer or {}).items() if k not in ("today", "freshness")},
-        groups          = _daily_groups(explorer["today"]) if explorer else [],
+        groups          = groups,
+        tiles           = tiles,
+        incomplete      = incomplete,
         niap_pp_total   = niap_pp_total,
         niap_td_total   = niap_td_total,
         cisco_total     = cisco_total,
