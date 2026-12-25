@@ -9,6 +9,7 @@ from pathlib import Path
 
 import config
 import pulse_events as pe
+from alert_rules import CATEGORIES, CISCO_KINDS, alert_title, classification, group_csfc_revisions
 
 
 def esc(value):
@@ -122,7 +123,13 @@ def daily(diff, day, stages=None, warnings=()):
     body += "<h2>Priority alerts</h2>"
     if alerts:
         for a in alerts:
-            body += f'<p>{link(a.get("url") or pe.DASHBOARD, a["title"])} · {esc(a.get("reason") or ", ".join(a.get("matched_keywords", [])))}</p>'
+            detail = ", ".join(a.get("matched_keywords", []))
+            if a.get("competitor"):
+                detail = a["reason"]
+            elif a.get("related_event_ids"):
+                detail = a["detail"]
+            context = " · ".join(filter(None, (classification(a), detail)))
+            body += f'<p>{link(a.get("url") or pe.DASHBOARD, alert_title(a))} · {esc(context)}</p>'
     else:
         body += "<p>No priority matches. Dedicated announcements are listed separately below.</p>"
     body += "<h2>Notifications and processing</h2>"
@@ -140,37 +147,77 @@ def daily(diff, day, stages=None, warnings=()):
     return title, page(title, body)
 
 
+def _alert_sources(source):
+    """Map the scanner's display names to Activity sources before comparing identities."""
+    aliases = {
+        "NIAP PP": ("NIAP Protection Profiles",), "NIAP PP Document": ("NIAP Protection Profiles",),
+        "CSfC Capability Package": ("CSfC Documents",), "CSfC Component Selections": ("CSfC Documents",),
+        "CC Portal": ("CC Portal Products", "CC Portal PPs", "CC Portal News"),
+        "ND-iTC NIT RFI": ("ND iTC RFIs",), "ND-iTC Allowed-With": ("ND iTC AWL",),
+        "IEEE 802.11bt": ("IEEE PQC",), "IETF CNSA TLS": ("IETF CNSA",),
+    }
+    if source.startswith("CC Crypto: "):
+        return ("CC Crypto " + source.split(": ", 1)[1].title(),)
+    return aliases.get(source, (source,))
+
+
+def _match_alert(alert, by_id, by_title, by_url, by_record):
+    """Prefer a source-specific ID. Ambiguous titles must never choose a different record."""
+    if aid := alert.get("event_id"):
+        return by_id.get(aid)
+    source = alert["source"]
+    sources = _alert_sources(source)
+    if rid := alert.get("record_id"):
+        records = [e for s in sources for e in by_record.get((s, str(rid)), ())]
+        return records[0] if len(records) == 1 else None
+
+    def scoped(rows):
+        return [e for e in rows if e["source"] in sources
+                or (source == "CCTL Labs" and e["source"].startswith("CCTL · "))]
+
+    titles = scoped(by_title.get(pe.clean(alert.get("title")).casefold(), ()))
+    urls = scoped(by_url.get(alert.get("url"), ()))
+    if len(urls) == 1 and (not titles or urls[0] in titles):
+        return urls[0]
+    if len(titles) == 1:
+        return titles[0]
+    return None
+
+
 def prioritize(diff, entries):
     """Connect alerts to matching records without merging unrelated items on a shared landing page."""
     unique = {}
-    by_title, by_url = {}, {}
+    by_title, by_url, by_record = {}, {}, {}
     by_id = {e["id"]: e for e in entries}
-    apl = diff.get("csfc", {}).get("pages", {}).get("apl", {})
+    pages = diff.get("csfc", {}).get("pages", {})
     for e in entries:
+        if e.get("product_id"):
+            by_record.setdefault((e["source"], str(e["product_id"])), []).append(e)
         by_title.setdefault(e["title"].casefold(), []).append(e)
         if e["url"]:
             by_url.setdefault(e["url"], []).append(e)
     for raw in diff.get("alerts", []):
         a = dict(raw)
-        ref = a.pop("component_ref", None)
+        component = a.pop("component_ref", None)
+        ref = ["apl", *component] if component else a.pop("page_ref", None)
         if ref and entries:
             # Use exactly the same projection as History, before truncating a
             # title or substituting a link shared by several roles.
-            bucket, index = ref
-            row = apl[bucket][index]
-            event_id = pe.record(entries[0]["date"], "CSfC APL", pe.KIND[bucket], row)["id"]
-            matches = [by_id[event_id]] if event_id in by_id else []
+            page_key, bucket, index = ref
+            row = pages[page_key][bucket][index]
+            source = "CSfC APL" if page_key == "apl" else "CSfC " + page_key.replace("_", " ").title()
+            event_id = pe.record(entries[0]["date"], source, pe.KIND[bucket], row)["id"]
+            e = by_id.get(event_id)
         else:
-            matches = by_title.get(pe.clean(a.get("title")).casefold(), []) or by_url.get(a.get("url"), [])
-        if len(matches) > 1:
-            matches = [e for e in matches if e["source"] == a.get("source")]
-        if len(matches) == 1:
-            e = matches[0]
+            e = _match_alert(a, by_id, by_title, by_url, by_record)
+        if e:
             # A scheme name embedded in a certificate number is not by itself a priority signal.
             if (e["source"] == "CC Portal Products" and "cisco" not in e["tags"]
                     and set(a.get("matched_keywords", [])) <= {"EUCC", "ENISA"}):
                 continue
             a.update(event_id=e["id"], url=e["url"] or a.get("url"), kind=e["kind"], date=e["date"])
+            if e.get("product_id"):
+                a["record_id"] = e["product_id"]
             if e["source"] == "CSfC APL":
                 a.update(vendor=e["vendor"], role=e.get("role", ""))
                 a["title"] = " · ".join(filter(None, (e["vendor"], e["title"], e.get("role"))))
@@ -178,22 +225,28 @@ def prioritize(diff, entries):
                 a["detail"] = pe.describe(e)
             a["reason"] = "Cisco activity" if "cisco" in e["tags"] else (
                 "Standards update" if "standards" in e["tags"] else "Matched watch terms")
-        key = a.get("event_id") or (a["source"], a["title"], a.get("url"))
+        key = a.get("event_id") or (a["source"], a.get("record_id"), a["title"], a.get("url"))
         if key in unique:
             a["matched_keywords"] = sorted(set(a.get("matched_keywords", [])) | set(unique[key].get("matched_keywords", [])))
         unique[key] = a
     for e in entries:
-        if "cisco" in e["tags"] and e["kind"] in ("archived", "removed", "left evaluation", "updated",
-                                                         "evaluation", "new", "certified"):
+        if "cisco" in e["tags"] and e["kind"] in CISCO_KINDS:
             if e["source"] == "NATO NIAPCL" and diff.get("nato", {}).get("baseline_reset"):
                 continue
             unique.setdefault(e["id"], dict(source=e["source"], kind=e["kind"], title=e["title"],
                 vendor=e["vendor"], role=e.get("role", ""),
                 detail=pe.describe(e), url=e["url"], date=e["date"], event_id=e["id"], matched_keywords=["Cisco"],
-                tab="history", reason="Cisco listing changed"))
-    diff["alerts"] = sorted(unique.values(), key=lambda a: (
-        0 if a.get("reason", "").startswith("Cisco") else 1 if a.get("reason") == "Standards update" else 2,
-        a["source"], a.get("kind", ""), a["title"]))
+                record_id=e.get("product_id", ""), tab="history", reason="Cisco listing changed"))
+    labels = [*getattr(config, "CSFC_PQC_DOCUMENT_LABELS", {}).values(),
+              *getattr(config, "CSFC_EXTRA_DOCUMENT_LABELS", {}).values()]
+    alerts = group_csfc_revisions(list(unique.values()), labels)
+    if vendors := getattr(config, "COMPETITOR_ALERT_VENDORS", ()):
+        from competitor_alerts import candidates
+        alerts.extend(candidates(entries, alerts, vendors))
+    for alert in alerts:
+        alert["category"] = classification(alert)
+    diff["alerts"] = sorted(alerts, key=lambda a: (
+        CATEGORIES.index(a["category"]), a["source"], a.get("kind", ""), a["title"]))
 
 
 def weekly(as_of, snapshot, archive=None):

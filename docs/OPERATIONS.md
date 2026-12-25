@@ -39,6 +39,21 @@ Open `preview/index.html` locally for the dashboard, comparison and available We
 
 To refresh a clean detached data checkout, run `git fetch origin snapshots` followed by `git -C ../cc-pulse-data switch --detach origin/snapshots`. Substitute `snapshot-store` for the directory if using the existing sparse checkout.
 
+### Preview competitor alerts
+
+With the [data checkout connected](#preview-locally-including-email), compare the retained snapshots using the current rules. These commands read saved files only. They never collect sources, save comparisons or send messages.
+
+```bash
+python -m scripts.preview_competitor_alerts
+python -m scripts.preview_competitor_alerts --vendor Juniper --vendor Fortinet --json
+```
+
+The default preview covers Fortinet, Juniper, HPE Aruba and Palo Alto Networks. It counts **additional priority items** after removing existing matches. A day can combine multiple items into an existing message. Missing dates are listed separately. After a gap, the comparison uses the previous available snapshot.
+
+Selected milestones include entry into NIAP evaluation, confirmed NIAP certification, CSfC role additions or removals, and CC Portal removals before the listed archive date. A matching profile is highlighted on a certification once. A new Portal listing by itself does not establish a new certification. An early removal does not establish revocation.
+
+Team competitor alerts are disabled by default. The scheduled workflow does not set `CC_COMPETITOR_ALERT_VENDORS`. This optional comma-separated environment setting is independent of browser preferences. For a local message preview with selected vendors, use it only with `--preview` and a saved date.
+
 ## Production schedule and status
 
 | Scheduled time (UTC) | What to expect |

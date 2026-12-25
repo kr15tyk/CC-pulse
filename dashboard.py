@@ -17,6 +17,7 @@ from xml.sax.saxutils import escape as xml_escape
 from jinja2 import Environment, FileSystemLoader
 
 import config
+from alert_rules import alert_title, classification
 
 log = logging.getLogger(__name__)
 
@@ -2229,6 +2230,10 @@ def render_dashboard(diff: dict, output_dir: str = "docs") -> tuple[str, ...]:
         period_end           = diff.get("period_end", ""),
         last_active          = last_active,
         watch_keywords       = config.WATCH_KEYWORDS,
+        government_terms     = list(getattr(config, "CC_RELEVANCE_KEYWORDS", ())),
+        competitor_alerts    = bool(getattr(config, "COMPETITOR_ALERT_VENDORS", ())),
+        alert_category       = classification,
+        alert_title          = alert_title,
         history_entries      = history_entries,
         nato_total           = nato_total,
         eucc_total           = eucc_total,

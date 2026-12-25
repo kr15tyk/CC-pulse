@@ -861,6 +861,28 @@
     showDaily();
   };
 
+  const prioritySearch = el("priority-search");
+  function normalizeRule(text) {
+    return text.toLowerCase().replace(/fips\s+pub\.?\s+/g, "fips ")
+      .replace(/[‐‑‒–—−_-]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  prioritySearch.oninput = () => {
+    const query = normalizeRule(prioritySearch.value);
+    let found = 0;
+    for (const section of el("priority-guide").querySelectorAll("section")) {
+      const sectionMatch = normalizeRule(section.querySelector("h3").textContent).includes(query);
+      let visible = 0;
+      for (const item of section.querySelectorAll("li,p")) {
+        item.hidden = !sectionMatch && !normalizeRule(item.textContent).includes(query);
+        if (!item.hidden) visible++;
+      }
+      section.hidden = !visible;
+      found += visible;
+    }
+    el("priority-result").textContent = !query ? "" : found ?
+      found + (found === 1 ? " match" : " matches") : "No matching terms or rules.";
+  };
+
   function initSeen() {
     const alerts = Array.from(el("sec-alerts").querySelectorAll("[data-alert]"));
     if (!alerts.length) return;

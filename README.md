@@ -13,7 +13,9 @@ GitHub Actions schedules collection every day at **06:17 UTC** and the weekly di
 - [Competitors](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=competitors) compares changes in the NIAP PCL, CC Portal products and CSfC Components List. Use **Edit watchlist** to choose vendors in this browser. These choices affect the dashboard only. Select **Current products**, **Protection Profiles** or **Upcoming dates** to inspect the latest records.
 - [Activity](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=history) combines history and trends. Filter by date range, source or vendor and use **Copy link** or **Export CSV**. **Upcoming dates** includes both Cisco products and Protection Profiles.
 
-**Priority alerts** flag changes for closer review, such as a Cisco product entering evaluation or a notice mentioning a watch term like **TLS 1.3**. Select the box to see what matched. A flagged change can also appear in **All changes**, so don't add the counts together. [Some NIAP notices](docs/NOTIFICATIONS.md) can still go to Webex on a day with zero priority alerts.
+**Priority alerts** flag changes for closer review, such as a Cisco product entering evaluation or a notice mentioning a watch term like **TLS 1.3**. Select [Priority alerts](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=today&group=alerts) and open **What triggers a priority alert?** to search the rules, even on quiet days. A flagged change can also appear in **All changes**, so don't add the counts together. [Some NIAP notices](docs/NOTIFICATIONS.md) can still go to Webex on a day with zero priority alerts.
+
+Team competitor alerts are off by default. [Preview potential alerts](docs/OPERATIONS.md#preview-competitor-alerts) using saved data without sending messages.
 
 **0** means no changes were recorded. A **dash (—)** means the check was incomplete and no changes could be confirmed. A marked box with a count shows the changes that could be verified. **Hide quiet sources** keeps these boxes visible. Select **Source dates** to see when each collection was last confirmed.
 

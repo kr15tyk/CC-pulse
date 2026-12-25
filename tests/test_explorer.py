@@ -46,6 +46,19 @@ def test_daily_totals_use_the_shared_event_once(render):
     assert "today" not in data
 
 
+def test_reference_uses_config_and_related_alerts_retain_history_links(render, monkeypatch):
+    monkeypatch.setattr(dashboard.config, "WATCH_KEYWORDS", ["NDcPP", "Example <watch>"])
+    monkeypatch.setattr(dashboard.config, "CC_RELEVANCE_KEYWORDS", ["CNSA"], raising=False)
+    alert = dict(source="CSfC Capability Package", title="Annex", kind="updated", event_id="new1",
+                 related_event_ids=["old2", "new3"], matched_keywords=["CSfC"])
+    html, _ = render(dict(events=[], today=[]), alerts=[alert])
+    assert 'id="priority-search"' in html and "Competitor alerts are off" in html
+    assert "General watch terms · 2" in html and "Government news terms · 1" in html
+    assert "Example &lt;watch&gt;" in html and "Certification and standards" in html
+    for key in ("new1", "old2", "new3"):
+        assert f'href="#event-{key}"' in html
+
+
 def test_public_payload_escapes_html_and_excludes_private_details(render):
     title = 'A & B </script><script>alert("untrusted")</script>'
     row = dict(id="abc123", date="2026-12-24", title=title, source="NIAP News",

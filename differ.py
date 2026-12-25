@@ -16,6 +16,7 @@ from urllib.parse import urljoin
 from typing import Any
 
 import config
+from priority_terms import matches as match_terms
 from source_health import component_link_key
 
 log = logging.getLogger(__name__)
@@ -27,7 +28,8 @@ Records = list[dict[str, Any]]
 # -- Internal helpers ----------------------------------------------------------
 
 def _add(alerts: list, source: str, kind: str, title: str, *,
-         url: str = "", detail: str = "", keywords: list | None = None, tab: str = "us") -> None:
+         url: str = "", detail: str = "", keywords: list | None = None, tab: str = "us",
+         record_id=None) -> None:
     """Append a structured alert entry."""
     alerts.append({
         "source": source,
@@ -38,6 +40,10 @@ def _add(alerts: list, source: str, kind: str, title: str, *,
         "matched_keywords": keywords or [],  # fix #22: was "keywords"
         "tab": tab,
     })
+    if record_id not in (None, ""):
+        alerts[-1]["record_id"] = str(record_id)
+
+
 def check_schema_compat(old: Snapshot, new: Snapshot) -> None:
     """Warn if snapshot schema versions differ."""
     ov = old.get("schema_version", 1)
@@ -166,22 +172,63 @@ def _headers_changed(old_h: dict, new_h: dict) -> bool:
                 return True
     return False
 
+
+def _niap_text(row: dict, *fields: str) -> str:
+    """Read only selected current fields. Ignore HTML attributes and hidden scripts."""
+    parts = []
+    for field in fields:
+        value = row.get(field)
+        if not isinstance(value, str) or not value:
+            continue
+        if "<" in value or "&" in value:
+            from bs4 import BeautifulSoup
+            value = BeautifulSoup(value, "html.parser").get_text(" ", strip=True)
+        parts.append(value)
+    return " ".join(parts)
+
+
+def _niap_search_text(source: str, item: dict) -> str:
+    """Include the affected profiles and available prose without scanning file metadata."""
+    profile_fields = ("pp_short_name", "pp_name", "pp_common_name")
+    fields = ("title", "name", "text", "detail", "description")
+    if source == "NIAP TD":
+        parts = [_niap_text(item, "title", "identifier", "related_to")]
+        for field in ("protection_profile", "sunset_protection_profile"):
+            profiles = item.get(field) or []
+            if not isinstance(profiles, list):
+                profiles = [profiles]
+            for profile in profiles:
+                if isinstance(profile, dict):
+                    parts.append(_niap_text(profile, *profile_fields))
+                elif isinstance(profile, str):
+                    parts.append(profile)
+        return " ".join(parts)
+    if source == "NIAP PP":
+        return _niap_text(item, *fields, *profile_fields)
+    if source == "NIAP Policies":
+        # Policy files are fingerprinted separately. Match only the available
+        # policy and addendum text, never a filename, URL or hash.
+        rows = [item, *(item.get("addendums") or [])]
+        return " ".join(
+            _niap_text(row, *fields, "policy_title", "policy_text", "summary", "body", "content")
+            for row in rows if isinstance(row, dict)
+        )
+    return _niap_text(item, *fields, "subject", "announcement", "body")
+
+
 def flag_alerts(diff: Snapshot) -> list[dict]:
     """Scan a diff for keyword matches and return structured alert list."""
     alerts: list[dict] = []
-    kw_tiers = config.WATCH_KEYWORDS  # {term: tier}
 
     def _matches(text: str) -> list[str]:
-        if not text:
-            return []
-        text_l = text.lower()
-        return [kw for kw in kw_tiers if kw.lower() in text_l]
+        return match_terms(text, config.WATCH_KEYWORDS)
 
-    def _scan_items(source: str, items: list[dict], url_key: str = "url", tab: str = "us") -> None:
+    def _scan_items(source: str, items: list[dict], url_key: str = "url", tab: str = "us",
+                    id_key: str | None = None) -> None:
         for item in items:
             title = (
                 item.get("title", "") or item.get("policy_title", "")
-                or item.get("name") or item.get("text") or item.get("pp_short_name") or ""
+                or item.get("name") or item.get("text") or item.get("pp_short_name") or item.get("pp_name") or ""
             )
             detail = item.get("detail") or item.get("description") or ""
             url = (
@@ -190,10 +237,11 @@ def flag_alerts(diff: Snapshot) -> list[dict]:
                 or item.get("link", "")
                 or item.get("href", "")
             )
-            hits = _matches(title + " " + detail)
+            scan = _niap_search_text(source, item) if source.startswith("NIAP ") else title + " " + detail
+            hits = _matches(scan)
             if hits:
                 _add(alerts, source, item.get("kind", "alert"), title,
-                     url=url, detail=detail, keywords=hits, tab=tab)
+                     url=url, detail=detail, keywords=hits, tab=tab, record_id=item.get(id_key) if id_key else None)
 
     def _add_text(source: str, kind: str, text: str,
                   url: str = "", detail: str = "", tab: str = "us",
@@ -212,18 +260,18 @@ def flag_alerts(diff: Snapshot) -> list[dict]:
         hits = _matches(title)
         if hits:
             _add(alerts, "NIAP PCL", "new_cert", title,
-                 url=item.get("url", ""), keywords=hits, tab="us")
+                 url=item.get("url", ""), keywords=hits, tab="us", record_id=item.get("product_id"))
 
     # NIAP Protection Profiles
-    _scan_items("NIAP PP", diff.get("niap", {}).get("pps", {}).get("added", []), tab="us")
-    _scan_items("NIAP PP", diff.get("niap", {}).get("pps", {}).get("sunset_changes", []))
+    _scan_items("NIAP PP", diff.get("niap", {}).get("pps", {}).get("added", []), id_key="pp_id")
+    _scan_items("NIAP PP", diff.get("niap", {}).get("pps", {}).get("sunset_changes", []), id_key="pp_id")
     for item in diff.get("niap", {}).get("pps", {}).get("revised", []):
         title = item.get("pp_short_name") or item.get("pp_name") or "Protection Profile"
         _add(
             alerts, "NIAP PP", "updated", title,
             url=item.get("document_url") or config.NIAP_BASE + "/protection-profiles",
             detail="Protection Profile metadata revised: " + ", ".join(item.get("changed_fields", [])),
-            keywords=["CNSA/PQC"] if item.get("document_url") else [], tab="us",
+            keywords=["CNSA/PQC"] if item.get("document_url") else [], tab="us", record_id=item.get("pp_id"),
         )
     for item in diff.get("niap", {}).get("pps", {}).get("content_changes", []):
         title = item.get("pp_short_name") or item.get("pp_name") or "Protection Profile"
@@ -236,7 +284,7 @@ def flag_alerts(diff: Snapshot) -> list[dict]:
                  else "Published PP file version changed")
                 + f" · markers: {markers}"
             ),
-            keywords=["CNSA", "PQC"], tab="us",
+            keywords=["CNSA", "PQC"], tab="us", record_id=item.get("pp_id"),
         )
 
     # NIAP Technical Decisions
@@ -247,27 +295,27 @@ def flag_alerts(diff: Snapshot) -> list[dict]:
             title = td.get("title") or td.get("identifier") or ""
             detail = td.get("identifier") or ""
             url = f"{_TD_BASE}/{detail}" if detail else _TD_BASE
-            hits = _matches(title + " " + detail)
+            hits = _matches(_niap_search_text("NIAP TD", td))
             if hits:
                 _add(alerts, "NIAP TD", kind, title,
-                     url=url, detail=detail, keywords=hits, tab="us")
+                     url=url, detail=detail, keywords=hits, tab="us", record_id=detail)
 
     # NIAP announcements and policy letters
     for kind in ("added", "revised", "reactivated"):
         _scan_items(
             "NIAP News",
             diff.get("niap", {}).get("news", {}).get(kind, []),
-            tab="us",
+            id_key="id",
         )
         _scan_items(
             "NIAP Events",
             diff.get("niap", {}).get("events", {}).get(kind, []),
-            tab="us",
+            id_key="id",
         )
         _scan_items(
             "NIAP Policies",
             diff.get("niap", {}).get("policies", {}).get(kind, []),
-            tab="us",
+            id_key="policy_num",
         )
 
     # CC Portal and CC Crypto both read the portal news page. Avoid a second
@@ -345,6 +393,9 @@ def flag_alerts(diff: Snapshot) -> list[dict]:
                 )
                 if component and len(alerts) > before:
                     alerts[-1]["component_ref"] = [bucket, index]
+                elif len(alerts) > before:
+                    # The displayed title may be shortened and multiple entries can share a URL.
+                    alerts[-1]["page_ref"] = [page_key, bucket, index]
 
     # Government press releases and news (NSA, CISA) -- the collector tags
     # each item with cc_relevant from its article body; only those alert.

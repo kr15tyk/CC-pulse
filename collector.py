@@ -31,6 +31,7 @@ from zipfile import BadZipFile, ZipFile
 from datetime import datetime, timezone
 
 import config
+from priority_terms import matches as match_terms
 
 log = logging.getLogger(__name__)
 
@@ -2250,12 +2251,7 @@ def _scrape_nsa_press_listing(url: str) -> list | None:
 
 def cc_relevance_matches(text: str) -> list:
     """Return CC_RELEVANCE_KEYWORDS found in text as whole words."""
-    hits = []
-    for kw in config.CC_RELEVANCE_KEYWORDS:
-        if re.search(r"(?<![A-Za-z0-9])" + re.escape(kw) + r"(?![A-Za-z0-9])",
-                     text or "", re.IGNORECASE):
-            hits.append(kw)
-    return hits
+    return match_terms(text, config.CC_RELEVANCE_KEYWORDS, whole_words=True)
 
 
 def _tag_cc_relevance(feed_name: str, items: list, body_selector: str) -> list | None:

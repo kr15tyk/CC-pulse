@@ -2,18 +2,18 @@
 emailer.py — Builds and sends CC Pulse email digests.
 
 Features:
-  - Keyword alert section at top of email
-  - Webex Space notification for immediate keyword alerts
-    - Cisco-relevant alerts tagged and sorted to top (Tier 1)
+  - Priority alert section at top of email
+  - Webex Space notification for immediate priority alerts
+    - Cisco activity first, followed by certification and industry news
     - Kind label promoted to front of each alert line
     - CSfC Capability Package changes show direct PDF link prominently
-    - Tier-sorted output: Cisco/NDcPP > standards > general
   - Weekly digest covering NIAP, CC Portal, CCTL labs, CSfC, CC Crypto
-  - Immediate alert email (send_alert_email) for same-day keyword matches
+  - Immediate alert email (send_alert_email) for same-day priorities
   - Structured logging
   - Generic webhook / MS Teams delivery via send_webhook_alert()
 - Plain-language change descriptions via _describe_change() (issue #17)
 """
+from collections import Counter
 import html
 import json
 import logging
@@ -29,61 +29,29 @@ from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 ET = ZoneInfo("America/New_York")  # fix #25: was EST = timezone(timedelta(hours=-5)) — wrong during EDT
 import config
+from alert_rules import CATEGORIES, alert_title, classification
 
 log = logging.getLogger(__name__)
 
-# ---------------------------------------------------------------------------
-# Cisco-relevance helpers
-# ---------------------------------------------------------------------------
-
-# Keywords that indicate an alert is directly relevant to Cisco engineers.
-# Covers Cisco itself, NDcPP/VPN/WLAN PPs, and CSfC programmes Cisco
-# participates in. Broad standards identifiers (FIPS 140-3 etc.) deliberately
-# do NOT belong here: they appear in boilerplate on pages like the CMVP MIP
-# table, where every vendor's row contains "FIPS 140-3" — that mislabeled
-# TASS/Canonical/Palo Alto modules as "Cisco relevant" (2026-07-09 alert).
-_CISCO_RELEVANT_KEYWORDS = {
-    kw.lower() for kw in [
-        "cisco",
-        # NDcPP / PP-Modules
-        "NDcPP", "CPP_ND", "PP-Module_VPN", "PP-Module_WLAN",
-        "TLS 1.3", "SSH",
-        # CSfC programmes
-        "CSfC", "Commercial Solutions for Classified", "CSfC APL",
-        "CSfC capability package",
-        "CP-Mobile", "CP-MA", "CP-WAN", "CP-Campus WLAN", "CP-DAR", "CP-MDM",
-        "NSA CSfC",
-        # Crypto SFRs relevant to Cisco products
-        "FCS_CKM", "FCS_COP", "FCS_RBG",
-    ]
-}
-
-# Tier 2: standards that drive future cert requirements
-_TIER2_KEYWORDS = {
-    kw.lower() for kw in [
-        "FIPS 140-3", "FIPS 186-4", "FIPS 186-5", "SP 800-131A",
-        "FIPS 203", "FIPS 204", "FIPS 205",
-        "SP 800-57",
-        "ML-KEM", "ML-DSA", "SLH-DSA", "post-quantum", "PQC migration",
-        "algorithm transition", "CCDB-018",
-    ]
-}
-
-
-def _is_cisco_relevant(alert: dict) -> bool:
-    """Return True if any matched keyword overlaps with _CISCO_RELEVANT_KEYWORDS."""
-    hits = {kw.lower() for kw in alert.get("matched_keywords", [])}
-    return alert.get("reason") == "Cisco activity" or bool(hits & _CISCO_RELEVANT_KEYWORDS)
-
 
 def _alert_tier(alert: dict) -> int:
-    """Return sort tier: 1 = Cisco/NDcPP direct, 2 = standards, 3 = general."""
-    if _is_cisco_relevant(alert):
-        return 1
-    hits = {kw.lower() for kw in alert.get("matched_keywords", [])}
-    if alert.get("reason") == "Standards update" or hits & _TIER2_KEYWORDS:
-        return 2
-    return 3
+    """Use the same ordering as the dashboard and daily summary."""
+    return CATEGORIES.index(classification(alert)) + 1
+
+
+def _category_counts(alerts: list[dict], *, icons: bool = False) -> str:
+    counts = Counter(classification(alert) for alert in alerts)
+    return " · ".join(
+        f"{icon if icons else ''}{category} ({counts[category]})"
+        for category, icon in zip(CATEGORIES, ("🔵 ", "📐 ", "📋 ")) if counts[category]
+    )
+
+
+def _category_badge(tier: int) -> str:
+    label = CATEGORIES[tier - 1]
+    style = "background:#3B82F6;color:#fff;" if tier == 1 else ""
+    return (f'<span style="{style}padding:1px 6px;border-radius:3px;'
+            f'font-size:11px;margin-right:4px">{label}</span>')
 
 
 def _kind_label(kind: str) -> str:
@@ -210,35 +178,26 @@ def _describe_change(kind: str, source: str) -> str:
 # ---------------------------------------------------------------------------
 
 def _format_alert_lines(alerts: list[dict], max_items: int = 15) -> list[str]:
-    """Format alert objects into Markdown lines for Webex / webhook.
-
-    Improvements for Cisco engineers:
-    - Alerts sorted by tier: Cisco-relevant first, then standards, then general.
-    - Cisco-relevant alerts prefixed with a blue tag.
-    - Kind label promoted to the front of each line (bold, uppercase).
-    - CSfC Capability Package changes surface the direct PDF URL prominently.
-    """
+    """Format category, change type, source and context for each priority item."""
     sorted_alerts = sorted(alerts, key=_alert_tier)
 
     lines = []
     for a in sorted_alerts[:max_items]:
         kws    = ", ".join(a.get("matched_keywords", []))
-        title  = a.get("title", "")
+        title  = alert_title(a)
         detail = a.get("detail", "")
         url    = a.get("url") or ""
         if not url.startswith(("https://", "http://")):
             url = ""
         kind   = a.get("kind", "")
         src    = a.get("source", "")
-        tier   = _alert_tier(a)
-
-        cisco_tag = "🔵 **CISCO RELEVANT** | " if tier == 1 else ""
+        category = classification(a)
         kind_str  = f"**[{_kind_label(kind)}]** " if kind else ""
 
         from reports import markdown
-        desc = f"{cisco_tag}{kind_str}**[{markdown(src)}]** {markdown(title)}"
+        desc = f"**{category}** · {kind_str}**[{markdown(src)}]** {markdown(title)}"
 
-        if detail:
+        if detail and detail != a.get("record_id"):
             desc += f"\n ↳ {markdown(detail)}"
 
         if url:
@@ -260,7 +219,8 @@ def _format_alert_lines(alerts: list[dict], max_items: int = 15) -> list[str]:
 
         blurb = _describe_change(kind, src)
         desc += f"\n \U0001f4ac _{blurb}_"
-        desc += f"\n 🔑 _{kws}_"
+        if kws:
+            desc += f"\n 🔑 _{markdown(kws)}_"
         lines.append(desc)
 
     if len(alerts) > max_items:
@@ -315,21 +275,9 @@ def build_webex_alert(alerts: list[dict]) -> str:
     if not alerts:
         return ""
 
-    tier_counts = {1: 0, 2: 0, 3: 0}
-    for a in alerts:
-        tier_counts[_alert_tier(a)] += 1
-
-    tier_parts = []
-    if tier_counts[1]:
-        tier_parts.append(f"🔵 {tier_counts[1]} Cisco-relevant")
-    if tier_counts[2]:
-        tier_parts.append(f"📐 {tier_counts[2]} standards")
-    if tier_counts[3]:
-        tier_parts.append(f"📋 {tier_counts[3]} general")
-
     header = (
         f"## ⚠️ CC Pulse — {len(alerts)} Priority Alert{'s' if len(alerts) != 1 else ''}\n"
-        f"_{' · '.join(tier_parts)}_\n"
+        f"_{_category_counts(alerts, icons=True)}_\n"
     )
     if len(alerts) > 8:
         from collections import defaultdict
@@ -338,21 +286,21 @@ def build_webex_alert(alerts: list[dict]) -> str:
         from reports import markdown
         groups = defaultdict(list)
         for alert in sorted(alerts, key=_alert_tier):
-            groups[(alert["source"], alert["kind"])].append(alert)
+            groups[(classification(alert), alert["source"], alert["kind"])].append(alert)
         lines = []
-        for (source, kind), rows in groups.items():
+        for (category, source, kind), rows in groups.items():
             first = rows[0]
             day = first.get("date")
             if day and all(row.get("event_id") for row in rows):
                 values = dict(tab="history", period="custom", **{"from":day, "to":day}, kind=kind)
                 if source in ("NIAP PCL", "CC Portal Products"):
                     values["source"] = source
-                if all("Cisco" in row.get("matched_keywords", []) for row in rows):
+                if category == CATEGORIES[0]:
                     values["tag"] = "cisco"
                 url = DASHBOARD + "?" + urlencode(values)
                 label = f"{len(rows)} {kind} · {markdown(source)}"
-                examples = " · ".join(markdown(r["title"])[:120] for r in rows[:2])
-                lines.append(f"**[{label}]({url})**\n{examples}")
+                examples = " · ".join(markdown(alert_title(r))[:120] for r in rows[:2])
+                lines.append(f"**{category}** · **[{label}]({url})**\n{examples}")
             else:
                 lines.extend(_format_alert_lines(rows, max_items=2))
         body = "\n\n".join(lines)
@@ -440,23 +388,18 @@ def build_email_html(weekly_diff: dict) -> str:
     date_str = date  # fix: alert branch referenced undefined date_str (latent NameError)
     parts: list[str] = []
 
-    # ── Keyword alerts (top, sorted by tier) ──────────────────────────────
+    # ── Priority alerts (top, sorted by tier) ──────────────────────────────
     alerts = weekly_diff.get("alerts", [])
     if alerts:
         alert_rows = []
         for a in sorted(alerts, key=_alert_tier):
             kws    = _esc(", ".join(a.get("matched_keywords", [])))
-            title  = _esc(a.get("title", ""))
+            title  = _esc(alert_title(a))
             detail = _esc(a.get("detail", ""))
             url    = _safe_url(a.get("url", ""))
             kind   = a.get("kind", "")
             src    = _esc(a.get("source", "ALERT"))
             tier   = _alert_tier(a)
-            cisco_badge = (
-                '<span style="background:#3B82F6;color:#fff;padding:1px 6px;'
-                'border-radius:3px;font-size:10px;margin-right:4px">CISCO</span>'
-                if tier == 1 else ""
-            )
             kind_badge = (
                 f'<span style="background:#6366F1;color:#fff;padding:1px 6px;'
                 f'border-radius:3px;font-size:10px;margin-right:4px">{_kind_label(kind)}</span>'
@@ -468,20 +411,20 @@ def build_email_html(weekly_diff: dict) -> str:
             )
             detail_html = (
                 f'<div style="font-size:11px;margin-top:3px;opacity:0.85">{detail}</div>'
-                if detail else ""
+                if detail and detail != a.get("record_id") else ""
             )
             blurb      = _describe_change(kind, src)
             blurb_html = (
                 f'<div style="font-size:11px;margin-top:3px;color:#93C5FD;font-style:italic">'
                 f'\U0001f4ac {blurb}</div>'
             )
-            kw_html = f'<div style="font-size:11px;margin-top:2px;opacity:0.75">\U0001f511 {kws}</div>'
+            kw_html = f'<div style="font-size:11px;margin-top:2px;opacity:0.75">\U0001f511 {kws}</div>' if kws else ""
             row_bg  = "#1E1B4B" if tier == 1 else "#12102E"
             alert_rows.append(
-                 _row(src[:14], cisco_badge + kind_badge + title_html + detail_html + blurb_html + kw_html,
+                 _row(src[:14], _category_badge(tier) + kind_badge + title_html + detail_html + blurb_html + kw_html,
                      "#ffffff", row_bg)
             )
-        parts.append(_section("⚠️ Keyword Alerts — Source, Detail & Links", alert_rows))
+        parts.append(_section("⚠️ Priority Alerts — Source, Detail & Links", alert_rows))
 
     # ── NIAP PPs ───────────────────────────────────────────────────────────
     pp   = weekly_diff.get("niap", {}).get("pps", {})
@@ -741,30 +684,20 @@ def send_weekly_email(weekly_diff: dict) -> None:
     return _send_email(subject, html)
 
 def build_alert_email(alerts: list[dict]) -> tuple[str, str] | None:
-    """Send an immediate alert email when keyword matches are found."""
+    """Build an immediate email for all priority categories."""
     if not alerts:
         return
     date_str = alerts[0].get("date") or datetime.now(ET).strftime("%Y-%m-%d")
-    tier1_count = sum(1 for a in alerts if _alert_tier(a) == 1)
-    subject = (
-        f"CC Pulse ALERT — {tier1_count} Cisco-relevant + {len(alerts)-tier1_count} other match(es) on {date_str}"
-        if tier1_count else
-        f"CC Pulse ALERT — {len(alerts)} priority match(es) on {date_str}"
-    )
+    subject = f"CC Pulse ALERT — {_category_counts(alerts)} · {date_str}"
     rows = []
     for a in sorted(alerts, key=_alert_tier):
         kws = _esc(", ".join(a.get("matched_keywords", [])))
-        title = _esc(a.get("title", ""))
+        title = _esc(alert_title(a))
         detail = _esc(a.get("detail", ""))
         url = _safe_url(a.get("url", ""))
         kind = a.get("kind", "")
         src = _esc(a.get("source", "ALERT"))
         tier = _alert_tier(a)
-        cisco_badge = (
-            '<span style="background:#3B82F6;color:#fff;padding:1px 6px;'
-            'border-radius:3px;font-size:10px;margin-right:4px">CISCO</span>'
-            if tier == 1 else ""
-        )
         kind_badge = (
             f'<span style="background:#6366F1;color:#fff;padding:1px 6px;'
             f'border-radius:3px;font-size:10px;margin-right:4px">{_kind_label(kind)}</span>'
@@ -776,11 +709,11 @@ def build_alert_email(alerts: list[dict]) -> tuple[str, str] | None:
         )
         detail_html = (
             f'<div style="font-size:11px;margin-top:3px;opacity:0.85">{detail}</div>'
-            if detail else ""
+            if detail and detail != a.get("record_id") else ""
         )
         if a.get("event_id"):
             title_html += ' · ' + _link("https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=history#event-" + a["event_id"], "History")
-        kw_html = f'<div style="font-size:11px;margin-top:2px;opacity:0.75">\U0001f511 {kws}</div>'
+        kw_html = f'<div style="font-size:11px;margin-top:2px;opacity:0.75">\U0001f511 {kws}</div>' if kws else ""
         blurb = _describe_change(kind, src)
         blurb_html = (
             f'<div style="font-size:11px;margin-top:3px;color:#93C5FD;font-style:italic">'
@@ -788,15 +721,13 @@ def build_alert_email(alerts: list[dict]) -> tuple[str, str] | None:
         )
         row_bg = "#1E1B4B" if tier == 1 else "#12102E"
         rows.append(
-            _row(src[:14], cisco_badge + kind_badge + title_html + detail_html + blurb_html + kw_html,
+            _row(src[:14], _category_badge(tier) + kind_badge + title_html + detail_html + blurb_html + kw_html,
                  "#ffffff", row_bg)
         )
     tier_note = (
         f'<p style="margin:6px 0 0;font-size:0.8rem;opacity:0.85">'
-        f'\U0001f535 {tier1_count} Cisco-relevant \u00b7 '
-        f'\U0001f4d0 {sum(1 for a in alerts if _alert_tier(a)==2)} standards \u00b7 '
-        f'\U0001f4cb {sum(1 for a in alerts if _alert_tier(a)==3)} general</p>'
-    ) if tier1_count else ""
+        f'{_category_counts(alerts, icons=True)}</p>'
+    )
     dashboard_link = (
         '<p style="margin-top:16px">'
         '<a href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" '
@@ -807,12 +738,12 @@ def build_alert_email(alerts: list[dict]) -> tuple[str, str] | None:
     body = (
         '<div style="background:#12102E;color:#FB923C;padding:14px 18px;border:1px solid #C026D3;'
         'border-radius:6px;margin-bottom:8px">'
-        f'<b style="font-size:1rem">&#9888; {len(alerts)} KEYWORD ALERT(S) DETECTED</b>'
+        f'<b style="font-size:1rem">&#9888; {len(alerts)} PRIORITY ALERT(S) DETECTED</b>'
         f'<p style="margin:4px 0 0;font-size:0.85rem;opacity:0.85">'
         f'{date_str} — immediate notification</p>'
         f'{tier_note}'
         '</div>'
-        + _section("Keyword Matches — Source, Detail & Links", rows)
+        + _section("Priority Alerts — Source, Detail & Links", rows)
         + dashboard_link
     )
     generated = datetime.now(ET).strftime("%Y-%m-%d %H:%M ET")

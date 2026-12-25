@@ -146,6 +146,11 @@ CCTL_LABS = [
 CISCO_VENDOR_KEYWORDS = ["cisco"]
 NDCPP_PP_KEYWORDS = ["CPP_ND"]
 
+# Empty by default. Browser watchlists never configure team notifications.
+COMPETITOR_ALERT_VENDORS = tuple(
+    name.strip() for name in os.getenv("CC_COMPETITOR_ALERT_VENDORS", "").split(",") if name.strip()
+)
+
 # -- News Category Keywords -------------------------------------------------
 NEWS_CATEGORY_KEYWORDS = {
     "LABGRAM": ["labgram"],
@@ -167,21 +172,28 @@ NEWS_CATEGORY_KEYWORDS = {
 }
 
 # -- Watch Keywords (high-priority alert terms) -----------------------------
+# Keep one spelling per term. priority_terms handles punctuation variants.
 WATCH_KEYWORDS = [
     # -- NIAP / NDcPP -------------------------------------------------
     "FIPS 186-4",
     "FIPS 186-5",
+    "FIPS 203",
+    "FIPS 204",
+    "FIPS 205",
     "NDcPP",
-    "CPP_ND",
+    *NIAP_PQC_PP_PATTERNS,
     "TLS 1.3",
     "SSH",
     "PP-Module_VPN",
     "PP-Module_WLAN",
     "CNSA 2.0",
+    "CNSA",
+    "PQC",
     "ML-KEM",
     "ML-DSA",
     "SLH-DSA",
     "post-quantum",
+    "quantum-resistant",
     "RFC 9846",
     "802.11bt",
     "labgram",
@@ -445,7 +457,7 @@ def niap_section_label(section: str) -> str:
 
 
 # Terms that make a government press release or news item CC-relevant. Matched
-# case-insensitively as whole words against the article body only (site
+# case-insensitively as whole words against the headline and article body (site
 # navigation on nsa.gov mentions CSfC on every page). Crypto policy counts even
 # when it never names CC, because it drives CNSA requirements in NDcPP and CSfC.
 CC_RELEVANCE_KEYWORDS = [

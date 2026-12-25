@@ -1,0 +1,40 @@
+<details class="priority-guide" id="priority-guide">
+  <summary>What triggers a priority alert?</summary>
+  <p>Priority alerts flag changes for closer review. They can overlap with All changes.
+    One document revision can combine several changes. Each remains in Activity.</p>
+  <label for="priority-search">Search terms and rules</label>
+  <input id="priority-search" type="search" placeholder="Try Cisco, FIPS 203 or post quantum" autocomplete="off">
+  <small role="status" id="priority-result"></small>
+  <section>
+    <h3>Automatic rules</h3>
+    <ul>
+      <li>Cisco in the title or vendor name for an addition, update, certification, archive, removal, entry into evaluation or departure from evaluation.</li>
+      <li>NIAP Protection Profile metadata revisions and tracked document changes.</li>
+      <li>CSfC component selection documents, tracked capability packages and annexes added, changed or removed.</li>
+      <li>ND-iTC NIT requests for interpretation and Allowed-With list changes for Network Devices and Firewalls.</li>
+      <li>Tracked IETF CNSA IPsec, TLS, SSH and PKIX profiles, RFC 9846 and IEEE 802.11bt updates.</li>
+      <li>New CC Crypto publications and news, and new Cisco EUCC certificates.</li>
+    </ul>
+  </section>
+  <section>
+    <h3>General watch terms · {{ watch_keywords | length }}</h3>
+    <p>NIAP announcements and events, available policy and addendum text, new profiles and sunset changes, and Technical Decisions including affected profiles and requirements.</p>
+    <p>Selected changes from the CC Portal, CCTL labs, CSfC program pages and components, CC Crypto communities and EUCC requirements and certificates.</p>
+    <p>Matching ignores case and accepts spaces in hyphenated terms and optional PUB in FIPS references.</p>
+    <ul class="term-list">{% for term in watch_keywords %}<li>{{ term }}</li>{% endfor %}</ul>
+  </section>
+  <section>
+    <h3>Government news terms · {{ government_terms | length }}</h3>
+    <p>NSA Press Releases and CISA News use whole terms in the headline and article body. NSA News and CISA Alerts skip this check.</p>
+    <ul class="term-list">{% for term in government_terms %}<li>{{ term }}</li>{% endfor %}</ul>
+  </section>
+  <section>
+    <h3>How notifications work</h3>
+    <ul>
+      <li>Messages distinguish Cisco activity, certification and standards, and industry intelligence. Topic labels on automatic rules can describe the subject without a literal keyword match.</li>
+      <li>Competitor alerts are {{ "enabled for selected vendors" if competitor_alerts else "off" }}. Following a vendor in this browser only changes your dashboard.</li>
+      <li>NIAP announcements, new Technical Decisions, new profiles and sunset changes can get separate Webex posts even with zero priority alerts.</li>
+      <li>NATO manual captures have their own notification for new Cisco listings. Baselines and historical recovery stay quiet.</li>
+    </ul>
+  </section>
+</details>

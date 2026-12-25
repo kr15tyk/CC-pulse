@@ -41,7 +41,9 @@ Follow the [browser check instructions](OPERATIONS.md#dashboard-checks) to run b
 
 - `collector.py` retrieves and normalizes source data.
 - `main.py` applies health policy, stores snapshots, orchestrates diffs, and routes notifications.
-- `differ.py` computes structured changes and keyword alerts.
+- `differ.py` computes structured changes and candidate alerts. `priority_terms.py` handles spelling variants shared with the government news collector.
+- `reports.prioritize` links alerts to Activity records and combines matches. `alert_rules.py` classifies alerts and groups versioned CSfC changes. `alert_routing.py` checks which records already have a dedicated message.
+- `competitor_alerts.py` selects optional vendor milestones. [Preview the impact](OPERATIONS.md#preview-competitor-alerts) with the current data checkout.
 - `source_health.py` checks individual source pages and retains the last usable records when needed.
 - `pulse_events.py` builds dated records, historical coverage, inventory, milestones and RSS.
 - `competitor_data.py` builds the current product, Protection Profile and upcoming date comparisons.

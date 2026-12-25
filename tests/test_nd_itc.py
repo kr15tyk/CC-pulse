@@ -296,7 +296,7 @@ def test_mass_rekey_is_baseline_reset():
 
 # ── Alerts ───────────────────────────────────────────────────────────────────
 
-def test_alerts_fire_tier1_with_distinct_naming():
+def test_alerts_are_standards_with_distinct_naming():
     old = _nd(rfis=[_rfi("RFI#1")], awl=[_awl_entry("Mod FW", "1.4")])
     new = _nd(rfis=[_rfi("RFI#1"), _rfi("RFI#2")],
               awl=[_awl_entry("Mod FW", "2.0"), _awl_entry("Mod LiFi")])
@@ -306,7 +306,7 @@ def test_alerts_fire_tier1_with_distinct_naming():
     # never labeled as NIAP TDs
     assert not any("NIAP" in a["source"] for a in alerts)
     for a in alerts:
-        assert emailer._alert_tier(a) == 1
+        assert emailer._alert_tier(a) == 2
     rfi_alert = next(a for a in alerts if a["source"] == "ND-iTC NIT RFI")
     assert rfi_alert["url"] == "https://x/RFI#2.pdf"
     awl_new = next(a for a in alerts if a["kind"] == "new"

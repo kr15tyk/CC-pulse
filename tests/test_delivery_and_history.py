@@ -373,6 +373,66 @@ def _component(name, role, version="1.0", vendor="Cisco"):
                 text=" | ".join((role, vendor, name, version)))
 
 
+def test_same_title_technical_decisions_route_by_identifier(app):
+    day = "2026-12-09"
+    title = "Updates to FCS_CKM.1/WPA and FCS_CKM.2/GTK Tests for MOD_WLAN_AS"
+    old = dict(identifier="TD1059", title=title, old_status="Published", new_status="Archived")
+    new = dict(identifier="TD1071", title=title)
+    diff = {"niap": {"tds": {"added": [new], "newly_archived": [old]}}}
+    diff["alerts"] = app.differ.flag_alerts(diff)
+    events = app.pe.events(diff, day)
+    app.reports.prioritize(diff, events)
+    ids = {a["record_id"]: a["event_id"] for a in diff["alerts"]}
+    assert ids == {e["product_id"]: e["id"] for e in events}
+    assert set(ids) == {"TD1059", "TD1071"}
+    receipt = app.delivery.Delivery(day, "daily", preview=True)
+    app.main._fire_alerts(diff, app.emailer, receipt)
+    messages = receipt.messages
+    generic, dedicated = messages["webex_alert"], messages["new_tds_webex"]
+    assert "TD1059 —" in generic and "TD1071" not in generic and "ARCHIVED" in generic
+    assert "TD1071 —" in dedicated and "TD1059" not in dedicated
+    assert ids["TD1059"] in generic
+    subject, body = messages["alert_email"]
+    assert "Certification and standards (2)" in subject and "Cisco" not in subject
+    for ident in ids:
+        assert ident + " —" in body and ids[ident] in body
+
+
+def test_stored_replay_preserves_distinct_decisions_from_legacy_diffs(app, monkeypatch):
+    monkeypatch.delitem(sys.modules, "scripts.webex.replay_stored", raising=False)
+    replay = importlib.import_module("scripts.webex.replay_stored")
+    title = "Shared decision title"
+    rows = [dict(source="NIAP TD", title=title, kind=kind,
+                 url="https://www.niap-ccevs.org/technical-decisions/" + ident)
+            for ident, kind in (("TD1059", "archived"), ("TD1071", "new"))]
+    other = dict(source="NIAP News", title=title, kind="new")
+    new = dict(identifier="TD1071", title=title)
+    app.pe.save(app.root / "diffs/2026-12-09_diff.json", {
+        "niap": {"tds": {"added": [new]}}, "alerts": [*rows, other]})
+    webex = replay.select("2026-12-09", None, None, "webex")
+    assert [group[2] for group in webex] == [[rows[0], other], [new]]
+    assert replay.select("2026-12-09", None, None, "webhook")[0][2] == [*rows, other]
+    with pytest.raises(ValueError, match="found 2"):
+        replay.select("2026-12-09", "NIAP TD", title, "webex")
+
+
+def test_celebrating_a_certification_does_not_hide_unrelated_same_title_changes(app):
+    day = "2026-12-09"
+    title = "Cisco Example"
+    product = dict(product_id=13, product_name=title, vendor_id_name="Cisco", status_sort="Certified")
+    diff = {"niap": {"cisco_ndcpp": {"added": [product]},
+                     "pcl_all": {"added": [product], "removed": [dict(product, product_id=14)]}},
+            "cc_portal": {"products": {"added": [{"id": 15, "name": title, "vendor": "Cisco"}]}}}
+    app.reports.prioritize(diff, app.pe.events(diff, day))
+    receipt = app.delivery.Delivery(day, "daily", preview=True)
+    app.main._fire_alerts(diff, app.emailer, receipt)
+    messages = receipt.messages
+    assert title in messages["niap_cisco_cert_celebration_webex"]
+    for text in (messages["webex_alert"], messages["alert_email"][1]):
+        assert "/products/14" in text and "/products/13" not in text
+        assert "CC Portal" in text
+
+
 def _csfc_preview(app, **changes):
     day = "2026-12-02"
     diff = {"csfc": {"pages": {"apl": changes}}}
@@ -384,6 +444,38 @@ def _csfc_preview(app, **changes):
     return events, diff["alerts"], receipt.messages
 
 
+def test_csfc_revision_combines_changed_paragraphs_but_preserves_activity(app):
+    old = [{"text": "The Continuous Monitoring (CM) Annex Version 1.1.0 governs CSfC."},
+           {"text": "Download the Continuous Monitoring Annex V1.1.0 for CSfC.", "href": "https://www.nsa.gov/old.pdf"}]
+    new = [{"text": "The CSfC Continuous Monitoring Annex 2.0.0 defines " + "monitoring " * 18},
+           {"text": "Download the Continuous Monitoring Annex V2.0.0 for CSfC.", "href": "https://www.nsa.gov/new.pdf"}]
+    diff = {"csfc": {"pages": {"cap_packages": {"added": new, "removed": old}}}}
+    diff["alerts"] = app.differ.flag_alerts(diff)
+    events = app.pe.events(diff, "2026-11-26")
+    assert len(events) == len(diff["alerts"]) == 4
+    app.reports.prioritize(diff, events)
+    alert, = diff["alerts"]
+    assert alert["category"] == "Certification and standards"
+    assert alert["url"].endswith("/new.pdf") and alert["kind"] == "updated"
+    assert "1.1.0 → 2.0.0" in alert["detail"]
+    assert {alert["event_id"], *alert["related_event_ids"]} == {e["id"] for e in events}
+    assert app.pe.events(diff, "2026-11-26") == events
+    assert "1 Priority Alert" in app.emailer.build_webex_alert([alert])
+    assert "1 priority alert" in app.reports.daily(diff, "2026-11-26")[0]
+
+
+def test_csfc_ambiguous_versions_and_unrelated_packages_stay_separate(app):
+    diff = {"csfc": {"pages": {"cap_packages": {
+        "added": [{"text": "CSfC Continuous Monitoring Annex 2.0"},
+                  {"text": "CSfC Continuous Monitoring Annex 3.0"},
+                  {"text": "CSfC Mobile Access Capability Package 2.0"}],
+        "removed": [{"text": "CSfC Continuous Monitoring Annex 1.0"}]}}}}
+    diff["alerts"] = app.differ.flag_alerts(diff)
+    app.reports.prioritize(diff, app.pe.events(diff, "2026-11-26"))
+    assert len(diff["alerts"]) == 4
+    assert all("related_event_ids" not in a for a in diff["alerts"])
+
+
 def test_long_names_and_shared_niap_links_yield_one_priority_per_role(app):
     product = "Adaptive Security Appliance " + " on Firepower" * 12
     roles = ["IPsec VPN Gateway", "Traffic Filtering Firewall", "IPS"]
@@ -393,7 +485,7 @@ def test_long_names_and_shared_niap_links_yield_one_priority_per_role(app):
     assert {a["event_id"] for a in alerts} == {e["id"] for e in events}
     assert {a["role"] for a in alerts} == set(roles)
     assert "3 Priority Alerts" in messages["webex_alert"]
-    assert "3 Cisco-relevant" in messages["alert_email"][0]
+    assert "Cisco activity (3)" in messages["alert_email"][0]
     assert "3 priority alerts" in messages["daily_status_email"][0]
     assert not any("celebration" in key for key in messages)
 

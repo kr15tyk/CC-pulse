@@ -11,6 +11,7 @@ from pathlib import Path
 
 import config
 import emailer
+from alert_routing import covered_by
 from scripts.webex.backfill_niap_news import (
     load_niap_news_record, positive_news_id, snapshot_date,
 )
@@ -37,21 +38,20 @@ def select(day: str, source: str | None, title: str | None, destination: str) ->
             raise ValueError(f"Expected one stored alert for {day}, found {len(alerts)}")
 
     selected = []
+    decisions = []
     # A whole-day replay also sends the dedicated NIAP TD announcement.
     if not source and destination == "webex":
-        announced = {td.get("title") for td in diff.get("niap", {}).get("tds", {}).get("added", [])}
-        alerts = [a for a in alerts if not (a.get("source") == "NIAP TD" and a.get("title") in announced)]
+        decisions = diff.get("niap", {}).get("tds", {}).get("added", [])
+        alerts = [a for a in alerts if not covered_by(a, {"NIAP TD": decisions})]
     if alerts:
         senders = {
             "webex": emailer.send_webex_alert,
             "webhook": emailer.send_webhook_alert,
             "email": emailer.send_alert_email,
         }
-        selected.append(("keyword alerts", senders[destination], alerts))
-    if not source and destination == "webex":
-        decisions = diff.get("niap", {}).get("tds", {}).get("added", [])
-        if decisions:
-            selected.append(("NIAP TDs", emailer.send_new_tds_webex, decisions))
+        selected.append(("priority alerts", senders[destination], alerts))
+    if decisions:
+        selected.append(("NIAP TDs", emailer.send_new_tds_webex, decisions))
     return selected
 
 

@@ -89,17 +89,22 @@
     <details id="sec-alerts" class="card card-alert" data-count="{{ alert_total }}" {% if alert_total %}open{% endif %}>
       <summary>Priority alerts <span class="card-count">{{ alert_total }} alert{{ "" if alert_total == 1 else "s" }}</span></summary>
       <div class="card-body">
+        {% include "priority_guide.html" %}
         {% if alert_total %}
         <div class="actions"><button id="mark-all">Mark all seen</button></div>
         {% for alert in diff.alerts %}
         <article class="record" data-alert="{{ explorer.as_of }}-{{ loop.index }}-{{ alert.source }}-{{ alert.title }}">
           <span class="tl-badge {{ 'new' if alert.kind in ['new', 'added', 'listed', 'certified', 'reactivated', 'evaluation'] else 'removed' if alert.kind in ['removed','archived','deactivated'] else 'updated' }}">{{ alert.kind | replace('_', ' ') }}</span>
           <div>
-            {% if alert.url | safe_url %}<a href="{{ alert.url | safe_url }}" target="_blank" rel="noopener">{{ alert.source }}: {{ alert.title }}</a>
-            {% else %}<strong>{{ alert.source }}: {{ alert.title }}</strong>{% endif %}
-            {% if alert.detail %}<p>{{ alert.detail }}</p>{% endif %}
-            <small>{% if alert.reason %}{{ alert.reason }} · {% endif %}{{ alert.matched_keywords | join(', ') }}
-              {% if alert.event_id %}<a href="#event-{{ alert.event_id }}">History ↗</a>{% endif %}</small>
+            {% if alert.url | safe_url %}<a href="{{ alert.url | safe_url }}" target="_blank" rel="noopener">{{ alert.source }}: {{ alert_title(alert) }}</a>
+            {% else %}<strong>{{ alert.source }}: {{ alert_title(alert) }}</strong>{% endif %}
+            {% if alert.detail and alert.detail != alert.record_id %}<p>{{ alert.detail }}</p>{% endif %}
+            <small>{{ alert_category(alert) }}
+              {% if alert.competitor %} · {{ alert.reason }}{% endif %}
+              {% if alert.matched_keywords %} · {{ alert.matched_keywords | join(', ') }}{% endif %}
+              {% if alert.event_id %} · <a href="#event-{{ alert.event_id }}">History{% if alert.related_event_ids %} 1{% endif %} ↗</a>{% endif %}
+              {% for id in alert.related_event_ids %} · <a href="#event-{{ id }}">History {{ loop.index + 1 }} ↗</a>{% endfor %}
+            </small>
           </div>
           <button class="seen" aria-pressed="false">Mark seen</button>
         </article>

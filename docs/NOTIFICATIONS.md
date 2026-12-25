@@ -12,6 +12,18 @@ Webex can group several priority alerts into one post. New NIAP Technical Decisi
 
 Following a vendor in **Competitors** changes what you see in this browser. It doesn’t subscribe you to personal alerts or change what the team receives.
 
+### Why an item was flagged
+
+Open **What triggers a priority alert?** inside the Priority alerts card. Search the automatic rules, general watch terms and government news terms. The two term lists come from the same configuration used by the collectors and daily comparison.
+
+- **Cisco activity** covers direct Cisco matches, including product changes, entries into evaluation and departures from evaluation. A protocol or Protection Profile alone does not make a change Cisco activity.
+- **Certification and standards** includes watched profiles, Technical Decisions, cryptography standards and document revisions. Several references to one unambiguous CSfC package or annex version change can share a single priority alert. The numbered History links lead to the individual records.
+- **Industry intelligence** covers other qualifying developments, including any [optional competitor alerts](OPERATIONS.md#preview-competitor-alerts).
+
+The general scan accepts variants like “post quantum” and “post-quantum”, or “FIPS PUB 186-5” and “FIPS 186-5”. It checks NIAP announcement text, profile names, related requirements and affected profiles on Technical Decisions, and available text from policy and addendum records. File changes are also monitored. The matcher does not extract text from policy attachments.
+
+New NIAP Technical Decisions have their own Webex post. If a new decision shares a title with an archived one, their identifiers distinguish them. An archived priority item still appears in the general message. Historical replay does not resend either item.
+
 ## Read the 12 boxes on Today
 
 The row shows **All changes**, ten source categories and **Priority alerts**. Hover over a box or use Tab to see a breakdown. Select the box to open its details.
@@ -29,7 +41,7 @@ Select **Hide quiet sources** or press **F** to hide quiet categories. The total
 | Delivery | What to expect |
 |---|---|
 | Daily operator email | Recorded changes, priority matches, names and source links, delivery outcomes, upcoming reminders, collection warnings and recovered pages. |
-| Immediate email and Webex | Priority items, sorted by Cisco relevance, standards and other topics. Use **History** in email or **CC Pulse alert context** in Webex when available. In grouped Webex messages, select the linked count to open **Activity → History**. |
+| Immediate email and Webex | Priority items grouped by Cisco activity, certification and standards, and industry intelligence. Use **History** in email or **CC Pulse alert context** in Webex when available. In grouped Webex messages, select the linked count to open **Activity → History**. |
 | Dedicated Webex announcements | New NIAP Technical Decisions, new profiles, sunset changes and NIAP announcement, event and policy changes. These items are excluded from the same day's general Webex message. |
 | Cisco announcement and email | New NIAP NDcPP certifications, Cisco CSfC and NATO listings and EUCC certificates. Capture resets and renames do not trigger celebrations. |
 | Monday operator email | The previous Monday through Sunday in UTC, with an executive summary, missing days, source health, upcoming dates, Cisco, standards and industry activity. |

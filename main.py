@@ -35,6 +35,7 @@ from urllib.parse import unquote
 
 import config
 import source_health as health_guard
+from alert_routing import covered_by
 
 # ── Logging setup ─────────────────────────────────────────────────────────────────────────────
 def _setup_logging() -> None:
@@ -996,27 +997,40 @@ def _fire_alerts(diff: dict, emailer, delivery=None) -> None:
         group = diff.get(source, {})
         if not group.get("baseline_reset"):
             certs[source] = group.get("cisco_added", [])
-    # CSfC celebrations use the same records as the alerts. Exclude only
-    # those rows so that another role with the same name can still alert.
-    celebrated = {item.get("product_name") or item.get("title") or item.get("name")
-                  for source, rows in certs.items() if source != "csfc" for item in rows}
-    dedicated = {row.get("title") or row.get("policy_title") or row.get("pp_short_name")
-                 for section in ("tds", "pps", "news", "events", "policies")
-                 for kind, rows in niap.get(section, {}).items()
-                 if kind == "added" or (section == "pps" and kind == "sunset_changes")
-                 or (section in ("news", "events", "policies") and isinstance(rows, list))
-                 for row in rows}
-    generic = [a for a in alerts
-               if (a not in certs["csfc"] if a.get("source") in ("CSfC Components List", "CSfC APL")
-                   else a["title"] not in celebrated)]
-    webex = [a for a in generic if a["title"] not in dedicated]
+    # Only exclude dedicated notices for the same registry and record.
+    celebrated = {"NIAP PCL": certs["niap"], "NATO NIAPCL": certs.get("nato", []),
+                  "EUCC Certificates": certs.get("eucc", [])}
+    new_tds = niap.get("tds", {}).get("added", [])
+    new_pps = niap.get("pps", {}).get("added", [])
+    pp_sunsets = niap.get("pps", {}).get("sunset_changes", [])
+    dedicated = {"NIAP TD": new_tds, "NIAP Protection Profiles": new_pps + pp_sunsets}
+
+    # -- NIAP announcement and policy content changes --------------------------
+    # These are genuine source-content updates, not operational health warnings.
+    # Collector failures remain internal-only via send_source_health_email().
+    niap_content_changes = []
+    for section, kinds in (
+        ("news", ("added", "revised", "deactivated", "reactivated", "removed")),
+        ("events", ("added", "revised", "deactivated", "reactivated", "removed")),
+        ("policies", ("added", "revised", "archived", "reactivated", "removed")),
+    ):
+        for kind in kinds:
+            for original in niap.get(section, {}).get(kind, []):
+                item = copy.deepcopy(original)
+                item.setdefault("_change_kind", kind)
+                item["_content_type"] = section
+                niap_content_changes.append(item)
+                dedicated.setdefault("NIAP " + section.title(), []).append(item)
+
+    # CSfC celebrations already use the exact alert rows, including role and version.
+    generic = [a for a in alerts if a not in certs["csfc"] and not covered_by(a, celebrated)]
+    webex = [a for a in generic if not covered_by(a, dedicated)]
     if webex:
         send("webex_alert", webex)
     if alerts:
         send("webhook_alert", alerts)
     if generic:
         send("alert_email", generic)
-    new_tds = niap.get("tds", {}).get("added", [])
     if new_tds:
         send("new_tds_webex", new_tds)
     for source, rows in certs.items():
@@ -1025,8 +1039,6 @@ def _fire_alerts(diff: dict, emailer, delivery=None) -> None:
             send("cisco_cert_email", rows, source=source)
 
     # -- NIAP PP changes (new PPs, sunset changes) --------------------------------
-    new_pps = diff.get("niap", {}).get("pps", {}).get("added", [])
-    pp_sunsets = diff.get("niap", {}).get("pps", {}).get("sunset_changes", [])
     if new_pps or pp_sunsets:
         log.info(
             "%d new PP(s), %d PP sunset change(s) — sending Webex notification...",
@@ -1034,22 +1046,6 @@ def _fire_alerts(diff: dict, emailer, delivery=None) -> None:
         )
         send("new_pps_webex", new_pps, pp_sunsets)
 
-    # -- NIAP announcement and policy content changes --------------------------
-    # These are genuine source-content updates, not operational health warnings.
-    # Collector failures remain internal-only via send_source_health_email().
-    niap_content_changes = []
-    niap_diff = diff.get("niap", {})
-    for section, kinds in (
-        ("news", ("added", "revised", "deactivated", "reactivated", "removed")),
-        ("events", ("added", "revised", "deactivated", "reactivated", "removed")),
-        ("policies", ("added", "revised", "archived", "reactivated", "removed")),
-    ):
-        for kind in kinds:
-            for original in niap_diff.get(section, {}).get(kind, []):
-                item = copy.deepcopy(original)
-                item.setdefault("_change_kind", kind)
-                item["_content_type"] = section
-                niap_content_changes.append(item)
     if niap_content_changes:
         log.info(
             "%d NIAP announcement/policy content change(s) selected for Webex.",

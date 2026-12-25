@@ -221,6 +221,14 @@ html { scroll-padding-top:4rem }
 #pulse .card summary:hover { background:var(--panel) }
 #pulse .card-count { font-size:.78rem; color:var(--text-light); margin-left:.45rem; white-space:nowrap; font-weight:500 }
 #pulse .card-body { padding:.65rem 1rem }
+#pulse .priority-guide { font-size:.85rem; overflow-wrap:anywhere; margin-bottom:.5rem }
+#pulse .priority-guide > summary { color:var(--primary-dark); font-size:.85rem; padding:.35rem 0 }
+#pulse .priority-guide p, #pulse .priority-guide li { margin:.35rem 0 }
+#pulse .priority-guide h3 { margin-top:.9rem }
+#pulse .priority-guide ul { padding-left:1.2rem }
+#pulse #priority-search { display:block; width:100%; max-width:32rem; margin:.3rem 0 }
+#pulse .priority-guide .term-list { display:flex; flex-wrap:wrap; gap:.35rem; padding:0; list-style:none; margin:.6rem 0 }
+#pulse .term-list li { padding:.2rem .45rem; margin:0; background:var(--panel); border-radius:4px }
 #pulse .record { display:grid; grid-template-columns:8.2rem 1fr auto; gap:.85rem; padding:.9rem 0; align-items:start; overflow-wrap:anywhere }
 #pulse .record + .record { border-top:1px solid var(--border) }
 #pulse .record > div { min-width:0 }
@@ -911,6 +919,46 @@ html { scroll-padding-top:4rem }
     <details id="sec-alerts" class="card card-alert" data-count="0" >
       <summary>Priority alerts <span class="card-count">0 alerts</span></summary>
       <div class="card-body">
+        <details class="priority-guide" id="priority-guide">
+  <summary>What triggers a priority alert?</summary>
+  <p>Priority alerts flag changes for closer review. They can overlap with All changes.
+    One document revision can combine several changes. Each remains in Activity.</p>
+  <label for="priority-search">Search terms and rules</label>
+  <input id="priority-search" type="search" placeholder="Try Cisco, FIPS 203 or post quantum" autocomplete="off">
+  <small role="status" id="priority-result"></small>
+  <section>
+    <h3>Automatic rules</h3>
+    <ul>
+      <li>Cisco in the title or vendor name for an addition, update, certification, archive, removal, entry into evaluation or departure from evaluation.</li>
+      <li>NIAP Protection Profile metadata revisions and tracked document changes.</li>
+      <li>CSfC component selection documents, tracked capability packages and annexes added, changed or removed.</li>
+      <li>ND-iTC NIT requests for interpretation and Allowed-With list changes for Network Devices and Firewalls.</li>
+      <li>Tracked IETF CNSA IPsec, TLS, SSH and PKIX profiles, RFC 9846 and IEEE 802.11bt updates.</li>
+      <li>New CC Crypto publications and news, and new Cisco EUCC certificates.</li>
+    </ul>
+  </section>
+  <section>
+    <h3>General watch terms · 47</h3>
+    <p>NIAP announcements and events, available policy and addendum text, new profiles and sunset changes, and Technical Decisions including affected profiles and requirements.</p>
+    <p>Selected changes from the CC Portal, CCTL labs, CSfC program pages and components, CC Crypto communities and EUCC requirements and certificates.</p>
+    <p>Matching ignores case and accepts spaces in hyphenated terms and optional PUB in FIPS references.</p>
+    <ul class="term-list"><li>FIPS 186-4</li><li>FIPS 186-5</li><li>FIPS 203</li><li>FIPS 204</li><li>FIPS 205</li><li>NDcPP</li><li>CPP_ND</li><li>PP_APP</li><li>PKG_TLS</li><li>PKG_SSH</li><li>PKG_X509</li><li>MOD_VPNGW</li><li>MOD_MACSEC</li><li>MOD_WLAN</li><li>TLS 1.3</li><li>SSH</li><li>PP-Module_VPN</li><li>PP-Module_WLAN</li><li>CNSA 2.0</li><li>CNSA</li><li>PQC</li><li>ML-KEM</li><li>ML-DSA</li><li>SLH-DSA</li><li>post-quantum</li><li>quantum-resistant</li><li>RFC 9846</li><li>802.11bt</li><li>labgram</li><li>valgram</li><li>emergency</li><li>CSfC</li><li>Commercial Solutions for Classified</li><li>CSfC APL</li><li>CSfC component selections</li><li>NSA CSfC</li><li>NATO NIAPC</li><li>NIAPCL</li><li>EUCC</li><li>ENISA</li><li>CCDB-018</li><li>Crypto Catalog</li><li>cryptography working group</li><li>Specification of Functional Requirements for Cryptography</li><li>FCS_CKM</li><li>FCS_COP</li><li>FCS_RBG</li></ul>
+  </section>
+  <section>
+    <h3>Government news terms · 26</h3>
+    <p>NSA Press Releases and CISA News use whole terms in the headline and article body. NSA News and CISA Alerts skip this check.</p>
+    <ul class="term-list"><li>Common Criteria</li><li>NIAP</li><li>CCEVS</li><li>Protection Profile</li><li>NDcPP</li><li>cPP</li><li>CSfC</li><li>Commercial Solutions for Classified</li><li>CNSA</li><li>CNSA 2.0</li><li>CNSSP 15</li><li>post-quantum</li><li>quantum-resistant</li><li>PQC</li><li>ML-KEM</li><li>ML-DSA</li><li>SLH-DSA</li><li>LMS</li><li>XMSS</li><li>FIPS 140</li><li>FIPS 140-3</li><li>FIPS 186</li><li>FIPS 203</li><li>FIPS 204</li><li>FIPS 205</li><li>CMVP</li></ul>
+  </section>
+  <section>
+    <h3>How notifications work</h3>
+    <ul>
+      <li>Messages distinguish Cisco activity, certification and standards, and industry intelligence. Topic labels on automatic rules can describe the subject without a literal keyword match.</li>
+      <li>Competitor alerts are off. Following a vendor in this browser only changes your dashboard.</li>
+      <li>NIAP announcements, new Technical Decisions, new profiles and sunset changes can get separate Webex posts even with zero priority alerts.</li>
+      <li>NATO manual captures have their own notification for new Cisco listings. Baselines and historical recovery stay quiet.</li>
+    </ul>
+  </section>
+</details>
         <p>No priority alerts in this collection.</p>
       </div>
     </details>
@@ -1350,7 +1398,7 @@ html { scroll-padding-top:4rem }
     </div>
   </section>
 </main>
-<footer><span>CC Pulse · Last collection 2026-12-24 08:04 ET</span><span>Page generated 2026-12-24 19:46 ET</span></footer>
+<footer><span>CC Pulse · Last collection 2026-12-24 08:04 ET</span><span>Page generated 2026-12-24 20:25 ET</span></footer>
 
 <script>
 function toggleDarkMode() {
@@ -2313,6 +2361,28 @@ document.addEventListener('keydown', function(e) {
     hideEmpty = !hideEmpty;
     save("hide-quiet-categories", hideEmpty);
     showDaily();
+  };
+
+  const prioritySearch = el("priority-search");
+  function normalizeRule(text) {
+    return text.toLowerCase().replace(/fips\s+pub\.?\s+/g, "fips ")
+      .replace(/[‐‑‒–—−_-]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  prioritySearch.oninput = () => {
+    const query = normalizeRule(prioritySearch.value);
+    let found = 0;
+    for (const section of el("priority-guide").querySelectorAll("section")) {
+      const sectionMatch = normalizeRule(section.querySelector("h3").textContent).includes(query);
+      let visible = 0;
+      for (const item of section.querySelectorAll("li,p")) {
+        item.hidden = !sectionMatch && !normalizeRule(item.textContent).includes(query);
+        if (!item.hidden) visible++;
+      }
+      section.hidden = !visible;
+      found += visible;
+    }
+    el("priority-result").textContent = !query ? "" : found ?
+      found + (found === 1 ? " match" : " matches") : "No matching terms or rules.";
   };
 
   function initSeen() {
