@@ -81,7 +81,7 @@
         <div class="panel indigo-border p-10 reveal">
           <div class="pill" style="background:rgba(49,46,129,.35); color:#c7d2fe; border:1px solid rgba(99,102,241,.25);">CC Pulse · Team Brief</div>
           <h1 class="hero-title reveal mt-6 font-display text-[clamp(2.8rem,6vw,5.3rem)] font-bold bg-linear-to-r from-blue-400 via-fuchsia-500 to-orange-400 bg-clip-text text-transparent">What changed in Common Criteria?</h1>
-          <p class="reveal mt-6 max-w-4xl text-[clamp(1rem,1.7vw,1.35rem)] text-text-secondary">CC Pulse tracks certification, policy and standards changes. Start with the latest collection, look up a Cisco product or check the next deadline.</p>
+          <p class="reveal mt-6 max-w-4xl text-[clamp(1rem,1.7vw,1.35rem)] text-text-secondary">CC Pulse tracks certification, policy and standards changes. Start with the 12 boxes on Today for All changes, ten source categories and Priority alerts.</p>
           <div class="grid-fit desktop-grid mt-8" style="grid-template-columns: 1.2fr .8fr;">
             <div class="panel blue-border p-6 reveal">
               <div class="tiny">Daily run scheduled for</div>
@@ -90,8 +90,8 @@
             </div>
             <div class="panel orange-border p-6 reveal">
               <div class="tiny">Quiet day in Webex?</div>
-              <div class="mt-3 text-lg font-semibold text-orange-300">Check Today</div>
-              <div class="mt-2 text-text-secondary">Webex highlights selected updates. The dashboard shows all recorded changes and the last confirmed source dates.</div>
+              <div class="mt-3 text-lg font-semibold text-orange-300"><a href="cc_dashboard.html?tab=today" target="_blank" rel="noopener">Check Today ↗</a></div>
+              <div class="mt-2 text-text-secondary">A source showing <strong>0</strong> recorded no changes. A <strong>dash (—)</strong> means the check could not confirm changes. A flagged count shows only verified changes.</div>
             </div>
           </div>
         </div>
@@ -117,15 +117,15 @@
           <div class="panel magenta-border p-6 reveal">
             <div class="pill" style="background:rgba(192,38,211,.16); color:#f5d0fe;">CSfC + standards</div>
             <ul class="mt-4 space-y-3 text-text-secondary leading-7">
-              <li>CSfC products and program updates, separate from NSA and CISA news.</li>
+              <li>On Today, select <a href="cc_dashboard.html?tab=today&amp;group=csfc-all" target="_blank" rel="noopener">CSfC</a> for both product and program updates. A separate box counts NSA and CISA news.</li>
               <li>CC Crypto Catalog, IETF CNSA 2.0 profiles and IEEE wireless post-quantum work.</li>
-              <li>CC Pulse has retired daily NIST monitoring. Earlier NIST entries may still appear in History.</li>
+              <li>Daily NIST monitoring ended. Earlier entries remain in Activity → History.</li>
             </ul>
           </div>
           <div class="panel indigo-border p-6 reveal">
             <div class="pill" style="background:rgba(99,102,241,.18); color:#c7d2fe;">International + iTC</div>
             <ul class="mt-4 space-y-3 text-text-secondary leading-7">
-              <li>NATO Cisco listings come from manual captures. Check the capture date under Cisco Watchlist → NATO.</li>
+              <li>NATO Cisco listings come from manual captures. Check the date under <a href="cc_dashboard.html?tab=nato" target="_blank" rel="noopener">Cisco Watchlist → NATO</a>.</li>
               <li>EUCC / ENISA scheme requirements and issued certificates.</li>
               <li>ND-iTC technical decisions and Allowed-With lists for network devices and firewalls.</li>
             </ul>
@@ -160,22 +160,23 @@
         <h2 class="reveal font-display text-[clamp(2rem,4.4vw,3.1rem)] font-bold">Dashboard at a glance</h2>
         <div class="grid-fit desktop-grid mt-8" style="grid-template-columns: 1fr 1fr;">
           <div class="panel blue-border p-7 reveal">
-            <div class="tiny">Find a change</div>
+            <div class="tiny">Find and share a change in Activity → History</div>
             <ul class="mt-4 space-y-3 text-text-secondary leading-7">
-              <li>Open <a href="cc_dashboard.html?tab=history&amp;period=30&amp;tag=cisco" target="_blank" rel="noopener">Cisco activity over the last 30 days</a>. Filter by vendor, source, keyword or change type.</li>
-              <li>Read Before and After where available. Select the title for the original source or Copy link for a specific change.</li>
-              <li>Save as default keeps filters in this browser. Export CSV downloads every matching row.</li>
+              <li>Open <a href="cc_dashboard.html?tab=history&amp;period=30&amp;tag=cisco" target="_blank" rel="noopener">Cisco changes from the last 30 days</a>. Filter by source, keyword or change type.</li>
+              <li>Compare Before and After where available. Select the title to check the source.</li>
+              <li>Copy link beside a change shares that record. Copy link beside the filters shares the results.</li>
+              <li>Save as default keeps filters in this browser. Export CSV includes all matching rows.</li>
             </ul>
           </div>
           <div class="panel indigo-border p-6 reveal">
-            <div class="tiny">Explore the dashboard</div>
-            <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
-              <a class="link-card rounded-xl p-4" href="cc_dashboard.html?tab=watchlist" target="_blank" rel="noopener" style="background:#1E1B4B; border:1px solid rgba(255,255,255,.08)">Cisco Watchlist ↗<br><span class="text-text-secondary">Filter by family, version, status, lab or scheme.</span></a>
-              <a class="link-card rounded-xl p-4" href="cc_dashboard.html?tab=nato" target="_blank" rel="noopener" style="background:#3B82F6; color:white;">NATO ↗<br><span class="text-blue-100">Find a Cisco listing and check the capture date.</span></a>
-              <a class="link-card rounded-xl p-4" href="cc_dashboard.html?tab=competitors" target="_blank" rel="noopener" style="background:#C026D3;">Competitors ↗<br><span class="text-fuchsia-100">Choose vendors, compare profiles and review changes alongside Cisco.</span></a>
-              <a class="link-card rounded-xl p-4" href="cc_dashboard.html?tab=milestones&amp;days=90" target="_blank" rel="noopener" style="background:#F97316;">Upcoming dates ↗<br><span class="text-orange-100">Review published archive, sunset and expiration dates.</span></a>
+            <div class="tiny">Explore the four views</div>
+            <div class="grid-fit mt-4 text-sm" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+              <a class="link-card rounded-xl p-4" href="cc_dashboard.html?tab=today" target="_blank" rel="noopener" style="background:#1E1B4B; border:1px solid rgba(255,255,255,.08)">Today ↗<br><span class="text-text-secondary">Hover or tab to a box for a breakdown. Select it for details.</span></a>
+              <a class="link-card rounded-xl p-4" href="cc_dashboard.html?tab=watchlist" target="_blank" rel="noopener" style="background:#3B82F6; color:white;">Cisco Watchlist ↗<br><span class="text-blue-100">Filter by family, version, status, lab or scheme.</span></a>
+              <a class="link-card rounded-xl p-4" href="cc_dashboard.html?tab=competitors" target="_blank" rel="noopener" style="background:#C026D3;">Competitors ↗<br><span class="text-fuchsia-100">Follow vendors and compare products and profiles with Cisco.</span></a>
+              <a class="link-card rounded-xl p-4" href="cc_dashboard.html?tab=history" target="_blank" rel="noopener" style="background:#F97316;">Activity ↗<br><span class="text-orange-100">Search History or open Upcoming dates for deadlines.</span></a>
             </div>
-            <p class="mt-4 text-text-secondary">Press / on the dashboard to search. Keys 1–4 switch views.</p>
+            <p class="mt-4 text-text-secondary">Use 1–4 to switch views and / to search. On Today, F hides or shows quiet sources. Incomplete checks stay visible.</p>
           </div>
         </div>
       </div>
@@ -191,15 +192,15 @@
         <div class="grid-fit mt-8" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
           <div class="panel blue-border p-6 reveal">
             <div class="font-bold text-xl text-blue-300">Daily status</div>
-            <p class="mt-3 text-text-secondary">Read the recorded change count and the priority alert count separately. If Lightship Security is stale, the last confirmed posts remain in place. New posts may still be missing.</p>
+            <p class="mt-3 text-text-secondary">Select Source dates on Today to check the last confirmed collection. If a lab check is incomplete, new posts may be missing. The daily email flags deadlines at 90, 60, 30, 14 and 7 days, and on the due date.</p>
           </div>
           <div class="panel orange-border p-6 reveal">
             <div class="font-bold text-xl text-orange-300">Team alerts</div>
-            <p class="mt-3 text-text-secondary">Watch Webex and email for priority updates, including changes to Cisco listings. Follow the History link to review a record. The daily status email flags milestones at 90, 60, 30, 14 and 7 days, and on the due date.</p>
+            <p class="mt-3 text-text-secondary">A Cisco certification, a watch term like TLS 1.3 or a standards update can trigger a priority alert. The change already counts toward the total. Webex may group matches. Look for CC Pulse alert context in Webex or History in email.</p>
           </div>
           <div class="panel magenta-border p-6 reveal">
             <div class="font-bold text-xl text-fuchsia-300">Monday recap</div>
-            <p class="mt-3 text-text-secondary">Webex summarizes the week. The email groups Cisco activity, standards and policy, and other industry changes. Check the coverage count for any missing days and review milestones due within 90 days.</p>
+            <p class="mt-3 text-text-secondary">Webex summarizes the week. The email groups Cisco activity, standards and policy, and other industry changes. Check for missing days and review <a href="cc_dashboard.html?tab=milestones&amp;days=90" target="_blank" rel="noopener">dates in the next 90 days</a>.</p>
           </div>
         </div>
 
@@ -216,7 +217,7 @@
         <div class="panel magenta-border p-10 reveal text-center">
           <div class="pill mx-auto" style="background:rgba(192,38,211,.18); color:#f5d0fe; border:1px solid rgba(217,70,239,.22);">Open the project</div>
           <h2 class="reveal mt-6 font-display text-[clamp(2.4rem,5vw,4.2rem)] font-bold bg-linear-to-r from-blue-400 via-fuchsia-500 to-orange-400 bg-clip-text text-transparent">Three links for the team</h2>
-          <p class="reveal mt-4 max-w-3xl mx-auto text-text-secondary">To keep the dashboard in a Webex space, follow the <a href="webex.html" target="_blank" rel="noopener">Webex tab setup guide</a>.</p>
+          <p class="reveal mt-4 max-w-3xl mx-auto text-text-secondary">To keep the dashboard in a Webex space, follow the <a href="https://kr15tyk.github.io/CC-pulse/webex.html" target="_blank" rel="noopener">Webex tab setup guide</a>.</p>
           <div class="grid-fit desktop-grid mt-8" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
             <a class="panel blue-border p-6 reveal link-card" href="https://kr15tyk.github.io/CC-pulse/cc_dashboard.html" target="_blank" rel="noopener noreferrer">
               <div class="tiny">Live dashboard</div>

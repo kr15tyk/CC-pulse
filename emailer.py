@@ -1289,15 +1289,21 @@ def send_cisco_cert_email(new_certs: list[dict], source: str = "niap") -> bool |
 
 def send_readme_message():
     """Post the optional guide for manual pinning."""
+    site = "https://kr15tyk.github.io/CC-pulse"
+    dashboard = f"{site}/cc_dashboard.html"
     return send_message(
         "## CC Pulse · Using this space\n\n"
-        "This space receives selected certification and standards announcements, Cisco milestones "
-        "and a Monday recap of the previous Monday through Sunday. A quiet day can still have changes.\n\n"
-        "[Dashboard](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html) · "
-        "[Search all recorded changes](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=history) · "
-        "[Cisco Watchlist](https://kr15tyk.github.io/CC-pulse/cc_dashboard.html?tab=watchlist)\n\n"
-        "Open a title to check the original source. NATO is updated by manual capture. "
-        "Collection and delivery diagnostics go to operators by email."
+        "This space receives selected announcements, Cisco milestones and a Monday recap "
+        "covering the previous Monday through Sunday. Open a title to check the source.\n\n"
+        f"- [Today]({dashboard}) shows all recorded changes. Select **Priority alerts** "
+        "to see which ones matched our watch rules. Some NIAP notices get separate posts.\n"
+        f"- [Cisco Watchlist]({dashboard}?tab=watchlist) shows listings and upcoming dates. "
+        "NATO listings rely on manual capture.\n"
+        f"- [Competitors]({dashboard}?tab=competitors) compares vendors. Your selections "
+        "apply only in your browser.\n"
+        f"- [Activity]({dashboard}?tab=history&period=all) lets you search all recorded changes, "
+        "copy a link or export a CSV.\n\n"
+        f"[Team walkthrough]({site}/cc-pulse-team-walkthrough.html) · [Webex setup]({site}/webex.html)"
     )
 
 

@@ -109,7 +109,7 @@ def test_rss_includes_csfc_component_and_announcement_changes():
 
 def test_dashboard_renders_revised_announcement_and_policy(tmp_path):
     dashboard.config.DIFF_DIR = str(tmp_path / "diffs")
-    dashboard.config.STAGING_DIR = "docs/staging"
+    dashboard.config.STAGING_DIR = "preview/staging"
     dashboard.config.WATCH_KEYWORDS = []
     dashboard.config.NATO_NIAPCL_URL = "https://example.test/nato"
     dashboard.config.EUCC_REQUIREMENTS_URL = "https://example.test/eucc"
@@ -249,7 +249,7 @@ def test_history_includes_csfc_component_updated_entries(tmp_path):
 
 def test_dashboard_renders_csfc_component_updated_item(tmp_path):
     dashboard.config.DIFF_DIR = str(tmp_path / "diffs")
-    dashboard.config.STAGING_DIR = "docs/staging"
+    dashboard.config.STAGING_DIR = "preview/staging"
     dashboard.config.WATCH_KEYWORDS = []
     dashboard.config.NATO_NIAPCL_URL = "https://example.test/nato"
     dashboard.config.EUCC_REQUIREMENTS_URL = "https://example.test/eucc"

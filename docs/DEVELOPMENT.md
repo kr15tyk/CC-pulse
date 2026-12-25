@@ -2,7 +2,7 @@
 
 ## Setup
 
-Requires Python 3.10 or newer. The macOS system `python3` is 3.9 and will fail at import on the `X | None` type syntax; build the venv from a newer interpreter (e.g. `brew install python@3.12`).
+Use Python 3.10 or newer. Check `python3 --version` before creating the virtual environment. The Tests workflow uses Python 3.11 and Node.js 24.
 
 ```bash
 python3 -m venv .venv
@@ -35,7 +35,7 @@ node --check dashboard_templates/competitors.js
 git diff --check
 ```
 
-For optional browser checks, use a local installation of Playwright with Chromium. Run `node tests/dashboard_browser.cjs docs/cc_dashboard.html` or pass the path to a replayed dashboard. Set `CHROME_CHANNEL=chrome` to use installed Google Chrome. The test blocks external page requests, reads counts from the generated page and exercises the four views, older links, region filters and mobile widths. Playwright is not required by the scheduled workflows.
+Follow the [browser check instructions](OPERATIONS.md#dashboard-checks) to run both Playwright checks used by CI. One builds a fresh dashboard with test data and the other checks the published copy in `docs/`. Set `CHROME_CHANNEL=chrome` to use an installed Google Chrome. The tests block external page requests and exercise all four views, older links, filters and mobile widths. The scheduled jobs do not need Playwright.
 
 ## Architecture
 
@@ -44,6 +44,7 @@ For optional browser checks, use a local installation of Playwright with Chromiu
 - `differ.py` computes structured changes and keyword alerts.
 - `source_health.py` checks individual source pages and retains the last usable records when needed.
 - `pulse_events.py` builds dated records, historical coverage, inventory, milestones and RSS.
+- `competitor_data.py` builds the current product, Protection Profile and upcoming date comparisons.
 - `dashboard.py` and `dashboard_templates/` render the standalone dashboard.
 - `reports.py` formats the daily email, weekly digest and team recap.
 - `delivery.py` tracks completed and uncertain stages so a retry can avoid duplicate delivery.
@@ -54,17 +55,21 @@ For optional browser checks, use a local installation of Playwright with Chromiu
 
 1. Add or update collector fixtures before changing comparison behavior.
 2. Keep fetch-success metadata separate from returned records so valid empty results can be distinguished from failures.
-3. Apply fallback at the narrowest safe scope; do not block healthy domains.
+3. Limit fallback to the affected pages so healthy domains can still report changes.
 4. Baseline a newly introduced source once without alerts.
 5. Test generated dashboard, RSS, email, and Webex payloads without sending them.
 6. Finish with a live read-only collection in dry-run mode.
 
 ## Replay an existing date
 
-From a checkout with a separate snapshot-store worktree, choose a retained date and run the preview command. Replace the sample date with a date in that store.
+Follow [Preview locally, including email](OPERATIONS.md#preview-locally-including-email) to connect the snapshots branch and replay the latest stored date. Keep a full data checkout outside the source directory so pytest won't collect older tests from that branch.
 
-```bash
-python main.py --preview --date 2026-12-24 --output-dir preview
-```
+Open `preview/index.html` for the dashboard, production comparison, available emails and Webex preview. The Actions preview artifact excludes email previews. A replay uses the accepted snapshots and cannot reproduce the original network failures. The earliest day may have only a saved comparison.
 
-Open the generated index locally. It links to the dashboard, production comparison, available emails and Webex preview. Historical replay uses saved accepted snapshots and cannot reproduce the original network failures. The earliest stored day may have only a saved comparison. The public Actions artifact excludes operator mail. The first history build reads older dated changes from Git and enriches recent comparisons when a matching snapshot pair exists. Historical recovery never schedules alerts. Keep the events, manual and delivery folders when rotating snapshots.
+For just the dashboard and five RSS feeds, use `python main.py --staging`. It reads the latest stored comparison and writes to the ignored `preview/staging/` folder. The former public staging URL redirects readers to the live dashboard. The separate `--redash` command writes to `docs/` for publication.
+
+## History recovery
+
+Keep the snapshot checkout's Git history and its `events/`, `manual/` and `delivery/` directories when rotating data. Version 2 of the history import uses `git log --no-renames` to find dated comparisons even when two quiet days have identical contents. A missing or older `events/backfill.json` triggers recovery. The next persistent build saves the recovered days and updates the marker automatically. Leave the marker and existing records in place.
+
+A recovered comparison with zero changes counts as a covered day. A day without a comparison stays a gap. Recovery does not send historical alerts or reset delivery receipts. Run `python -m pytest -q tests/test_history_backfill.py` after changing this logic.

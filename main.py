@@ -3,7 +3,7 @@ main.py — Entry point for CC Pulse.
 
 Features:
 - Structured logging (respects config.LOG_LEVEL)
-- Daily diff JSON saved to snapshots/diffs/ (decouples weekly from re-diffing)
+- Daily diff JSON saved to the configured diff directory (decouples weekly from re-diffing)
 - Weekly recap uses the previous Monday through Sunday and lists coverage gaps
 - Delivery receipts allow recovery of failed stages without replaying accepted sends
 - Graceful handling of SanityError (rejects bad snapshot, does not overwrite)
@@ -13,6 +13,8 @@ Features:
 - Per-domain health metadata with last-known-good fallback and escalation
 
 Usage:
+  python main.py --preview        # Local preview without delivery
+  python main.py --staging        # Re-render saved data in preview/staging/
   python main.py                  # Daily pulse check
   python main.py --weekly         # Send weekly email from stored daily diffs
   python main.py --bootstrap      # Collect initial snapshot (no diff)
@@ -1168,7 +1170,7 @@ def run_merge(partial_dir: str = "snapshots/partial", output_dir: str = None) ->
     1. Read every <partial_dir>/<domain>.json file.
     2. Assemble them into a full snapshot (same structure as collect_all()).
     3. Validate with collector.validate_snapshot().
-    4. Write the full snapshot to snapshots/YYYY-MM-DD.json.
+    4. Save YYYY-MM-DD.json in the configured snapshot directory.
     5. Diff, render dashboard, fire alerts.
 
     Missing or suspiciously empty domains use last-known-good data when it is
@@ -1404,7 +1406,7 @@ def run_redash(output_dir: str = None) -> tuple[str, ...]:
 
     diffs = sorted(_glob.glob(os.path.join(config.DIFF_DIR, "*_diff.json")))
     if not diffs:
-        log.error("No diff files found in %s -- run daily mode first.", config.DIFF_DIR)
+        log.error("No diff files found in %s. Check the data checkout and CC_DIFF_DIR (docs/OPERATIONS.md).", config.DIFF_DIR)
         sys.exit(1)
 
     dest = output_dir or config.DASHBOARD_DIR
@@ -1448,7 +1450,7 @@ def main() -> None:
     parser.add_argument(
         "--staging",
         action="store_true",
-        help="Re-render dashboard from the latest stored diff into docs/staging/ (private test dashboard)",
+        help="Rebuild the dashboard and feeds under preview/staging/ from saved data without delivery",
     )
     parser.add_argument(
         "--merge",

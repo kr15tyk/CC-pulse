@@ -11,7 +11,7 @@ import dashboard
 @pytest.fixture
 def render(monkeypatch, tmp_path):
     monkeypatch.setattr(dashboard, "config", SimpleNamespace(
-        STAGING_DIR="docs/staging", WATCH_KEYWORDS=[],
+        STAGING_DIR="preview/staging", WATCH_KEYWORDS=[],
         NATO_NIAPCL_URL="", EUCC_REQUIREMENTS_URL="", EUCC_CERTIFICATES_URL="",
         CSFC_PRODUCT_LIST_URL="", CSFC_BASE="", CSFC_PAGES={"announcements": ""},
     ))

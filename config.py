@@ -39,14 +39,14 @@ DRY_RUN = os.environ.get("CC_DRY_RUN", "").lower() in ("1", "true", "yes")
 
 # -- Dashboard --------------------------------------------------------------
 DASHBOARD_DIR = "docs"
-STAGING_DIR = "docs/staging"
+STAGING_DIR = "preview/staging"
 DASHBOARD_FILENAME = "cc_dashboard.html"
 
 # -- Snapshots --------------------------------------------------------------
 # CC_SNAPSHOT_DIR / CC_DIFF_DIR allow the Actions workflow to redirect
 # snapshot storage to a separate git worktree (the `snapshots` orphan
 # branch) without touching the source-code history on `main`.
-# Prefer the production worktree over older local fixture files.
+# Use a local snapshots/ directory only when no data checkout is configured.
 SNAPSHOT_DIR = os.environ.get("CC_SNAPSHOT_DIR", "snapshot-store" if os.path.isdir("snapshot-store") else "snapshots")
 DIFF_DIR = os.environ.get("CC_DIFF_DIR", os.path.join(SNAPSHOT_DIR, "diffs"))
 

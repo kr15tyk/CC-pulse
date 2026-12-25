@@ -204,6 +204,37 @@ def test_preview_skips_delivery_and_preserves_store(app, tmp_path):
         app.main.run_preview(date(2026, 12, 24), app.root)
 
 
+def test_staging_keeps_saved_data_and_published_site_untouched(app, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", ["main.py", "--staging"])
+    app.config.DASHBOARD_DIR = "docs"
+    app.pe.save(app.root / "2026-12-24.json", {})
+    app.pe.save(app.root / "diffs/2026-12-24_diff.json", _change("Local preview"))
+    before = {p: p.read_bytes() for p in app.root.rglob("*.json")}
+    app.main.main()
+    out = Path("preview/staging")
+    page = (out / "cc_dashboard.html").read_text()
+    assert "Local preview" in page and "noindex" in page
+    assert len(list(out.glob("*.rss"))) == 5
+    assert not Path("docs").exists()
+    assert {p: p.read_bytes() for p in app.root.rglob("*.json")} == before
+    app.emailer.smtplib.SMTP.assert_not_called()
+    app.emailer.urllib.request.urlopen.assert_not_called()
+
+
+def test_optional_webex_guide_links_to_all_views_and_all_history(app, monkeypatch):
+    post = Mock(return_value=True)
+    monkeypatch.setattr(app.emailer, "send_message", post)
+    assert app.emailer.send_readme_message()
+    post.assert_called_once()
+    message = post.call_args.args[0]
+    site = "https://kr15tyk.github.io/CC-pulse/"
+    for query in ("", "?tab=watchlist", "?tab=competitors", "?tab=history&period=all"):
+        assert f"({site}cc_dashboard.html{query})" in message
+    for guide in ("cc-pulse-team-walkthrough.html", "webex.html"):
+        assert f"({site}{guide})" in message
+
+
 def test_feeds_include_exactly_30_dates_and_stable_ids(app, tmp_path):
     data = {"as_of": "2026-12-31", "events": [
         app.pe.events(_change("Cisco product"), day)[0]
