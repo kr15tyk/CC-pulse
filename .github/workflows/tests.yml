@@ -45,7 +45,7 @@ jobs:
           python-version: "3.11"
           cache: pip
       # actions/setup-node v6.5.0
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "24.24.0"
           cache: npm
